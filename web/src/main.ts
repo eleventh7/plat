@@ -1,29 +1,40 @@
 import './style.css';
+import { geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo';
+import { select } from 'd3-selection';
+import 'd3-transition';
+import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 
 type Food = { id: number; name: string; description: string; image_url: string | null; city: string; lat: number; lng: number; country: string };
 type Related = { id: number; name: string; reason: string; lat: number; lng: number };
 type Detail = { id: number; name: string; description: string; ingredients: { name: string; role: string }[]; related: Related[] };
+type Collection = { type: 'FeatureCollection'; features: GeoPermissibleObjects[] };
 
 const panel = document.querySelector<HTMLElement>('#panel')!;
 const list = document.querySelector<HTMLElement>('#food-list')!;
 const status = document.querySelector<HTMLElement>('#status')!;
 const input = document.querySelector<HTMLInputElement>('#ingredient')!;
-const mapContainer = document.querySelector<HTMLElement>('#map')!;
+const container = document.querySelector<HTMLElement>('#map')!;
+const ns = 'http://www.w3.org/2000/svg';
+const projection = geoMercator().scale(155);
 let allFoods: Food[] = [];
-let map: google.maps.Map | undefined;
-let markerClass: typeof google.maps.marker.AdvancedMarkerElement;
-let markers: google.maps.marker.AdvancedMarkerElement[] = [];
-let links: google.maps.OverlayView | undefined;
+let visibleFoods: Food[] = [];
 let active: Detail | undefined;
+let svg: SVGSVGElement;
+let land: SVGGElement;
+let lines: SVGGElement;
+let markers: SVGGElement;
+let behavior: ZoomBehavior<SVGSVGElement, unknown>;
+let transform: ZoomTransform = zoomIdentity;
+let width = 0;
+let height = 0;
 
+const element = <K extends keyof SVGElementTagNameMap>(name: K): SVGElementTagNameMap[K] => document.createElementNS(ns, name);
 const showStatus = (message: string) => { status.textContent = message; };
-
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(path);
-  if (!response.ok) throw new Error(`API 응답 오류: ${response.status}`);
+  if (!response.ok) throw new Error(`불러오기 실패: ${response.status}`);
   return response.json() as Promise<T>;
 }
-
 function listButton(food: Food | Related, label = ''): HTMLButtonElement {
   const button = document.createElement('button');
   button.className = 'food-row';
@@ -31,124 +42,143 @@ function listButton(food: Food | Related, label = ''): HTMLButtonElement {
   button.addEventListener('click', () => void selectFood(food.id));
   return button;
 }
-
+function position(food: Food): [number, number] {
+  const [x, y] = projection([food.lng, food.lat]) ?? [0, 0];
+  const [px, py] = transform.apply([x, y]);
+  const siblings = visibleFoods.filter(other => other.city === food.city);
+  if (siblings.length < 2) return [px, py];
+  const index = siblings.findIndex(other => other.id === food.id);
+  const angle = -Math.PI / 2 + index * 2 * Math.PI / siblings.length;
+  const radius = siblings.length > 3 ? 112 : 86;
+  return [px + Math.cos(angle) * radius, py + Math.sin(angle) * radius];
+}
+function drawOverlay() {
+  markers.replaceChildren(); lines.replaceChildren();
+  const origin = visibleFoods.find(food => food.id === active?.id);
+  if (origin && active) {
+    const [x1, y1] = position(origin);
+    for (const related of active.related) {
+      const target = visibleFoods.find(food => food.id === related.id);
+      if (!target) continue;
+      const [x2, y2] = position(target);
+      const line = element('line');
+      Object.entries({ x1, y1, x2, y2 }).forEach(([key, value]) => line.setAttribute(key, String(value)));
+      lines.append(line);
+    }
+  }
+  for (const food of visibleFoods) {
+    const [x, y] = position(food);
+    const group = element('g'); group.classList.add('food-marker');
+    if (food.id === active?.id) group.classList.add('selected');
+    group.setAttribute('transform', `translate(${x},${y})`);
+    const object = element('foreignObject');
+    object.setAttribute('x', '-73'); object.setAttribute('y', '-24');
+    object.setAttribute('width', '146'); object.setAttribute('height', '52');
+    const button = document.createElement('button');
+    button.className = 'food-card'; button.type = 'button';
+    button.setAttribute('aria-label', `${food.name} · ${food.city}`);
+    const image = document.createElement('span'); image.className = 'food-image';
+    if (food.image_url) {
+      const photo = document.createElement('img'); photo.src = food.image_url;
+      photo.alt = ''; photo.loading = 'lazy'; image.append(photo);
+    } else image.textContent = '🍽';
+    const label = document.createElement('span'); label.textContent = food.name;
+    button.append(image, label);
+    button.addEventListener('click', () => void selectFood(food.id));
+    object.append(button); group.append(object); markers.append(group);
+  }
+}
+function focus(lng: number, lat: number, scale = 27) {
+  const [x, y] = projection([lng, lat]) ?? [0, 0];
+  select(svg).transition().duration(650).call(
+    behavior.transform,
+    zoomIdentity.translate(width / 2, height / 2).scale(scale).translate(-x, -y),
+  );
+}
 async function selectFood(id: number) {
   try {
     const detail = await getJson<Detail>(`/api/foods/${id}`);
     active = detail;
     const found = allFoods.find(food => food.id === id);
-    if (map && found) { map.panTo({ lat: found.lat, lng: found.lng }); map.setZoom(Math.max(map.getZoom() ?? 7, 8)); }
+    visibleFoods = allFoods.filter(food => food.id === id || detail.related.some(other => other.id === food.id));
     panel.replaceChildren();
     const eyebrow = document.createElement('span'); eyebrow.className = 'eyebrow'; eyebrow.textContent = 'PLAT · FOOD STORY';
     const title = document.createElement('h1'); title.textContent = detail.name;
     const description = document.createElement('p'); description.textContent = detail.description;
-    const ingredients = document.createElement('p');
-    ingredients.className = 'ingredients';
+    const ingredients = document.createElement('p'); ingredients.className = 'ingredients';
     ingredients.textContent = `재료 · ${detail.ingredients.map(i => `${i.name} (${i.role})`).join(', ')}`;
     const caption = document.createElement('h2'); caption.textContent = '이 음식에서 이어지는 음식';
     const items = document.createElement('div'); items.className = 'related-list';
     detail.related.forEach(food => items.append(listButton(food, food.reason)));
-    panel.append(eyebrow, title, description, ingredients, caption, items);
-    renderFoods(allFoods.filter(food => food.id === id || detail.related.some(other => other.id === food.id)), false);
-    links?.draw();
-    markers.forEach(marker => marker.element?.classList.toggle('selected', Number(marker.element?.dataset.id) === id));
+    const back = document.createElement('button'); back.className = 'back-button'; back.textContent = '전체 음식 보기';
+    back.addEventListener('click', () => void search(''));
+    panel.append(eyebrow, title, description, ingredients, caption, items, back);
+    drawOverlay();
+    if (found) focus(found.lng, found.lat);
     showStatus(`${detail.name}: 관련 음식 ${detail.related.length}개`);
   } catch (error) { showStatus(String(error)); }
 }
-
-function card(food: Food): HTMLElement {
-  const button = document.createElement('button');
-  button.className = 'food-card';
-  button.dataset.id = String(food.id);
-  const image = document.createElement('div'); image.className = 'food-image';
-  if (food.image_url) {
-    const photo = document.createElement('img'); photo.src = food.image_url; photo.alt = food.name; photo.loading = 'lazy';
-    image.append(photo);
-  } else { image.textContent = '🍽'; }
-  const label = document.createElement('span'); label.textContent = food.name;
-  button.append(image, label);
-  button.addEventListener('click', () => void selectFood(food.id));
-  return button;
-}
-
-function renderFoods(foods: Food[], updateList = true) {
-  markers.forEach(marker => { marker.map = null; }); markers = [];
-  if (updateList) list.replaceChildren(...foods.map(food => listButton(food, food.city)));
-  if (!map) return;
-  const offset = new Map<string, number>();
-  for (const food of foods) {
-    const index = offset.get(food.city) ?? 0; offset.set(food.city, index + 1);
-    // 가까운 음식 카드를 화면에서만 약간 벌립니다. 음식의 원산지 좌표가 아닙니다.
-    const position = { lat: food.lat + (index % 3) * 0.12, lng: food.lng + Math.floor(index / 3) * 0.14 };
-    const marker = new markerClass({ map, position, content: card(food), title: food.name });
-    markers.push(marker);
-  }
-  links?.draw();
-}
-
 async function search(value: string) {
   try {
     const foods = await getJson<Food[]>(`/api/foods?ingredient=${encodeURIComponent(value.trim())}`);
-    active = undefined;
-    renderFoods(foods);
+    active = undefined; visibleFoods = foods;
+    list.replaceChildren(...foods.map(food => listButton(food, food.city)));
+    if (!panel.contains(list)) {
+      panel.replaceChildren();
+      const title = document.createElement('h1'); title.textContent = '한국 음식 지도';
+      panel.append(title, list);
+    }
+    drawOverlay(); focus(127.8, 36.4);
     showStatus(value ? `${value}: 한국 음식 ${foods.length}개` : `한국 음식 ${foods.length}개`);
   } catch (error) { showStatus(String(error)); }
 }
-
-async function initializeMap(key: string) {
-  await new Promise<void>((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&libraries=marker&v=weekly`;
-    script.async = true; script.onload = () => resolve(); script.onerror = () => reject(new Error('구글 지도를 불러오지 못했습니다'));
-    document.head.append(script);
-  });
-  map = new google.maps.Map(mapContainer, {
-    center: { lat: 36.4, lng: 127.8 }, zoom: 7,
-    mapId: import.meta.env.VITE_GOOGLE_MAP_ID || 'DEMO_MAP_ID',
-    disableDefaultUI: true, zoomControl: true,
-  });
-  const markerLibrary = await google.maps.importLibrary('marker') as google.maps.MarkerLibrary;
-  markerClass = markerLibrary.AdvancedMarkerElement;
-
-  class FoodLinks extends google.maps.OverlayView {
-    private svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    onAdd() { this.svg.classList.add('food-links'); this.getPanes()?.overlayLayer.append(this.svg); }
-    draw() {
-      if (!map) return;
-      const width = map.getDiv().clientWidth; const height = map.getDiv().clientHeight;
-      this.svg.setAttribute('width', String(width)); this.svg.setAttribute('height', String(height));
-      this.svg.replaceChildren();
-      const projection = this.getProjection();
-      const origin = allFoods.find(food => food.id === active?.id);
-      if (!origin || !active) return;
-      const a = projection.fromLatLngToDivPixel(new google.maps.LatLng(origin.lat, origin.lng));
-      for (const related of active.related) {
-        const b = projection.fromLatLngToDivPixel(new google.maps.LatLng(related.lat, related.lng));
-        if (!a || !b) continue;
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', String(a.x)); line.setAttribute('y1', String(a.y));
-        line.setAttribute('x2', String(b.x)); line.setAttribute('y2', String(b.y));
-        this.svg.append(line);
-      }
-    }
-    onRemove() { this.svg.remove(); }
+async function initializeMap() {
+  const [world, korea] = await Promise.all([
+    getJson<Collection>('/data/world.geojson'), getJson<Collection>('/data/korea.geojson'),
+  ]);
+  width = container.clientWidth; height = container.clientHeight;
+  projection.translate([width / 2, height / 2]);
+  svg = element('svg'); svg.classList.add('atlas');
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  land = element('g'); land.classList.add('land');
+  lines = element('g'); lines.classList.add('food-links');
+  markers = element('g'); markers.classList.add('food-markers');
+  for (const feature of world.features) {
+    const shape = element('path'); shape.setAttribute('d', geoPath(projection)(feature) ?? ''); land.append(shape);
   }
-  links = new FoodLinks(); links.setMap(map);
-  renderFoods(allFoods);
+  for (const feature of korea.features) {
+    const shape = element('path'); shape.classList.add('korea-outline');
+    shape.setAttribute('d', geoPath(projection)(feature) ?? ''); land.append(shape);
+  }
+  svg.append(land, lines, markers); container.append(svg);
+  behavior = zoom<SVGSVGElement, unknown>().scaleExtent([1, 80]).on('zoom', event => {
+    transform = event.transform;
+    land.setAttribute('transform', transform.toString());
+    drawOverlay();
+  });
+  select(svg).call(behavior);
+  drawOverlay(); focus(127.8, 36.4);
+  window.addEventListener('resize', () => {
+    width = container.clientWidth; height = container.clientHeight;
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    projection.translate([width / 2, height / 2]);
+    const path = geoPath(projection);
+    land.querySelectorAll('path').forEach((shape, index) =>
+      shape.setAttribute('d', path(index < world.features.length ? world.features[index] : korea.features[index - world.features.length]) ?? ''),
+    );
+    focus(127.8, 36.4);
+  });
 }
-
 document.querySelector<HTMLFormElement>('#search-form')!.addEventListener('submit', event => {
   event.preventDefault(); void search(input.value);
 });
-
 async function start() {
   try {
     allFoods = await getJson<Food[]>('/api/foods');
-    renderFoods(allFoods);
-    const key = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
-    if (key) await initializeMap(key);
-    else showStatus('음식 검색은 사용할 수 있습니다. 지도를 보려면 web/.env.local에 구글 지도 키를 넣어 주세요.');
+    visibleFoods = allFoods;
+    list.replaceChildren(...allFoods.map(food => listButton(food, food.city)));
+    await initializeMap();
+    showStatus(`한국 음식 ${allFoods.length}개 · 음식 또는 재료를 선택해 보세요`);
   } catch (error) { showStatus(String(error)); }
 }
-
 void start();
