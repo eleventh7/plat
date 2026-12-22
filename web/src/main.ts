@@ -72,8 +72,8 @@ function drawOverlay() {
     if (food.id === active?.id) group.classList.add('selected');
     group.setAttribute('transform', `translate(${x},${y})`);
     const object = element('foreignObject');
-    object.setAttribute('x', '-73'); object.setAttribute('y', '-24');
-    object.setAttribute('width', '146'); object.setAttribute('height', '52');
+    object.setAttribute('x', '-64'); object.setAttribute('y', '-66');
+    object.setAttribute('width', '128'); object.setAttribute('height', '132');
     const button = document.createElement('button');
     button.className = 'food-card'; button.type = 'button';
     button.setAttribute('aria-label', `${food.name} · ${food.city}`);

@@ -28,6 +28,10 @@ def bootstrap():
     with db() as connection:
         connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
         if connection.execute("SELECT COUNT(*) FROM food").fetchone()[0]:
+            connection.execute(
+                "UPDATE food SET image_url = '/images/food-' || id || '.webp' "
+                "WHERE id BETWEEN 1 AND 8 AND image_url IS NULL"
+            )
             return
         connection.execute("INSERT INTO country (id, name) VALUES (1, '대한민국')")
         connection.executemany(
@@ -55,6 +59,10 @@ def bootstrap():
                 (7, "닭갈비", "닭고기와 채소를 함께 익혀 먹는 음식입니다.", 4),
                 (8, "김치찌개", "김치를 넣어 끓이는 찌개입니다.", 1),
             ],
+        )
+        connection.execute(
+            "UPDATE food SET image_url = '/images/food-' || id || '.webp' "
+            "WHERE id BETWEEN 1 AND 8"
         )
         connection.executemany(
             "INSERT INTO food_ingredient (food_id, ingredient_id, role) VALUES (?, ?, ?)",

@@ -34,6 +34,6 @@ npm run dev
 
 ## 데이터 및 사진
 
-지도 좌표는 **화면 표시 위치**이며 음식의 독점적 원산지라는 뜻은 아닙니다. 현재 음식 정보와 연결 관계는 화면 동작을 위한 예시입니다. 음식 사진은 아직 포함하지 않아 원형 접시 아이콘으로 표시합니다. 사용 권한을 확보한 사진을 DB의 `image_url`에 넣으면 지도 카드에 나타납니다.
+지도 좌표는 **화면 표시 위치**이며 음식의 독점적 원산지라는 뜻은 아닙니다. 현재 음식 정보와 연결 관계는 화면 동작을 위한 예시입니다. `web/public/images/food-1.webp`부터 `food-8.webp`까지는 이 프로젝트를 위해 생성한 음식 이미지입니다. 기존 로컬 DB에도 실행 시 이 이미지 주소가 자동으로 연결됩니다. 실제 음식 사진이 필요한 경우 사용 권한을 확인한 뒤 DB의 `image_url`을 바꾸면 됩니다. 작은 WebP 이미지 8개의 합계는 약 165KB입니다.
 
 지도 데이터: [Natural Earth](https://www.naturalearthdata.com/) 공개 도메인 자료. 세계 윤곽과 한국 윤곽은 [natural-earth-vector](https://github.com/nvkelso/natural-earth-vector)의 GeoJSON에서 필요한 속성과 좌표 정밀도만 줄인 것입니다.
