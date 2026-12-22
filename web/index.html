@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>플라 | 한국 음식 지도</title>
+  </head>
+  <body>
+    <main>
+      <div id="map" aria-label="한국 음식 지도"></div>
+      <header class="topbar">
+        <div class="brand">PLAT <small>플라 · 한국 음식 지도</small></div>
+        <form id="search-form" role="search">
+          <input id="ingredient" aria-label="재료 검색" placeholder="재료를 입력해 보세요 · 감자" />
+          <button type="submit">찾기</button>
+        </form>
+      </header>
+      <aside id="panel" class="panel" aria-live="polite">
+        <span class="eyebrow">KOREAN FOOD ATLAS</span>
+        <h1>한 음식에서 다음 음식으로</h1>
+        <p>지도 위의 음식 사진을 누르면 관련 음식이 연결됩니다. 재료로도 찾을 수 있어요.</p>
+        <div id="food-list"></div>
+      </aside>
+      <div id="status" class="status" role="status"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

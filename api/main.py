@@ -1,0 +1,123 @@
+"""Small, local-first Korean food API for PLAT."""
+
+import sqlite3
+from contextlib import contextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, Query
+
+DB_PATH = Path(__file__).with_name("foods.sqlite3")
+SCHEMA_PATH = Path(__file__).with_name("schema.sql")
+
+app = FastAPI(title="PLAT 한국 음식 API")
+
+
+@contextmanager
+def db():
+    connection = sqlite3.connect(DB_PATH)
+    connection.row_factory = sqlite3.Row
+    connection.execute("PRAGMA foreign_keys = ON")
+    try:
+        yield connection
+        connection.commit()
+    finally:
+        connection.close()
+
+
+def bootstrap():
+    with db() as connection:
+        connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+        if connection.execute("SELECT COUNT(*) FROM food").fetchone()[0]:
+            return
+        connection.execute("INSERT INTO country (id, name) VALUES (1, '대한민국')")
+        connection.executemany(
+            "INSERT INTO city (id, country_id, name, lat, lng) VALUES (?, 1, ?, ?, ?)",
+            [
+                (1, "서울", 37.5665, 126.9780),
+                (2, "강릉", 37.7519, 128.8761),
+                (3, "전주", 35.8242, 127.1480),
+                (4, "춘천", 37.8813, 127.7298),
+            ],
+        )
+        connection.executemany(
+            "INSERT INTO ingredient (id, name) VALUES (?, ?)",
+            [(1, "감자"), (2, "밀가루"), (3, "된장"), (4, "쌀"), (5, "닭고기"), (6, "배추김치")],
+        )
+        connection.executemany(
+            "INSERT INTO food (id, name, description, city_id) VALUES (?, ?, ?, ?)",
+            [
+                (1, "감자수제비", "감자와 밀가루 반죽을 넣어 끓이는 수제비의 한 형태입니다.", 1),
+                (2, "칼국수", "밀가루 반죽을 얇게 밀어 썬 면으로 끓이는 음식입니다.", 1),
+                (3, "감자옹심이", "감자를 갈아 빚은 옹심이를 끓여 먹는 음식입니다.", 2),
+                (4, "감자 된장찌개", "감자를 넣어 끓이는 된장찌개의 한 형태입니다.", 1),
+                (5, "감자전", "감자를 갈거나 채 썰어 부쳐 먹는 음식입니다.", 2),
+                (6, "비빔밥", "밥에 여러 재료를 곁들여 비벼 먹는 음식입니다.", 3),
+                (7, "닭갈비", "닭고기와 채소를 함께 익혀 먹는 음식입니다.", 4),
+                (8, "김치찌개", "김치를 넣어 끓이는 찌개입니다.", 1),
+            ],
+        )
+        connection.executemany(
+            "INSERT INTO food_ingredient (food_id, ingredient_id, role) VALUES (?, ?, ?)",
+            [
+                (1, 1, "주재료"), (1, 2, "주재료"), (2, 2, "주재료"),
+                (3, 1, "주재료"), (4, 1, "사용 재료"), (4, 3, "주재료"),
+                (5, 1, "주재료"), (6, 4, "주재료"), (7, 5, "주재료"),
+                (8, 6, "주재료"),
+            ],
+        )
+        connection.executemany(
+            "INSERT INTO food_relation (food_id, related_food_id, reason) VALUES (?, ?, ?)",
+            [
+                (1, 2, "반죽을 이용한 국물 음식"),
+                (1, 3, "감자를 활용한 국물 음식"),
+                (1, 4, "감자가 들어가는 국물 음식"),
+                (1, 5, "감자를 활용한 음식"),
+                (4, 8, "찌개 음식"),
+            ],
+        )
+
+
+bootstrap()
+
+
+@app.get("/api/foods")
+def foods(ingredient: str = Query(default="", max_length=80)):
+    with db() as connection:
+        records = connection.execute(
+            """
+            SELECT DISTINCT f.id, f.name, f.description, f.image_url,
+                   c.name AS city, c.lat, c.lng, co.name AS country
+            FROM food f
+            JOIN city c ON c.id = f.city_id
+            JOIN country co ON co.id = c.country_id
+            LEFT JOIN food_ingredient fi ON fi.food_id = f.id
+            LEFT JOIN ingredient i ON i.id = fi.ingredient_id
+            WHERE ? = '' OR i.name LIKE '%' || ? || '%'
+            ORDER BY f.id
+            """,
+            (ingredient.strip(), ingredient.strip()),
+        ).fetchall()
+    return [dict(record) for record in records]
+
+
+@app.get("/api/foods/{food_id}")
+def food_detail(food_id: int):
+    with db() as connection:
+        food = connection.execute("SELECT * FROM food WHERE id = ?", (food_id,)).fetchone()
+        if food is None:
+            raise HTTPException(status_code=404, detail="음식을 찾을 수 없습니다")
+        ingredients = connection.execute(
+            """SELECT i.name, fi.role FROM food_ingredient fi
+               JOIN ingredient i ON i.id = fi.ingredient_id
+               WHERE fi.food_id = ? ORDER BY fi.role, i.name""",
+            (food_id,),
+        ).fetchall()
+        related = connection.execute(
+            """SELECT f.id, f.name, r.reason, c.lat, c.lng
+               FROM food_relation r
+               JOIN food f ON f.id = CASE WHEN r.food_id = ? THEN r.related_food_id ELSE r.food_id END
+               JOIN city c ON c.id = f.city_id
+               WHERE r.food_id = ? OR r.related_food_id = ? ORDER BY f.id""",
+            (food_id, food_id, food_id),
+        ).fetchall()
+    return {**dict(food), "ingredients": [dict(i) for i in ingredients], "related": [dict(r) for r in related]}
