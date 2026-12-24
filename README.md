@@ -8,29 +8,282 @@
 - `web/public/data/`: 무료 Natural Earth 세계 지도(1:110m)와 한국 상세 윤곽(1:10m). API 키나 지도 서버가 필요하지 않습니다.
 - `api/`: Python + FastAPI + SQLite. 음식·재료·지역·음식 관계 API.
 
-## IntelliJ IDEA에서 로컬 실행
+## 1. 처음 시작하기 — Windows + IntelliJ IDEA
 
-Python 3.12 이상과 Node.js 20 이상을 설치하고 저장소를 IntelliJ IDEA에서 엽니다. 아래 명령은 **프로젝트 최상위 폴더**의 Terminal에서 실행합니다. 터미널을 두 개 열어 각각 계속 켜 두세요.
+이 문서는 Windows PC에 플라를 처음 받아 실행하는 사람을 위한 안내입니다. **지도 화면을 실행하는 데 필요한 환경은 Python 3.12 이상과 Python 라이브러리(FastAPI, Uvicorn)입니다.** 웹 화면은 미리 빌드되어 포함되어 있으므로 Node.js, npm, Docker, Java SDK, Google 지도 API 키 없이 실행할 수 있습니다. TypeScript 소스를 직접 수정하고 빌드할 때는 [웹 개발 환경 설정](#8-웹-개발-환경-설정-선택)을 따릅니다.
 
-**터미널 1 — 음식 API (Windows PowerShell)**
+회사 PC에서는 승인된 설치 경로와 사내 패키지 저장소를 사용하세요. 최초 Python 및 라이브러리 설치 시에는 다운로드 가능한 네트워크가 필요합니다.
+
+### 1-1. 전체 소스 다운로드
+
+1. [전체 소스 ZIP 다운로드 페이지](https://github.com/eleventh7/plat/blob/python-web-download/plat-python-complete.zip)를 엽니다.
+2. 파일 위의 **Download raw file** (다운로드 아이콘)을 눌러 `plat-python-complete.zip`을 받습니다. 또는 [GitHub main 저장소](https://github.com/eleventh7/plat)에서 **Code → Download ZIP**을 선택합니다.
+3. ZIP을 전체 압축 해제합니다. IntelliJ의 **File → Open**에서 `plat-complete` 폴더(또는 GitHub main을 내려받았다면 `plat-main` 폴더)를 선택합니다.
+4. Project 창에서 다음 파일들이 같은 프로젝트 폴더 안에 있는지 확인합니다.
+
+| 폴더·파일 | 용도 |
+| --- | --- |
+| `api/main.py` | 음식 API와 SQLite 초기화 |
+| `api/requirements.txt` | 설치할 Python 라이브러리 목록 |
+| `api/web_server.py` | API와 빌드된 웹 화면을 한 서버에서 실행 |
+| `api/schema.sql` | DB 테이블 정의 |
+| `web/src/main.ts` | 웹 화면 원본 소스 |
+| `web/dist/index.html` | 실행 가능한 빌드 결과 |
+| `web/dist/data/`, `web/dist/images/` | 지도 데이터 및 음식 이미지 |
+| `README.md` | 이 실행 안내서 |
+
+`.venv`는 내려받은 ZIP에 포함되지 않으며 각 PC에서 생성합니다. 이전에 받은 `plat-python-web.zip`은 일부 파일만 들어 있는 추가용 패키지입니다. **처음 받는 사람은 전체 소스 ZIP을 사용하세요.**
+
+### 1-2. IntelliJ Terminal에서 PowerShell 열기
+
+IntelliJ 하단의 **Terminal**을 클릭합니다. 입력 프롬프트가 `PS C:\…>` 형태면 PowerShell입니다. CMD가 열려 있다면 `powershell`을 입력해 전환합니다. 이 문서의 PowerShell 명령어는 코드 블록 안의 명령만 한 줄씩 입력하고 이전 명령의 실행 결과를 확인하며 진행하세요.
+
+아래 명령어로 프로젝트 위치를 확인합니다.
 
 ```powershell
-py -m venv .venv
-.venv\Scripts\python -m pip install -r api/requirements.txt
-.venv\Scripts\python -m uvicorn api.main:app --reload
+Get-Location
+Test-Path .\api\main.py
+Test-Path .\api\requirements.txt
+Test-Path .\api\web_server.py
+Test-Path .\web\dist\index.html
 ```
 
-macOS/Linux라면 `python3 -m venv .venv`, `.venv/bin/python -m pip install -r api/requirements.txt`, `.venv/bin/python -m uvicorn api.main:app --reload`을 사용합니다.
+네 개의 결과가 모두 **True**여야 합니다. 하나라도 False라면 `File → Open`에서 실제 프로젝트 폴더를 다시 열거나, Terminal에서 `cd "프로젝트 폴더의 실제 전체 경로"`로 이동합니다. 이전 프로젝트의 Terminal 탭이 남아 있을 수 있으므로 `Get-Location` 결과를 먼저 확인하세요.
 
-**터미널 2 — 웹 화면**
+## 2. Python 설치 및 IntelliJ SDK 설정
+
+### 2-1. 이미 Python이 설치되어 있는지 확인
+
+프로젝트 Terminal에서 실행합니다.
+
+```powershell
+python --version
+```
+
+`Python 3.12.x`, `Python 3.13.x`, `Python 3.14.x` 등 3.12 이상이 나오면 3단계로 이동합니다. `py --version`이 실패하더라도 `python --version`이 정상이라면 그대로 진행할 수 있습니다.
+
+`Python was not found` 또는 cmdlet을 찾을 수 없다는 오류가 나면 아래 설치 경로를 확인합니다.
+
+### 2-2. Python 설치 방법 A — IntelliJ에서 설정
+
+1. IntelliJ에서 `Ctrl + Alt + S` → **Plugins** → **Marketplace**에 들어갑니다.
+2. JetBrains의 Python 플러그인을 찾아 설치하고 IDE를 재시작합니다. 설치 확인은 Plugins → Installed에서 합니다.
+3. `Ctrl + Alt + Shift + S` → **Project Structure → SDKs**에서 `+`를 누릅니다.
+4. **Add Python SDK** (버전에 따라 Add Python SDK from disk)를 선택하면 **Add Python Interpreter** 창이 열립니다.
+5. 로컬 Python 인터프리터 또는 Virtualenv를 선택합니다. Base interpreter, Python version 목록에서 설치된 Python 3.12 이상을 고릅니다. 다운로드 옵션이 표시되는 IntelliJ 버전에서는 Python을 다운로드해 설치할 수도 있습니다.
+6. 실제 `python.exe`를 선택하고 Apply, OK를 누릅니다. SDK에서 표시되는 실행 파일 경로를 확인해 두세요.
+
+플러그인은 IntelliJ의 편집·디버깅 지원 기능입니다. Python 코드를 실행하려면 실제 인터프리터가 준비되어 있어야 합니다. IDE 버전에 따라 메뉴 이름과 다운로드 옵션이 조금씩 다를 수 있습니다. 참고: [JetBrains Python SDK 공식 안내](https://www.jetbrains.com/help/idea/configuring-python-sdk.html), [Python 프로젝트 설정](https://www.jetbrains.com/help/idea/creating-empty-python-project.html).
+
+### 2-3. Python 설치 방법 B — 공식 설치 프로그램
+
+IntelliJ에서 다운로드 옵션이 보이지 않으면 회사에서 허용한 소프트웨어 설치 경로 또는 [Python Windows 공식 다운로드](https://www.python.org/downloads/windows/)에서 Python 3.12 이상을 설치합니다. 설치 화면에 **Add Python to PATH** 옵션이 있다면 선택합니다. 설치 후 IntelliJ를 완전히 종료했다가 다시 열고 `python --version`을 확인합니다.
+
+터미널에서 실행하는 방식이라면 Python 플러그인은 선택 사항입니다. Python 실행 파일과 라이브러리가 정상적으로 준비되면 됩니다.
+
+### 2-4. Python을 설치했는데 Terminal에서 찾지 못할 때 (PATH)
+
+SDK를 설정해도 Windows 환경 변수 PATH에 Python 폴더가 자동으로 등록되지 않을 수 있습니다.
+
+```powershell
+where.exe python
+```
+
+`Microsoft\WindowsApps\python.exe`만 보이면 Windows 실행 별칭이 선택된 상태일 수 있습니다. IntelliJ **Project Structure → SDKs → Python SDK**에서 실제 `python.exe` 전체 경로를 복사하고 PowerShell에서 직접 실행해 보세요.
+
+```powershell
+& "실제 python.exe 전체 경로" --version
+```
+
+따옴표 안을 본인의 실제 경로로 바꿉니다. 앞의 `&`는 PowerShell에서 실행 파일을 호출하는 기호입니다. 예를 들어 Python 3.14가 일반 사용자 설치 경로에 설치되었다면 아래처럼 확인할 수 있습니다.
+
+```powershell
+Test-Path "$env:LOCALAPPDATA\Programs\Python\Python314\python.exe"
+```
+
+True일 때만 다음 명령을 사용합니다. 설치 버전과 폴더명이 다르면 실제 경로를 사용합니다.
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python314\python.exe" --version
+```
+
+이 명령으로 버전이 나오면 Python 설치는 완료된 상태입니다. 전역 PATH 변경 없이도 3단계에서 가상환경을 생성할 수 있습니다.
+
+현재 Terminal에서 `python` 명령을 짧게 사용하려면 실제 Python **폴더 경로**를 PATH 맨 앞에 추가합니다. 위 예시 경로가 실제 설치 경로인 경우:
+
+```powershell
+$env:Path = "$env:LOCALAPPDATA\Programs\Python\Python314;$env:Path"
+python --version
+```
+
+이 설정은 현재 Terminal에 적용됩니다. 계속 사용할 환경 변수를 등록하려면 Windows의 **계정의 환경 변수 편집 → 사용자 변수 → Path → 편집**에서 실제 Python 설치 폴더를 추가하고 `Microsoft\WindowsApps`보다 위로 이동합니다. `python.exe` 파일 자체가 아니라 파일을 담은 폴더를 추가하며 여러 폴더의 구분자는 세미콜론(`;`)입니다. IDE를 완전히 종료 후 재실행합니다. 회사 정책상 변경이 제한되거나 반영되지 않으면 실제 실행 파일 경로를 사용하여 다음 단계로 진행할 수 있습니다.
+
+## 3. 가상환경 생성 및 라이브러리 설치
+
+**2단계에서 Python 버전을 확인했고, 현재 프로젝트 위치가 정확한 상태에서** 실행합니다.
+
+### 3-1. 프로젝트용 가상환경 만들기
+
+```powershell
+python -m venv .venv
+```
+
+PATH를 잡지 못했다면 첫 줄 대신 실제 인터프리터 경로를 사용합니다. 아래는 Python 3.14가 일반 사용자 위치에 설치된 예시입니다.
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python314\python.exe" -m venv .venv
+```
+
+이미 현재 프로젝트에 정상적인 `.venv`가 있다면 다시 만들 필요가 없습니다. 아래 두 명령으로 확인합니다.
+
+```powershell
+Test-Path .\.venv\Scripts\python.exe
+.\.venv\Scripts\python.exe --version
+```
+
+첫 결과가 True이고 Python 버전이 표시되어야 합니다. 가상환경을 activate하지 않아도 아래 설명처럼 가상환경의 실행 파일을 직접 호출할 수 있습니다.
+
+### 3-2. Python 패키지 설치
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r api\requirements.txt
+```
+
+Python 패키지 다운로드가 끝날 때까지 기다립니다. `Successfully installed` 또는 `Requirement already satisfied`가 표시되면 정상입니다. 등록된 패키지도 확인합니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip show fastapi uvicorn
+```
+
+두 패키지의 이름과 버전, 설치 위치가 출력되어야 합니다. 네트워크 오류가 나오면 메시지를 기록하고 승인된 사내 PyPI 접속 방법을 확인하세요.
+
+## 4. 플라 실행 및 정상 동작 확인
+
+같은 프로젝트 Terminal에서 다음 명령을 실행합니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn api.web_server:app --reload
+```
+
+`Application startup complete.`와 `Uvicorn running on http://127.0.0.1:8000` 로그가 나오면 서버가 실행 중입니다. 커서가 깜빡이고 Terminal에 새 명령을 입력하기 어려운 것은 정상입니다. 서버를 켜 둔 채 PC 브라우저에서 아래 주소를 엽니다.
+
+| 주소 | 확인할 내용 |
+| --- | --- |
+| http://localhost:8000 | 플라 지도 화면, 음식 카드 8개 |
+| http://localhost:8000/api/foods | 음식 데이터 JSON |
+| http://localhost:8000/docs | FastAPI API 문서 |
+
+처음 접속하면 지도와 음식 카드가 보여야 합니다. 재료 검색창에 감자를 입력해 검색하고, 감자수제비를 클릭해 재료 정보와 연관 음식, 지도 관계선이 나타나는지 확인합니다. 최초 서버 실행 시 `api/foods.sqlite3`가 자동 생성되고 예시 데이터가 들어갑니다. `localhost` 주소는 서버를 실행한 회사 PC 브라우저에서 열어야 합니다.
+
+추가 명령이 필요할 때는 Terminal 탭 옆의 `+`로 새 Terminal을 엽니다. 서버 종료는 서버가 실행 중인 Terminal에서 Ctrl+C를 누릅니다. 다음 날 같은 폴더를 다시 열 때는 라이브러리가 설치된 기존 `.venv`를 사용하여 4단계의 실행 명령만 입력하면 됩니다.
+
+## 5. 자주 발생하는 오류 해결
+
+항상 프로젝트 폴더 위치와 실제 실행 중인 Python을 먼저 확인합니다. 다음 표에서 실제 에러와 같은 행부터 확인하세요.
+
+| 증상 또는 오류 | 확인 및 해결 방법 |
+| --- | --- |
+| `Python was not found`, `py` 또는 `python`을 찾을 수 없음 | [2-4 PATH](#2-4-python을-설치했는데-terminal에서-찾지-못할-때-path) 참고. 실제 `python.exe`를 직접 실행하여 확인 |
+| `Cannot connect to the Docker daemon`, `Docker2` | IntelliJ의 Docker 실행 설정이 선택된 상태일 수 있습니다. 해당 설정 창을 닫고 4단계의 PowerShell 명령으로 실행 |
+| `No module named uvicorn` / `No module named fastapi` | Terminal의 `Get-Location`으로 프로젝트 위치 확인. 3-2의 설치 명령을 현재 프로젝트의 `.venv` Python으로 실행 |
+| `No module named pip` | 현재 `.venv`가 올바른지 확인 후 필요하면 `.\.venv\Scripts\python.exe -m ensurepip --upgrade` 실행 |
+| `Could not open requirements file` | `Test-Path .\api\requirements.txt`가 True인지 확인. 1-2 단계의 프로젝트 위치 확인 |
+| `No module named api` / `Could not import module 'api.web_server'` | `api/main.py`, `api/web_server.py`가 같은 프로젝트 루트 밑에 있는지 확인하고 4단계에서 재실행 |
+| `Directory ... web/dist does not exist` | 빌드 결과가 누락된 상태입니다. 전체 소스 ZIP을 받아 `web/dist/index.html`이 있는지 확인 |
+| 브라우저에 `{"detail":"Not Found"}` 표시 | `api.main:app`으로 실행 중일 수 있습니다. 서버를 Ctrl+C로 종료하고 `api.web_server:app`으로 실행 |
+| 포트 이미 사용 중, `Address already in use`, `WinError 10048` | 이전 서버가 켜져 있다면 종료합니다. 다른 서비스가 8000 포트를 사용하면 실행 명령 끝에 `--port 8001`을 붙이고 http://localhost:8001 접속 |
+| `ECONNRESET`, npm 다운로드 실패 | Python 단독 실행 모드는 미리 빌드된 웹 파일을 사용하므로 4단계로 진행합니다. 웹 개발에 필요한 npm 다운로드는 사내 승인된 네트워크·저장소를 확인 |
+| `Analyzing project to enable smart features`, `Scanning files` | 새 SDK와 프로젝트를 IntelliJ가 인덱싱하는 과정입니다. 분석 중에도 Terminal 명령 실행 가능 |
+| 브라우저가 연결되지 않음 | 서버 로그에서 startup complete 확인. 서버 Terminal을 열어 둔 상태에서 http://127.0.0.1:8000 접속 |
+| Swagger 문서만 빈 화면 | 회사 네트워크에서 외부 문서 리소스가 차단될 수 있습니다. http://localhost:8000/api/foods 에서 API의 실제 JSON 응답 확인 |
+
+## 6. 휴대폰 GPT로 문제 해결하기
+
+회사 PC에서 GPT를 열기 어려운 경우 본인 휴대폰의 ChatGPT에서 아래 내용을 참조하여 질문할 수 있습니다. 저장소는 공개되어 있어 휴대폰에서 README 링크를 열 수도 있습니다.
+
+**첫 질문 예시** (아래를 복사하여 현재 상황에 맞게 수정):
+
+```text
+나는 Windows 회사 PC에서 IntelliJ IDEA와 PowerShell을 사용하고 있어.
+PLAT(플라) 프로젝트를 Python 단독 실행 방식으로 처음 설정 중이야.
+README: https://github.com/eleventh7/plat/blob/main/README.md
+
+위 README의 설치 안내를 참고해서 한 단계씩 도와줘.
+현재 내가 실행한 명령이나 IntelliJ 메뉴를 말하면 다음 명령 하나씩 알려줘.
+회사 네트워크에서는 npm 연결이 실패할 수도 있어.
+빌드된 web/dist가 들어 있으니 Python으로 api.web_server:app을 실행할 거야.
+
+현재 단계:
+실행한 명령:
+표시된 오류 메시지:
+```
+
+GPT가 문제 원인을 확인하기 위해 물을 수 있는 정보:
+
+- 현재 Terminal의 `Get-Location` 결과
+- `python --version` 및 `where.exe python` 결과
+- 1-2 단계의 네 가지 Test-Path 결과
+- `.\.venv\Scripts\python.exe --version` 결과
+- 오류가 발생한 명령과 정확한 첫 오류 문구
+
+오류 화면을 설명하거나 필요한 부분만 입력해 주세요. 회사 내부 시스템, 비밀번호, 토큰, 개인 정보 등 이 프로젝트에 필요하지 않은 내용은 공유하지 않습니다. README를 열 수 없는 경우 해당 단계의 안내문을 휴대폰에서 직접 확인하거나 필요한 부분을 GPT에 붙여넣으면 됩니다.
+
+## 7. macOS / Linux에서 실행
+
+Python 3.12 이상과 소스 전체를 준비하고 프로젝트 루트 Terminal에서 실행합니다.
 
 ```bash
-cd web
-npm ci
-npm run dev
+python3 -m venv .venv
+.venv/bin/python -m pip install -r api/requirements.txt
+.venv/bin/python -m uvicorn api.web_server:app --reload
 ```
 
-브라우저에서 **http://localhost:5173**을 여세요. API 동작은 http://localhost:8000/docs 에서 확인할 수 있습니다. API 서버를 먼저 켜야 음식이 보입니다. 처음 실행하면 `api/foods.sqlite3`가 생성되고 예시 데이터가 들어갑니다. IntelliJ의 Python 플러그인이 없어도 Terminal에서 실행할 수 있습니다. 무료 지도에는 Google Cloud 계정이나 키가 필요하지 않습니다.
+브라우저에서 http://localhost:8000 을 엽니다.
+
+## 8. 웹 개발 환경 설정 (선택)
+
+이 단계는 웹 원본 TypeScript/CSS를 수정하고 Vite로 다시 빌드할 개발자를 위한 것입니다. Python 단독 실행으로 플라를 확인하는 경우 4단계까지 마치면 됩니다.
+
+### 8-1. Node.js 설치 및 IntelliJ 설정
+
+Node.js 20 이상을 준비합니다. IntelliJ의 Settings → Languages & Frameworks → JavaScript Runtime에서 Preferred runtime은 Node.js로 선택하고 실제 `node.exe` 경로를 설정합니다. 실행 환경 추가 창의 Add Local은 이미 설치된 Node.js를 선택하는 메뉴입니다. 설치가 필요하면 회사 승인 설치 경로 또는 [Node.js 공식 다운로드](https://nodejs.org/en/download)를 사용합니다. IntelliJ 버전에 따라 새 Node.js/Vite 프로젝트 생성 화면에서 Node.js를 다운로드할 수도 있습니다. 참고: [JetBrains Node.js 공식 안내](https://www.jetbrains.com/help/idea/developing-node-js-applications.html).
+
+Terminal에서 실행 파일 경로가 검색되는지 확인합니다.
+
+```powershell
+node --version
+npm.cmd --version
+```
+
+IDE에서 runtime을 선택했는데 Terminal에서 인식되지 않으면 Node.js 설치 폴더를 사용자 PATH에 추가하거나 현재 Terminal의 PATH에 추가합니다. npm.cmd와 node.exe가 들어 있는 실제 폴더를 사용하세요.
+
+### 8-2. 개발 서버 실행
+
+프로젝트 루트의 터미널 1에서 API를 실행합니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --reload
+```
+
+Terminal 탭 옆 `+`를 눌러 루트의 터미널 2를 열고 아래를 실행합니다.
+
+```powershell
+cd web
+npm.cmd ci
+npm.cmd run dev
+```
+
+브라우저에서 http://localhost:5173 을 엽니다. Vite가 /api 요청을 8000번 포트로 전달합니다.
+
+### 8-3. 웹 화면 다시 빌드
+
+`web` 폴더에서 실행합니다.
+
+```powershell
+npm.cmd run build
+```
+
+빌드 결과는 `web/dist/`에 생성됩니다. 이후 Python 단독 실행 방식으로 화면을 제공할 수 있습니다. `web/dist/`는 Python 단독 실행용으로 저장소에 포함되어 있습니다. D3 및 관련 패키지의 라이선스 고지는 `web/dist/THIRD_PARTY_NOTICES.txt`에 포함되어 있으며 Vite 빌드가 dist를 다시 생성할 때 고지 파일도 복원하거나 최신 의존성에 맞게 갱신해야 합니다.
 
 ## 데이터 및 사진
 
