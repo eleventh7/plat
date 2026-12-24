@@ -8,29 +8,51 @@
 - `web/public/data/`: 무료 Natural Earth 세계 지도(1:110m)와 한국 상세 윤곽(1:10m). API 키나 지도 서버가 필요하지 않습니다.
 - `api/`: Python + FastAPI + SQLite. 음식·재료·지역·음식 관계 API.
 
-## IntelliJ IDEA에서 로컬 실행
+## Python만으로 로컬 실행 (Windows / IntelliJ IDEA)
 
-Python 3.12 이상과 Node.js 20 이상을 설치하고 저장소를 IntelliJ IDEA에서 엽니다. 아래 명령은 **프로젝트 최상위 폴더**의 Terminal에서 실행합니다. 터미널을 두 개 열어 각각 계속 켜 두세요.
+이 프로젝트는 빌드된 웹 화면과 지도 데이터가 `web/dist/`에 포함되어 있습니다.
+Python 3.12 이상을 준비하면 Node.js나 npm 패키지 다운로드 없이 실행할 수 있습니다.
 
-**터미널 1 — 음식 API (Windows PowerShell)**
+1. 압축을 풀고 `api`, `web`, `README.md`가 보이는 프로젝트 폴더를 IntelliJ에서 엽니다.
+2. Terminal을 열어 현재 경로가 프로젝트 폴더인지 확인합니다.
+3. 아래 명령을 순서대로 실행합니다.
 
 ```powershell
-py -m venv .venv
-.venv\Scripts\python -m pip install -r api/requirements.txt
-.venv\Scripts\python -m uvicorn api.main:app --reload
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r api\requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn api.web_server:app --reload
 ```
 
-macOS/Linux라면 `python3 -m venv .venv`, `.venv/bin/python -m pip install -r api/requirements.txt`, `.venv/bin/python -m uvicorn api.main:app --reload`을 사용합니다.
+이미 라이브러리가 설치된 .venv가 있다면 마지막 실행 명령만 사용하면 됩니다.
+Python이 PATH에 없다면 IntelliJ SDK 설정에서 실제 python.exe 경로를 확인해 처음 명령을 `& "설치한 python.exe 전체 경로" -m venv .venv` 형태로 실행하세요.
 
-**터미널 2 — 웹 화면**
+브라우저에서 **http://localhost:8000** 을 열면 지도 화면이 표시됩니다.
+API 문서는 http://localhost:8000/docs 입니다. 서버를 종료하려면 Terminal에서 Ctrl+C를 누릅니다.
+
+macOS/Linux에서는 아래 명령을 사용합니다.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r api/requirements.txt
+.venv/bin/python -m uvicorn api.web_server:app --reload
+```
+
+처음 실행하면 `api/foods.sqlite3`가 자동 생성되고 예시 데이터가 들어갑니다.
+
+## 웹 소스 개발 및 빌드
+
+웹 소스 변경 시에는 Node.js 20 이상이 설치된 개발 환경에서 다음 명령을 실행합니다.
 
 ```bash
 cd web
 npm ci
-npm run dev
+npm run build
 ```
 
-브라우저에서 **http://localhost:5173**을 여세요. API 동작은 http://localhost:8000/docs 에서 확인할 수 있습니다. API 서버를 먼저 켜야 음식이 보입니다. 처음 실행하면 `api/foods.sqlite3`가 생성되고 예시 데이터가 들어갑니다. IntelliJ의 Python 플러그인이 없어도 Terminal에서 실행할 수 있습니다. 무료 지도에는 Google Cloud 계정이나 키가 필요하지 않습니다.
+빌드 결과는 `web/dist/`에 생성됩니다. Python 단독 실행을 위해 이 결과를 저장소에 포함합니다.
+D3 및 관련 패키지 라이선스는 `web/dist/THIRD_PARTY_NOTICES.txt`에 포함되어 있습니다. 다음 빌드 후 배포 시 동일한 라이선스 고지를 함께 포함하세요.
+
+Vite 개발 서버로 웹을 수정하려면 프로젝트 루트에서 API를 `python -m uvicorn api.main:app --reload`로 실행하고 별도의 터미널에서 `cd web`, `npm ci`, `npm run dev`를 실행합니다. Vite의 기본 주소는 http://localhost:5173 입니다.
 
 ## 데이터 및 사진
 
