@@ -7,7 +7,10 @@ CREATE TABLE IF NOT EXISTS city (
 );
 CREATE TABLE IF NOT EXISTS food (
     id INTEGER PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL,
-    city_id INTEGER NOT NULL REFERENCES city(id), image_url TEXT
+    city_id INTEGER NOT NULL REFERENCES city(id), image_url TEXT,
+    map_priority INTEGER NOT NULL DEFAULT 50 CHECK (map_priority BETWEEN 0 AND 100),
+    map_min_zoom REAL NOT NULL DEFAULT 18 CHECK (map_min_zoom BETWEEN 1 AND 80),
+    map_max_size INTEGER NOT NULL DEFAULT 96 CHECK (map_max_size BETWEEN 48 AND 128)
 );
 CREATE TABLE IF NOT EXISTS ingredient (
     id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE

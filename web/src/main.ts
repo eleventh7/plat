@@ -1,10 +1,11 @@
 import './style.css';
+import { layoutFoodMarkers, type MapFood } from './map-layout';
 import { geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo';
 import { select } from 'd3-selection';
 import 'd3-transition';
 import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 
-type Food = { id: number; name: string; description: string; image_url: string | null; city: string; lat: number; lng: number; country: string };
+type Food = MapFood & { name: string; description: string; image_url: string | null; city: string; lat: number; lng: number; country: string };
 type Related = { id: number; name: string; reason: string; lat: number; lng: number };
 type Detail = { id: number; name: string; description: string; ingredients: { name: string; role: string }[]; related: Related[] };
 type Collection = { type: 'FeatureCollection'; features: GeoPermissibleObjects[] };
@@ -27,9 +28,14 @@ let behavior: ZoomBehavior<SVGSVGElement, unknown>;
 let transform: ZoomTransform = zoomIdentity;
 let width = 0;
 let height = 0;
+let statusMessage = '';
+let markerCount = 0;
 
 const element = <K extends keyof SVGElementTagNameMap>(name: K): SVGElementTagNameMap[K] => document.createElementNS(ns, name);
-const showStatus = (message: string) => { status.textContent = message; };
+function updateStatus() {
+  status.textContent = statusMessage + (svg ? ` · 지도 ${markerCount}/${visibleFoods.length}개 · 줌 ${transform.k.toFixed(1)}×` : '');
+}
+const showStatus = (message: string) => { statusMessage = message; updateStatus(); };
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(path);
   if (!response.ok) throw new Error(`불러오기 실패: ${response.status}`);
@@ -43,47 +49,52 @@ function listButton(food: Food | Related, label = ''): HTMLButtonElement {
   return button;
 }
 function position(food: Food): [number, number] {
-  const [x, y] = projection([food.lng, food.lat]) ?? [0, 0];
-  const [px, py] = transform.apply([x, y]);
-  const siblings = visibleFoods.filter(other => other.city === food.city);
-  if (siblings.length < 2) return [px, py];
-  const index = siblings.findIndex(other => other.id === food.id);
-  const angle = -Math.PI / 2 + index * 2 * Math.PI / siblings.length;
-  const radius = siblings.length > 3 ? 112 : 86;
-  return [px + Math.cos(angle) * radius, py + Math.sin(angle) * radius];
+  return transform.apply(projection([food.lng, food.lat]) ?? [0, 0]);
 }
 function drawOverlay() {
   markers.replaceChildren(); lines.replaceChildren();
-  const origin = visibleFoods.find(food => food.id === active?.id);
+  const placements = layoutFoodMarkers(visibleFoods, transform.k, width, height, position, active?.id);
+  markerCount = placements.length;
+  updateStatus();
+  const byId = new Map(placements.map(p => [p.food.id, p]));
+  const appendLine = (x1: number, y1: number, x2: number, y2: number, className?: string) => {
+    const line = element('line');
+    if (className) line.classList.add(className);
+    Object.entries({ x1, y1, x2, y2 }).forEach(([key, value]) => line.setAttribute(key, String(value)));
+    lines.append(line);
+  };
+  const origin = active && byId.get(active.id);
   if (origin && active) {
-    const [x1, y1] = position(origin);
     for (const related of active.related) {
-      const target = visibleFoods.find(food => food.id === related.id);
-      if (!target) continue;
-      const [x2, y2] = position(target);
-      const line = element('line');
-      Object.entries({ x1, y1, x2, y2 }).forEach(([key, value]) => line.setAttribute(key, String(value)));
-      lines.append(line);
+      const target = byId.get(related.id);
+      if (target) appendLine(origin.x, origin.y, target.x, target.y);
     }
   }
-  for (const food of visibleFoods) {
-    const [x, y] = position(food);
+  for (const { food, x, y, anchorX, anchorY, size, mode } of placements) {
+    if (x !== anchorX || y !== anchorY) appendLine(anchorX, anchorY, x, y, 'anchor-link');
     const group = element('g'); group.classList.add('food-marker');
     if (food.id === active?.id) group.classList.add('selected');
     group.setAttribute('transform', `translate(${x},${y})`);
+    const title = element('title'); title.textContent = `${food.name} · ${food.city}`; group.append(title);
     const object = element('foreignObject');
-    object.setAttribute('x', '-64'); object.setAttribute('y', '-66');
-    object.setAttribute('width', '128'); object.setAttribute('height', '132');
+    object.setAttribute('x', String(-size / 2)); object.setAttribute('y', String(-size / 2));
+    object.setAttribute('width', String(size)); object.setAttribute('height', String(size));
     const button = document.createElement('button');
-    button.className = 'food-card'; button.type = 'button';
-    button.setAttribute('aria-label', `${food.name} · ${food.city}`);
-    const image = document.createElement('span'); image.className = 'food-image';
-    if (food.image_url) {
-      const photo = document.createElement('img'); photo.src = food.image_url;
-      photo.alt = ''; photo.loading = 'lazy'; image.append(photo);
-    } else image.textContent = '🍽';
-    const label = document.createElement('span'); label.textContent = food.name;
-    button.append(image, label);
+    button.className = `food-card ${mode}`; button.type = 'button';
+    button.title = `${food.name} · ${food.city}`;
+    button.setAttribute('aria-label', button.title);
+    if (mode !== 'dot') {
+      const image = document.createElement('span'); image.className = 'food-image';
+      if (food.image_url) {
+        const photo = document.createElement('img'); photo.src = food.image_url;
+        photo.alt = ''; image.append(photo);
+      } else image.textContent = '🍽';
+      button.append(image);
+      if (mode === 'card') {
+        const label = document.createElement('span'); label.className = 'food-label'; label.textContent = food.name;
+        button.append(label);
+      }
+    }
     button.addEventListener('click', () => void selectFood(food.id));
     object.append(button); group.append(object); markers.append(group);
   }
@@ -114,7 +125,7 @@ async function selectFood(id: number) {
     back.addEventListener('click', () => void search(''));
     panel.append(eyebrow, title, description, ingredients, caption, items, back);
     drawOverlay();
-    if (found) focus(found.lng, found.lat);
+    if (found) focus(found.lng, found.lat, Math.min(80, Math.max(32, found.map_min_zoom ?? 18)));
     showStatus(`${detail.name}: 관련 음식 ${detail.related.length}개`);
   } catch (error) { showStatus(String(error)); }
 }
