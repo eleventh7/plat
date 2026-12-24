@@ -24,21 +24,22 @@ def db():
         connection.close()
 
 
-# Editorial display defaults for the example foods: priority, minimum zoom, maximum pixels.
+# Editorial display defaults for the example foods: priority, minimum zoom, maximum pixels, emoji.
 MAP_DEFAULTS = [
-    (70, 18, 96, 1, "감자수제비"),
-    (55, 24, 80, 2, "칼국수"),
-    (85, 10, 112, 3, "감자옹심이"),
-    (40, 36, 72, 4, "감자 된장찌개"),
-    (60, 26, 88, 5, "감자전"),
-    (100, 1, 128, 6, "비빔밥"),
-    (90, 8, 120, 7, "닭갈비"),
-    (80, 6, 112, 8, "김치찌개"),
+    (70, 18, 96, "🍲", 1, "감자수제비"),
+    (55, 24, 80, "🍜", 2, "칼국수"),
+    (85, 10, 112, "🥣", 3, "감자옹심이"),
+    (40, 36, 72, "🍲", 4, "감자 된장찌개"),
+    (60, 26, 88, "🥔", 5, "감자전"),
+    (100, 1, 128, "🍚", 6, "비빔밥"),
+    (90, 8, 120, "🍗", 7, "닭갈비"),
+    (80, 6, 112, "🍲", 8, "김치찌개"),
 ]
 MAP_COLUMNS = {
     "map_priority": "INTEGER NOT NULL DEFAULT 50 CHECK (map_priority BETWEEN 0 AND 100)",
     "map_min_zoom": "REAL NOT NULL DEFAULT 18 CHECK (map_min_zoom BETWEEN 1 AND 80)",
     "map_max_size": "INTEGER NOT NULL DEFAULT 96 CHECK (map_max_size BETWEEN 48 AND 128)",
+    "map_icon": "TEXT NOT NULL DEFAULT '🍽️'",
 }
 
 
@@ -49,7 +50,7 @@ def migrate_map_settings(connection):
             connection.execute(f"ALTER TABLE food ADD COLUMN {column} {definition}")
             connection.executemany(
                 f"UPDATE food SET {column} = ? WHERE id = ? AND name = ?",
-                [(row[index], row[3], row[4]) for row in MAP_DEFAULTS],
+                [(row[index], row[-2], row[-1]) for row in MAP_DEFAULTS],
             )
 
 
@@ -92,7 +93,7 @@ def bootstrap():
             ],
         )
         connection.executemany(
-            "UPDATE food SET map_priority = ?, map_min_zoom = ?, map_max_size = ? WHERE id = ? AND name = ?",
+            "UPDATE food SET map_priority = ?, map_min_zoom = ?, map_max_size = ?, map_icon = ? WHERE id = ? AND name = ?",
             MAP_DEFAULTS,
         )
         connection.execute(
@@ -129,7 +130,7 @@ def foods(ingredient: str = Query(default="", max_length=80)):
         records = connection.execute(
             """
             SELECT DISTINCT f.id, f.name, f.description, f.image_url,
-                   f.map_priority, f.map_min_zoom, f.map_max_size,
+                   f.map_priority, f.map_min_zoom, f.map_max_size, f.map_icon,
                    c.name AS city, c.lat, c.lng, co.name AS country
             FROM food f
             JOIN city c ON c.id = f.city_id
