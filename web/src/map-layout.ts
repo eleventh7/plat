@@ -5,7 +5,7 @@ export type MapFood = {
   map_min_zoom: number;
   map_max_size: number;
 };
-export type MarkerMode = 'dot' | 'compact' | 'card';
+export type MarkerMode = 'emoji' | 'compact' | 'card';
 export type Placement<T> = {
   food: T; x: number; y: number; anchorX: number; anchorY: number;
   size: number; mode: MarkerMode;
@@ -13,7 +13,7 @@ export type Placement<T> = {
 
 export function markerStyle(food: MapFood, k: number, selected = false): { size: number; mode: MarkerMode } {
   const max = food.map_max_size ?? 96;
-  if (k < 5) return { size: selected ? 24 : 14, mode: 'dot' };
+  if (k < 5) return { size: selected ? 28 : 24, mode: 'emoji' };
   if (k < 12) return { size: selected ? 42 : 28, mode: 'compact' };
   if (k < 22) return { size: Math.min(max, selected ? 56 : 40), mode: 'compact' };
   const size = Math.min(max, k < 32 ? 56 : k < 45 ? 72 : k < 60 ? 96 : 128);
@@ -24,7 +24,7 @@ export function layoutFoodMarkers<T extends MapFood>(
   foods: readonly T[], k: number, width: number, height: number,
   anchor: (food: T) => [number, number], activeId?: number,
 ): Placement<T>[] {
-  const candidates = foods.filter(f => f.id === activeId || k >= (f.map_min_zoom ?? 18))
+  const candidates = foods.filter(f => k >= (f.map_min_zoom ?? 18) || (k >= 5 && f.id === activeId))
     .sort((a, b) => Number(b.id === activeId) - Number(a.id === activeId)
       || (b.map_priority ?? 50) - (a.map_priority ?? 50) || a.id - b.id);
   const placed: Placement<T>[] = [];

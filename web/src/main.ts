@@ -5,7 +5,7 @@ import { select } from 'd3-selection';
 import 'd3-transition';
 import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 
-type Food = MapFood & { name: string; description: string; image_url: string | null; city: string; lat: number; lng: number; country: string };
+type Food = MapFood & { map_icon?: string; name: string; description: string; image_url: string | null; city: string; lat: number; lng: number; country: string };
 type Related = { id: number; name: string; reason: string; lat: number; lng: number };
 type Detail = { id: number; name: string; description: string; ingredients: { name: string; role: string }[]; related: Related[] };
 type Collection = { type: 'FeatureCollection'; features: GeoPermissibleObjects[] };
@@ -83,12 +83,15 @@ function drawOverlay() {
     button.className = `food-card ${mode}`; button.type = 'button';
     button.title = `${food.name} · ${food.city}`;
     button.setAttribute('aria-label', button.title);
-    if (mode !== 'dot') {
+    if (mode === 'emoji') {
+      button.textContent = food.map_icon?.trim() || '🍽️';
+      button.style.fontSize = `${size - 4}px`;
+    } else {
       const image = document.createElement('span'); image.className = 'food-image';
       if (food.image_url) {
         const photo = document.createElement('img'); photo.src = food.image_url;
         photo.alt = ''; image.append(photo);
-      } else image.textContent = '🍽';
+      } else image.textContent = food.map_icon?.trim() || '🍽️';
       button.append(image);
       if (mode === 'card') {
         const label = document.createElement('span'); label.className = 'food-label'; label.textContent = food.name;
