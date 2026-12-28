@@ -18,6 +18,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid #f6a954; outline-
 .food-links { pointer-events: none; }
 .food-links line { stroke: #f2ad63; stroke-width: 2.5; stroke-dasharray: 6 5; filter: drop-shadow(0 1px 2px #112b41); }
 .food-links .anchor-link { stroke: #829da6; stroke-width: 1; stroke-dasharray: none; filter: none; }
+.food-links .ingredient-link { stroke: #57c4ae; stroke-width: 2.5; stroke-dasharray: 1 7; stroke-linecap: round; }
+.ingredient-label { fill: #0f4a42; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #e9fbf6; stroke-width: 5px; stroke-linejoin: round; }
 .food-markers { pointer-events: none; }
 .food-marker, .food-cluster { pointer-events: auto; }
 .food-marker foreignObject, .food-cluster foreignObject { overflow: visible; }
