@@ -212,11 +212,13 @@ function updateStatus() {
   let message: string;
   if (errorMessage) message = errorMessage;
   else if (!svg) message = '지도를 불러오는 중이에요';
+  else if (active && !layout.placements.some(p => p.food.id === active?.id)) {
+    message = `${active.name} · 화면 밖에 있어요. 드래그하거나 전체 보기를 눌러 보세요`;
+  }
   else if (overviewMode() && representatives.length < total) {
     const label = active ? active.name + ' · ' : '';
     message = `${label}나라별 대표 1개 · 확대하면 더 보여요`;
   }
-  else if (active && !shown) message = '선택한 음식이 화면 밖에 있어요 · 지도를 옮기거나 축소해 보세요';
   else if (active && layout.offscreen) message = `${active.name} · 이어지는 음식 중 ${layout.offscreen}개는 화면 밖에 있어요`;
   else if (active) {
     message = `${active.name} · 주황 실선 재료 ${active.shared.length}개 · 초록 점선 카테고리 ${active.same_category.length}개`;
@@ -259,8 +261,7 @@ function drawOverlay() {
     const spot = (id: number): [number, number] | undefined => {
       const placed = byId.get(id);
       if (placed) return [placed.x, placed.y];
-      if (overview) return;
-      const food = allFoods.find(item => item.id === id);
+      const food = mapped.find(item => item.id === id);
       return food && position(food);
     };
     const origin = spot(active.id);
@@ -390,7 +391,7 @@ function renderList(foods: Food[], heading?: string, note?: string) {
     const countries = html('div', 'countries');
     for (const country of new Set(foods.map(f => f.country))) {
       const button = html('button', '', country);
-      button.addEventListener('click', () => { input.value = country; void search(country); });
+      button.addEventListener('click', () => { input.value = country; void search(country, true); });
       countries.append(button);
     }
     nodes.push(countries);
@@ -435,19 +436,9 @@ async function selectFood(id: number) {
     panelBody.scrollTop = 0;
     syncSheet();
     drawOverlay();
-    if (found) {
-      // Mirror the bounds around the selected food to keep it centered.
-      const [x, y] = project(found.lng, found.lat);
-      const points = visibleFoods.flatMap((food): [number, number][] => {
-        const [px, py] = project(food.lng, food.lat);
-        return [[px, py], [2 * x - px, 2 * y - py]];
-      });
-      const crossCountry = visibleFoods.some(f => f.country !== found.country);
-      moveTo(fitTransform(points, MIN_ZOOM, SPREAD_ZOOM, crossCountry ? 44 : 84, 76));
-    }
   } catch (error) { errorMessage = String(error); updateStatus(); }
 }
-async function search(value: string) {
+async function search(value: string, fitCountry = false) {
   try {
     const term = value.trim();
     const foods = await getJson<Food[]>(`/api/foods?ingredient=${encodeURIComponent(term)}`);
@@ -455,7 +446,10 @@ async function search(value: string) {
     active = undefined; setMatches(foods); query = term; highlighted = new Set();
     renderList(foods, !term ? undefined : foods.length ? `‘${term}’ 검색 결과 ${foods.length}개` : `‘${term}’ 검색 결과가 없어요`);
     if (!foods.length) setSheet(true);
-    drawOverlay(); showFoods();
+    expanded.clear();
+    expandedArmed = false;
+    drawOverlay();
+    if (fitCountry) showFoods();
   } catch (error) { errorMessage = String(error); updateStatus(); }
 }
 
