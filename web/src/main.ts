@@ -24,7 +24,7 @@ const zoomInButton = document.querySelector<HTMLButtonElement>('#zoom-in')!;
 const zoomOutButton = document.querySelector<HTMLButtonElement>('#zoom-out')!;
 const container = document.querySelector<HTMLElement>('#map')!;
 const ns = 'http://www.w3.org/2000/svg';
-const MIN_ZOOM = 1;
+const MIN_ZOOM = 0.25;
 const MAX_ZOOM = 80;
 const KOREA: [[number, number], [number, number]] = [[125.9, 33.2], [129.6, 38.6]];
 const narrow = window.matchMedia('(max-width:650px)');
@@ -120,9 +120,12 @@ function fitTransform(points: [number, number][], minK: number, maxK: number, pa
   const [cx, cy] = centerOf(rect);
   return zoomIdentity.translate(cx, cy).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
 }
-function showKorea(animate = true) {
+function showFoods(animate = true) {
   expanded = new Set();
-  moveTo(fitTransform(KOREA.map(([lng, lat]) => project(lng, lat)), 5, 30, 12, 12), animate);
+  expandedArmed = false;
+  const points = visibleFoods.length ? visibleFoods.map(f => project(f.lng, f.lat))
+    : KOREA.map(([lng, lat]) => project(lng, lat));
+  moveTo(fitTransform(points, MIN_ZOOM, 30, 58, 60), animate);
 }
 function zoomBy(factor: number) {
   const base = cameraTarget ?? transform;
@@ -190,9 +193,9 @@ function updateStatus() {
   else if (active && layout.offscreen) message = `${active.name} · 이어지는 음식 중 ${layout.offscreen}개는 화면 밖에 있어요`;
   else if (active) {
     message = `${active.name} · 주황 실선 재료 ${active.shared.length}개 · 초록 점선 카테고리 ${active.same_category.length}개`;
-  } else if (!total) message = query ? `‘${query}’ 재료로 찾은 음식이 없어요` : '표시할 음식이 없어요';
+  } else if (!total) message = query ? `‘${query}’ 검색 결과이 없어요` : '표시할 음식이 없어요';
   else if (grouped) message = `음식 ${grouped}개가 묶여 있어요 · 배지를 누르거나 확대해 보세요`;
-  else if (!shown) message = `음식 ${total}개가 화면 밖에 있어요 · ‘한국 전체 보기’를 눌러 보세요`;
+  else if (!shown) message = `음식 ${total}개가 화면 밖에 있어요 · ‘현재 음식 전체 보기’를 눌러 보세요`;
   else if (layout.offscreen) message = `지도를 옮기면 음식 ${layout.offscreen}개가 더 있어요`;
   else message = `음식 ${total}개 · 사진을 누르면 이어지는 음식이 보여요`;
   if (status.textContent !== message) status.textContent = message;
@@ -350,15 +353,24 @@ function renderList(foods: Food[], heading?: string, note?: string) {
     nodes.push(html('span', 'eyebrow', 'PLAT · FOOD LIST'), html('h1', '', heading));
     if (note) nodes.push(html('p', '', note));
   } else {
-    nodes.push(html('span', 'eyebrow', 'KOREAN FOOD ATLAS'), html('h1', '', '한 음식에서 다음 음식으로'),
-      html('p', '', '지도 위의 음식 사진을 누르면 관련 음식이 연결됩니다. 재료로도 찾을 수 있어요.'));
+    nodes.push(html('span', 'eyebrow', 'WORLD FOOD ATLAS'), html('h1', '', '한 음식에서 다음 음식으로'),
+      html('p', '', '지도 위의 음식 사진을 누르면 관련 음식이 연결됩니다. 나라를 선택해 지도를 확대해 보세요.'));
+  }
+  if (!heading) {
+    const countries = html('div', 'countries');
+    for (const country of new Set(foods.map(f => f.country))) {
+      const button = html('button', '', country);
+      button.addEventListener('click', () => { input.value = country; void search(country); });
+      countries.append(button);
+    }
+    nodes.push(countries);
   }
   const items = html('div', 'food-list'); items.id = 'food-list';
   items.append(...foods.map(food => listButton(food, food.city)));
   nodes.push(items);
   if (!foods.length) {
     nodes.push(html('p', 'empty', query
-      ? `‘${query}’ 재료가 들어간 음식을 찾지 못했어요. 감자, 김치처럼 다른 재료 이름으로 다시 찾아보세요.`
+      ? `‘${query}’ 검색 결과을 찾지 못했어요. 감자, 김치처럼 다른 재료 이름으로 다시 찾아보세요.`
       : '아직 등록된 음식이 없어요.'));
   }
   if (heading) nodes.push(backButton());
@@ -379,8 +391,11 @@ async function selectFood(id: number) {
     detail.same_category.forEach(food => items.append(listButton(food, food.categories)));
     const sharedItems = html('div', 'related-list');
     detail.shared.forEach(food => sharedItems.append(listButton(food, `같은 재료 · ${food.ingredients.join(', ')}`)));
+    const photo = html("img", "detail-photo");
+    if (found?.image_url) { photo.src = found.image_url; photo.alt = detail.name; }
     panelBody.replaceChildren(
-      html('span', 'eyebrow', 'PLAT · FOOD STORY'), html('h1', '', detail.name), html('p', '', detail.description),
+      html('span', 'eyebrow', found ? found.country + ' · ' + found.city : 'PLAT'), html('h1', '', detail.name),
+      ...(found?.image_url ? [photo] : []), html('p', '', detail.description),
       ingredients,
       ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),
       ...(detail.same_category.length ? [html('h2', '', '초록 점선 · 같은 카테고리'), items] : []),
@@ -397,7 +412,8 @@ async function selectFood(id: number) {
         const [px, py] = project(food.lng, food.lat);
         return [[px, py], [2 * x - px, 2 * y - py]];
       });
-      moveTo(fitTransform(points, 5, SPREAD_ZOOM, narrow.matches ? 84 : 110, narrow.matches ? 76 : 100));
+      const crossCountry = visibleFoods.some(f => f.country !== found.country);
+      moveTo(fitTransform(points, MIN_ZOOM, SPREAD_ZOOM, crossCountry ? 44 : 84, 76));
     }
   } catch (error) { errorMessage = String(error); updateStatus(); }
 }
@@ -407,9 +423,10 @@ async function search(value: string) {
     const foods = await getJson<Food[]>(`/api/foods?ingredient=${encodeURIComponent(term)}`);
     errorMessage = '';
     active = undefined; visibleFoods = foods; query = term; highlighted = new Set();
-    renderList(foods, !term ? undefined : foods.length ? `‘${term}’ 재료가 들어간 음식 ${foods.length}개` : `‘${term}’ 검색 결과가 없어요`);
+    renderList(foods, !term ? undefined : foods.length ? `‘${term}’ 검색 결과 ${foods.length}개` : `‘${term}’ 검색 결과가 없어요`);
     if (!foods.length) setSheet(true);
-    drawOverlay(); showKorea();
+    drawOverlay(); showFoods();
+    if (term) expanded = new Set(foods.map(f => f.id));
   } catch (error) { errorMessage = String(error); updateStatus(); }
 }
 
@@ -444,7 +461,7 @@ async function initializeMap() {
     drawOverlay();
   });
   select(svg).call(behavior);
-  showKorea(false);
+  showFoods(false);
   window.addEventListener('resize', () => {
     // Keep the same place, zoom and selection: only the frame around them changes.
     const base = cameraTarget ?? transform;
@@ -476,7 +493,7 @@ form.addEventListener('submit', event => {
 sheetToggle.addEventListener('click', () => { setSheet(panel.classList.contains('collapsed')); drawOverlay(); });
 zoomInButton.addEventListener('click', () => zoomBy(1.6));
 zoomOutButton.addEventListener('click', () => zoomBy(1 / 1.6));
-document.querySelector<HTMLButtonElement>('#zoom-home')!.addEventListener('click', () => showKorea());
+document.querySelector<HTMLButtonElement>('#zoom-home')!.addEventListener('click', () => showFoods());
 async function start() {
   try {
     updateStatus();

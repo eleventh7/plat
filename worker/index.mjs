@@ -10,6 +10,7 @@ export default {
       const term = (url.searchParams.get('ingredient') ?? '').trim().toLowerCase();
       if (term.length > 80) return Response.json({ detail: '검색어는 80자 이내로 입력하세요.' }, { status: 422 });
       return Response.json(catalog.foods.filter(food => !term ||
+        [food.name, food.city, food.country].some(value => value.includes(term)) ||
         catalog.details[food.id].ingredients.some(i => i.name.toLowerCase().includes(term))));
     }
     const match = url.pathname.match(/^\/api\/foods\/(\d+)$/);

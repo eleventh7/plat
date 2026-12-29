@@ -111,6 +111,62 @@
       "lat": 37.5665,
       "lng": 126.978,
       "country": "대한민국"
+    },
+    {
+      "id": 9,
+      "name": "감자 뇨끼",
+      "description": "삶아 으깬 감자와 밀가루를 한입 크기로 빚어 삶고 세이지 버터에 버무립니다. 베로나에서는 카니발에 뇨끼를 즐겨요.",
+      "image_url": "/images/food-9.webp",
+      "map_priority": 75,
+      "map_min_zoom": 10.0,
+      "map_max_size": 96,
+      "map_icon": "🥔",
+      "city": "베로나",
+      "lat": 45.4384,
+      "lng": 10.9916,
+      "country": "이탈리아"
+    },
+    {
+      "id": 10,
+      "name": "마르게리타 피자",
+      "description": "나폴리의 피자입니다. 얇게 편 반죽에 토마토와 모차렐라, 바질을 올려 뜨거운 화덕에서 구워요.",
+      "image_url": "/images/food-10.webp",
+      "map_priority": 100,
+      "map_min_zoom": 1.0,
+      "map_max_size": 96,
+      "map_icon": "🍕",
+      "city": "나폴리",
+      "lat": 40.8518,
+      "lng": 14.2681,
+      "country": "이탈리아"
+    },
+    {
+      "id": 11,
+      "name": "카르보나라",
+      "description": "로마식 파스타입니다. 관찰레를 볶아 낸 기름에 달걀과 페코리노 치즈를 더하고 면의 잔열로 부드럽게 섞어요.",
+      "image_url": "/images/food-11.webp",
+      "map_priority": 75,
+      "map_min_zoom": 10.0,
+      "map_max_size": 96,
+      "map_icon": "🍝",
+      "city": "로마",
+      "lat": 41.9028,
+      "lng": 12.4964,
+      "country": "이탈리아"
+    },
+    {
+      "id": 12,
+      "name": "밀라노식 리소토",
+      "description": "쌀에 육수를 조금씩 부어 익히고 사프란으로 황금빛과 향을 더한 밀라노의 리소토입니다.",
+      "image_url": "/images/food-12.webp",
+      "map_priority": 75,
+      "map_min_zoom": 10.0,
+      "map_max_size": 96,
+      "map_icon": "🍚",
+      "city": "밀라노",
+      "lat": 45.4642,
+      "lng": 9.19,
+      "country": "이탈리아"
     }
   ],
   "details": {
@@ -167,6 +223,16 @@
       "same_category": [],
       "shared": [
         {
+          "id": 9,
+          "name": "감자 뇨끼",
+          "lat": 45.4384,
+          "lng": 10.9916,
+          "ingredients": [
+            "감자",
+            "밀가루"
+          ]
+        },
+        {
           "id": 2,
           "name": "칼국수",
           "lat": 37.5665,
@@ -200,6 +266,24 @@
           "lng": 128.8761,
           "ingredients": [
             "감자"
+          ]
+        },
+        {
+          "id": 10,
+          "name": "마르게리타 피자",
+          "lat": 40.8518,
+          "lng": 14.2681,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 11,
+          "name": "카르보나라",
+          "lat": 41.9028,
+          "lng": 12.4964,
+          "ingredients": [
+            "밀가루"
           ]
         }
       ]
@@ -236,6 +320,33 @@
           "name": "감자수제비",
           "lat": 37.5665,
           "lng": 126.978,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 9,
+          "name": "감자 뇨끼",
+          "lat": 45.4384,
+          "lng": 10.9916,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 10,
+          "name": "마르게리타 피자",
+          "lat": 40.8518,
+          "lng": 14.2681,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 11,
+          "name": "카르보나라",
+          "lat": 41.9028,
+          "lng": 12.4964,
           "ingredients": [
             "밀가루"
           ]
@@ -292,6 +403,15 @@
           "name": "감자전",
           "lat": 37.7519,
           "lng": 128.8761,
+          "ingredients": [
+            "감자"
+          ]
+        },
+        {
+          "id": 9,
+          "name": "감자 뇨끼",
+          "lat": 45.4384,
+          "lng": 10.9916,
           "ingredients": [
             "감자"
           ]
@@ -370,6 +490,15 @@
           "ingredients": [
             "감자"
           ]
+        },
+        {
+          "id": 9,
+          "name": "감자 뇨끼",
+          "lat": 45.4384,
+          "lng": 10.9916,
+          "ingredients": [
+            "감자"
+          ]
         }
       ]
     },
@@ -426,6 +555,15 @@
           "ingredients": [
             "감자"
           ]
+        },
+        {
+          "id": 9,
+          "name": "감자 뇨끼",
+          "lat": 45.4384,
+          "lng": 10.9916,
+          "ingredients": [
+            "감자"
+          ]
         }
       ]
     },
@@ -447,7 +585,17 @@
       ],
       "related": [],
       "same_category": [],
-      "shared": []
+      "shared": [
+        {
+          "id": 12,
+          "name": "밀라노식 리소토",
+          "lat": 45.4642,
+          "lng": 9.19,
+          "ingredients": [
+            "쌀"
+          ]
+        }
+      ]
     },
     "7": {
       "id": 7,
@@ -504,6 +652,321 @@
         }
       ],
       "shared": []
+    },
+    "9": {
+      "id": 9,
+      "name": "감자 뇨끼",
+      "description": "삶아 으깬 감자와 밀가루를 한입 크기로 빚어 삶고 세이지 버터에 버무립니다. 베로나에서는 카니발에 뇨끼를 즐겨요.",
+      "city_id": 5,
+      "image_url": "/images/food-9.webp",
+      "map_priority": 75,
+      "map_min_zoom": 10.0,
+      "map_max_size": 96,
+      "map_icon": "🥔",
+      "ingredients": [
+        {
+          "name": "밀가루",
+          "role": "사용 재료"
+        },
+        {
+          "name": "버터",
+          "role": "사용 재료"
+        },
+        {
+          "name": "세이지",
+          "role": "사용 재료"
+        },
+        {
+          "name": "감자",
+          "role": "주재료"
+        }
+      ],
+      "related": [],
+      "same_category": [
+        {
+          "id": 11,
+          "name": "카르보나라",
+          "lat": 41.9028,
+          "lng": 12.4964,
+          "categories": "파스타"
+        }
+      ],
+      "shared": [
+        {
+          "id": 1,
+          "name": "감자수제비",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "감자",
+            "밀가루"
+          ]
+        },
+        {
+          "id": 2,
+          "name": "칼국수",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "감자옹심이",
+          "lat": 37.7519,
+          "lng": 128.8761,
+          "ingredients": [
+            "감자"
+          ]
+        },
+        {
+          "id": 4,
+          "name": "감자 된장찌개",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "감자"
+          ]
+        },
+        {
+          "id": 5,
+          "name": "감자전",
+          "lat": 37.7519,
+          "lng": 128.8761,
+          "ingredients": [
+            "감자"
+          ]
+        },
+        {
+          "id": 10,
+          "name": "마르게리타 피자",
+          "lat": 40.8518,
+          "lng": 14.2681,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 11,
+          "name": "카르보나라",
+          "lat": 41.9028,
+          "lng": 12.4964,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 12,
+          "name": "밀라노식 리소토",
+          "lat": 45.4642,
+          "lng": 9.19,
+          "ingredients": [
+            "버터"
+          ]
+        }
+      ]
+    },
+    "10": {
+      "id": 10,
+      "name": "마르게리타 피자",
+      "description": "나폴리의 피자입니다. 얇게 편 반죽에 토마토와 모차렐라, 바질을 올려 뜨거운 화덕에서 구워요.",
+      "city_id": 6,
+      "image_url": "/images/food-10.webp",
+      "map_priority": 100,
+      "map_min_zoom": 1.0,
+      "map_max_size": 96,
+      "map_icon": "🍕",
+      "ingredients": [
+        {
+          "name": "모차렐라",
+          "role": "사용 재료"
+        },
+        {
+          "name": "바질",
+          "role": "사용 재료"
+        },
+        {
+          "name": "토마토",
+          "role": "사용 재료"
+        },
+        {
+          "name": "밀가루",
+          "role": "주재료"
+        }
+      ],
+      "related": [],
+      "same_category": [],
+      "shared": [
+        {
+          "id": 1,
+          "name": "감자수제비",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 2,
+          "name": "칼국수",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 9,
+          "name": "감자 뇨끼",
+          "lat": 45.4384,
+          "lng": 10.9916,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 11,
+          "name": "카르보나라",
+          "lat": 41.9028,
+          "lng": 12.4964,
+          "ingredients": [
+            "밀가루"
+          ]
+        }
+      ]
+    },
+    "11": {
+      "id": 11,
+      "name": "카르보나라",
+      "description": "로마식 파스타입니다. 관찰레를 볶아 낸 기름에 달걀과 페코리노 치즈를 더하고 면의 잔열로 부드럽게 섞어요.",
+      "city_id": 7,
+      "image_url": "/images/food-11.webp",
+      "map_priority": 75,
+      "map_min_zoom": 10.0,
+      "map_max_size": 96,
+      "map_icon": "🍝",
+      "ingredients": [
+        {
+          "name": "관찰레",
+          "role": "사용 재료"
+        },
+        {
+          "name": "달걀",
+          "role": "사용 재료"
+        },
+        {
+          "name": "페코리노",
+          "role": "사용 재료"
+        },
+        {
+          "name": "후추",
+          "role": "사용 재료"
+        },
+        {
+          "name": "밀가루",
+          "role": "주재료"
+        }
+      ],
+      "related": [],
+      "same_category": [
+        {
+          "id": 9,
+          "name": "감자 뇨끼",
+          "lat": 45.4384,
+          "lng": 10.9916,
+          "categories": "파스타"
+        }
+      ],
+      "shared": [
+        {
+          "id": 1,
+          "name": "감자수제비",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 2,
+          "name": "칼국수",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 9,
+          "name": "감자 뇨끼",
+          "lat": 45.4384,
+          "lng": 10.9916,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 10,
+          "name": "마르게리타 피자",
+          "lat": 40.8518,
+          "lng": 14.2681,
+          "ingredients": [
+            "밀가루"
+          ]
+        }
+      ]
+    },
+    "12": {
+      "id": 12,
+      "name": "밀라노식 리소토",
+      "description": "쌀에 육수를 조금씩 부어 익히고 사프란으로 황금빛과 향을 더한 밀라노의 리소토입니다.",
+      "city_id": 8,
+      "image_url": "/images/food-12.webp",
+      "map_priority": 75,
+      "map_min_zoom": 10.0,
+      "map_max_size": 96,
+      "map_icon": "🍚",
+      "ingredients": [
+        {
+          "name": "버터",
+          "role": "사용 재료"
+        },
+        {
+          "name": "사프란",
+          "role": "사용 재료"
+        },
+        {
+          "name": "육수",
+          "role": "사용 재료"
+        },
+        {
+          "name": "쌀",
+          "role": "주재료"
+        }
+      ],
+      "related": [],
+      "same_category": [],
+      "shared": [
+        {
+          "id": 6,
+          "name": "비빔밥",
+          "lat": 35.8242,
+          "lng": 127.148,
+          "ingredients": [
+            "쌀"
+          ]
+        },
+        {
+          "id": 9,
+          "name": "감자 뇨끼",
+          "lat": 45.4384,
+          "lng": 10.9916,
+          "ingredients": [
+            "버터"
+          ]
+        }
+      ]
     }
   }
 }
