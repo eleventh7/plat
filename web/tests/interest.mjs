@@ -1,9 +1,22 @@
 import assert from 'node:assert/strict';
 import { Interest } from '../src/interest.ts';
-import catalog from '../../worker/catalog.json' with { type: 'json' };
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+
+const db = new DatabaseSync(':memory:');
+const sql = file => readFileSync(new URL('../../api/' + file + '.sql', import.meta.url), 'utf8');
+db.exec(sql('schema'));
+db.exec(sql('seed'));
+const detail = id => ({
+  id,
+  ingredients: db.prepare(sql('queries/ingredients')).all(id),
+  shared: db.prepare(sql('queries/shared')).all(id, '').map(row => ({
+    ...row, ingredients: row.ingredients.split(','),
+  })),
+});
 
 const session = new Interest();
-const pick = id => session.record(catalog.details[id]);
+const pick = id => session.record(detail(id));
 assert.equal(session.bonus(1), 0);
 pick(1);
 assert.ok(session.bonus(1) > 0);
@@ -19,7 +32,7 @@ assert.ok(session.bonus(2) > session.bonus(5));
 assert.equal(new Interest().bonus(1), 0);
 
 const butter = new Interest();
-const gnocchi = catalog.details[9];
+const gnocchi = detail(9);
 assert.ok(!gnocchi.shared.some(link => link.id === 12));
 assert.ok(gnocchi.shared.some(link => link.id === 4 && link.ingredients.includes('감자')));
 for (let i = 0; i < 3; i++) {

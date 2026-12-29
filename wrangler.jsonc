@@ -2,5 +2,8 @@
   "name": "plat",
   "main": "worker/index.mjs",
   "compatibility_date": "2025-09-01",
-  "assets": { "directory": "./web/dist" }
+  "assets": { "directory": "./web/dist" },
+  "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],
+  "durable_objects": { "bindings": [{ "name": "CATALOG", "class_name": "FoodCatalog" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["FoodCatalog"] }]
 }

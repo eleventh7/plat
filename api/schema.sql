@@ -37,3 +37,8 @@ CREATE TABLE IF NOT EXISTS food_category (
     food_id INTEGER NOT NULL REFERENCES food(id), category TEXT NOT NULL,
     PRIMARY KEY (food_id, category)
 );
+CREATE TABLE IF NOT EXISTS catalog_version (version INTEGER PRIMARY KEY);
+CREATE INDEX IF NOT EXISTS by_ingredient ON food_ingredient(ingredient_id, food_id, role);
+CREATE INDEX IF NOT EXISTS by_category ON food_category(category, food_id);
+CREATE INDEX IF NOT EXISTS by_related ON food_relation(related_food_id, food_id);
+CREATE INDEX IF NOT EXISTS by_city ON food(city_id);
