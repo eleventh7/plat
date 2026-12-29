@@ -16,8 +16,14 @@
         </form>
       </header>
       <aside id="panel" class="panel" aria-live="polite">
-        <button id="sheet-toggle" class="sheet-handle" type="button" aria-expanded="true" aria-controls="panel-body" aria-label="음식 패널 접기"><span class="grabber" aria-hidden="true"></span><span class="chevron" aria-hidden="true"></span></button>
-        <div id="panel-body" class="panel-body">
+        <button id="sheet-toggle" class="sheet-handle" type="button" aria-expanded="true" aria-controls="panel-body saved-body" aria-label="음식 패널 접기"><span class="grabber" aria-hidden="true"></span><span class="chevron" aria-hidden="true"></span></button>
+        <div class="panel-tabs" role="tablist" aria-label="음식 탐색">
+          <button type="button" role="tab" id="food-tab" aria-controls="panel-body" aria-selected="true">음식 목록</button>
+          <button type="button" role="tab" id="saved-tab" aria-controls="saved-body" aria-selected="false" tabindex="-1">즐겨찾기</button>
+        </div>
+        <div id="save-notice" role="alert"></div>
+        <div id="saved-body" class="panel-body" role="tabpanel" aria-labelledby="saved-tab" hidden></div>
+        <div id="panel-body" class="panel-body" role="tabpanel" aria-labelledby="food-tab">
           <span class="eyebrow">WORLD FOOD ATLAS</span>
           <h1>한 음식에서 다음 음식으로</h1>
           <p>지도 위의 음식 사진을 누르면 관련 음식이 연결됩니다. 재료로도 찾을 수 있어요.</p>

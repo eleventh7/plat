@@ -159,3 +159,17 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
 .countries button { flex: 1; background: #e0f2ee; color: #14524b; border: 1px solid #afdad1; border-radius: 18px; padding: 9px; font-weight: 700; cursor: pointer; }
 .countries button:hover { background: #bfebe1; }
 .detail-photo { display: block; width: 100%; height: clamp(130px, 21vh, 220px); object-fit: cover; border-radius: 12px; }
+
+.panel-tabs { display: flex; flex: none; margin: 0 16px 8px; border-bottom: 1px solid #d1dfe4; }
+.panel-tabs button { flex: 1; border: none; padding: 13px 0; font-size: 14px; font-weight: 700; background: transparent; cursor: pointer; color: #526b79; }
+.panel-tabs button[aria-selected=true] { color: #09675c; box-shadow: inset 0 -3px #108477; }
+.save-row { display: flex; align-items: center; gap: 6px; }
+.save-row > :first-child { flex: 1; min-width: 0; }
+.save-food { border: none; background: transparent; color: #526b79; font-size: 24px; cursor: pointer; flex: 0 0 44px; height: 44px; border-radius: 12px; }
+.save-food[aria-pressed=true] { color: #b65c00; background: #fff1d9; }
+.save-food:hover { background: #ffe7bd; }
+#save-notice:not(:empty) { padding: 8px 16px; color: #913d0c; font-size: 13px; }
+@media (max-width:650px) {
+  .panel.collapsed .panel-tabs, .panel.collapsed #save-notice { display: none; }
+  .panel-tabs button { padding: 10px 0; }
+}

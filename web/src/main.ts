@@ -378,6 +378,95 @@ function listButton(food: Food | CategoryMatch | Shared, label = ''): HTMLButton
   linkHover(button, [food.id]);
   return button;
 }
+const foodTab = document.querySelector<HTMLButtonElement>('#food-tab')!;
+const savedTab = document.querySelector<HTMLButtonElement>('#saved-tab')!;
+const savedBody = document.querySelector<HTMLElement>('#saved-body')!;
+const saveNotice = document.querySelector<HTMLElement>('#save-notice')!;
+const storageKey = 'plat.favorites.v1';
+
+function readFavorites(): Set<number> {
+  try {
+    const ids = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+    return new Set(Array.isArray(ids) ? ids.filter(Number.isSafeInteger) : []);
+  } catch {
+    return new Set();
+  }
+}
+let favorites = readFavorites();
+
+function saveButton(food: Food) {
+  const button = html('button', 'save-food');
+  button.type = 'button';
+  button.dataset.saveId = String(food.id);
+  button.setAttribute('aria-label', food.name + ' 즐겨찾기');
+  button.addEventListener('click', () => {
+    const next = readFavorites();
+    if (next.has(food.id)) next.delete(food.id);
+    else next.add(food.id);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...next]));
+    } catch {
+      saveNotice.textContent = '저장할 수 없어요. 브라우저의 사이트 데이터 설정을 확인해 주세요.';
+      return;
+    }
+    saveNotice.textContent = '';
+    favorites = next;
+    refreshFavorites();
+    if (!savedBody.hidden) savedTab.focus({ preventScroll: true });
+  });
+  return button;
+}
+
+function refreshFavorites() {
+  const available = new Map(allFoods.map(food => [food.id, food]));
+  const saved = [...favorites].reverse().flatMap(id => available.get(id) ?? []);
+  savedTab.textContent = `즐겨찾기 · ${saved.length}`;
+  if (!savedBody.hidden) {
+    savedBody.replaceChildren(html('p', 'saved-note', '이 브라우저에 저장한 음식이에요.'));
+    if (!saved.length) savedBody.append(html('p', 'empty', '음식 이름 옆의 ☆을 눌러 여기에 저장하세요.'));
+    for (const food of saved) {
+      const row = html('div', 'save-row');
+      row.append(listButton(food, food.country + ' · ' + food.city), saveButton(food));
+      savedBody.append(row);
+    }
+  }
+  panel.querySelectorAll<HTMLButtonElement>('.save-food').forEach(button => {
+    const on = favorites.has(Number(button.dataset.saveId));
+    button.textContent = on ? '★' : '☆';
+    button.title = on ? '즐겨찾기 해제' : '즐겨찾기 추가';
+    button.setAttribute('aria-pressed', String(on));
+  });
+}
+
+function showTab(saved: boolean) {
+  panelBody.hidden = saved;
+  savedBody.hidden = !saved;
+  for (const tab of [foodTab, savedTab]) {
+    const selected = saved === (tab === savedTab);
+    tab.tabIndex = selected ? 0 : -1;
+    tab.setAttribute('aria-selected', String(selected));
+  }
+  refreshFavorites();
+  syncSheet();
+}
+for (const tab of [foodTab, savedTab]) {
+  tab.addEventListener('click', () => showTab(tab === savedTab));
+  tab.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? foodTab : event.key === 'End' ? savedTab
+      : tab === savedTab ? foodTab : savedTab;
+    next.click();
+    next.focus();
+  });
+}
+window.addEventListener('storage', event => {
+  if (event.key === storageKey || event.key === null) {
+    favorites = readFavorites();
+    refreshFavorites();
+  }
+});
+
 function backButton(): HTMLButtonElement {
   const back = html('button', 'back-button', '전체 음식 보기'); back.type = 'button';
   back.addEventListener('click', () => { input.value = ''; void search(''); });
@@ -402,7 +491,11 @@ function renderList(foods: Food[], heading?: string, note?: string) {
     nodes.push(countries);
   }
   const items = html('div', 'food-list'); items.id = 'food-list';
-  items.append(...foods.map(food => listButton(food, food.city)));
+  for (const food of foods) {
+    const row = html('div', 'save-row');
+    row.append(listButton(food, food.city), saveButton(food));
+    items.append(row);
+  }
   nodes.push(items);
   if (!foods.length) {
     nodes.push(html('p', 'empty', query
@@ -410,7 +503,9 @@ function renderList(foods: Food[], heading?: string, note?: string) {
       : '아직 등록된 음식이 없어요.'));
   }
   if (heading) nodes.push(backButton());
+  foodTab.textContent = '음식 목록';
   panelBody.replaceChildren(...nodes);
+  showTab(false);
   panelBody.scrollTop = 0;
   syncSheet();
 }
@@ -458,8 +553,12 @@ async function selectFood(id: number) {
     detail.shared.forEach(food => sharedItems.append(listButton(food, `같은 재료 · ${food.ingredients.join(', ')}`)));
     const photo = html("img", "detail-photo");
     if (found?.image_url) { photo.src = found.image_url; photo.alt = detail.name; }
+    const title = html('div', 'save-row');
+    title.append(html('h1', '', detail.name));
+    if (found) title.append(saveButton(found));
+    foodTab.textContent = '음식 설명';
     panelBody.replaceChildren(
-      html('span', 'eyebrow', found ? found.country + ' · ' + found.city : 'PLAT'), html('h1', '', detail.name),
+      html('span', 'eyebrow', found ? found.country + ' · ' + found.city : 'PLAT'), title,
       ...(found?.image_url ? [photo] : []), html('p', '', detail.description),
       ...ingredients,
       ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),
@@ -467,6 +566,7 @@ async function selectFood(id: number) {
       ...(linked.size === 1 ? [html('p', 'empty', '아직 이어진 음식이 없어요.')] : []),
       backButton(),
     );
+    showTab(false);
     panelBody.scrollTop = 0;
     syncSheet();
     drawOverlay();
@@ -579,4 +679,7 @@ async function start() {
     await initializeMap();
   } catch (error) { errorMessage = String(error); updateStatus(); }
 }
+window.addEventListener('pageshow', event => {
+  if (event.persisted) window.location.reload();
+});
 void start();

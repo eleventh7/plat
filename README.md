@@ -397,3 +397,7 @@ SELECT f.name, i.name AS ingredient, fi.role FROM food f JOIN food_ingredient fi
 UPDATE ranking_settings SET direct_points = 22, ingredient_points = 16, decay = 0.75 WHERE id = 1;
 UPDATE food SET map_priority = 85 WHERE name = '감자옹심이';
 ```
+
+### 즐겨찾기와 관심도
+
+음식 목록이나 설명에서 별을 누르면 즐겨찾기에 추가하거나 해제합니다. 플로팅 창의 즐겨찾기 탭에서 저장한 음식을 다시 열 수 있습니다. 음식 ID만 현재 사이트의 브라우저 프로필에 저장합니다. 같은 프로필을 쓰면 목록을 공유하며 기기 간 동기화는 없습니다. 사이트 데이터를 지우면 목록도 지워집니다. 관심도는 페이지 메모리에만 유지하며 별을 누르거나 탭을 바꾸는 동작은 점수에 영향을 주지 않습니다.
