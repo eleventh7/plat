@@ -364,7 +364,7 @@ Cloudflare는 SQLite 기반 Durable Object(`FoodCatalog`, 인스턴스 이름 `p
 
 - `api/schema.sql`에서 테이블과 인덱스를 정의합니다.
 - `api/seed.sql`은 새 DB를 만들 때 한 번만 실행합니다. 기존 PC 데이터는 유지하며 `api/legacy.py`는 이전 버전 호환용입니다.
-- 새 음식이나 재료는 `api/updates.sql` 끝에 다음 번호의 줄(예: `-- version 3`)과 SQL을 추가합니다. 적용된 번호는 수정하거나 재사용하지 않습니다. 각 DB에서 시작할 때 미적용 버전을 트랜잭션으로 실행하고 `catalog_version`에 기록합니다.
+- 새 음식이나 재료는 `api/updates.sql` 끝에 다음 번호의 줄(예: `-- version 4`)과 SQL을 추가합니다. 적용된 번호는 수정하거나 재사용하지 않습니다. 각 DB에서 시작할 때 미적용 버전을 트랜잭션으로 실행하고 `catalog_version`에 기록합니다.
 - `api/queries/`의 SQL을 Python과 Worker가 공유합니다. 음식별 관계는 조회 시 계산합니다. HTTP 응답은 JSON입니다.
 - 배포 후 첫 API 요청으로 DB가 초기화됩니다. Worker의 바인딩, 클래스 이름과 인스턴스 이름을 유지하세요.
 
@@ -373,3 +373,15 @@ Cloudflare는 SQLite 기반 Durable Object(`FoodCatalog`, 인스턴스 이름 `p
 ### 탐색 중 대표 순위
 
 처음에는 DB의 `map_priority`를 사용합니다. Cloudflare에서도 음식 테이블에서 이 값을 읽습니다. 음식 상세 조회가 성공할 때마다 이전 관심 점수에 0.75를 곱하고 선택한 음식 및 각 재료에 1씩 더합니다. 기본 순위에 음식 점수의 22배와 가장 높은 재료 점수에서 1을 뺀 양수 부분의 16배를 더합니다. 한 번만 고른 재료는 가산점이 없습니다. 검색, 지도 이동, 확대는 점수에 영향을 주지 않습니다. 개인 점수는 페이지 메모리에만 있으며 새로고침하면 사라집니다.
+
+
+### 순위 설정 변경
+
+음식별 대표 순위는 `food.map_priority`, 공통 가중치는 `ranking_settings`에서 관리합니다. 페이지를 열 때 `/api/ranking`으로 설정을 읽습니다. 설정 조회에 실패하면 음식별 기본 순위만 적용합니다. 개인별 점수는 DB에 기록하지 않습니다.
+
+다음은 `api/updates.sql`의 새 버전에서 사용할 수 있는 예시입니다. `decay`는 다음 선택까지 유지하는 비율입니다.
+
+```sql
+UPDATE ranking_settings SET direct_points = 22, ingredient_points = 16, decay = 0.75 WHERE id = 1;
+UPDATE food SET map_priority = 85 WHERE name = '감자옹심이';
+```

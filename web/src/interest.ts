@@ -4,19 +4,27 @@ type Selection = {
   shared: { id: number; ingredients: string[] }[];
 };
 
-const DECAY = 0.75;
-const DIRECT_POINTS = 22;
-const INGREDIENT_POINTS = 16;
+export type RankingSettings = {
+  direct_points: number;
+  ingredient_points: number;
+  decay: number;
+};
 
 // One instance per page. No click history or persistent storage.
 export class Interest {
+  private readonly settings: RankingSettings;
+
+  constructor(settings: RankingSettings) {
+    this.settings = settings;
+  }
+
   private direct = new Map<number, number>();
   private ingredients = new Map<string, number>();
   private matches = new Map<number, Set<string>>();
 
   record(food: Selection) {
-    for (const [id, score] of this.direct) this.direct.set(id, score * DECAY);
-    for (const [name, score] of this.ingredients) this.ingredients.set(name, score * DECAY);
+    for (const [id, score] of this.direct) this.direct.set(id, score * this.settings.decay);
+    for (const [name, score] of this.ingredients) this.ingredients.set(name, score * this.settings.decay);
     this.direct.set(food.id, (this.direct.get(food.id) ?? 0) + 1);
 
     // Secondary ingredients can be searched but do not signal preferences.
@@ -37,7 +45,7 @@ export class Interest {
     for (const name of this.matches.get(id) ?? []) {
       strongest = Math.max(strongest, this.ingredients.get(name) ?? 0);
     }
-    return DIRECT_POINTS * (this.direct.get(id) ?? 0)
-      + INGREDIENT_POINTS * Math.max(0, strongest - 1);
+    return this.settings.direct_points * (this.direct.get(id) ?? 0)
+      + this.settings.ingredient_points * Math.max(0, strongest - 1);
   }
 }

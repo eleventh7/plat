@@ -1,4 +1,4 @@
-import { Interest } from './interest';
+import { Interest, type RankingSettings } from './interest';
 import './style.css';
 import { layoutFoodMarkers, SPREAD_ZOOM, type Cluster, type MapFood, type MapLayout, type Rect } from './map-layout';
 import { geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo';
@@ -34,13 +34,13 @@ let allFoods: Food[] = [];
 let visibleFoods: Food[] = [];
 let representatives: Food[] = [];
 const COUNTRY_DETAIL_ZOOM = 12;
-const interest = new Interest();
+let interest: Interest | undefined;
 
 // Rank only the current matches. The selected food has its own slot.
 function setMatches(foods: Food[], selectedId?: number) {
   // Always start from API values so repeated searches cannot compound bonuses.
   visibleFoods = foods.map(food => ({
-    ...food, map_priority: food.map_priority + interest.bonus(food.id),
+    ...food, map_priority: food.map_priority + (interest?.bonus(food.id) ?? 0),
   }));
   const best = new Map<string, Food>();
   for (const food of visibleFoods) {
@@ -443,7 +443,7 @@ async function selectFood(id: number) {
     const filter = query ? `?ingredient=${encodeURIComponent(query)}` : '';
     const detail = await getJson<Detail>(`/api/foods/${id}${filter}`);
     errorMessage = '';
-    interest.record(detail);
+    interest?.record(detail);
     active = detail; expanded = new Set(); highlighted = new Set();
     const found = allFoods.find(food => food.id === id);
     const linked = new Set([id, ...detail.same_category.map(f => f.id), ...detail.shared.map(f => f.id)]);
@@ -565,7 +565,15 @@ document.querySelector<HTMLButtonElement>('#zoom-home')!.addEventListener('click
 async function start() {
   try {
     updateStatus();
-    allFoods = await getJson<Food[]>('/api/foods');
+    const [foods, settings] = await Promise.all([
+      getJson<Food[]>('/api/foods'),
+      getJson<RankingSettings>('/api/ranking').catch(error => {
+        console.warn('대표 순위 설정 조회 실패. 음식별 기본 순위만 적용합니다.', error);
+        return undefined;
+      }),
+    ]);
+    if (settings) interest = new Interest(settings);
+    allFoods = foods;
     setMatches(allFoods);
     renderList(allFoods);
     await initializeMap();

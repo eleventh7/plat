@@ -106,3 +106,9 @@ def food_detail(food_id: int, ingredient: str = ""):
         "same_category": [dict(row) for row in same_category],
         "shared": [{**dict(s), "ingredients": s["ingredients"].split(",")} for s in shared],
     }
+
+
+@app.get("/api/ranking")
+def ranking():
+    with db() as connection:
+        return dict(connection.execute(QUERIES["ranking"]).fetchone())

@@ -2,6 +2,7 @@ import { DurableObject } from 'cloudflare:workers';
 import schema from '../api/schema.sql';
 import updates from '../api/updates.sql';
 import seed from '../api/seed.sql';
+import ranking from '../api/queries/ranking.sql';
 import foods from '../api/queries/foods.sql';
 import ingredients from '../api/queries/ingredients.sql';
 import related from '../api/queries/related.sql';
@@ -28,6 +29,10 @@ export class FoodCatalog extends DurableObject {
     });
   }
 
+  async rankingSettings() {
+    return this.sql.exec(ranking).one();
+  }
+
   async lookup(id, term) {
     const rows = (query, ...args) => this.sql.exec(query, ...args).toArray();
     if (id === null) return rows(foods, term);
@@ -49,6 +54,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
+    if (url.pathname === '/api/ranking') {
+      return Response.json(await env.CATALOG.getByName('plat').rankingSettings(), {
+        headers: { 'Cache-Control': 'no-store' },
+      });
+    }
     const match = url.pathname.match(/^\/api\/foods(?:\/(\d+))?$/);
     const missing = () => Response.json({ detail: '찾을 수 없습니다' }, { status: 404 });
     if (!match) return missing();
