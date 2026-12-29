@@ -129,9 +129,8 @@ const centerOf = (r: Rect): [number, number] => [(r.left + r.right) / 2, (r.top 
 
 // --- Camera -----------------------------------------------------------------
 function moveTo(target: ZoomTransform, animate = true, done?: () => void) {
+  const selection = select(svg).interrupt('food').interrupt();
   cameraTarget = target;
-  const selection = select(svg);
-  selection.interrupt();
   if (!animate) { selection.call(behavior.transform, target); cameraTarget = undefined; done?.(); return; }
   selection.transition().duration(650).call(behavior.transform, target)
     .on('end', () => { cameraTarget = undefined; done?.(); })
@@ -414,6 +413,30 @@ function renderList(foods: Food[], heading?: string, note?: string) {
   panelBody.scrollTop = 0;
   syncSheet();
 }
+function focusFood(food: Food) {
+  const [cx, cy] = centerOf(visibleRect());
+  const [x, y] = project(food.lng, food.lat);
+  const start = transform;
+  const k = Math.max(start.k, 45); // 96px photo card, or keep a closer view.
+  const target = zoomIdentity.translate(cx, cy).scale(k).translate(-x, -y);
+  const [sx, sy] = start.apply([x, y]);
+  const selection = select(svg).interrupt('food').interrupt();
+  // Avoid flying across continents at city scale.
+  if (Math.hypot(sx - cx, sy - cy) > Math.max(width, height) * 1.5 ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    moveTo(target, false);
+    return;
+  }
+  // Keep scale monotone even when the target is far from the current center.
+  cameraTarget = target;
+  selection.transition('food').duration(500).tween('focus', () => t => {
+    const scale = start.k + (k - start.k) * t;
+    const view = zoomIdentity.translate(sx + (cx - sx) * t, sy + (cy - sy) * t)
+      .scale(scale).translate(-x, -y);
+    selection.call(behavior.transform, view);
+  }).on('end interrupt', () => { cameraTarget = undefined; });
+}
+
 async function selectFood(id: number) {
   try {
     const detail = await getJson<Detail>(`/api/foods/${id}`);
@@ -442,6 +465,7 @@ async function selectFood(id: number) {
     panelBody.scrollTop = 0;
     syncSheet();
     drawOverlay();
+    if (found && svg) focusFood(found);
   } catch (error) { errorMessage = String(error); updateStatus(); }
 }
 async function search(value: string, fitCountry = false) {
@@ -481,7 +505,10 @@ async function initializeMap() {
   svg.append(land, lines, markers); container.append(svg);
   behavior = zoom<SVGSVGElement, unknown>().scaleExtent([MIN_ZOOM, MAX_ZOOM]).on('zoom', event => {
     transform = event.transform;
-    if (event.sourceEvent) cameraTarget = undefined;
+    if (event.sourceEvent) {
+      select(svg).interrupt('food');
+      cameraTarget = undefined;
+    }
     // Zooming well back out closes a fanned-out badge again.
     if (expanded.size && expandedArmed && transform.k < expandedZoom * 0.7) expanded = new Set();
     land.setAttribute('transform', transform.toString());
