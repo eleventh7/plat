@@ -31,6 +31,29 @@ const narrow = window.matchMedia('(max-width:650px)');
 const projection = geoMercator().scale(155);
 let allFoods: Food[] = [];
 let visibleFoods: Food[] = [];
+let representatives: Food[] = [];
+const COUNTRY_DETAIL_ZOOM = 5;
+
+// Rank only the current matches. The selected food has its own slot.
+function setMatches(foods: Food[], selectedId?: number) {
+  visibleFoods = foods;
+  const best = new Map<string, Food>();
+  for (const food of foods) {
+    if (food.id === selectedId) continue;
+    const other = best.get(food.country);
+    if (!other || food.map_priority > other.map_priority ||
+        (food.map_priority === other.map_priority && food.id < other.id)) {
+      best.set(food.country, food);
+    }
+  }
+  representatives = foods.filter(f => f.id === selectedId || best.get(f.country) === f);
+}
+
+function overviewMode() {
+  return transform.k < COUNTRY_DETAIL_ZOOM &&
+    visibleFoods.some(f => f.country !== visibleFoods[0].country);
+}
+
 let active: Detail | undefined;
 let query = '';
 let svg: SVGSVGElement;
@@ -189,11 +212,15 @@ function updateStatus() {
   let message: string;
   if (errorMessage) message = errorMessage;
   else if (!svg) message = '지도를 불러오는 중이에요';
+  else if (overviewMode() && representatives.length < total) {
+    const label = active ? active.name + ' · ' : '';
+    message = `${label}나라별 대표 1개 · 확대하면 더 보여요`;
+  }
   else if (active && !shown) message = '선택한 음식이 화면 밖에 있어요 · 지도를 옮기거나 축소해 보세요';
   else if (active && layout.offscreen) message = `${active.name} · 이어지는 음식 중 ${layout.offscreen}개는 화면 밖에 있어요`;
   else if (active) {
     message = `${active.name} · 주황 실선 재료 ${active.shared.length}개 · 초록 점선 카테고리 ${active.same_category.length}개`;
-  } else if (!total) message = query ? `‘${query}’ 검색 결과이 없어요` : '표시할 음식이 없어요';
+  } else if (!total) message = query ? `‘${query}’ 검색 결과가 없어요` : '표시할 음식이 없어요';
   else if (grouped) message = `음식 ${grouped}개가 묶여 있어요 · 배지를 누르거나 확대해 보세요`;
   else if (!shown) message = `음식 ${total}개가 화면 밖에 있어요 · ‘현재 음식 전체 보기’를 눌러 보세요`;
   else if (layout.offscreen) message = `지도를 옮기면 음식 ${layout.offscreen}개가 더 있어요`;
@@ -207,9 +234,11 @@ function drawOverlay() {
     ? Number(document.activeElement.dataset.focusId) : undefined;
   markers.replaceChildren(); lines.replaceChildren();
   viewCenter = centerOf(visibleRect());
-  layout = layoutFoodMarkers(visibleFoods, transform.k, width, height, position, {
+  const overview = overviewMode();
+  const mapped = overview ? representatives : visibleFoods;
+  layout = layoutFoodMarkers(mapped, transform.k, width, height, position, {
     activeId: active?.id,
-    forcedIds: active ? new Set(visibleFoods.map(food => food.id)) : expanded,
+    forcedIds: active || overview || query ? new Set(mapped.map(food => food.id)) : expanded,
     obstacles: obstacles(),
     textWidth,
     place: food => food.city,
@@ -226,10 +255,11 @@ function drawOverlay() {
   };
   const ingredientLabels: SVGTextElement[] = [];
   if (active) {
-    // A relation line is drawn for every related food, even one that is currently off screen.
+    // Hidden matches remain in the list, without dangling map links.
     const spot = (id: number): [number, number] | undefined => {
       const placed = byId.get(id);
       if (placed) return [placed.x, placed.y];
+      if (overview) return;
       const food = allFoods.find(item => item.id === id);
       return food && position(food);
     };
@@ -385,7 +415,7 @@ async function selectFood(id: number) {
     active = detail; expanded = new Set(); highlighted = new Set();
     const found = allFoods.find(food => food.id === id);
     const linked = new Set([id, ...detail.same_category.map(f => f.id), ...detail.shared.map(f => f.id)]);
-    visibleFoods = allFoods.filter(food => linked.has(food.id));
+    setMatches(allFoods.filter(food => linked.has(food.id)), id);
     const ingredients = html('p', 'ingredients', `재료 · ${detail.ingredients.map(i => `${i.name} (${i.role})`).join(', ')}`);
     const items = html('div', 'related-list');
     detail.same_category.forEach(food => items.append(listButton(food, food.categories)));
@@ -422,11 +452,10 @@ async function search(value: string) {
     const term = value.trim();
     const foods = await getJson<Food[]>(`/api/foods?ingredient=${encodeURIComponent(term)}`);
     errorMessage = '';
-    active = undefined; visibleFoods = foods; query = term; highlighted = new Set();
+    active = undefined; setMatches(foods); query = term; highlighted = new Set();
     renderList(foods, !term ? undefined : foods.length ? `‘${term}’ 검색 결과 ${foods.length}개` : `‘${term}’ 검색 결과가 없어요`);
     if (!foods.length) setSheet(true);
     drawOverlay(); showFoods();
-    if (term) expanded = new Set(foods.map(f => f.id));
   } catch (error) { errorMessage = String(error); updateStatus(); }
 }
 
@@ -498,7 +527,7 @@ async function start() {
   try {
     updateStatus();
     allFoods = await getJson<Food[]>('/api/foods');
-    visibleFoods = allFoods;
+    setMatches(allFoods);
     renderList(allFoods);
     await initializeMap();
   } catch (error) { errorMessage = String(error); updateStatus(); }
