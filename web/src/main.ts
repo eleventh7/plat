@@ -1,3 +1,4 @@
+import { Interest } from './interest';
 import './style.css';
 import { layoutFoodMarkers, SPREAD_ZOOM, type Cluster, type MapFood, type MapLayout, type Rect } from './map-layout';
 import { geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo';
@@ -33,12 +34,16 @@ let allFoods: Food[] = [];
 let visibleFoods: Food[] = [];
 let representatives: Food[] = [];
 const COUNTRY_DETAIL_ZOOM = 5;
+const interest = new Interest();
 
 // Rank only the current matches. The selected food has its own slot.
 function setMatches(foods: Food[], selectedId?: number) {
-  visibleFoods = foods;
+  // Always start from API values so repeated searches cannot compound bonuses.
+  visibleFoods = foods.map(food => ({
+    ...food, map_priority: food.map_priority + interest.bonus(food.id),
+  }));
   const best = new Map<string, Food>();
-  for (const food of foods) {
+  for (const food of visibleFoods) {
     if (food.id === selectedId) continue;
     const other = best.get(food.country);
     if (!other || food.map_priority > other.map_priority ||
@@ -46,7 +51,7 @@ function setMatches(foods: Food[], selectedId?: number) {
       best.set(food.country, food);
     }
   }
-  representatives = foods.filter(f => f.id === selectedId || best.get(f.country) === f);
+  representatives = visibleFoods.filter(f => f.id === selectedId || best.get(f.country) === f);
 }
 
 function overviewMode() {
@@ -413,6 +418,7 @@ async function selectFood(id: number) {
   try {
     const detail = await getJson<Detail>(`/api/foods/${id}`);
     errorMessage = '';
+    interest.record(detail);
     active = detail; expanded = new Set(); highlighted = new Set();
     const found = allFoods.find(food => food.id === id);
     const linked = new Set([id, ...detail.same_category.map(f => f.id), ...detail.shared.map(f => f.id)]);
