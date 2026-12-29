@@ -6,9 +6,9 @@ import 'd3-transition';
 import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 
 type Food = MapFood & { map_icon?: string; description: string; image_url: string | null; city: string; lat: number; lng: number; country: string };
-type Related = { id: number; name: string; reason: string; lat: number; lng: number };
+type CategoryMatch = { id: number; name: string; categories: string; lat: number; lng: number };
 type Shared = { id: number; name: string; lat: number; lng: number; ingredients: string[] };
-type Detail = { id: number; name: string; description: string; ingredients: { name: string; role: string }[]; related: Related[]; shared?: Shared[] };
+type Detail = { id: number; name: string; description: string; ingredients: { name: string; role: string }[]; same_category: CategoryMatch[]; shared: Shared[] };
 type Collection = { type: 'FeatureCollection'; features: GeoPermissibleObjects[] };
 
 const root = document.querySelector<HTMLElement>('main')!;
@@ -60,9 +60,6 @@ const html = <K extends keyof HTMLElementTagNameMap>(name: K, className = '', te
 };
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const project = (lng: number, lat: number): [number, number] => projection([lng, lat]) ?? [0, 0];
-/** Foods linked to the selected food only through a shared ingredient (no hand-written relation). */
-const ingredientOnly = (detail: Detail): Shared[] =>
-  (detail.shared ?? []).filter(food => !detail.related.some(other => other.id === food.id));
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(path);
   if (!response.ok) throw new Error(`불러오기 실패: ${response.status}`);
@@ -192,11 +189,7 @@ function updateStatus() {
   else if (active && !shown) message = '선택한 음식이 화면 밖에 있어요 · 지도를 옮기거나 축소해 보세요';
   else if (active && layout.offscreen) message = `${active.name} · 이어지는 음식 중 ${layout.offscreen}개는 화면 밖에 있어요`;
   else if (active) {
-    const byIngredient = ingredientOnly(active).length;
-    if (active.related.length && byIngredient) message = `${active.name} · 이어지는 음식 ${active.related.length}개 · 같은 재료 ${byIngredient}개`;
-    else if (active.related.length) message = `${active.name} · 이어지는 음식 ${active.related.length}개를 선으로 이었어요`;
-    else if (byIngredient) message = `${active.name} · 같은 재료를 쓰는 음식 ${byIngredient}개를 이었어요`;
-    else message = `${active.name} · 아직 이어진 음식이 없어요`;
+    message = `${active.name} · 주황 실선 재료 ${active.shared.length}개 · 초록 점선 카테고리 ${active.same_category.length}개`;
   } else if (!total) message = query ? `‘${query}’ 재료로 찾은 음식이 없어요` : '표시할 음식이 없어요';
   else if (grouped) message = `음식 ${grouped}개가 묶여 있어요 · 배지를 누르거나 확대해 보세요`;
   else if (!shown) message = `음식 ${total}개가 화면 밖에 있어요 · ‘한국 전체 보기’를 눌러 보세요`;
@@ -226,7 +219,7 @@ function drawOverlay() {
     const line = element('line');
     if (className) line.classList.add(className);
     Object.entries({ x1, y1, x2, y2 }).forEach(([key, value]) => line.setAttribute(key, String(value)));
-    if (className) lines.prepend(line); else lines.append(line);
+    if (className === 'category-link') lines.append(line); else lines.prepend(line);
   };
   const ingredientLabels: SVGTextElement[] = [];
   if (active) {
@@ -238,13 +231,12 @@ function drawOverlay() {
       return food && position(food);
     };
     const origin = spot(active.id);
-    for (const related of active.related) {
+    for (const related of active.same_category) {
       const target = spot(related.id);
-      if (origin && target) appendLine(origin[0], origin[1], target[0], target[1]);
+      if (origin && target) appendLine(origin[0], origin[1], target[0], target[1], 'category-link');
     }
-    // Foods that only share an ingredient get a dashed line with the ingredient written on it.
     const drawnAt: [number, number][] = [];
-    for (const food of ingredientOnly(active)) {
+    for (const food of active.shared) {
       const target = spot(food.id);
       if (!origin || !target) continue;
       appendLine(origin[0], origin[1], target[0], target[1], 'ingredient-link');
@@ -278,6 +270,7 @@ function drawOverlay() {
     const button = html('button', `food-card ${mode}`); button.type = 'button';
     button.title = `${food.name} · ${food.city}`;
     button.setAttribute('aria-label', button.title);
+    button.style.setProperty("--marker-size", `${size}px`);
     button.dataset.focusId = String(food.id);
     if (mode === 'emoji') {
       button.textContent = food.map_icon?.trim() || '🍽️';
@@ -329,7 +322,7 @@ function setSheet(open: boolean) {
   sheetToggle.setAttribute('aria-expanded', String(open));
   sheetToggle.setAttribute('aria-label', open ? '음식 패널 접기' : '음식 패널 펼치기');
 }
-function listButton(food: Food | Related | Shared, label = ''): HTMLButtonElement {
+function listButton(food: Food | CategoryMatch | Shared, label = ''): HTMLButtonElement {
   const button = html('button', 'food-row'); button.type = 'button';
   button.dataset.foodId = String(food.id);
   const known = allFoods.find(item => item.id === food.id);
@@ -379,29 +372,33 @@ async function selectFood(id: number) {
     errorMessage = '';
     active = detail; expanded = new Set(); highlighted = new Set();
     const found = allFoods.find(food => food.id === id);
-    const byIngredient = ingredientOnly(detail);
-    visibleFoods = allFoods.filter(food => food.id === id || detail.related.some(other => other.id === food.id)
-      || byIngredient.some(other => other.id === food.id));
+    const linked = new Set([id, ...detail.same_category.map(f => f.id), ...detail.shared.map(f => f.id)]);
+    visibleFoods = allFoods.filter(food => linked.has(food.id));
     const ingredients = html('p', 'ingredients', `재료 · ${detail.ingredients.map(i => `${i.name} (${i.role})`).join(', ')}`);
     const items = html('div', 'related-list');
-    detail.related.forEach(food => {
-      const same = detail.shared?.find(other => other.id === food.id)?.ingredients;
-      items.append(listButton(food, same ? `${food.reason} · 같은 재료 ${same.join(', ')}` : food.reason));
-    });
+    detail.same_category.forEach(food => items.append(listButton(food, food.categories)));
     const sharedItems = html('div', 'related-list');
-    byIngredient.forEach(food => sharedItems.append(listButton(food, `같은 재료 · ${food.ingredients.join(', ')}`)));
+    detail.shared.forEach(food => sharedItems.append(listButton(food, `같은 재료 · ${food.ingredients.join(', ')}`)));
     panelBody.replaceChildren(
       html('span', 'eyebrow', 'PLAT · FOOD STORY'), html('h1', '', detail.name), html('p', '', detail.description),
-      ingredients, html('h2', '', '이 음식에서 이어지는 음식'),
-      detail.related.length ? items : html('p', 'empty', '아직 이어진 음식이 없어요.'),
-      ...(byIngredient.length ? [html('h2', '', '같은 재료를 쓰는 음식'), sharedItems] : []), backButton(),
+      ingredients,
+      ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),
+      ...(detail.same_category.length ? [html('h2', '', '초록 점선 · 같은 카테고리'), items] : []),
+      ...(linked.size === 1 ? [html('p', 'empty', '아직 이어진 음식이 없어요.')] : []),
+      backButton(),
     );
     panelBody.scrollTop = 0;
     syncSheet();
     drawOverlay();
-    // Frame the food together with everything it links to, inside the uncovered map area.
-    const points = [...(found ? [project(found.lng, found.lat)] : []), ...[...detail.related, ...byIngredient].map(r => project(r.lng, r.lat))];
-    if (points.length) moveTo(fitTransform(points, 5, SPREAD_ZOOM, narrow.matches ? 84 : 110, narrow.matches ? 76 : 100));
+    if (found) {
+      // Mirror the bounds around the selected food to keep it centered.
+      const [x, y] = project(found.lng, found.lat);
+      const points = visibleFoods.flatMap((food): [number, number][] => {
+        const [px, py] = project(food.lng, food.lat);
+        return [[px, py], [2 * x - px, 2 * y - py]];
+      });
+      moveTo(fitTransform(points, 5, SPREAD_ZOOM, narrow.matches ? 84 : 110, narrow.matches ? 76 : 100));
+    }
   } catch (error) { errorMessage = String(error); updateStatus(); }
 }
 async function search(value: string) {

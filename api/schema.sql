@@ -33,3 +33,7 @@ CREATE TABLE IF NOT EXISTS recipe_step (
     recipe_id INTEGER NOT NULL REFERENCES recipe(id), step_no INTEGER NOT NULL,
     instruction TEXT NOT NULL, PRIMARY KEY (recipe_id, step_no)
 );
+CREATE TABLE IF NOT EXISTS food_category (
+    food_id INTEGER NOT NULL REFERENCES food(id), category TEXT NOT NULL,
+    PRIMARY KEY (food_id, category)
+);

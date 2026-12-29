@@ -54,6 +54,16 @@ def migrate_map_settings(connection):
             )
 
 
+def seed_categories(connection):
+    connection.executemany(
+        """INSERT OR IGNORE INTO food_category (food_id, category)
+           SELECT id, ? FROM food WHERE name = ?""",
+        [("수제비", "감자수제비"), ("면", "칼국수"), ("옹심이", "감자옹심이"),
+         ("찌개", "감자 된장찌개"), ("전", "감자전"), ("밥", "비빔밥"),
+         ("볶음", "닭갈비"), ("찌개", "김치찌개")],
+    )
+
+
 def bootstrap():
     with db() as connection:
         connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -64,6 +74,7 @@ def bootstrap():
                 "UPDATE food SET image_url = '/images/food-' || id || '.webp' "
                 "WHERE id BETWEEN 1 AND 8 AND image_url IS NULL"
             )
+            seed_categories(connection)
             return
         connection.execute("INSERT INTO country (id, name) VALUES (1, '대한민국')")
         connection.executemany(
@@ -119,6 +130,7 @@ def bootstrap():
                 (4, 8, "찌개 음식"),
             ],
         )
+        seed_categories(connection)
 
 
 bootstrap()
@@ -145,10 +157,6 @@ def foods(ingredient: str = Query(default="", max_length=80)):
     return [dict(record) for record in records]
 
 
-# Most foods linked to one food through shared ingredients; keeps the map readable.
-SHARED_INGREDIENT_LIMIT = 12
-
-
 @app.get("/api/foods/{food_id}")
 def food_detail(food_id: int):
     with db() as connection:
@@ -169,8 +177,14 @@ def food_detail(food_id: int):
                WHERE r.food_id = ? OR r.related_food_id = ? ORDER BY f.id""",
             (food_id, food_id, food_id),
         ).fetchall()
-        # Foods that use one of this food's ingredients. An ingredient found in more than
-        # half of all foods (salt, water ...) says little, so it does not link foods.
+        same_category = connection.execute(
+            """SELECT f.id, f.name, c.lat, c.lng, GROUP_CONCAT(mine.category) AS categories
+               FROM food_category mine JOIN food_category other
+                 ON other.category = mine.category AND other.food_id != mine.food_id
+               JOIN food f ON f.id = other.food_id JOIN city c ON c.id = f.city_id
+               WHERE mine.food_id = ? GROUP BY f.id ORDER BY f.id""",
+            (food_id,),
+        ).fetchall()
         shared = connection.execute(
             """SELECT f.id, f.name, c.lat, c.lng, GROUP_CONCAT(i.name, ',') AS ingredients
                FROM (SELECT mine.ingredient_id, other.food_id
@@ -178,18 +192,17 @@ def food_detail(food_id: int):
                      JOIN food_ingredient other
                        ON other.ingredient_id = mine.ingredient_id AND other.food_id != mine.food_id
                      WHERE mine.food_id = ?
-                       AND (SELECT COUNT(*) FROM food_ingredient u WHERE u.ingredient_id = mine.ingredient_id) * 2
-                           <= (SELECT COUNT(*) FROM food)
                      ORDER BY mine.ingredient_id) s
                JOIN ingredient i ON i.id = s.ingredient_id
                JOIN food f ON f.id = s.food_id
                JOIN city c ON c.id = f.city_id
-               GROUP BY f.id ORDER BY COUNT(*) DESC, f.id LIMIT ?""",
-            (food_id, SHARED_INGREDIENT_LIMIT),
+               GROUP BY f.id ORDER BY COUNT(*) DESC, f.id""",
+            (food_id,),
         ).fetchall()
     return {
         **dict(food),
         "ingredients": [dict(i) for i in ingredients],
         "related": [dict(r) for r in related],
+        "same_category": [dict(row) for row in same_category],
         "shared": [{**dict(s), "ingredients": s["ingredients"].split(",")} for s in shared],
     }

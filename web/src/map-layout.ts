@@ -42,12 +42,10 @@ const CLUSTER_RADIUS = 48;
 const BADGE_HEIGHT = 26;
 const CHIP_HEIGHT = 22;
 
-export function markerStyle(food: MapFood, k: number, selected = false): { size: number; mode: MarkerMode } {
-  const max = food.map_max_size ?? 96;
-  if (k < 5) return { size: selected ? 28 : 24, mode: 'emoji' };
-  if (k < 12) return { size: selected ? 42 : 28, mode: 'compact' };
-  if (k < 22) return { size: Math.min(max, selected ? 56 : 40), mode: 'compact' };
-  const size = Math.min(max, k < 32 ? 56 : k < 45 ? 72 : k < 60 ? 96 : 128);
+export function markerStyle(k: number): { size: number; mode: MarkerMode } {
+  if (k < 5) return { size: 24, mode: 'emoji' };
+  if (k < 22) return { size: k < 12 ? 28 : 40, mode: 'compact' };
+  const size = k < 32 ? 56 : k < 45 ? 72 : k < 60 ? 96 : 128;
   return { size, mode: 'card' };
 }
 
@@ -102,7 +100,7 @@ export function layoutFoodMarkers<T extends MapFood>(
         || anchorX < 0 || anchorX > width || anchorY < 0 || anchorY > height
         || obstacles.some(o => contains(o, anchorX, anchorY))) { offscreen++; continue; }
     const forced = isForced(food);
-    const { size, mode } = markerStyle(food, k, food.id === activeId);
+    const { size, mode } = markerStyle(k);
     // Cards grow sideways so the whole name fits on one line.
     const w = mode === 'card' ? Math.max(size, Math.ceil(textWidth(food.name)) + 14) : size;
     const h = size;

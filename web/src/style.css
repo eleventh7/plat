@@ -18,8 +18,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid #f6a954; outline-
 .food-links { pointer-events: none; }
 .food-links line { stroke: #f2ad63; stroke-width: 2.5; stroke-dasharray: 6 5; filter: drop-shadow(0 1px 2px #112b41); }
 .food-links .anchor-link { stroke: #829da6; stroke-width: 1; stroke-dasharray: none; filter: none; }
-.food-links .ingredient-link { stroke: #57c4ae; stroke-width: 2.5; stroke-dasharray: 1 7; stroke-linecap: round; }
-.ingredient-label { fill: #0f4a42; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #e9fbf6; stroke-width: 5px; stroke-linejoin: round; }
+.food-links .ingredient-link { stroke: #f68a22; stroke-width: 3; stroke-dasharray: none; }
+.food-links .category-link { stroke: #15964b; stroke-width: 3.5; stroke-dasharray: 5 7; stroke-linecap: round; }
+.ingredient-label { fill: #863d04; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #fff3df; stroke-width: 5px; stroke-linejoin: round; }
 .food-markers { pointer-events: none; }
 .food-marker, .food-cluster { pointer-events: auto; }
 .food-marker foreignObject, .food-cluster foreignObject { overflow: visible; }
@@ -45,6 +46,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #f6a954; outline-
   flex: 1 1 auto; min-height: 0; width: 100%; border-radius: 7px; background: #f3e4c5;
   display: grid; place-items: center; overflow: hidden; font-size: 20px;
 }
+.food-card:not(.compact) .food-image { max-width: calc(var(--marker-size) - 10px); }
 .food-card.compact .food-image { height: 100%; border-radius: 50%; }
 .food-image img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
 .food-label { flex: 0 0 auto; line-height: 1.15; }
