@@ -1,0 +1,509 @@
+{
+  "foods": [
+    {
+      "id": 1,
+      "name": "감자수제비",
+      "description": "감자와 밀가루 반죽을 넣어 끓이는 수제비의 한 형태입니다.",
+      "image_url": "/images/food-1.webp",
+      "map_priority": 70,
+      "map_min_zoom": 18.0,
+      "map_max_size": 96,
+      "map_icon": "🍲",
+      "city": "서울",
+      "lat": 37.5665,
+      "lng": 126.978,
+      "country": "대한민국"
+    },
+    {
+      "id": 2,
+      "name": "칼국수",
+      "description": "밀가루 반죽을 얇게 밀어 썬 면으로 끓이는 음식입니다.",
+      "image_url": "/images/food-2.webp",
+      "map_priority": 55,
+      "map_min_zoom": 24.0,
+      "map_max_size": 80,
+      "map_icon": "🍜",
+      "city": "서울",
+      "lat": 37.5665,
+      "lng": 126.978,
+      "country": "대한민국"
+    },
+    {
+      "id": 3,
+      "name": "감자옹심이",
+      "description": "감자를 갈아 빚은 옹심이를 끓여 먹는 음식입니다.",
+      "image_url": "/images/food-3.webp",
+      "map_priority": 85,
+      "map_min_zoom": 10.0,
+      "map_max_size": 112,
+      "map_icon": "🥣",
+      "city": "강릉",
+      "lat": 37.7519,
+      "lng": 128.8761,
+      "country": "대한민국"
+    },
+    {
+      "id": 4,
+      "name": "감자 된장찌개",
+      "description": "감자를 넣어 끓이는 된장찌개의 한 형태입니다.",
+      "image_url": "/images/food-4.webp",
+      "map_priority": 40,
+      "map_min_zoom": 36.0,
+      "map_max_size": 72,
+      "map_icon": "🍲",
+      "city": "서울",
+      "lat": 37.5665,
+      "lng": 126.978,
+      "country": "대한민국"
+    },
+    {
+      "id": 5,
+      "name": "감자전",
+      "description": "감자를 갈거나 채 썰어 부쳐 먹는 음식입니다.",
+      "image_url": "/images/food-5.webp",
+      "map_priority": 60,
+      "map_min_zoom": 26.0,
+      "map_max_size": 88,
+      "map_icon": "🥔",
+      "city": "강릉",
+      "lat": 37.7519,
+      "lng": 128.8761,
+      "country": "대한민국"
+    },
+    {
+      "id": 6,
+      "name": "비빔밥",
+      "description": "밥에 여러 재료를 곁들여 비벼 먹는 음식입니다.",
+      "image_url": "/images/food-6.webp",
+      "map_priority": 100,
+      "map_min_zoom": 1.0,
+      "map_max_size": 128,
+      "map_icon": "🍚",
+      "city": "전주",
+      "lat": 35.8242,
+      "lng": 127.148,
+      "country": "대한민국"
+    },
+    {
+      "id": 7,
+      "name": "닭갈비",
+      "description": "닭고기와 채소를 함께 익혀 먹는 음식입니다.",
+      "image_url": "/images/food-7.webp",
+      "map_priority": 90,
+      "map_min_zoom": 8.0,
+      "map_max_size": 120,
+      "map_icon": "🍗",
+      "city": "춘천",
+      "lat": 37.8813,
+      "lng": 127.7298,
+      "country": "대한민국"
+    },
+    {
+      "id": 8,
+      "name": "김치찌개",
+      "description": "김치를 넣어 끓이는 찌개입니다.",
+      "image_url": "/images/food-8.webp",
+      "map_priority": 80,
+      "map_min_zoom": 6.0,
+      "map_max_size": 112,
+      "map_icon": "🍲",
+      "city": "서울",
+      "lat": 37.5665,
+      "lng": 126.978,
+      "country": "대한민국"
+    }
+  ],
+  "details": {
+    "1": {
+      "id": 1,
+      "name": "감자수제비",
+      "description": "감자와 밀가루 반죽을 넣어 끓이는 수제비의 한 형태입니다.",
+      "city_id": 1,
+      "image_url": "/images/food-1.webp",
+      "map_priority": 70,
+      "map_min_zoom": 18.0,
+      "map_max_size": 96,
+      "map_icon": "🍲",
+      "ingredients": [
+        {
+          "name": "감자",
+          "role": "주재료"
+        },
+        {
+          "name": "밀가루",
+          "role": "주재료"
+        }
+      ],
+      "related": [
+        {
+          "id": 2,
+          "name": "칼국수",
+          "reason": "반죽을 이용한 국물 음식",
+          "lat": 37.5665,
+          "lng": 126.978
+        },
+        {
+          "id": 3,
+          "name": "감자옹심이",
+          "reason": "감자를 활용한 국물 음식",
+          "lat": 37.7519,
+          "lng": 128.8761
+        },
+        {
+          "id": 4,
+          "name": "감자 된장찌개",
+          "reason": "감자가 들어가는 국물 음식",
+          "lat": 37.5665,
+          "lng": 126.978
+        },
+        {
+          "id": 5,
+          "name": "감자전",
+          "reason": "감자를 활용한 음식",
+          "lat": 37.7519,
+          "lng": 128.8761
+        }
+      ],
+      "same_category": [],
+      "shared": [
+        {
+          "id": 2,
+          "name": "칼국수",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "밀가루"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "감자옹심이",
+          "lat": 37.7519,
+          "lng": 128.8761,
+          "ingredients": [
+            "감자"
+          ]
+        },
+        {
+          "id": 4,
+          "name": "감자 된장찌개",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "감자"
+          ]
+        },
+        {
+          "id": 5,
+          "name": "감자전",
+          "lat": 37.7519,
+          "lng": 128.8761,
+          "ingredients": [
+            "감자"
+          ]
+        }
+      ]
+    },
+    "2": {
+      "id": 2,
+      "name": "칼국수",
+      "description": "밀가루 반죽을 얇게 밀어 썬 면으로 끓이는 음식입니다.",
+      "city_id": 1,
+      "image_url": "/images/food-2.webp",
+      "map_priority": 55,
+      "map_min_zoom": 24.0,
+      "map_max_size": 80,
+      "map_icon": "🍜",
+      "ingredients": [
+        {
+          "name": "밀가루",
+          "role": "주재료"
+        }
+      ],
+      "related": [
+        {
+          "id": 1,
+          "name": "감자수제비",
+          "reason": "반죽을 이용한 국물 음식",
+          "lat": 37.5665,
+          "lng": 126.978
+        }
+      ],
+      "same_category": [],
+      "shared": [
+        {
+          "id": 1,
+          "name": "감자수제비",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "밀가루"
+          ]
+        }
+      ]
+    },
+    "3": {
+      "id": 3,
+      "name": "감자옹심이",
+      "description": "감자를 갈아 빚은 옹심이를 끓여 먹는 음식입니다.",
+      "city_id": 2,
+      "image_url": "/images/food-3.webp",
+      "map_priority": 85,
+      "map_min_zoom": 10.0,
+      "map_max_size": 112,
+      "map_icon": "🥣",
+      "ingredients": [
+        {
+          "name": "감자",
+          "role": "주재료"
+        }
+      ],
+      "related": [
+        {
+          "id": 1,
+          "name": "감자수제비",
+          "reason": "감자를 활용한 국물 음식",
+          "lat": 37.5665,
+          "lng": 126.978
+        }
+      ],
+      "same_category": [],
+      "shared": [
+        {
+          "id": 1,
+          "name": "감자수제비",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "감자"
+          ]
+        },
+        {
+          "id": 4,
+          "name": "감자 된장찌개",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "감자"
+          ]
+        },
+        {
+          "id": 5,
+          "name": "감자전",
+          "lat": 37.7519,
+          "lng": 128.8761,
+          "ingredients": [
+            "감자"
+          ]
+        }
+      ]
+    },
+    "4": {
+      "id": 4,
+      "name": "감자 된장찌개",
+      "description": "감자를 넣어 끓이는 된장찌개의 한 형태입니다.",
+      "city_id": 1,
+      "image_url": "/images/food-4.webp",
+      "map_priority": 40,
+      "map_min_zoom": 36.0,
+      "map_max_size": 72,
+      "map_icon": "🍲",
+      "ingredients": [
+        {
+          "name": "감자",
+          "role": "사용 재료"
+        },
+        {
+          "name": "된장",
+          "role": "주재료"
+        }
+      ],
+      "related": [
+        {
+          "id": 1,
+          "name": "감자수제비",
+          "reason": "감자가 들어가는 국물 음식",
+          "lat": 37.5665,
+          "lng": 126.978
+        },
+        {
+          "id": 8,
+          "name": "김치찌개",
+          "reason": "찌개 음식",
+          "lat": 37.5665,
+          "lng": 126.978
+        }
+      ],
+      "same_category": [
+        {
+          "id": 8,
+          "name": "김치찌개",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "categories": "찌개"
+        }
+      ],
+      "shared": [
+        {
+          "id": 1,
+          "name": "감자수제비",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "감자"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "감자옹심이",
+          "lat": 37.7519,
+          "lng": 128.8761,
+          "ingredients": [
+            "감자"
+          ]
+        },
+        {
+          "id": 5,
+          "name": "감자전",
+          "lat": 37.7519,
+          "lng": 128.8761,
+          "ingredients": [
+            "감자"
+          ]
+        }
+      ]
+    },
+    "5": {
+      "id": 5,
+      "name": "감자전",
+      "description": "감자를 갈거나 채 썰어 부쳐 먹는 음식입니다.",
+      "city_id": 2,
+      "image_url": "/images/food-5.webp",
+      "map_priority": 60,
+      "map_min_zoom": 26.0,
+      "map_max_size": 88,
+      "map_icon": "🥔",
+      "ingredients": [
+        {
+          "name": "감자",
+          "role": "주재료"
+        }
+      ],
+      "related": [
+        {
+          "id": 1,
+          "name": "감자수제비",
+          "reason": "감자를 활용한 음식",
+          "lat": 37.5665,
+          "lng": 126.978
+        }
+      ],
+      "same_category": [],
+      "shared": [
+        {
+          "id": 1,
+          "name": "감자수제비",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "감자"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "감자옹심이",
+          "lat": 37.7519,
+          "lng": 128.8761,
+          "ingredients": [
+            "감자"
+          ]
+        },
+        {
+          "id": 4,
+          "name": "감자 된장찌개",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "ingredients": [
+            "감자"
+          ]
+        }
+      ]
+    },
+    "6": {
+      "id": 6,
+      "name": "비빔밥",
+      "description": "밥에 여러 재료를 곁들여 비벼 먹는 음식입니다.",
+      "city_id": 3,
+      "image_url": "/images/food-6.webp",
+      "map_priority": 100,
+      "map_min_zoom": 1.0,
+      "map_max_size": 128,
+      "map_icon": "🍚",
+      "ingredients": [
+        {
+          "name": "쌀",
+          "role": "주재료"
+        }
+      ],
+      "related": [],
+      "same_category": [],
+      "shared": []
+    },
+    "7": {
+      "id": 7,
+      "name": "닭갈비",
+      "description": "닭고기와 채소를 함께 익혀 먹는 음식입니다.",
+      "city_id": 4,
+      "image_url": "/images/food-7.webp",
+      "map_priority": 90,
+      "map_min_zoom": 8.0,
+      "map_max_size": 120,
+      "map_icon": "🍗",
+      "ingredients": [
+        {
+          "name": "닭고기",
+          "role": "주재료"
+        }
+      ],
+      "related": [],
+      "same_category": [],
+      "shared": []
+    },
+    "8": {
+      "id": 8,
+      "name": "김치찌개",
+      "description": "김치를 넣어 끓이는 찌개입니다.",
+      "city_id": 1,
+      "image_url": "/images/food-8.webp",
+      "map_priority": 80,
+      "map_min_zoom": 6.0,
+      "map_max_size": 112,
+      "map_icon": "🍲",
+      "ingredients": [
+        {
+          "name": "배추김치",
+          "role": "주재료"
+        }
+      ],
+      "related": [
+        {
+          "id": 4,
+          "name": "감자 된장찌개",
+          "reason": "찌개 음식",
+          "lat": 37.5665,
+          "lng": 126.978
+        }
+      ],
+      "same_category": [
+        {
+          "id": 4,
+          "name": "감자 된장찌개",
+          "lat": 37.5665,
+          "lng": 126.978,
+          "categories": "찌개"
+        }
+      ],
+      "shared": []
+    }
+  }
+}

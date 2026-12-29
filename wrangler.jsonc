@@ -1,0 +1,6 @@
+{
+  "name": "plat",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./web/dist" }
+}
