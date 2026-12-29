@@ -29,6 +29,19 @@ export class FoodCatalog extends DurableObject {
     });
   }
 
+  // Internal RPC only. Copy the live records, including priorities and recipes.
+  async snapshot() {
+    const tables = ['country', 'city', 'ingredient', 'food', 'food_ingredient',
+      'food_category', 'food_relation', 'recipe', 'recipe_step', 'ranking_settings', 'catalog_version'];
+    const definitions = this.sql.exec(
+      "SELECT name, tbl_name, sql FROM sqlite_master WHERE type IN ('table','index') AND sql IS NOT NULL ORDER BY type DESC"
+    ).toArray().filter(row => tables.includes(row.tbl_name));
+    return {
+      definitions: definitions.map(row => row.sql),
+      data: tables.map(table => [table, this.sql.exec('SELECT * FROM ' + table).toArray()]),
+    };
+  }
+
   async rankingSettings() {
     return this.sql.exec(ranking).one();
   }
@@ -50,23 +63,78 @@ export class FoodCatalog extends DurableObject {
   }
 }
 
+// Only the initial cutover reads the Durable Object. D1 edits survive restarts.
+const marker = 'plat_d1_import';
+const imported = db => db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").bind(marker).first();
+let ready = false;
+
+async function initialize(env) {
+  const db = env.DB;
+  if (ready || await imported(db)) {
+    ready = true;
+    return;
+  }
+  const snapshot = await env.CATALOG.getByName('plat').snapshot();
+  const statements = [db.prepare('CREATE TABLE plat_d1_import (imported_at TEXT DEFAULT CURRENT_TIMESTAMP)')];
+  for (const sql of snapshot.definitions) statements.push(db.prepare(sql));
+  for (const [table, records] of snapshot.data) {
+    if (!records.length) continue;
+    const columns = Object.keys(records[0]);
+    const params = columns.map(() => '?').join(',');
+    const insert = db.prepare(`INSERT INTO ${table} (${columns.join(',')}) VALUES (${params})`);
+    for (const row of records) statements.push(insert.bind(...columns.map(key => row[key])));
+  }
+  statements.push(db.prepare('INSERT INTO plat_d1_import DEFAULT VALUES'));
+  // D1 batches are atomic. A concurrent first request may win the import race.
+  try {
+    await db.batch(statements);
+  } catch (error) {
+    if (!await imported(db)) throw error;
+  }
+  ready = true;
+}
+
+async function lookup(db, id, term) {
+  if (id === null) return (await db.prepare(foods).bind(term).all()).results;
+  const [row, items, relations, categories, common] = await db.batch([
+    db.prepare('SELECT * FROM food WHERE id=?').bind(id),
+    db.prepare(ingredients).bind(id),
+    db.prepare(related).bind(id, id, id),
+    db.prepare(category).bind(id),
+    db.prepare(shared).bind(id, term),
+  ]);
+  if (!row.results.length) return null;
+  return {
+    ...row.results[0], ingredients: items.results, related: relations.results,
+    same_category: categories.results,
+    shared: common.results.map(item => ({ ...item, ingredients: item.ingredients.split(',') })),
+  };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
-    if (url.pathname === '/api/ranking') {
-      return Response.json(await env.CATALOG.getByName('plat').rankingSettings(), {
-        headers: { 'Cache-Control': 'no-store' },
-      });
-    }
+    const settings = url.pathname === '/api/ranking';
     const match = url.pathname.match(/^\/api\/foods(?:\/(\d+))?$/);
     const missing = () => Response.json({ detail: '찾을 수 없습니다' }, { status: 404 });
-    if (!match) return missing();
-    const id = match[1] ? Number(match[1]) : null;
+    if (!settings && !match) return missing();
+    const id = match?.[1] ? Number(match[1]) : null;
     if (id !== null && !Number.isSafeInteger(id)) return missing();
     const term = (url.searchParams.get('ingredient') ?? '').trim();
     if (term.length > 80) return Response.json({ detail: '검색어는 80자 이내로 입력하세요.' }, { status: 422 });
-    const result = await env.CATALOG.getByName('plat').lookup(id, term);
-    return result === null ? missing() : Response.json(result, { headers: { 'X-Plat-Storage': 'sqlite' } });
+    let result;
+    try {
+      await initialize(env);
+    } catch (error) {
+      console.error('D1 import failed', error);
+      const old = env.CATALOG.getByName('plat');
+      result = settings ? await old.rankingSettings() : await old.lookup(id, term);
+      return result === null ? missing() : Response.json(result, { headers: { 'X-Plat-Storage': 'legacy' } });
+    }
+    result = settings ? await env.DB.prepare(ranking).first() : await lookup(env.DB, id, term);
+    return result === null ? missing() : Response.json(result, {
+      headers: { 'X-Plat-Storage': 'd1', 'Cache-Control': 'no-store' },
+    });
   },
 };

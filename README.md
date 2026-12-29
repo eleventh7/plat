@@ -360,15 +360,27 @@ WHERE id = 5 AND name = '감자전';
 
 GitHub의 `main` 브랜치를 연결하고 프로젝트 이름을 `plat`으로 설정합니다. Build command는 비워 둡니다. 배포 명령을 묻는 경우 `npx wrangler deploy`를 사용합니다. 저장소 루트의 `wrangler.jsonc`가 빌드된 `web/dist`와 음식 조회용 Worker를 배포합니다.
 
-Cloudflare는 SQLite 기반 Durable Object(`FoodCatalog`, 인스턴스 이름 `plat`)에 데이터를 영구 저장합니다. PC에서는 독립된 `api/foods.sqlite3`를 사용합니다. 두 환경이 같은 SQL을 사용하지만 PC 파일이 서버로 전송되거나 양쪽 데이터가 자동 동기화되지는 않습니다.
+운영 데이터는 Cloudflare D1 `plat-db`에 저장합니다. 첫 API 요청에서 기존 Durable Object의 테이블을 하나의 트랜잭션으로 복사합니다. 이후 D1 수정 내용은 재배포해도 유지됩니다. PC에서는 독립된 `api/foods.sqlite3`를 사용합니다. 두 환경이 같은 SQL을 사용하지만 PC 파일이 서버로 전송되거나 양쪽 데이터가 자동 동기화되지는 않습니다.
 
 - `api/schema.sql`에서 테이블과 인덱스를 정의합니다.
 - `api/seed.sql`은 새 DB를 만들 때 한 번만 실행합니다. 기존 PC 데이터는 유지하며 `api/legacy.py`는 이전 버전 호환용입니다.
-- 새 음식이나 재료는 `api/updates.sql` 끝에 다음 번호의 줄(예: `-- version 4`)과 SQL을 추가합니다. 적용된 번호는 수정하거나 재사용하지 않습니다. 각 DB에서 시작할 때 미적용 버전을 트랜잭션으로 실행하고 `catalog_version`에 기록합니다.
+- 새 음식이나 재료는 `api/updates.sql` 끝에 다음 번호의 줄(예: `-- version 4`)과 SQL을 추가합니다. 적용된 번호는 수정하거나 재사용하지 않습니다. 로컬 Python에서 미적용 버전을 실행합니다. 전환 후 운영 DB 변경은 D1 콘솔에서 별도로 실행하세요.
 - `api/queries/`의 SQL을 Python과 Worker가 공유합니다. 음식별 관계는 조회 시 계산합니다. HTTP 응답은 JSON입니다.
 - 배포 후 첫 API 요청으로 DB가 초기화됩니다. Worker의 바인딩, 클래스 이름과 인스턴스 이름을 유지하세요.
 
 
+
+### 휴대폰에서 운영 DB 조회
+
+[Cloudflare D1](https://dash.cloudflare.com/?to=/:account/workers/d1) → `plat-db` → Console에서 SQL을 한 문장씩 붙여 넣고 Execute를 누릅니다. 아래 조회는 데이터를 변경하지 않습니다.
+
+```sql
+SELECT id, name, map_priority FROM food ORDER BY map_priority DESC, id;
+SELECT * FROM ranking_settings;
+SELECT f.name, i.name AS ingredient, fi.role FROM food f JOIN food_ingredient fi ON fi.food_id=f.id JOIN ingredient i ON i.id=fi.ingredient_id WHERE f.name='감자 뇨끼';
+```
+
+`UPDATE`는 운영 데이터에 즉시 반영됩니다. 수정 전 같은 WHERE 조건으로 대상 행을 확인하세요. 이전용 `plat_d1_import` 테이블은 유지하세요.
 
 ### 탐색 중 대표 순위
 
