@@ -8,7 +8,7 @@ export type MapFood = {
   map_min_zoom: number;
   map_max_size: number;
 };
-export type MarkerMode = 'emoji' | 'compact' | 'card';
+export type MarkerMode = 'compact' | 'card';
 export type Rect = { left: number; top: number; right: number; bottom: number };
 export type Placement<T> = {
   food: T; x: number; y: number; anchorX: number; anchorY: number;
@@ -43,8 +43,7 @@ const BADGE_HEIGHT = 26;
 const CHIP_HEIGHT = 22;
 
 export function markerStyle(k: number): { size: number; mode: MarkerMode } {
-  if (k < 5) return { size: 24, mode: 'emoji' };
-  if (k < 22) return { size: k < 12 ? 28 : 40, mode: 'compact' };
+  if (k < 22) return { size: k < 12 ? 36 : 40, mode: 'compact' };
   const size = k < 32 ? 56 : k < 45 ? 72 : k < 60 ? 96 : 128;
   return { size, mode: 'card' };
 }
@@ -86,7 +85,7 @@ export function layoutFoodMarkers<T extends MapFood>(
   const placements: Placement<T>[] = [];
   const taken: Rect[] = [];
   const leftovers: { food: T; anchorX: number; anchorY: number }[] = [];
-  const limit = k < 5 ? 12 : k < 12 ? 20 : k < 32 ? 32 : 48;
+  const limit = k < 12 ? 20 : k < 32 ? 32 : 48;
   const areaLimit = width * height * 0.15;
   let area = 0;
   let offscreen = 0;

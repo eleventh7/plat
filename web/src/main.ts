@@ -25,7 +25,7 @@ const zoomInButton = document.querySelector<HTMLButtonElement>('#zoom-in')!;
 const zoomOutButton = document.querySelector<HTMLButtonElement>('#zoom-out')!;
 const container = document.querySelector<HTMLElement>('#map')!;
 const ns = 'http://www.w3.org/2000/svg';
-const MIN_ZOOM = 0.25;
+const MIN_ZOOM = 5;
 const MAX_ZOOM = 80;
 const KOREA: [[number, number], [number, number]] = [[125.9, 33.2], [129.6, 38.6]];
 const narrow = window.matchMedia('(max-width:650px)');
@@ -33,7 +33,7 @@ const projection = geoMercator().scale(155);
 let allFoods: Food[] = [];
 let visibleFoods: Food[] = [];
 let representatives: Food[] = [];
-const COUNTRY_DETAIL_ZOOM = 5;
+const COUNTRY_DETAIL_ZOOM = 12;
 const interest = new Interest();
 
 // Rank only the current matches. The selected food has its own slot.
@@ -152,7 +152,13 @@ function showFoods(animate = true) {
   expandedArmed = false;
   const points = visibleFoods.length ? visibleFoods.map(f => project(f.lng, f.lat))
     : KOREA.map(([lng, lat]) => project(lng, lat));
-  moveTo(fitTransform(points, MIN_ZOOM, 30, 58, 60), animate);
+  const fitted = fitTransform(points, MIN_ZOOM, 30, 58, 60);
+  // A midpoint between distant countries can leave every photo off screen.
+  if (fitted.k === MIN_ZOOM && representatives.length) {
+    const anchor = representatives.find(f => f.id === active?.id) ??
+      representatives.reduce((best, f) => f.map_priority > best.map_priority ? f : best);
+    moveTo(fitTransform([project(anchor.lng, anchor.lat)], MIN_ZOOM, MIN_ZOOM, 0, 0), animate);
+  } else moveTo(fitted, animate);
 }
 function zoomBy(factor: number) {
   const base = cameraTarget ?? transform;
@@ -310,18 +316,13 @@ function drawOverlay() {
     button.setAttribute('aria-label', button.title);
     button.style.setProperty("--marker-size", `${size}px`);
     button.dataset.focusId = String(food.id);
-    if (mode === 'emoji') {
-      button.textContent = food.map_icon?.trim() || '🍽️';
-      button.style.fontSize = `${size - 4}px`;
-    } else {
-      const image = html('span', 'food-image');
-      if (food.image_url) {
-        const photo = html('img'); photo.src = food.image_url;
-        photo.alt = ''; image.append(photo);
-      } else image.textContent = food.map_icon?.trim() || '🍽️';
-      button.append(image);
-      if (mode === 'card') button.append(html('span', 'food-label', food.name));
-    }
+    const image = html('span', 'food-image');
+    if (food.image_url) {
+      const photo = html('img'); photo.src = food.image_url;
+      photo.alt = ''; image.append(photo);
+    } else image.textContent = food.map_icon?.trim() || '🍽️';
+    button.append(image);
+    if (mode === 'card') button.append(html('span', 'food-label', food.name));
     button.addEventListener('click', () => void selectFood(food.id));
     linkHover(button, [food.id]);
     object.append(button);
@@ -503,7 +504,13 @@ async function initializeMap() {
     shape.setAttribute('d', geoPath(projection)(feature) ?? ''); land.append(shape);
   }
   svg.append(land, lines, markers); container.append(svg);
-  behavior = zoom<SVGSVGElement, unknown>().scaleExtent([MIN_ZOOM, MAX_ZOOM]).on('zoom', event => {
+  behavior = zoom<SVGSVGElement, unknown>().scaleExtent([MIN_ZOOM, MAX_ZOOM])
+    // Interpolate viewport width between endpoints without zooming out mid-pan.
+    .interpolate((a, b) => t => [
+      a[0] + (b[0] - a[0]) * t,
+      a[1] + (b[1] - a[1]) * t,
+      a[2] + (b[2] - a[2]) * t,
+    ]).on('zoom', event => {
     transform = event.transform;
     if (event.sourceEvent) {
       select(svg).interrupt('food');
@@ -513,6 +520,7 @@ async function initializeMap() {
     if (expanded.size && expandedArmed && transform.k < expandedZoom * 0.7) expanded = new Set();
     land.setAttribute('transform', transform.toString());
     zoomInButton.setAttribute('aria-disabled', String(transform.k >= MAX_ZOOM));
+    zoomOutButton.disabled = transform.k <= MIN_ZOOM;
     zoomOutButton.setAttribute('aria-disabled', String(transform.k <= MIN_ZOOM));
     drawOverlay();
   });
