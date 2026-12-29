@@ -17,3 +17,12 @@ pick(11);
 pick(10);
 assert.ok(session.bonus(2) > session.bonus(5));
 assert.equal(new Interest().bonus(1), 0);
+
+const butter = new Interest();
+const gnocchi = catalog.details[9];
+assert.ok(!gnocchi.shared.some(link => link.id === 12));
+assert.ok(gnocchi.shared.some(link => link.id === 4 && link.ingredients.includes('감자')));
+for (let i = 0; i < 3; i++) {
+  butter.record({ ...gnocchi, shared: [...gnocchi.shared, { id: 12, ingredients: ['버터'] }] });
+}
+assert.equal(butter.bonus(12), 0);

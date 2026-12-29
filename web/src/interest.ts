@@ -1,6 +1,6 @@
 type Selection = {
   id: number;
-  ingredients: { name: string }[];
+  ingredients: { name: string; role: string }[];
   shared: { id: number; ingredients: string[] }[];
 };
 
@@ -19,13 +19,13 @@ export class Interest {
     for (const [name, score] of this.ingredients) this.ingredients.set(name, score * DECAY);
     this.direct.set(food.id, (this.direct.get(food.id) ?? 0) + 1);
 
-    // The detail API already lists every dish sharing each selected ingredient.
-    const names = new Set(food.ingredients.map(i => i.name));
+    // Secondary ingredients can be searched but do not signal preferences.
+    const names = new Set(food.ingredients.filter(i => i.role === '주재료').map(i => i.name));
     this.matches.set(food.id, names);
     for (const name of names) this.ingredients.set(name, (this.ingredients.get(name) ?? 0) + 1);
     for (const other of food.shared) {
       const known = this.matches.get(other.id) ?? new Set<string>();
-      for (const name of other.ingredients) known.add(name);
+      for (const name of other.ingredients) if (names.has(name)) known.add(name);
       this.matches.set(other.id, known);
     }
   }

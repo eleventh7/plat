@@ -15,7 +15,20 @@ export default {
     }
     const match = url.pathname.match(/^\/api\/foods\/(\d+)$/);
     const food = match && catalog.details[match[1]];
-    if (food) return Response.json(food);
+    if (food) {
+      const term = url.searchParams.get('ingredient')?.trim();
+      if (!term || !food.ingredients.some(i => i.name === term)) return Response.json(food);
+      const links = new Map(food.shared.map(link => [link.id, link]));
+      for (const { id, name, lat, lng } of catalog.foods) {
+        if (id === food.id || !catalog.details[id].ingredients.some(i => i.name === term)) continue;
+        const ingredients = links.get(id)?.ingredients ?? [];
+        if (!ingredients.includes(term)) {
+          links.set(id, { id, name, lat, lng, ingredients: [...ingredients, term] });
+        }
+      }
+      const shared = [...links.values()].sort((a, b) => b.ingredients.length - a.ingredients.length || a.id - b.id);
+      return Response.json({ ...food, shared });
+    }
     return Response.json({ detail: '찾을 수 없습니다' }, { status: 404 });
   }
 };

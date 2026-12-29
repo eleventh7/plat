@@ -54,6 +54,16 @@ def migrate_map_settings(connection):
             )
 
 
+# Roles are specific to each dish, including ingredients previously marked 사용 재료.
+MAIN_INGREDIENTS = {
+    "감자 된장찌개": {"감자", "된장"},
+    "감자 뇨끼": {"감자", "밀가루"},
+    "마르게리타 피자": {"밀가루", "토마토", "모차렐라"},
+    "카르보나라": {"밀가루", "달걀", "관찰레", "페코리노"},
+    "밀라노식 리소토": {"쌀", "사프란"},
+}
+
+
 def seed_italy(connection):
     connection.execute("INSERT OR IGNORE INTO country(name) VALUES ('이탈리아')")
     country = connection.execute("SELECT id FROM country WHERE name='이탈리아'").fetchone()[0]
@@ -81,16 +91,27 @@ def seed_italy(connection):
              1 if icon == "🍕" else 10, 100 if icon == "🍕" else 75),
         ).lastrowid
         connection.execute("INSERT INTO food_category VALUES (?,?)", (food_id, category))
-        for i, ingredient in enumerate(ingredients.split()):
+        for ingredient in ingredients.split():
             connection.execute("INSERT OR IGNORE INTO ingredient(name) VALUES (?)", (ingredient,))
             connection.execute(
                 "INSERT INTO food_ingredient SELECT ?,id,? FROM ingredient WHERE name=?",
-                (food_id, "주재료" if i == 0 else "사용 재료", ingredient),
+                (food_id, "주재료" if ingredient in MAIN_INGREDIENTS[name] else "부재료", ingredient),
             )
 
 
 def seed_categories(connection):
     seed_italy(connection)
+    for name, primary in MAIN_INGREDIENTS.items():
+        connection.executemany(
+            """UPDATE food_ingredient SET role='주재료' WHERE role='사용 재료'
+               AND food_id IN (SELECT id FROM food WHERE name=?)
+               AND ingredient_id IN (SELECT id FROM ingredient WHERE name=?)""",
+            [(name, item) for item in primary],
+        )
+        connection.execute(
+            """UPDATE food_ingredient SET role='부재료' WHERE role='사용 재료'
+               AND food_id IN (SELECT id FROM food WHERE name=?)""", (name,),
+        )
     connection.executemany(
         """INSERT OR IGNORE INTO food_category (food_id, category)
            SELECT id, ? FROM food WHERE name = ?""",
@@ -151,7 +172,7 @@ def bootstrap():
             "INSERT INTO food_ingredient (food_id, ingredient_id, role) VALUES (?, ?, ?)",
             [
                 (1, 1, "주재료"), (1, 2, "주재료"), (2, 2, "주재료"),
-                (3, 1, "주재료"), (4, 1, "사용 재료"), (4, 3, "주재료"),
+                (3, 1, "주재료"), (4, 1, "주재료"), (4, 3, "주재료"),
                 (5, 1, "주재료"), (6, 4, "주재료"), (7, 5, "주재료"),
                 (8, 6, "주재료"),
             ],
@@ -194,7 +215,7 @@ def foods(ingredient: str = Query(default="", max_length=80)):
 
 
 @app.get("/api/foods/{food_id}")
-def food_detail(food_id: int):
+def food_detail(food_id: int, ingredient: str = ""):
     with db() as connection:
         food = connection.execute("SELECT * FROM food WHERE id = ?", (food_id,)).fetchone()
         if food is None:
@@ -228,12 +249,14 @@ def food_detail(food_id: int):
                      JOIN food_ingredient other
                        ON other.ingredient_id = mine.ingredient_id AND other.food_id != mine.food_id
                      WHERE mine.food_id = ?
+                       AND ((mine.role='주재료' AND other.role='주재료')
+                            OR mine.ingredient_id IN (SELECT id FROM ingredient WHERE name=?))
                      ORDER BY mine.ingredient_id) s
                JOIN ingredient i ON i.id = s.ingredient_id
                JOIN food f ON f.id = s.food_id
                JOIN city c ON c.id = f.city_id
                GROUP BY f.id ORDER BY COUNT(*) DESC, f.id""",
-            (food_id,),
+            (food_id, ingredient.strip()),
         ).fetchall()
     return {
         **dict(food),

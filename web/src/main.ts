@@ -440,14 +440,18 @@ function focusFood(food: Food) {
 
 async function selectFood(id: number) {
   try {
-    const detail = await getJson<Detail>(`/api/foods/${id}`);
+    const filter = query ? `?ingredient=${encodeURIComponent(query)}` : '';
+    const detail = await getJson<Detail>(`/api/foods/${id}${filter}`);
     errorMessage = '';
     interest.record(detail);
     active = detail; expanded = new Set(); highlighted = new Set();
     const found = allFoods.find(food => food.id === id);
     const linked = new Set([id, ...detail.same_category.map(f => f.id), ...detail.shared.map(f => f.id)]);
     setMatches(allFoods.filter(food => linked.has(food.id)), id);
-    const ingredients = html('p', 'ingredients', `재료 · ${detail.ingredients.map(i => `${i.name} (${i.role})`).join(', ')}`);
+    const ingredients = ['주재료', '부재료'].flatMap(role => {
+      const names = detail.ingredients.filter(i => i.role === role).map(i => i.name);
+      return names.length ? [html('p', 'ingredients', `${role} · ${names.join(', ')}`)] : [];
+    });
     const items = html('div', 'related-list');
     detail.same_category.forEach(food => items.append(listButton(food, food.categories)));
     const sharedItems = html('div', 'related-list');
@@ -457,7 +461,7 @@ async function selectFood(id: number) {
     panelBody.replaceChildren(
       html('span', 'eyebrow', found ? found.country + ' · ' + found.city : 'PLAT'), html('h1', '', detail.name),
       ...(found?.image_url ? [photo] : []), html('p', '', detail.description),
-      ingredients,
+      ...ingredients,
       ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),
       ...(detail.same_category.length ? [html('h2', '', '초록 점선 · 같은 카테고리'), items] : []),
       ...(linked.size === 1 ? [html('p', 'empty', '아직 이어진 음식이 없어요.')] : []),
