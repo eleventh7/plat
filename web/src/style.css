@@ -12,7 +12,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #f6a954; outline-
 
 /* Map */
 #map { position: absolute; inset: 0; background: #102a41; }
-.atlas { width: 100%; height: 100%; display: block; touch-action: none; }
+.atlas { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .land path { fill: #e7eff1; stroke: #9bb6c0; stroke-width: .25; vector-effect: non-scaling-stroke; }
 .land .korea-outline { fill: #f7faf9; stroke: #94b7c3; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .food-links { pointer-events: none; }
@@ -21,8 +21,19 @@ button:focus-visible, input:focus-visible { outline: 3px solid #f6a954; outline-
 .food-links .ingredient-link { stroke: #f68a22; stroke-width: 3; stroke-dasharray: none; }
 .food-links .category-link { stroke: #15964b; stroke-width: 3.5; stroke-dasharray: 5 7; stroke-linecap: round; }
 .ingredient-label { fill: #863d04; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #fff3df; stroke-width: 5px; stroke-linejoin: round; }
+.place-labels { pointer-events: none; }
+.place { opacity: 0; transition: opacity .16s; }
+.place.shown { opacity: 1; }
+.place circle { fill: #416c79; stroke: #fff; stroke-width: 1; }
+.place text {
+  fill: #2c4a5e; font-size: 11.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+  paint-order: stroke; stroke: #f7faf9; stroke-width: 3.5px; stroke-linejoin: round;
+}
 .food-markers { pointer-events: none; }
-.food-marker, .food-cluster { pointer-events: auto; }
+.food-marker, .food-cluster { animation: appear .16s; }
+.food-marker.leaving, .food-cluster.leaving { opacity: 0; transition: opacity .16s; pointer-events: none; }
+@keyframes appear { from { opacity: 0; } }
+.food-marker:not(.leaving), .food-cluster:not(.leaving) { pointer-events: auto; }
 .food-marker foreignObject, .food-cluster foreignObject { overflow: visible; }
 
 /* Food markers */
@@ -39,6 +50,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #f6a954; outline-
   display: grid; place-items: center; overflow: hidden; font-size: 20px;
 }
 .food-card:not(.compact) .food-image { max-width: calc(var(--marker-size) - 10px); }
+.food-card.compact .food-label { display: none; }
 .food-card.compact .food-image { height: 100%; border-radius: 50%; }
 .food-image img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
 .food-label { flex: 0 0 auto; line-height: 1.15; }
@@ -101,6 +113,13 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
   color: #163d56; cursor: pointer;
 }
 
+/* Where the middle of the map is, once a single country fills the screen */
+.place-hint {
+  position: absolute; top: 100px; left: 28px; padding: 6px 12px; border-radius: 999px; background: #112b41d9; color: #fff;
+  font-size: 12px; font-weight: 600; line-height: 1.3; white-space: nowrap; pointer-events: none;
+}
+.place-hint:empty { display: none; }
+
 /* Zoom controls and hint */
 .map-controls {
   position: absolute; right: 26px; bottom: 72px; display: flex; flex-direction: column; gap: 6px;
@@ -123,6 +142,8 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
   .brand { display: inline-block; font-size: 18px; margin: 0 0 8px; padding: 6px 11px 7px; border-radius: 12px; }
   .brand small { font-size: 11px; }
   form input { min-width: 0; width: 100%; }
+
+  .place-hint { top: 124px; left: 12px; }
 
   /* Bottom sheet: the handle row stays visible when the list is folded away. */
   .panel {
