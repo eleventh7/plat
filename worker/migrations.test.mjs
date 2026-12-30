@@ -37,6 +37,31 @@ const current = await migrate(adapter, updates);
 assert.equal(current, versions.at(-1).version);
 assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
 await migrate(adapter, updates);
+const recipe = db.prepare(file('queries/recipe'));
+const bibimbap = recipe.all(6);
+assert.equal(bibimbap.length, 12);
+for (const name of ["소고기", "시금치", "콩나물", "고사리", "표고버섯", "비빔장"]) {
+  assert.ok(bibimbap[0].materials.includes(name));
+  assert.ok(bibimbap.some(step => step.instruction.includes(name)));
+}
+const translation = db.prepare(file('queries/translation'));
+for (const { id } of db.prepare('SELECT id FROM food').all()) {
+  for (const locale of ['en', 'fr']) {
+    const translated = translation.all(locale, id);
+    assert.deepEqual(translated.map(s => s.step_no), recipe.all(id).map(s => s.step_no));
+    for (const step of translated) {
+      for (const key of ['title', 'description', 'materials', 'instruction']) {
+        assert.ok(step[key].trim() && !/[가-힣]/u.test(step[key]), [locale, key, id].join(' '));
+      }
+    }
+  }
+  const steps = recipe.all(id);
+  assert.ok(steps.length >= 4, 'Incomplete recipe ' + id);
+  steps.forEach((step, index) => {
+    assert.equal(step.step_no, index + 1);
+    assert.ok(step.materials.trim() && step.instruction.trim());
+  });
+}
 const n = current + 1;
 const example = updates + `
 -- version ${n}

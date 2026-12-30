@@ -10,21 +10,29 @@
     <link rel="icon" href="/icons/icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <title>플라 | 세계 음식 지도</title>
-    <script type="module" crossorigin src="/assets/index-BJhJfA1H.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-x67FOOjf.css">
+    <script type="module" crossorigin src="/assets/index-B_7ijLbr.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CBiBEEcc.css">
   </head>
   <body>
     <main>
       <div id="map" aria-label="세계 음식 지도"></div>
       <header class="topbar">
-        <div class="brand">PLAT <small>플라 · 세계 음식 지도</small></div>
+        <div class="brand">PLAT <small>음식이라는 작은 힐링을 위해.</small></div>
         <form id="search-form" role="search">
           <input id="ingredient" aria-label="음식·재료·지역 검색" placeholder="음식·재료·지역 검색" />
           <button type="submit">찾기</button>
+          <select id="language" aria-label="언어" title="언어">
+            <option value="">자동</option>
+            <option lang="ko" value="ko">한국어</option>
+            <option lang="en" value="en">English</option>
+            <option lang="fr" value="fr">Français</option>
+            <option lang="ja" value="ja">日本語</option>
+            <option lang="zh" value="zh">简体中文</option>
+          </select>
         </form>
       </header>
-      <aside id="panel" class="panel" aria-live="polite">
-        <button id="sheet-toggle" class="sheet-handle" type="button" aria-expanded="true" aria-controls="panel-body saved-body" aria-label="음식 패널 접기"><span class="grabber" aria-hidden="true"></span><span class="chevron" aria-hidden="true"></span></button>
+      <aside id="panel" class="panel" hidden aria-live="polite">
+        <button id="sheet-toggle" class="sheet-handle" type="button" aria-label="음식 패널 닫기"><span class="grabber" aria-hidden="true"></span><span class="close-icon" aria-hidden="true">×</span></button>
         <div class="panel-tabs" role="tablist" aria-label="음식 탐색">
           <button type="button" role="tab" id="food-tab" aria-controls="panel-body" aria-selected="true">음식 목록</button>
           <button type="button" role="tab" id="saved-tab" aria-controls="saved-body" aria-selected="false" tabindex="-1">즐겨찾기</button>
@@ -33,20 +41,27 @@
         <div id="saved-body" class="panel-body" role="tabpanel" aria-labelledby="saved-tab" hidden></div>
         <div id="panel-body" class="panel-body" role="tabpanel" aria-labelledby="food-tab">
           <span class="eyebrow">WORLD FOOD ATLAS</span>
-          <h1>한 음식에서 다음 음식으로</h1>
+          <h1>오늘은 무엇을 먹을까.</h1>
+          <p class="atlas-intro">그 작은 고민이 설레는 여행이 되도록.</p>
           <p>지도 위의 음식 사진을 누르면 관련 음식이 연결됩니다. 재료로도 찾을 수 있어요.</p>
           <div id="food-list"></div>
         </div>
       </aside>
       <div id="place-hint" class="place-hint" aria-hidden="true"></div>
       <div id="map-controls" class="map-controls" role="group" aria-label="지도 조작">
+        <button id="open-panel" type="button" aria-controls="panel" aria-expanded="false" aria-label="음식 목록과 즐겨찾기 열기" title="음식 목록과 즐겨찾기">☰</button>
         <button id="zoom-in" type="button" aria-label="확대" title="확대">+</button>
         <button id="zoom-out" type="button" aria-label="축소" title="축소">−</button>
-        <button id="zoom-home" type="button" aria-label="현재 음식 전체 보기" title="현재 음식 전체 보기">
+        <button id="zoom-home" type="button" aria-label="현재 음식에 지도 맞추기" title="현재 음식에 지도 맞추기">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
+        <button id="all-foods" type="button">전체 음식 보기</button>
       </div>
       <div id="status" class="status" role="status"></div>
     </main>
+    <dialog id="recipe" aria-labelledby="recipe-title">
+      <header><h2 id="recipe-title"></h2><button type="button" autofocus aria-label="레시피 닫기">닫기 ×</button></header>
+      <article></article>
+    </dialog>
   </body>
 </html>

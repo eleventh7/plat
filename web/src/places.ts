@@ -43,7 +43,8 @@ const RAD = Math.PI / 180;
 const DIRECTIONS = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
 
 /** "이탈리아 · 로마 부근", or a direction and distance when no known city is close. */
-export function describePlace(places: readonly Place[], lng: number, lat: number): string {
+export function describePlace(places: readonly Place[], lng: number, lat: number,
+  locale = 'ko', nameOf = (name: string) => name): string {
   let best: Place | undefined;
   let distance = Infinity;
   for (const place of places) {
@@ -53,9 +54,15 @@ export function describePlace(places: readonly Place[], lng: number, lat: number
     if (km < distance) { best = place; distance = km; }
   }
   if (!best) return '';
+  const location = nameOf(best.country) + ' · ' + nameOf(best.name);
+  if (locale !== 'ko' && distance < 60) return location;
   if (distance < 60) return `${best.country} · ${best.name} 부근`;
   const east = (((lng - best.lng + 540) % 360) - 180) * Math.cos(lat * RAD);
   const turn = Math.round(Math.atan2(east, lat - best.lat) / (Math.PI / 4));
   const km = Math.round(distance / 10) * 10;
+  if (locale !== 'ko') {
+    const compass = locale === 'fr' ? ['N','NE','E','SE','S','SO','O','NO'] : ['N','NE','E','SE','S','SW','W','NW'];
+    return location + ' · ' + compass[(turn + 8) % 8] + ' ' + km.toLocaleString(locale) + ' km';
+  }
   return `${best.country} ${best.name}에서 ${DIRECTIONS[(turn + 8) % 8]}쪽 ${km.toLocaleString('ko-KR')}km`;
 }

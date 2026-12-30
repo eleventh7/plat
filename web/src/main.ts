@@ -1,3 +1,4 @@
+import { t, locale, label as translate, searchKey, matchesName, setupLanguage } from './language';
 import { Interest, type RankingSettings } from './interest';
 import './style.css';
 import { layoutFoodMarkers, SPREAD_ZOOM, type Cluster, type MapFood, type MapLayout, type Rect, type Slot } from './map-layout';
@@ -11,12 +12,15 @@ import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zo
 type Food = MapFood & { classification?: string; map_icon?: string; description: string; image_url: string | null; city: string; lat: number; lng: number; country: string };
 type CategoryMatch = { id: number; name: string; categories: string; lat: number; lng: number };
 type Shared = { id: number; name: string; lat: number; lng: number; ingredients: string[] };
-type Detail = { id: number; name: string; description: string; ingredients: { name: string; role: string }[]; same_category: CategoryMatch[]; shared: Shared[] };
+type RecipeStep = { title: string; materials: string; instruction: string };
+type Translation = (RecipeStep & { description: string })[];
+type Detail = { recipe: RecipeStep[]; english?: Translation; french?: Translation; id: number; name: string; description: string; ingredients: { name: string; role: string }[]; same_category: CategoryMatch[]; shared: Shared[] };
 type Collection = { type: 'FeatureCollection'; features: GeoPermissibleObjects[] };
 
 const root = document.querySelector<HTMLElement>('main')!;
 const panel = document.querySelector<HTMLElement>('#panel')!;
 const panelBody = document.querySelector<HTMLElement>('#panel-body')!;
+const openPanel = document.querySelector<HTMLButtonElement>('#open-panel')!;
 const sheetToggle = document.querySelector<HTMLButtonElement>('#sheet-toggle')!;
 const status = document.querySelector<HTMLElement>('#status')!;
 const input = document.querySelector<HTMLInputElement>('#ingredient')!;
@@ -90,16 +94,16 @@ const element = <K extends keyof SVGElementTagNameMap>(name: K): SVGElementTagNa
 const html = <K extends keyof HTMLElementTagNameMap>(name: K, className = '', text = ''): HTMLElementTagNameMap[K] => {
   const node = document.createElement(name);
   if (className) node.className = className;
-  if (text) node.textContent = text;
+  if (text) node.textContent = translate(text);
   return node;
 };
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const project = (lng: number, lat: number): [number, number] => projection([lng, lat]) ?? [0, 0];
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(path).catch(() => {
-    throw '인터넷에 연결되지 않아 불러오지 못했어요';
+    throw t('인터넷에 연결되지 않아 불러오지 못했어요');
   });
-  if (!response.ok) throw new Error(`불러오기 실패: ${response.status}`);
+  if (!response.ok) throw new Error(locale === 'ko' ? `불러오기 실패: ${response.status}` : `Unable to load data (HTTP ${response.status})`);
   return response.json() as Promise<T>;
 }
 const measureContext = document.createElement('canvas').getContext('2d');
@@ -129,12 +133,13 @@ function uiRect(node: Element): Rect {
 }
 /** UI drawn on top of the map. Markers are laid out around these. */
 function obstacles(): Rect[] {
-  return [brand, form, panel, controls, status, placeHint].map(uiRect).filter(r => r.right > r.left && r.bottom > r.top);
+  return [brand, form, panel, ...Array.from(controls.children), status, placeHint].map(uiRect).filter(r => r.right > r.left && r.bottom > r.top);
 }
 /** The part of the map the panel and the search bar leave uncovered. */
 function visibleRect(): Rect {
   const full = { left: 0, top: 0, right: width, bottom: height };
   const top = uiRect(form).bottom + 8;
+  if (panel.hidden) return { ...full, top };
   const sheet = uiRect(panel);
   const rect = narrow.matches
     ? { left: 0, top, right: width, bottom: sheet.top }
@@ -316,7 +321,7 @@ function updateStatus() {
   else if (!svg) message = '지도를 불러오는 중이에요';
   else if (active && cameraTarget && !layout.placements.some(p => p.food.id === active?.id)) message = `${active.name} · 지도를 옮기는 중이에요`;
   else if (active && !layout.placements.some(p => p.food.id === active?.id)) {
-    message = `${active.name} · 화면 밖에 있어요. 드래그하거나 전체 보기를 눌러 보세요`;
+    message = `${active.name} · 화면 밖에 있어요. 드래그하거나 지도 맞추기를 눌러 보세요`;
   }
   else if (overviewMode() && representatives.length < total) {
     const label = active ? active.name + ' · ' : '';
@@ -327,10 +332,15 @@ function updateStatus() {
     message = `${active.name} · 주황 실선 재료 ${active.shared.length}개 · 초록 점선 카테고리 ${active.same_category.length}개`;
   } else if (!total) message = query ? `‘${query}’ 검색 결과가 없어요` : '표시할 음식이 없어요';
   else if (grouped) message = `음식 ${grouped}개가 묶여 있어요 · 배지를 누르거나 확대해 보세요`;
-  else if (!shown) message = `음식 ${total}개가 화면 밖에 있어요 · ‘현재 음식 전체 보기’를 눌러 보세요`;
+  else if (!shown) message = `음식 ${total}개가 화면 밖에 있어요 · ‘현재 음식에 지도 맞추기’를 눌러 보세요`;
   else if (layout.offscreen) message = `지도를 옮기면 음식 ${layout.offscreen}개가 더 있어요`;
   else message = `음식 ${total}개 · 사진을 누르면 이어지는 음식이 보여요`;
-  if (!navigator.onLine) message = `오프라인 · ${message}`;
+  status.classList.toggle("error", Boolean(errorMessage));
+  if (locale !== 'ko' && !errorMessage) {
+    message = active ? [t(active.name), t('같은 재료') + ' ' + active.shared.length,
+      t('음식 목록') + ' ' + total].join(' · ') : t('음식 목록') + ' · ' + total;
+  }
+  if (!navigator.onLine) message = `${t('오프라인')} · ${message}`;
   if (status.textContent !== message) status.textContent = message;
 }
 // Markers live as long as their food stays on the map. Removing one ends the touch that started on
@@ -373,8 +383,8 @@ function createNode(key: string, food: Food, isCluster: boolean): MapNode {
       photo.alt = ''; photo.draggable = false; image.append(photo);
     } else image.textContent = food.map_icon?.trim() || '🍽️';
     button.append(image, html('span', 'food-label', food.name));
-    const title = element('title'); title.textContent = `${food.name} · ${food.city}`; group.append(title);
-    button.title = `${food.name} · ${food.city}`;
+    const title = element('title'); title.textContent = `${t(food.name)} · ${t(food.city)}`; group.append(title);
+    button.title = `${t(food.name)} · ${t(food.city)}`;
     button.setAttribute('aria-label', button.title);
   }
   button.addEventListener('click', () => {
@@ -442,12 +452,13 @@ function layoutOverlay() {
     node.cluster = cluster;
     node.host = pinned ? `f${cluster.attachedTo}` : undefined;
     [node.toX, node.toY, node.toW, node.toH] = [cluster.x - cluster.anchorX, cluster.y - cluster.anchorY, cluster.width, cluster.height];
-    if (node.button.textContent !== cluster.label) {
-      node.button.textContent = cluster.label;
+    const badge = cluster.label.replace(/^(.+?)(?= \d+$)/, name => t(name));
+    if (node.button.textContent !== badge) {
+      node.button.textContent = badge;
       node.button.className = pinned ? 'cluster-badge chip' : 'cluster-badge';
     }
-    const names = cluster.foods.slice(0, 5).map(food => food.name).join(', ') + (ids.length > 5 ? ' 등' : '');
-    const title = `음식 ${ids.length}개 펼쳐 보기 · ${names}`;
+    const names = cluster.foods.slice(0, 5).map(food => t(food.name)).join(', ') + (ids.length > 5 ? '…' : '');
+    const title = locale !== 'ko' ? t('음식 목록') + ' · ' + names : `음식 ${ids.length}개 펼쳐 보기 · ${names}`;
     if (node.button.title !== title) { node.button.title = title; node.button.setAttribute('aria-label', title); }
   }
   for (const [key, node] of nodes) {
@@ -467,7 +478,7 @@ function layoutOverlay() {
 const layoutReady = () => layoutCost < 5 || performance.now() - layoutAt > layoutCost * 5;
 function layoutPlaces() {
   const centre = projection.invert?.(transform.invert(viewCenter));
-  const hint = transform.k >= COUNTRY_DETAIL_ZOOM && centre ? describePlace(places, centre[0], centre[1]) : '';
+  const hint = transform.k >= COUNTRY_DETAIL_ZOOM && centre ? describePlace(places, centre[0], centre[1], locale, t) : '';
   if (placeHint.textContent !== hint) {
     if (!placeHint.textContent !== !hint) uiRects.delete(placeHint);
     placeHint.textContent = hint;
@@ -483,7 +494,7 @@ function layoutPlaces() {
       && !badges.some(label => label.startsWith(`${place.name} `));
     let spot = -1; let to: [number, number] = [0, 0];
     if (wanted) {
-      const w = textWidth(place.name) + 6;
+      const w = textWidth(t(place.name)) + 6;
       const cover = boxes.find(r => ax >= r.left - 4 && ax <= r.right + 4 && ay >= r.top - 4 && ay <= r.bottom + 4);
       // Beside the dot, or along the edge of the photo that covers it.
       const options: [number, number][] = cover
@@ -505,7 +516,7 @@ function layoutPlaces() {
     if (!node) {
       const group = element('g'); group.classList.add('place');
       const dot = element('circle'); dot.setAttribute('r', '2.5');
-      const text = element('text'); text.textContent = place.name;
+      const text = element('text'); text.textContent = t(place.name);
       group.append(dot, text); placeLabels.append(group);
       node = { place, group, dx: NaN, dy: 0, toX: 0, toY: 0, spot, shown: false };
       placeNodes.set(place.name, node);
@@ -611,7 +622,7 @@ function drawLines() {
     let label = texts[index];
     if (!label) { label = element('text'); label.classList.add('ingredient-label'); lines.append(label); }
     label.setAttribute('x', x.toFixed(1)); label.setAttribute('y', y.toFixed(1));
-    if (label.textContent !== text) label.textContent = text;
+    if (label.textContent !== translate(text)) label.textContent = translate(text);
   });
   for (let i = labels.length; i < texts.length; i++) texts[i].remove();
 }
@@ -649,10 +660,10 @@ function syncSheet() {
   root.style.setProperty('--sheet-h', `${Math.round(panel.getBoundingClientRect().height)}px`);
 }
 function setSheet(open: boolean) {
-  panel.classList.toggle('collapsed', !open);
+  panel.hidden = !open;
+  openPanel.hidden = open;
+  openPanel.setAttribute('aria-expanded', String(open));
   syncSheet();
-  sheetToggle.setAttribute('aria-expanded', String(open));
-  sheetToggle.setAttribute('aria-label', open ? '음식 패널 접기' : '음식 패널 펼치기');
 }
 function listButton(food: Food | CategoryMatch | Shared, label = ''): HTMLButtonElement {
   const button = html('button', 'food-row'); button.type = 'button';
@@ -691,7 +702,7 @@ function saveButton(food: Food) {
   const button = html('button', 'save-food');
   button.type = 'button';
   button.dataset.saveId = String(food.id);
-  button.setAttribute('aria-label', food.name + ' 즐겨찾기');
+  button.setAttribute('aria-label', t(food.name) + ' · ' + t('즐겨찾기'));
   button.addEventListener('click', () => {
     const next = readFavorites();
     if (next.has(food.id)) next.delete(food.id);
@@ -699,7 +710,7 @@ function saveButton(food: Food) {
     try {
       localStorage.setItem(storageKey, JSON.stringify([...next]));
     } catch {
-      saveNotice.textContent = '저장할 수 없어요. 브라우저의 사이트 데이터 설정을 확인해 주세요.';
+      saveNotice.textContent = t('저장할 수 없어요. 브라우저의 사이트 데이터 설정을 확인해 주세요.');
       return;
     }
     saveNotice.textContent = '';
@@ -713,7 +724,7 @@ function saveButton(food: Food) {
 function refreshFavorites() {
   const available = new Map(allFoods.map(food => [food.id, food]));
   const saved = [...favorites].reverse().flatMap(id => available.get(id) ?? []);
-  savedTab.textContent = `즐겨찾기 · ${saved.length}`;
+  savedTab.textContent = `${t('즐겨찾기')} · ${saved.length}`;
   if (!savedBody.hidden) {
     savedBody.replaceChildren(html('p', 'saved-note', '이 브라우저에 저장한 음식이에요.'));
     if (!saved.length) savedBody.append(html('p', 'empty', '음식 이름 옆의 ☆을 눌러 여기에 저장하세요.'));
@@ -726,7 +737,7 @@ function refreshFavorites() {
   panel.querySelectorAll<HTMLButtonElement>('.save-food').forEach(button => {
     const on = favorites.has(Number(button.dataset.saveId));
     button.textContent = on ? '★' : '☆';
-    button.title = on ? '즐겨찾기 해제' : '즐겨찾기 추가';
+    button.title = t(on ? '즐겨찾기 해제' : '즐겨찾기 추가');
     button.setAttribute('aria-pressed', String(on));
   });
 }
@@ -760,25 +771,88 @@ window.addEventListener('storage', event => {
   }
 });
 
-function backButton(): HTMLButtonElement {
-  const back = html('button', 'back-button', '전체 음식 보기'); back.type = 'button';
-  back.addEventListener('click', () => { input.value = ''; void search(''); });
-  return back;
+const recipeDialog = document.querySelector<HTMLDialogElement>('#recipe')!;
+recipeDialog.querySelector('button')!.addEventListener('click', () => recipeDialog.close());
+
+function translatedRecipe(detail: Detail) {
+  const steps = locale === 'fr' ? detail.french : locale === 'en' ? detail.english : undefined;
+  if (steps?.length && steps.length === detail.recipe.length) return steps;
 }
+
+function recipeButton(detail: Detail, food?: Food) {
+  const translation = translatedRecipe(detail);
+  const button = html('button', 'recipe-button', '레시피 보기');
+  button.type = 'button';
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.addEventListener('click', () => {
+    const steps = translation ?? detail.recipe;
+    recipeDialog.querySelector('h2')!.textContent = locale === 'ko' || translation ? steps[0].title : t(detail.name) + ' · 한국어';
+    const article = recipeDialog.querySelector('article')!;
+    const prep = html('section');
+    if (food?.image_url) {
+      const image = html('img');
+      image.src = food.image_url;
+      image.alt = t(food.name);
+      prep.append(image);
+    }
+    const materials = html('div');
+    materials.append(html('h3', '', '준비 재료 · 2인분'));
+    // Recipe prose is already localized. Do not translate individual words again.
+    function recipeLine(tag: 'p' | 'li', body: string) {
+      const line = document.createElement(tag);
+      line.lang = translation ? locale : 'ko';
+      const divider = body.indexOf(' · ');
+      if (divider > 0) {
+        const heading = document.createElement('strong');
+        heading.textContent = body.slice(0, divider);
+        line.append(heading, body.slice(divider + 3));
+      } else line.textContent = body;
+      return line;
+    }
+    for (const row of steps[0].materials.split('\n')) materials.append(recipeLine('p', row));
+    prep.append(materials);
+    const list = html('ol');
+    for (const step of steps) list.append(recipeLine('li', step.instruction));
+    article.replaceChildren(prep, html('h3', '', '조리 순서'), list);
+    recipeDialog.showModal();
+    article.scrollTop = 0;
+  });
+  return button;
+}
+
+let requestId = 0;
+document.querySelector('#all-foods')!.addEventListener('click', () => {
+  requestId++;
+  stopWheel();
+  if (svg) select(svg).interrupt();
+  active = undefined;
+  query = input.value = errorMessage = '';
+  expanded.clear();
+  expandedArmed = false;
+  highlighted.clear();
+  setMatches(allFoods);
+  renderList(allFoods);
+  setSheet(false);
+  drawOverlay();
+});
+
 function renderList(foods: Food[], heading?: string, note?: string) {
+  refreshContent = () => renderList(foods, heading, note);
   const nodes: HTMLElement[] = [];
   if (heading) {
-    nodes.push(html('span', 'eyebrow', 'PLAT · FOOD LIST'), html('h1', '', heading));
+    nodes.push(html('span', 'eyebrow', 'PLAT · FOOD LIST'), html('h1', '', locale === 'ko' ? heading : note ? t('음식 목록') + ' · ' + foods.length :
+      foods.length ? t('검색 결과') + ' · ' + foods.length : t('검색 결과가 없어요')));
     if (note) nodes.push(html('p', '', note));
   } else {
-    nodes.push(html('span', 'eyebrow', 'WORLD FOOD ATLAS'), html('h1', '', '한 음식에서 다음 음식으로'),
+    nodes.push(html('span', 'eyebrow', 'WORLD FOOD ATLAS'), html('h1', '', '오늘은 무엇을 먹을까.'),
+      html('p', 'atlas-intro', '그 작은 고민이 설레는 여행이 되도록.'),
       html('p', '', '지도 위의 음식 사진을 누르면 관련 음식이 연결됩니다. 나라를 선택해 지도를 확대해 보세요.'));
   }
   if (!heading) {
     const countries = html('div', 'countries');
     for (const country of new Set(foods.map(f => f.country))) {
       const button = html('button', '', country);
-      button.addEventListener('click', () => { input.value = country; void search(country, true); });
+      button.addEventListener('click', () => { input.value = t(country); void search(country, true); });
       countries.append(button);
     }
     nodes.push(countries);
@@ -792,12 +866,11 @@ function renderList(foods: Food[], heading?: string, note?: string) {
   }
   nodes.push(items);
   if (!foods.length) {
-    nodes.push(html('p', 'empty', query
-      ? `‘${query}’ 검색 결과을 찾지 못했어요. 감자, 김치처럼 다른 재료 이름으로 다시 찾아보세요.`
+    nodes.push(html('p', 'empty', locale !== 'ko' ? t('검색 결과가 없어요') : query
+      ? `‘${query}’ 검색 결과를 찾지 못했어요. 감자, 김치처럼 다른 재료 이름으로 다시 찾아보세요.`
       : '아직 등록된 음식이 없어요.'));
   }
-  if (heading) nodes.push(backButton());
-  foodTab.textContent = '음식 목록';
+  foodTab.textContent = t('음식 목록');
   panelBody.replaceChildren(...nodes);
   showTab(false);
   panelBody.scrollTop = 0;
@@ -810,51 +883,74 @@ function focusFood(food: Food) {
   moveTo(zoomIdentity.translate(cx, cy).scale(k).translate(-x, -y));
 }
 
+let refreshContent = () => {};
+function renderDetail(detail: Detail, found: Food | undefined, count: number) {
+  refreshContent = () => renderDetail(detail, found, count);
+  const ingredients = ['주재료', '반죽 재료', '부재료'].flatMap(role => {
+    const names = detail.ingredients.filter(i => i.role === role).map(i => i.name);
+    return names.length ? [html('p', 'ingredients', `${role} · ${names.join(', ')}`)] : [];
+  });
+  const items = html('div', 'related-list');
+  detail.same_category.forEach(food => items.append(listButton(food, food.categories)));
+  const sharedItems = html('div', 'related-list');
+  detail.shared.forEach(food => sharedItems.append(listButton(food, `같은 재료 · ${food.ingredients.join(', ')}`)));
+  const photo = html("img", "detail-photo");
+  if (found?.image_url) { photo.src = found.image_url; photo.alt = t(detail.name); }
+  const title = html('div', 'save-row');
+  title.append(html('h1', '', detail.name));
+  if (found) title.append(saveButton(found));
+  foodTab.textContent = t('음식 설명');
+  const translation = translatedRecipe(detail);
+  const unavailable = !translation && (locale === 'fr' || locale === 'en');
+  const description = html('p');
+  description.lang = translation || unavailable ? locale : 'ko';
+  description.textContent = translation?.[0].description ?? (unavailable
+    ? (locale === 'fr' ? 'Traduction française indisponible.' : 'English translation unavailable.')
+    : detail.description);
+  panelBody.replaceChildren(
+    html('span', 'eyebrow', found ? [found.country, found.city, found.classification].filter(Boolean).join(' · ') : 'PLAT'), title,
+    ...(detail.recipe?.length && !unavailable ? [recipeButton(detail, found)] : []),
+    ...(found?.image_url ? [photo] : []), description,
+    ...ingredients,
+    ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),
+    ...(detail.same_category.length ? [html('h2', '', '초록 점선 · 같은 카테고리'), items] : []),
+    ...(count === 1 ? [html('p', 'empty', '아직 이어진 음식이 없어요.')] : []),
+  );
+  showTab(false);
+  panelBody.scrollTop = 0;
+}
+
 async function selectFood(id: number) {
+  const ticket = ++requestId;
   try {
     const filter = query ? `?ingredient=${encodeURIComponent(query)}` : '';
     const detail = await getJson<Detail>(`/api/foods/${id}${filter}`);
+    if (ticket !== requestId) return;
     errorMessage = '';
     interest?.record(detail);
     active = detail; expanded = new Set(); highlighted = new Set();
     const found = allFoods.find(food => food.id === id);
     const linked = new Set([id, ...detail.same_category.map(f => f.id), ...detail.shared.map(f => f.id)]);
     setMatches(allFoods.filter(food => linked.has(food.id)), id);
-    const ingredients = ['주재료', '반죽 재료', '부재료'].flatMap(role => {
-      const names = detail.ingredients.filter(i => i.role === role).map(i => i.name);
-      return names.length ? [html('p', 'ingredients', `${role} · ${names.join(', ')}`)] : [];
-    });
-    const items = html('div', 'related-list');
-    detail.same_category.forEach(food => items.append(listButton(food, food.categories)));
-    const sharedItems = html('div', 'related-list');
-    detail.shared.forEach(food => sharedItems.append(listButton(food, `같은 재료 · ${food.ingredients.join(', ')}`)));
-    const photo = html("img", "detail-photo");
-    if (found?.image_url) { photo.src = found.image_url; photo.alt = detail.name; }
-    const title = html('div', 'save-row');
-    title.append(html('h1', '', detail.name));
-    if (found) title.append(saveButton(found));
-    foodTab.textContent = '음식 설명';
-    panelBody.replaceChildren(
-      html('span', 'eyebrow', found ? [found.country, found.city, found.classification].filter(Boolean).join(' · ') : 'PLAT'), title,
-      ...(found?.image_url ? [photo] : []), html('p', '', detail.description),
-      ...ingredients,
-      ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),
-      ...(detail.same_category.length ? [html('h2', '', '초록 점선 · 같은 카테고리'), items] : []),
-      ...(linked.size === 1 ? [html('p', 'empty', '아직 이어진 음식이 없어요.')] : []),
-      backButton(),
-    );
-    showTab(false);
-    panelBody.scrollTop = 0;
-    syncSheet();
+    renderDetail(detail, found, linked.size);
+    setSheet(true);
     if (found && svg) focusFood(found);
     drawOverlay();
-  } catch (error) { errorMessage = String(error); updateStatus(); }
+  } catch (error) { if (ticket !== requestId) return; errorMessage = String(error); updateStatus(); }
 }
 async function search(value: string, fitCountry = false) {
+  const ticket = ++requestId;
   try {
-    const term = value.trim();
+    const term = searchKey(value.trim());
     const foods = await getJson<Food[]>(`/api/foods?ingredient=${encodeURIComponent(term)}`);
+    if (ticket !== requestId) return;
     errorMessage = '';
+    if (locale !== 'ko' && term) {
+      const ids = new Set(foods.map(f => f.id));
+      for (const food of allFoods) {
+        if (!ids.has(food.id) && [food.name, food.country, food.city].some(n => matchesName(n, value.trim()))) foods.push(food);
+      }
+    }
     active = undefined; setMatches(foods); query = term; highlighted = new Set();
     renderList(foods, !term ? undefined : foods.length ? `‘${term}’ 검색 결과 ${foods.length}개` : `‘${term}’ 검색 결과가 없어요`);
     if (!foods.length) setSheet(true);
@@ -862,7 +958,7 @@ async function search(value: string, fitCountry = false) {
     expandedArmed = false;
     drawOverlay();
     if (fitCountry) showFoods();
-  } catch (error) { errorMessage = String(error); updateStatus(); }
+  } catch (error) { if (ticket !== requestId) return; errorMessage = String(error); updateStatus(); }
 }
 
 // --- Setup ------------------------------------------------------------------
@@ -972,7 +1068,25 @@ async function initializeMap() {
 form.addEventListener('submit', event => {
   event.preventDefault(); void search(input.value);
 });
-sheetToggle.addEventListener('click', () => { setSheet(panel.classList.contains('collapsed')); drawOverlay(); });
+function closePanel() {
+  if (panel.hidden) return;
+  const restoreFocus = panel.contains(document.activeElement);
+  setSheet(false);
+  if (restoreFocus) openPanel.focus({ preventScroll: true });
+  drawOverlay();
+}
+openPanel.addEventListener('click', () => {
+  setSheet(true);
+  sheetToggle.focus({ preventScroll: true });
+  drawOverlay();
+});
+sheetToggle.addEventListener('click', closePanel);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !recipeDialog.open) closePanel();
+});
+container.addEventListener('click', event => {
+  if (event.target instanceof Element && !event.target.closest('g[data-food-ids], button')) closePanel();
+});
 zoomInButton.addEventListener('click', () => zoomBy(1.6));
 zoomOutButton.addEventListener('click', () => zoomBy(1 / 1.6));
 document.querySelector<HTMLButtonElement>('#zoom-home')!.addEventListener('click', () => showFoods());
@@ -987,6 +1101,20 @@ function installButton(): HTMLButtonElement {
 startPwa(() => {
   document.querySelector('.install-button')?.remove();
   if (canInstall()) document.querySelector('.countries')?.after(installButton());
+});
+setupLanguage(() => {
+  const saved = !savedBody.hidden;
+  if (query && searchKey(input.value) === query) input.value = t(query);
+  saveNotice.textContent = '';
+  refreshContent();
+  showTab(saved);
+  if (svg) {
+    nodes.clear();
+    markers.replaceChildren();
+    placeNodes.clear();
+    placeLabels.replaceChildren();
+    drawOverlay();
+  }
 });
 async function start() {
   try {

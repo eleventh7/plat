@@ -77,3 +77,29 @@ for (const [id, primary] of [
   assert.deepEqual(names.sort(), primary.sort());
 }
 assert.ok(db.prepare(sql('queries/shared')).all(9, '감자').some(row => row.id === 4));
+
+for (const { id } of db.prepare('SELECT id FROM food').all()) {
+  const food = detail(id);
+  const primary = food.ingredients.filter(i => i.role === '주재료').map(i => i.name);
+  assert.ok(primary.length, 'Missing primary ingredient for ' + id);
+  for (const link of food.shared) {
+    assert.ok(link.ingredients.every(name => primary.includes(name)));
+  }
+}
+for (const [id, main, meat] of [
+  [15, '돼지뼈 육수', '돼지고기'], [17, '두부', '소고기'],
+  [19, '소고기 육수', '소고기'], [21, '쌀국수면', '소고기'],
+  [48, '고추기름', '돼지고기'], [51, '화자오', '소고기'],
+]) {
+  const food = detail(id);
+  assert.equal(food.ingredients.find(i => i.name === main)?.role, '주재료');
+  assert.equal(food.ingredients.find(i => i.name === meat)?.role, '부재료');
+  assert.ok(db.prepare(sql('queries/shared')).all(id, meat)
+    .some(row => row.ingredients.split(',').includes(meat)));
+}
+
+for (const [country, count] of [['캐나다', 4], ['프랑스', 5]]) {
+  assert.equal(db.prepare(sql('queries/foods')).all(country).length, count);
+}
+assert.ok(detail(61).shared.some(row => row.id === 5 && row.ingredients.includes('감자')));
+assert.ok(db.prepare(sql('queries/category')).all(62).some(row => row.id === 23));
