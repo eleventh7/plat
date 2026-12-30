@@ -36,7 +36,7 @@ assert.equal(new Interest(settings()).bonus(1), 0);
 const butter = new Interest(settings());
 const gnocchi = detail(9);
 assert.ok(!gnocchi.shared.some(link => link.id === 12));
-assert.ok(gnocchi.shared.some(link => link.id === 4 && link.ingredients.includes('감자')));
+assert.ok(!gnocchi.shared.some(link => link.id === 4 && link.ingredients.includes('감자')));
 for (let i = 0; i < 3; i++) {
   butter.record({ ...gnocchi, shared: [...gnocchi.shared, { id: 12, ingredients: ['버터'] }] });
 }
@@ -69,3 +69,11 @@ for (const id of [23, 24]) {
   assert.ok(!food.shared.some(row => row.ingredients.includes('돼지고기')));
   assert.ok(db.prepare(sql('queries/shared')).all(id, '돼지고기').some(row => row.id === 22));
 }
+for (const [id, primary] of [
+  [4, ['된장']], [8, ['배추김치']], [23, ['바게트', '무절임', '당근절임']],
+  [24, ['쌀가루', '강황']], [56, ['카레']],
+]) {
+  const names = detail(id).ingredients.filter(i => i.role === '주재료').map(i => i.name);
+  assert.deepEqual(names.sort(), primary.sort());
+}
+assert.ok(db.prepare(sql('queries/shared')).all(9, '감자').some(row => row.id === 4));

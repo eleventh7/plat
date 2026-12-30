@@ -374,3 +374,29 @@ UPDATE food_ingredient SET role = '부재료'
 WHERE food_id IN (SELECT id FROM food WHERE name IN ('반미', '반쎄오'))
   AND ingredient_id = (SELECT id FROM ingredient WHERE name = '돼지고기')
   AND role = '주재료';
+
+-- version 9
+INSERT OR IGNORE INTO ingredient(name) VALUES
+  ('무절임'), ('당근절임'), ('쌀가루'), ('강황'), ('두부'), ('애호박');
+
+DELETE FROM food_ingredient
+WHERE food_id = 24 AND ingredient_id = (SELECT id FROM ingredient WHERE name = '쌀');
+
+UPDATE food_ingredient SET role = '부재료'
+WHERE role = '주재료' AND (food_id, ingredient_id) IN (
+  SELECT 4, id FROM ingredient WHERE name = '감자'
+  UNION ALL SELECT 24, id FROM ingredient WHERE name = '새우'
+  UNION ALL SELECT 56, id FROM ingredient WHERE name IN ('감자', '소고기', '쌀')
+);
+
+WITH changes(food_id, name, role) AS (VALUES
+  (4, '두부', '부재료'), (4, '애호박', '부재료'),
+  (8, '돼지고기', '부재료'), (8, '두부', '부재료'),
+  (23, '무절임', '주재료'), (23, '당근절임', '주재료'),
+  (24, '쌀가루', '주재료'), (24, '강황', '주재료'),
+  (56, '카레', '주재료')
+)
+INSERT INTO food_ingredient(food_id, ingredient_id, role)
+SELECT c.food_id, i.id, c.role FROM changes c JOIN ingredient i ON i.name = c.name
+WHERE true
+ON CONFLICT(food_id, ingredient_id) DO UPDATE SET role = excluded.role;
