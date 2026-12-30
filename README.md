@@ -354,6 +354,18 @@ WHERE id = 5 AND name = '감자전';
 
 지도 좌표는 **화면 표시 위치**이며 음식의 독점적 원산지라는 뜻은 아닙니다. 현재 음식 정보와 연결 관계는 화면 동작을 위한 예시입니다. `web/public/images/food-1.webp`부터 `food-8.webp`까지는 이 프로젝트를 위해 생성한 음식 이미지입니다. 기존 로컬 DB에도 실행 시 이 이미지 주소가 자동으로 연결됩니다. 실제 음식 사진이 필요한 경우 사용 권한을 확인한 뒤 DB의 `image_url`을 바꾸면 됩니다. 작은 WebP 이미지 8개의 합계는 약 165KB입니다.
 
+일본·중국·베트남 음식 12개는 `api/updates.sql`의 version 4로 추가했습니다. 이 가운데 7개는 아래 공개 사진을 정사각형으로 자르고 줄여서 사용합니다. 란저우 라몐, 양저우 볶음밥, 퍼, 분짜, 반미는 사용 조건을 확인한 사진이 아직 없어 이모지로 표시합니다.
+
+| 파일 | 음식 | 저작자 · 라이선스 |
+| --- | --- | --- |
+| `food-13.webp` | 초밥 | [Jamie Hamel-Smith](https://stocksnap.io/photo/sushi-sake-EZWO30D5TV) · CC0 1.0 |
+| `food-14.webp` | 오코노미야키 | [austinevan](https://www.flickr.com/photos/19762676@N00/1442925765) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `food-15.webp` | 돈코츠 라멘 | [毒島みるく](https://commons.wikimedia.org/w/index.php?curid=77549793) · CC0 1.0 |
+| `food-16.webp` | 니쿠자가 | [donaldglen](https://commons.wikimedia.org/wiki/File:Nikujaga_by_donaldglen.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `food-17.webp` | 마파두부 | [Sharon Chen](https://commons.wikimedia.org/wiki/File:Gluten-Free_Mapo_Tofu-2_(30619858602).jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `food-18.webp` | 베이징덕 | [Fumikas Sagisavas](https://commons.wikimedia.org/wiki/File:Peking_duck_slices.jpg) · CC0 1.0 |
+| `food-24.webp` | 반쎄오 | [Saigon Time](https://www.flickr.com/photos/117673294@N04/43330303885) · CC0 1.0 |
+
 지도 데이터: [Natural Earth](https://www.naturalearthdata.com/) 공개 도메인 자료. 세계 윤곽과 한국 윤곽은 [natural-earth-vector](https://github.com/nvkelso/natural-earth-vector)의 GeoJSON에서 필요한 속성과 좌표 정밀도만 줄인 것입니다.
 
 ## Cloudflare Workers 배포
