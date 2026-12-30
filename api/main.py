@@ -55,7 +55,9 @@ def bootstrap():
             connection.execute("INSERT INTO catalog_version VALUES (1)")
         updates = SCHEMA_PATH.with_name("updates.sql").read_text(encoding="utf-8")
         parts = re.split(r"^-- version ([0-9]+)\s*$", updates, flags=re.MULTILINE)
-        for version, script in zip(parts[1::2], parts[2::2]):
+        for expected, (version, script) in enumerate(zip(parts[1::2], parts[2::2]), 2):
+            if int(version) != expected or not script.strip():
+                raise ValueError(f"Invalid catalog version {version}, expected {expected}")
             if not connection.execute("SELECT 1 FROM catalog_version WHERE version=?", (version,)).fetchone():
                 run_sql(connection, script)
                 connection.execute("INSERT INTO catalog_version VALUES (?)", (version,))

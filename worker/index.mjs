@@ -1,3 +1,4 @@
+import { migrate } from './migrations.mjs';
 import { DurableObject } from 'cloudflare:workers';
 import schema from '../api/schema.sql';
 import updates from '../api/updates.sql';
@@ -22,6 +23,7 @@ export class FoodCatalog extends DurableObject {
       const parts = updates.split(/^-- version ([0-9]+)\s*$/m);
       for (let i = 1; i < parts.length; i += 2) {
         const version = Number(parts[i]);
+        if (version > 7) break; // Frozen legacy snapshot, including category_group.
         if (this.sql.exec('SELECT 1 FROM catalog_version WHERE version=?', version).toArray().length) continue;
         this.sql.exec(parts[i + 1]);
         this.sql.exec('INSERT INTO catalog_version VALUES (?)', version);
@@ -94,24 +96,22 @@ async function initialize(env) {
   ready = true;
 }
 
-// Only run reviewed D1 batches.
-let catalogChecked = false;
-async function applyVersion(db, version, expectedCount) {
-  const applied = () => db.prepare('SELECT 1 FROM catalog_version WHERE version=?').bind(version).first();
-  if (!await applied()) {
-    const script = updates.split('-- version ' + version + '\n')[1].split(/^-- version /m)[0];
-    const statements = script.replace(/^[ \t]*--.*$/gm, '').trim().split(/;\s*$/m)
-      .map(sql => sql.trim()).filter(Boolean);
-    if (statements.length !== expectedCount) throw new Error('Unexpected migration SQL');
-    try {
-      await db.batch([
-        db.prepare('INSERT INTO catalog_version(version) VALUES (?)').bind(version),
-        ...statements.map(sql => db.prepare(sql)),
-      ]);
-    } catch (error) {
-      // A concurrent request may have committed the same atomic batch.
-      if (!await applied()) throw error;
-    }
+let catalogVersion;
+let retryAfter = 0;
+
+async function checkCatalog(env, hostname) {
+  // Preview builds can share production bindings. Never initialize or migrate there.
+  if (![env.PRODUCTION_HOST, 'localhost', '127.0.0.1', '[::1]'].includes(hostname)) return 'preview';
+  if (catalogVersion) return String(catalogVersion);
+  if (Date.now() < retryAfter) return 'failed';
+  await initialize(env);
+  try {
+    catalogVersion = await migrate(env.DB, updates);
+    return String(catalogVersion);
+  } catch (error) {
+    console.error('D1 migration rolled back', error);
+    retryAfter = Date.now() + 60000;
+    return 'failed';
   }
 }
 
@@ -144,29 +144,18 @@ export default {
     if (id !== null && !Number.isSafeInteger(id)) return missing();
     const term = (url.searchParams.get('ingredient') ?? '').trim();
     if (term.length > 80) return Response.json({ detail: '검색어는 80자 이내로 입력하세요.' }, { status: 422 });
-    let result;
+    let result, version;
     try {
-      await initialize(env);
+      version = await checkCatalog(env, url.hostname);
     } catch (error) {
       console.error('D1 import failed', error);
       const old = env.CATALOG.getByName('plat');
       result = settings ? await old.rankingSettings() : await old.lookup(id, term);
       return result === null ? missing() : Response.json(result, { headers: { 'X-Plat-Storage': 'legacy' } });
     }
-    if (!catalogChecked) {
-      try {
-        await applyVersion(env.DB, 4, 6);
-        await applyVersion(env.DB, 5, 1);
-        await applyVersion(env.DB, 6, 3);
-        await applyVersion(env.DB, 7, 7);
-      } catch (error) {
-        console.error("D1 migration rolled back", error);
-      }
-      catalogChecked = true;
-    }
     result = settings ? await env.DB.prepare(ranking).first() : await lookup(env.DB, id, term);
     return result === null ? missing() : Response.json(result, {
-      headers: { 'X-Plat-Storage': 'd1', 'Cache-Control': 'no-store' },
+      headers: { 'X-Plat-Storage': 'd1', 'X-Plat-Catalog-Version': version, 'Cache-Control': 'no-store' },
     });
   },
 };

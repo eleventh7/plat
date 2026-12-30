@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { migrate, parseUpdates } from './migrations.mjs';
+
+const file = name => readFileSync(new URL('../api/' + name + '.sql', import.meta.url), 'utf8');
+const updates = file('updates');
+const versions = parseUpdates(updates);
+const db = new DatabaseSync(':memory:');
+db.exec(file('schema'));
+db.exec(file('seed'));
+db.exec('INSERT INTO catalog_version VALUES (1)');
+
+// Exercise the same prepared statements and transaction boundaries as D1.
+const adapter = {
+  prepare(sql) {
+    let args = [];
+    return {
+      bind(...values) { args = values; return this; },
+      all: () => ({ results: db.prepare(sql).all(...args) }),
+      first: () => db.prepare(sql).get(...args),
+      run: () => db.prepare(sql).run(...args),
+    };
+  },
+  batch(commands) {
+    db.exec('BEGIN');
+    try {
+      for (const cmd of commands) cmd.run();
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  },
+};
+const current = await migrate(adapter, updates);
+assert.equal(current, versions.at(-1).version);
+assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
+await migrate(adapter, updates);
+const n = current + 1;
+const example = updates + `
+-- version ${n}
+CREATE TABLE migration_test (name TEXT);
+INSERT INTO migration_test VALUES ('Kim''s; test'); -- ; in comment
+/* comment ; */ INSERT INTO migration_test VALUES ('second');
+`;
+await Promise.all([migrate(adapter, example), migrate(adapter, example)]);
+await migrate(adapter, example.replaceAll('\n', '\r\n'));
+assert.deepEqual(db.prepare('SELECT name FROM migration_test').all().map(row => row.name), ["Kim's; test", 'second']);
+const failed = example + `
+-- version ${n + 1}
+DELETE FROM migration_test;
+INSERT INTO missing_table VALUES (1);
+-- version ${n + 2}
+DROP TABLE migration_test;
+`;
+await assert.rejects(migrate(adapter, failed), /migration failed/);
+assert.equal(db.prepare('SELECT count(*) AS n FROM migration_test').get().n, 2);
+assert.equal(db.prepare('SELECT max(version) AS v FROM catalog_version').get().v, n);
+for (const invalid of [`-- version ${n}`, `-- version ${n + 2}`, '-- version invalid']) {
+  assert.throws(() => parseUpdates(example + invalid + '\nSELECT 1;'));
+}
+assert.throws(() => parseUpdates(example + `-- version ${n+1}\nSELECT 1`));
+console.log('OK: catalog through version', current, 'plus simulated upgrades, concurrency and rollback');

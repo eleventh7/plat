@@ -2,6 +2,7 @@
   "name": "plat",
   "main": "worker/index.mjs",
   "compatibility_date": "2025-09-01",
+  "vars": { "PRODUCTION_HOST": "plat.eleventhlucky.workers.dev" },
   "assets": { "directory": "./web/dist" },
   "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],
   "d1_databases": [{ "binding": "DB", "database_name": "plat-db" }],
