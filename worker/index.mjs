@@ -5,7 +5,7 @@ import updates from '../api/updates.sql';
 import seed from '../api/seed.sql';
 import ranking from '../api/queries/ranking.sql';
 import foods from '../api/queries/foods.sql';
-import english from '../api/queries/english.sql';
+import translation from '../api/queries/translation.sql';
 import recipe from '../api/queries/recipe.sql';
 import ingredients from '../api/queries/ingredients.sql';
 import related from '../api/queries/related.sql';
@@ -120,18 +120,18 @@ async function checkCatalog(env, hostname) {
 
 async function lookup(db, id, term, translated) {
   if (id === null) return (await db.prepare(foods).bind(term).all()).results;
-  const [row, items, relations, categories, common, steps, en] = await db.batch([
+  const [row, items, relations, categories, common, steps, en, fr] = await db.batch([
     db.prepare('SELECT * FROM food WHERE id=?').bind(id),
     db.prepare(ingredients).bind(id),
     db.prepare(related).bind(id, id, id),
     db.prepare(category).bind(id),
     db.prepare(shared).bind(id, term),
     db.prepare(recipe).bind(id),
-    ...(translated ? [db.prepare(english).bind(id)] : []),
+    ...(translated ? [db.prepare(translation).bind('en', id), db.prepare(translation).bind('fr', id)] : []),
   ]);
   if (!row.results.length) return null;
   return {
-    ...row.results[0], recipe: steps.results, english: en?.results ?? [], ingredients: items.results, related: relations.results,
+    ...row.results[0], recipe: steps.results, english: en?.results ?? [], french: fr?.results ?? [], ingredients: items.results, related: relations.results,
     same_category: categories.results,
     shared: common.results.map(item => ({ ...item, ingredients: item.ingredients.split(',') })),
   };

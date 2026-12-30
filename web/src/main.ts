@@ -12,7 +12,8 @@ type Food = MapFood & { classification?: string; map_icon?: string; description:
 type CategoryMatch = { id: number; name: string; categories: string; lat: number; lng: number };
 type Shared = { id: number; name: string; lat: number; lng: number; ingredients: string[] };
 type RecipeStep = { title: string; materials: string; instruction: string };
-type Detail = { recipe: RecipeStep[]; english?: (RecipeStep & { description: string })[]; id: number; name: string; description: string; ingredients: { name: string; role: string }[]; same_category: CategoryMatch[]; shared: Shared[] };
+type Translation = (RecipeStep & { description: string })[];
+type Detail = { recipe: RecipeStep[]; english?: Translation; french?: Translation; id: number; name: string; description: string; ingredients: { name: string; role: string }[]; same_category: CategoryMatch[]; shared: Shared[] };
 type Collection = { type: 'FeatureCollection'; features: GeoPermissibleObjects[] };
 
 const root = document.querySelector<HTMLElement>('main')!;
@@ -769,18 +770,19 @@ window.addEventListener('storage', event => {
 const recipeDialog = document.querySelector<HTMLDialogElement>('#recipe')!;
 recipeDialog.querySelector('button')!.addEventListener('click', () => recipeDialog.close());
 
-function englishRecipe(detail: Detail) {
-  if (locale === 'en' && detail.english?.length && detail.english.length === detail.recipe.length) return detail.english;
+function translatedRecipe(detail: Detail) {
+  const steps = locale === 'fr' ? detail.french : locale === 'en' ? detail.english : undefined;
+  if (steps?.length && steps.length === detail.recipe.length) return steps;
 }
 
 function recipeButton(detail: Detail, food?: Food) {
-  const english = englishRecipe(detail);
+  const translation = translatedRecipe(detail);
   const button = html('button', 'recipe-button', '레시피 보기');
   button.type = 'button';
   button.setAttribute('aria-haspopup', 'dialog');
   button.addEventListener('click', () => {
-    const steps = english ?? detail.recipe;
-    recipeDialog.querySelector('h2')!.textContent = locale === 'ko' || english ? steps[0].title : t(detail.name) + ' · 한국어';
+    const steps = translation ?? detail.recipe;
+    recipeDialog.querySelector('h2')!.textContent = locale === 'ko' || translation ? steps[0].title : t(detail.name) + ' · 한국어';
     const article = recipeDialog.querySelector('article')!;
     const prep = html('section');
     if (food?.image_url) {
@@ -794,7 +796,7 @@ function recipeButton(detail: Detail, food?: Food) {
     // Recipe prose is already localized. Do not translate individual words again.
     function recipeLine(tag: 'p' | 'li', body: string) {
       const line = document.createElement(tag);
-      line.lang = english ? 'en' : 'ko';
+      line.lang = translation ? locale : 'ko';
       const divider = body.indexOf(' · ');
       if (divider > 0) {
         const heading = document.createElement('strong');
@@ -892,12 +894,17 @@ function renderDetail(detail: Detail, found: Food | undefined, count: number) {
   title.append(html('h1', '', detail.name));
   if (found) title.append(saveButton(found));
   foodTab.textContent = t('음식 설명');
+  const translation = translatedRecipe(detail);
+  const unavailable = !translation && (locale === 'fr' || locale === 'en');
+  const description = html('p');
+  description.lang = translation || unavailable ? locale : 'ko';
+  description.textContent = translation?.[0].description ?? (unavailable
+    ? (locale === 'fr' ? 'Traduction française indisponible.' : 'English translation unavailable.')
+    : detail.description);
   panelBody.replaceChildren(
     html('span', 'eyebrow', found ? [found.country, found.city, found.classification].filter(Boolean).join(' · ') : 'PLAT'), title,
-    ...(detail.recipe?.length ? (locale === 'en' && !englishRecipe(detail)
-      ? [html('p', 'empty', 'English recipe unavailable.')]
-      : [recipeButton(detail, found)]) : []),
-    ...(found?.image_url ? [photo] : []), Object.assign(html('p', '', englishRecipe(detail)?.[0].description ?? detail.description), { lang: englishRecipe(detail) ? 'en' : 'ko' }),
+    ...(detail.recipe?.length && !unavailable ? [recipeButton(detail, found)] : []),
+    ...(found?.image_url ? [photo] : []), description,
     ...ingredients,
     ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),
     ...(detail.same_category.length ? [html('h2', '', '초록 점선 · 같은 카테고리'), items] : []),
