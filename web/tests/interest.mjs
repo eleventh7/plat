@@ -97,3 +97,9 @@ for (const [id, main, meat] of [
   assert.ok(db.prepare(sql('queries/shared')).all(id, meat)
     .some(row => row.ingredients.split(',').includes(meat)));
 }
+
+for (const [country, count] of [['캐나다', 4], ['프랑스', 5]]) {
+  assert.equal(db.prepare(sql('queries/foods')).all(country).length, count);
+}
+assert.ok(detail(61).shared.some(row => row.id === 5 && row.ingredients.includes('감자')));
+assert.ok(db.prepare(sql('queries/category')).all(62).some(row => row.id === 23));
