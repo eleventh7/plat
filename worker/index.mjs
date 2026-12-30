@@ -158,6 +158,7 @@ export default {
         await applyVersion(env.DB, 4, 6);
         await applyVersion(env.DB, 5, 1);
         await applyVersion(env.DB, 6, 3);
+        await applyVersion(env.DB, 7, 7);
       } catch (error) {
         console.error("D1 migration rolled back", error);
       }

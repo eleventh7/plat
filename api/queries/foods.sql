@@ -9,6 +9,7 @@ FROM food f
 JOIN city c ON c.id = f.city_id
 JOIN country co ON co.id = c.country_id
 WHERE ?1 = '' OR instr(f.name, ?1) OR instr(co.name, ?1) OR instr(c.name, ?1)
+   OR (?1='터키' AND co.name='튀르키예')
    OR f.id IN (SELECT fi.food_id FROM ingredient i
                JOIN food_ingredient fi ON fi.ingredient_id = i.id WHERE instr(i.name, ?1))
    OR f.id IN (SELECT fc.food_id FROM food_category fc
