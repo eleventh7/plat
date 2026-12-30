@@ -5,7 +5,7 @@
 ## 구성
 
 - `web/`: TypeScript + Vite + D3. GeoJSON을 직접 그리는 지도와 음식 카드, 관계선.
-- `web/public/data/`: 무료 Natural Earth 세계 지도(1:110m)와 한국 상세 윤곽(1:10m). API 키나 지도 서버가 필요하지 않습니다.
+- `web/public/data/`: 무료 Natural Earth 세계 지도(1:110m), 한국 상세 윤곽(1:10m), 확대했을 때 쓰는 세계 상세 윤곽(1:10m). API 키나 지도 서버가 필요하지 않습니다.
 - `api/`: Python + FastAPI + SQLite. 음식·재료·지역·음식 관계 API.
 
 ## 1. 처음 시작하기 — Windows + IntelliJ IDEA
@@ -287,7 +287,7 @@ npm.cmd run build
 
 ## 9. 지도 음식 표시 정책 (줌 및 우선순위)
 
-지도는 5~80배로 확대할 수 있습니다. 여러 나라가 한 화면에 들어오지 않을 때 전체 보기는 선택한 음식이나 우선순위가 높은 대표 음식에 맞춥니다.
+지도는 5~300배로 확대할 수 있습니다. 처음 확대할 때 상세 윤곽(`world-detail.geojson`)을 내려받아 10배부터 기본 윤곽 대신 표시하며, 내려받지 못하면 기본 윤곽을 계속 씁니다. 여러 나라가 한 화면에 들어오지 않을 때 전체 보기는 선택한 음식이나 우선순위가 높은 대표 음식에 맞춥니다.
 
 | 줌 배율 | 사진 크기 | 모양 |
 | --- | --- | --- |
@@ -376,7 +376,7 @@ WHERE id = 5 AND name = '감자전';
 | `food-18.webp` | 베이징덕 | [Fumikas Sagisavas](https://commons.wikimedia.org/wiki/File:Peking_duck_slices.jpg) · CC0 1.0 |
 | `food-24.webp` | 반쎄오 | [Saigon Time](https://www.flickr.com/photos/117673294@N04/43330303885) · CC0 1.0 |
 
-지도 데이터: [Natural Earth](https://www.naturalearthdata.com/) 공개 도메인 자료. 세계 윤곽과 한국 윤곽은 [natural-earth-vector](https://github.com/nvkelso/natural-earth-vector)의 GeoJSON에서 필요한 속성과 좌표 정밀도만 줄인 것입니다.
+지도 데이터: [Natural Earth](https://www.naturalearthdata.com/) 공개 도메인 자료. 세계 윤곽과 한국 윤곽은 [natural-earth-vector](https://github.com/nvkelso/natural-earth-vector)의 GeoJSON에서 필요한 속성과 좌표 정밀도만 줄인 것입니다. `world-detail.geojson`은 `ne_10m_admin_0_countries.geojson`을 내려받은 뒤 `web`에서 `node scripts/world-detail.mjs <파일 경로>`로 만듭니다. 음식이 있는 지역만 자세히 남기므로, 다른 지역에 음식을 추가하면 스크립트의 `FOCUS`에 범위를 더하고 다시 만듭니다.
 
 ## Cloudflare Workers 배포
 

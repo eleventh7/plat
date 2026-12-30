@@ -14,7 +14,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid #f6a954; outline-
 #map { position: absolute; inset: 0; background: #102a41; }
 .atlas { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .land path { fill: #e7eff1; stroke: #9bb6c0; stroke-width: .25; vector-effect: non-scaling-stroke; }
-.land .korea-outline { fill: #f7faf9; stroke: #94b7c3; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.land:not(.detailed) .land-detail, .land.detailed .land-simple { display: none; }
+.land .korea-outline path { fill: #f7faf9; stroke: #94b7c3; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .food-links { pointer-events: none; }
 .food-links line { stroke: #f2ad63; stroke-width: 2.5; stroke-dasharray: 6 5; filter: drop-shadow(0 1px 2px #112b41); }
 .food-links .anchor-link { stroke: #829da6; stroke-width: 1; stroke-dasharray: none; filter: none; }

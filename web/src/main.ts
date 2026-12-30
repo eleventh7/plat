@@ -28,7 +28,9 @@ const container = document.querySelector<HTMLElement>('#map')!;
 const placeHint = document.querySelector<HTMLElement>('#place-hint')!;
 const ns = 'http://www.w3.org/2000/svg';
 const MIN_ZOOM = 5;
-const MAX_ZOOM = 80;
+const MAX_ZOOM = 300;
+// The finer outlines are fetched on the first zoom in, and take over from the simple ones here.
+const DETAIL_ZOOM = 10;
 const KOREA: [[number, number], [number, number]] = [[125.9, 33.2], [129.6, 38.6]];
 const narrow = window.matchMedia('(max-width:650px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -859,6 +861,40 @@ async function search(value: string, fitCountry = false) {
 }
 
 // --- Setup ------------------------------------------------------------------
+// Outlines are drawn around (0, 0) and moved into place, so a resize never has to redraw them.
+const outline = geoPath(geoMercator().scale(155).translate([0, 0]));
+function outlineGroup(name: string): SVGGElement {
+  const group = element('g'); group.classList.add(name);
+  land.append(group);
+  return group;
+}
+function addOutline(group: SVGGElement, feature: Collection['features'][number]) {
+  const shape = element('path'); shape.setAttribute('d', outline(feature) ?? ''); group.append(shape);
+}
+function centreLand() {
+  for (const group of Array.from(land.children)) group.setAttribute('transform', `translate(${width / 2},${height / 2})`);
+}
+let detail: 'none' | 'loading' | 'ready' = 'none';
+function updateDetail() {
+  if (detail === 'none' && transform.k > MIN_ZOOM * 1.05) { detail = 'loading'; void loadDetail(); }
+  land.classList.toggle('detailed', detail === 'ready' && transform.k >= DETAIL_ZOOM);
+}
+async function loadDetail() {
+  try {
+    const { features } = await getJson<Collection>('/data/world-detail.geojson');
+    const group = element('g'); group.classList.add('land-detail');
+    // Draw a few milliseconds at a time, so a zoom in progress stays smooth.
+    for (let i = 0; i < features.length;) {
+      const start = performance.now();
+      while (i < features.length && performance.now() - start < 5) addOutline(group, features[i++]);
+      await new Promise(resolve => setTimeout(resolve, 12));
+    }
+    land.querySelector('.land-simple')!.after(group);
+    centreLand();
+    detail = 'ready';
+    updateDetail();
+  } catch { /* The simple outlines stay in use. */ }
+}
 async function initializeMap() {
   const [world, korea] = await Promise.all([
     getJson<Collection>('/data/world.geojson'), getJson<Collection>('/data/korea.geojson'),
@@ -871,13 +907,11 @@ async function initializeMap() {
   placeLabels = element('g'); placeLabels.classList.add('place-labels'); placeLabels.setAttribute('aria-hidden', 'true');
   lines = element('g'); lines.classList.add('food-links');
   markers = element('g'); markers.classList.add('food-markers');
-  for (const feature of world.features) {
-    const shape = element('path'); shape.setAttribute('d', geoPath(projection)(feature) ?? ''); land.append(shape);
-  }
-  for (const feature of korea.features) {
-    const shape = element('path'); shape.classList.add('korea-outline');
-    shape.setAttribute('d', geoPath(projection)(feature) ?? ''); land.append(shape);
-  }
+  const simple = outlineGroup('land-simple');
+  for (const feature of world.features) addOutline(simple, feature);
+  const outlined = outlineGroup('korea-outline');
+  for (const feature of korea.features) addOutline(outlined, feature);
+  centreLand();
   svg.append(land, placeLabels, lines, markers); container.append(svg);
   behavior = zoom<SVGSVGElement, unknown>().scaleExtent([MIN_ZOOM, MAX_ZOOM])
     .interpolate(cameraPath)
@@ -893,6 +927,7 @@ async function initializeMap() {
     // Zooming well back out closes a fanned-out badge again.
     if (expanded.size && expandedArmed && transform.k < expandedZoom * 0.7) expanded = new Set();
     land.setAttribute('transform', transform.toString());
+    updateDetail();
     zoomInButton.setAttribute('aria-disabled', String(transform.k >= MAX_ZOOM));
     zoomOutButton.disabled = transform.k <= MIN_ZOOM;
     zoomOutButton.setAttribute('aria-disabled', String(transform.k <= MIN_ZOOM));
@@ -913,10 +948,7 @@ async function initializeMap() {
     width = container.clientWidth; height = container.clientHeight;
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     projection.translate([width / 2, height / 2]);
-    const path = geoPath(projection);
-    land.querySelectorAll('path').forEach((shape, index) =>
-      shape.setAttribute('d', path(index < world.features.length ? world.features[index] : korea.features[index - world.features.length]) ?? ''),
-    );
+    centreLand();
     if (!centre) { drawOverlay(); return; }
     const [cx, cy] = centerOf(visibleRect());
     const [px, py] = project(centre[0], centre[1]);
