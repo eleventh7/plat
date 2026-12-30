@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>플라 | 세계 음식 지도</title>
-    <script type="module" crossorigin src="/assets/index-BLpipRiQ.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-yzZYJfSA.css">
+    <script type="module" crossorigin src="/assets/index-BRTG0vi-.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B_uP1Htl.css">
   </head>
   <body>
     <main>
@@ -17,8 +17,8 @@
           <button type="submit">찾기</button>
         </form>
       </header>
-      <aside id="panel" class="panel" aria-live="polite">
-        <button id="sheet-toggle" class="sheet-handle" type="button" aria-expanded="true" aria-controls="panel-body saved-body" aria-label="음식 패널 접기"><span class="grabber" aria-hidden="true"></span><span class="chevron" aria-hidden="true"></span></button>
+      <aside id="panel" class="panel" hidden aria-live="polite">
+        <button id="sheet-toggle" class="sheet-handle" type="button" aria-label="음식 패널 닫기"><span class="grabber" aria-hidden="true"></span><span class="close-icon" aria-hidden="true">×</span></button>
         <div class="panel-tabs" role="tablist" aria-label="음식 탐색">
           <button type="button" role="tab" id="food-tab" aria-controls="panel-body" aria-selected="true">음식 목록</button>
           <button type="button" role="tab" id="saved-tab" aria-controls="saved-body" aria-selected="false" tabindex="-1">즐겨찾기</button>
@@ -34,6 +34,7 @@
       </aside>
       <div id="place-hint" class="place-hint" aria-hidden="true"></div>
       <div id="map-controls" class="map-controls" role="group" aria-label="지도 조작">
+        <button id="open-panel" type="button" aria-controls="panel" aria-expanded="false" aria-label="음식 목록과 즐겨찾기 열기" title="음식 목록과 즐겨찾기">☰</button>
         <button id="zoom-in" type="button" aria-label="확대" title="확대">+</button>
         <button id="zoom-out" type="button" aria-label="축소" title="축소">−</button>
         <button id="zoom-home" type="button" aria-label="현재 음식 전체 보기" title="현재 음식 전체 보기">

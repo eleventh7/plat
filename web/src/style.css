@@ -90,7 +90,12 @@ form button {
   border-radius: 20px; box-shadow: 0 12px 40px #091c3270; overflow: hidden;
 }
 .panel-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 23px; }
-.sheet-handle { display: none; }
+.panel[hidden], #open-panel[hidden], .panel[hidden] ~ .status:not(.error) { display: none; }
+.close-icon { position: absolute; right: 0; top: 0; width: 44px; height: 100%; display: grid; place-items: center; font-size: 24px; color: #163d56; }
+@media (min-width: 651px) {
+  .sheet-handle { position: absolute; right: 4px; top: 0; height: 44px; width: 44px; background: transparent; border: none; cursor: pointer; }
+  .panel .panel-tabs { margin-right: 48px; }
+}
 .eyebrow { font-size: 11px; letter-spacing: .16em; font-weight: 800; color: #416c79; }
 h1 { font-size: 23px; margin: 9px 0; }
 h2 { font-size: 15px; margin: 24px 0 8px; }
@@ -159,12 +164,7 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
   .sheet-handle .grabber {
     position: absolute; top: 7px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: #b9c8d0;
   }
-  .sheet-handle .chevron {
-    position: absolute; right: 20px; top: 20px; width: 11px; height: 11px; border-right: 2.5px solid #416c79;
-    border-bottom: 2.5px solid #416c79; transform: rotate(45deg);
-  }
-  .panel.collapsed .sheet-handle .chevron { transform: rotate(-135deg); top: 26px; }
-  .panel.collapsed .panel-body { display: none; }
+  .panel[hidden] ~ .status.error { bottom: 12px; background: white; padding: 6px; }
   .panel-body { padding: 2px 16px 16px; }
   h1 { font-size: 20px; margin: 6px 0; }
 
@@ -192,6 +192,5 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
 .save-food:hover { background: #ffe7bd; }
 #save-notice:not(:empty) { padding: 8px 16px; color: #913d0c; font-size: 13px; }
 @media (max-width:650px) {
-  .panel.collapsed .panel-tabs, .panel.collapsed #save-notice { display: none; }
   .panel-tabs button { padding: 10px 0; }
 }

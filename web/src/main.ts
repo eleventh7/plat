@@ -16,6 +16,7 @@ type Collection = { type: 'FeatureCollection'; features: GeoPermissibleObjects[]
 const root = document.querySelector<HTMLElement>('main')!;
 const panel = document.querySelector<HTMLElement>('#panel')!;
 const panelBody = document.querySelector<HTMLElement>('#panel-body')!;
+const openPanel = document.querySelector<HTMLButtonElement>('#open-panel')!;
 const sheetToggle = document.querySelector<HTMLButtonElement>('#sheet-toggle')!;
 const status = document.querySelector<HTMLElement>('#status')!;
 const input = document.querySelector<HTMLInputElement>('#ingredient')!;
@@ -132,6 +133,7 @@ function obstacles(): Rect[] {
 function visibleRect(): Rect {
   const full = { left: 0, top: 0, right: width, bottom: height };
   const top = uiRect(form).bottom + 8;
+  if (panel.hidden) return { ...full, top };
   const sheet = uiRect(panel);
   const rect = narrow.matches
     ? { left: 0, top, right: width, bottom: sheet.top }
@@ -327,6 +329,7 @@ function updateStatus() {
   else if (!shown) message = `음식 ${total}개가 화면 밖에 있어요 · ‘현재 음식 전체 보기’를 눌러 보세요`;
   else if (layout.offscreen) message = `지도를 옮기면 음식 ${layout.offscreen}개가 더 있어요`;
   else message = `음식 ${total}개 · 사진을 누르면 이어지는 음식이 보여요`;
+  status.classList.toggle("error", Boolean(errorMessage));
   if (status.textContent !== message) status.textContent = message;
 }
 // Markers live as long as their food stays on the map. Removing one ends the touch that started on
@@ -645,10 +648,10 @@ function syncSheet() {
   root.style.setProperty('--sheet-h', `${Math.round(panel.getBoundingClientRect().height)}px`);
 }
 function setSheet(open: boolean) {
-  panel.classList.toggle('collapsed', !open);
+  panel.hidden = !open;
+  openPanel.hidden = open;
+  openPanel.setAttribute('aria-expanded', String(open));
   syncSheet();
-  sheetToggle.setAttribute('aria-expanded', String(open));
-  sheetToggle.setAttribute('aria-label', open ? '음식 패널 접기' : '음식 패널 펼치기');
 }
 function listButton(food: Food | CategoryMatch | Shared, label = ''): HTMLButtonElement {
   const button = html('button', 'food-row'); button.type = 'button';
@@ -840,7 +843,7 @@ async function selectFood(id: number) {
     );
     showTab(false);
     panelBody.scrollTop = 0;
-    syncSheet();
+    setSheet(true);
     if (found && svg) focusFood(found);
     drawOverlay();
   } catch (error) { errorMessage = String(error); updateStatus(); }
@@ -967,7 +970,25 @@ async function initializeMap() {
 form.addEventListener('submit', event => {
   event.preventDefault(); void search(input.value);
 });
-sheetToggle.addEventListener('click', () => { setSheet(panel.classList.contains('collapsed')); drawOverlay(); });
+function closePanel() {
+  if (panel.hidden) return;
+  const restoreFocus = panel.contains(document.activeElement);
+  setSheet(false);
+  if (restoreFocus) openPanel.focus({ preventScroll: true });
+  drawOverlay();
+}
+openPanel.addEventListener('click', () => {
+  setSheet(true);
+  sheetToggle.focus({ preventScroll: true });
+  drawOverlay();
+});
+sheetToggle.addEventListener('click', closePanel);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closePanel();
+});
+container.addEventListener('click', event => {
+  if (event.target instanceof Element && !event.target.closest('g[data-food-ids], button')) closePanel();
+});
 zoomInButton.addEventListener('click', () => zoomBy(1.6));
 zoomOutButton.addEventListener('click', () => zoomBy(1 / 1.6));
 document.querySelector<HTMLButtonElement>('#zoom-home')!.addEventListener('click', () => showFoods());
