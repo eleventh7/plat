@@ -37,6 +37,15 @@ const current = await migrate(adapter, updates);
 assert.equal(current, versions.at(-1).version);
 assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
 await migrate(adapter, updates);
+const recipe = db.prepare(file('queries/recipe'));
+for (let id = 1; id <= 60; id++) {
+  const steps = recipe.all(id);
+  assert.ok(steps.length >= 4, 'Incomplete recipe ' + id);
+  steps.forEach((step, index) => {
+    assert.equal(step.step_no, index + 1);
+    assert.ok(step.materials.trim() && step.instruction.trim());
+  });
+}
 const n = current + 1;
 const example = updates + `
 -- version ${n}

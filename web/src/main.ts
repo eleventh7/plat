@@ -10,7 +10,7 @@ import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zo
 type Food = MapFood & { classification?: string; map_icon?: string; description: string; image_url: string | null; city: string; lat: number; lng: number; country: string };
 type CategoryMatch = { id: number; name: string; categories: string; lat: number; lng: number };
 type Shared = { id: number; name: string; lat: number; lng: number; ingredients: string[] };
-type Detail = { id: number; name: string; description: string; ingredients: { name: string; role: string }[]; same_category: CategoryMatch[]; shared: Shared[] };
+type Detail = { recipe: { title: string; materials: string; instruction: string }[]; id: number; name: string; description: string; ingredients: { name: string; role: string }[]; same_category: CategoryMatch[]; shared: Shared[] };
 type Collection = { type: 'FeatureCollection'; features: GeoPermissibleObjects[] };
 
 const root = document.querySelector<HTMLElement>('main')!;
@@ -127,7 +127,7 @@ function uiRect(node: Element): Rect {
 }
 /** UI drawn on top of the map. Markers are laid out around these. */
 function obstacles(): Rect[] {
-  return [brand, form, panel, controls, status, placeHint].map(uiRect).filter(r => r.right > r.left && r.bottom > r.top);
+  return [brand, form, panel, ...Array.from(controls.children), status, placeHint].map(uiRect).filter(r => r.right > r.left && r.bottom > r.top);
 }
 /** The part of the map the panel and the search bar leave uncovered. */
 function visibleRect(): Rect {
@@ -315,7 +315,7 @@ function updateStatus() {
   else if (!svg) message = '지도를 불러오는 중이에요';
   else if (active && cameraTarget && !layout.placements.some(p => p.food.id === active?.id)) message = `${active.name} · 지도를 옮기는 중이에요`;
   else if (active && !layout.placements.some(p => p.food.id === active?.id)) {
-    message = `${active.name} · 화면 밖에 있어요. 드래그하거나 전체 보기를 눌러 보세요`;
+    message = `${active.name} · 화면 밖에 있어요. 드래그하거나 지도 맞추기를 눌러 보세요`;
   }
   else if (overviewMode() && representatives.length < total) {
     const label = active ? active.name + ' · ' : '';
@@ -326,7 +326,7 @@ function updateStatus() {
     message = `${active.name} · 주황 실선 재료 ${active.shared.length}개 · 초록 점선 카테고리 ${active.same_category.length}개`;
   } else if (!total) message = query ? `‘${query}’ 검색 결과가 없어요` : '표시할 음식이 없어요';
   else if (grouped) message = `음식 ${grouped}개가 묶여 있어요 · 배지를 누르거나 확대해 보세요`;
-  else if (!shown) message = `음식 ${total}개가 화면 밖에 있어요 · ‘현재 음식 전체 보기’를 눌러 보세요`;
+  else if (!shown) message = `음식 ${total}개가 화면 밖에 있어요 · ‘현재 음식에 지도 맞추기’를 눌러 보세요`;
   else if (layout.offscreen) message = `지도를 옮기면 음식 ${layout.offscreen}개가 더 있어요`;
   else message = `음식 ${total}개 · 사진을 누르면 이어지는 음식이 보여요`;
   status.classList.toggle("error", Boolean(errorMessage));
@@ -759,11 +759,52 @@ window.addEventListener('storage', event => {
   }
 });
 
-function backButton(): HTMLButtonElement {
-  const back = html('button', 'back-button', '전체 음식 보기'); back.type = 'button';
-  back.addEventListener('click', () => { input.value = ''; void search(''); });
-  return back;
+const recipeDialog = document.querySelector<HTMLDialogElement>('#recipe')!;
+recipeDialog.querySelector('button')!.addEventListener('click', () => recipeDialog.close());
+
+function recipeButton(detail: Detail, food?: Food) {
+  const button = html('button', 'recipe-button', '레시피 보기');
+  button.type = 'button';
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.addEventListener('click', () => {
+    const steps = detail.recipe;
+    recipeDialog.querySelector('h2')!.textContent = steps[0].title;
+    const article = recipeDialog.querySelector('article')!;
+    const prep = html('section');
+    if (food?.image_url) {
+      const image = html('img');
+      image.src = food.image_url;
+      image.alt = food.name;
+      prep.append(image);
+    }
+    const materials = html('div');
+    materials.append(html('h3', '', '준비 재료 · 2인분'), html('p', '', steps[0].materials));
+    prep.append(materials);
+    const list = html('ol');
+    for (const step of steps) list.append(html('li', '', step.instruction));
+    article.replaceChildren(prep, html('h3', '', '조리 순서'), list);
+    recipeDialog.showModal();
+    article.scrollTop = 0;
+  });
+  return button;
 }
+
+let requestId = 0;
+document.querySelector('#all-foods')!.addEventListener('click', () => {
+  requestId++;
+  stopWheel();
+  if (svg) select(svg).interrupt();
+  active = undefined;
+  query = input.value = errorMessage = '';
+  expanded.clear();
+  expandedArmed = false;
+  highlighted.clear();
+  setMatches(allFoods);
+  renderList(allFoods);
+  setSheet(false);
+  drawOverlay();
+});
+
 function renderList(foods: Food[], heading?: string, note?: string) {
   const nodes: HTMLElement[] = [];
   if (heading) {
@@ -794,7 +835,6 @@ function renderList(foods: Food[], heading?: string, note?: string) {
       ? `‘${query}’ 검색 결과을 찾지 못했어요. 감자, 김치처럼 다른 재료 이름으로 다시 찾아보세요.`
       : '아직 등록된 음식이 없어요.'));
   }
-  if (heading) nodes.push(backButton());
   foodTab.textContent = '음식 목록';
   panelBody.replaceChildren(...nodes);
   showTab(false);
@@ -809,9 +849,11 @@ function focusFood(food: Food) {
 }
 
 async function selectFood(id: number) {
+  const ticket = ++requestId;
   try {
     const filter = query ? `?ingredient=${encodeURIComponent(query)}` : '';
     const detail = await getJson<Detail>(`/api/foods/${id}${filter}`);
+    if (ticket !== requestId) return;
     errorMessage = '';
     interest?.record(detail);
     active = detail; expanded = new Set(); highlighted = new Set();
@@ -834,24 +876,26 @@ async function selectFood(id: number) {
     foodTab.textContent = '음식 설명';
     panelBody.replaceChildren(
       html('span', 'eyebrow', found ? [found.country, found.city, found.classification].filter(Boolean).join(' · ') : 'PLAT'), title,
+      ...(detail.recipe?.length ? [recipeButton(detail, found)] : []),
       ...(found?.image_url ? [photo] : []), html('p', '', detail.description),
       ...ingredients,
       ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),
       ...(detail.same_category.length ? [html('h2', '', '초록 점선 · 같은 카테고리'), items] : []),
       ...(linked.size === 1 ? [html('p', 'empty', '아직 이어진 음식이 없어요.')] : []),
-      backButton(),
     );
     showTab(false);
     panelBody.scrollTop = 0;
     setSheet(true);
     if (found && svg) focusFood(found);
     drawOverlay();
-  } catch (error) { errorMessage = String(error); updateStatus(); }
+  } catch (error) { if (ticket !== requestId) return; errorMessage = String(error); updateStatus(); }
 }
 async function search(value: string, fitCountry = false) {
+  const ticket = ++requestId;
   try {
     const term = value.trim();
     const foods = await getJson<Food[]>(`/api/foods?ingredient=${encodeURIComponent(term)}`);
+    if (ticket !== requestId) return;
     errorMessage = '';
     active = undefined; setMatches(foods); query = term; highlighted = new Set();
     renderList(foods, !term ? undefined : foods.length ? `‘${term}’ 검색 결과 ${foods.length}개` : `‘${term}’ 검색 결과가 없어요`);
@@ -860,7 +904,7 @@ async function search(value: string, fitCountry = false) {
     expandedArmed = false;
     drawOverlay();
     if (fitCountry) showFoods();
-  } catch (error) { errorMessage = String(error); updateStatus(); }
+  } catch (error) { if (ticket !== requestId) return; errorMessage = String(error); updateStatus(); }
 }
 
 // --- Setup ------------------------------------------------------------------
@@ -984,7 +1028,7 @@ openPanel.addEventListener('click', () => {
 });
 sheetToggle.addEventListener('click', closePanel);
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closePanel();
+  if (event.key === 'Escape' && !recipeDialog.open) closePanel();
 });
 container.addEventListener('click', event => {
   if (event.target instanceof Element && !event.target.closest('g[data-food-ids], button')) closePanel();

@@ -85,6 +85,7 @@ def food_detail(food_id: int, ingredient: str = ""):
         food = connection.execute("SELECT * FROM food WHERE id = ?", (food_id,)).fetchone()
         if food is None:
             raise HTTPException(status_code=404, detail="음식을 찾을 수 없습니다")
+        recipe = connection.execute(QUERIES["recipe"], (food_id,)).fetchall()
         ingredients = connection.execute(
             QUERIES["ingredients"],
             (food_id,),
@@ -103,6 +104,7 @@ def food_detail(food_id: int, ingredient: str = ""):
         ).fetchall()
     return {
         **dict(food),
+        "recipe": [dict(step) for step in recipe],
         "ingredients": [dict(i) for i in ingredients],
         "related": [dict(r) for r in related],
         "same_category": [dict(row) for row in same_category],

@@ -114,10 +114,6 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
 .row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .row-text strong { font-size: 15px; font-weight: 700; }
 .row-text small { font-size: 12.5px; color: #5d7181; }
-.back-button {
-  margin-top: 20px; padding: 9px 15px; border: 1px solid #b8ccd3; border-radius: 9px; background: #fff;
-  color: #163d56; cursor: pointer;
-}
 
 /* Where the middle of the map is, once a single country fills the screen */
 .place-hint {
@@ -193,4 +189,54 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
 #save-notice:not(:empty) { padding: 8px 16px; color: #913d0c; font-size: 13px; }
 @media (max-width:650px) {
   .panel-tabs button { padding: 10px 0; }
+}
+
+.map-controls { align-items: flex-end; }
+#all-foods, .recipe-button {
+  background: #08695e; color: white; width: auto; padding: 0 14px; min-height: 42px;
+  border: 0; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.recipe-button { width: 100%; margin: 10px 0 14px; }
+#all-foods:hover, .recipe-button:hover { background: #055047; }
+#recipe {
+  width: min(720px, 92vw); max-width: none; max-height: 88dvh; padding: 0;
+  color: #173948; border: 0; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 24px 80px #07182d55; word-break: keep-all; overflow-wrap: anywhere;
+}
+#recipe[open] { display: flex; flex-direction: column; }
+#recipe::backdrop { background: #071d32a6; }
+#recipe header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 24px; border-bottom: 1px solid #dae6e5;
+}
+#recipe h2 { font-size: 20px; margin: 0; }
+#recipe header button {
+  cursor: pointer; border: none; border-radius: 22px; background: #edf4f3; color: #154c49;
+  font-size: 15px; font-weight: bold; padding: 0 16px; height: 44px; flex: none;
+}
+#recipe article { overflow-y: auto; overscroll-behavior: contain; padding: 24px; line-height: 1.75; }
+#recipe section { background: #eef7f3; border-radius: 16px; padding: 18px; display: flow-root; margin-bottom: 24px; }
+#recipe img { float: right; width: 27%; aspect-ratio: 1; border-radius: 12px; object-fit: cover; margin: 0 0 8px 16px; }
+#recipe h3 { margin: 0; font-size: 18px; color: #08695e; }
+#recipe p { margin: 6px 0 0; }
+#recipe ol { padding: 0; margin: 0; list-style: none; counter-reset: step; }
+#recipe li { display: flex; gap: 14px; padding: 18px 0; }
+#recipe li + li { border-top: 1px solid #e3ebeb; }
+#recipe li::before {
+  counter-increment: step; content: counter(step); background: #08695e; color: white;
+  border-radius: 50%; width: 30px; height: 30px; flex: none; display: grid; place-items: center; font-weight: bold;
+}
+@media (max-width: 720px), (max-height: 600px) {
+  #recipe { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0; }
+  #recipe header { padding: calc(12px + env(safe-area-inset-top)) 16px 12px; }
+  #recipe article { padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); }
+  #recipe h2 { font-size: 17px; }
+}
+.map-controls { pointer-events: none; }
+.map-controls button { pointer-events: auto; }
+@media (max-height: 559px) and (min-width: 651px) {
+  main { min-height: 0; }
+  .map-controls { bottom: 12px; }
+  .panel { bottom: 12px; max-height: calc(100dvh - 100px); }
+  .status:not(.error) { display: none; }
 }
