@@ -94,6 +94,29 @@ async function initialize(env) {
   ready = true;
 }
 
+// Existing D1 databases were imported at version 3. Only apply the reviewed v4 batch.
+let version4Ready = false;
+async function applyVersion4(db) {
+  if (version4Ready) return;
+  const applied = () => db.prepare('SELECT 1 FROM catalog_version WHERE version=4').first();
+  if (!await applied()) {
+    const script = updates.split(/^-- version 4\s*$/m)[1].split(/^-- version /m)[0];
+    const statements = script.replace(/^[ \t]*--.*$/gm, '').trim().split(/;\s*$/m)
+      .map(sql => sql.trim()).filter(Boolean);
+    if (statements.length !== 6) throw new Error('Unexpected v4 SQL');
+    try {
+      await db.batch([
+        db.prepare('INSERT INTO catalog_version(version) VALUES (4)'),
+        ...statements.map(sql => db.prepare(sql)),
+      ]);
+    } catch (error) {
+      // A concurrent request may have committed the same atomic batch.
+      if (!await applied()) throw error;
+    }
+  }
+  version4Ready = true;
+}
+
 async function lookup(db, id, term) {
   if (id === null) return (await db.prepare(foods).bind(term).all()).results;
   const [row, items, relations, categories, common] = await db.batch([
@@ -131,6 +154,12 @@ export default {
       const old = env.CATALOG.getByName('plat');
       result = settings ? await old.rankingSettings() : await old.lookup(id, term);
       return result === null ? missing() : Response.json(result, { headers: { 'X-Plat-Storage': 'legacy' } });
+    }
+    try {
+      await applyVersion4(env.DB);
+    } catch (error) {
+      console.error("D1 version 4 rolled back", error);
+      version4Ready = true; // Keep serving the existing catalog without retrying on every request.
     }
     result = settings ? await env.DB.prepare(ranking).first() : await lookup(env.DB, id, term);
     return result === null ? missing() : Response.json(result, {
