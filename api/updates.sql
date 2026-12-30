@@ -81,3 +81,9 @@ INSERT INTO food_category (food_id, category) VALUES
   (22, '면'),
   (23, '샌드위치'),
   (24, '전');
+
+-- version 5
+UPDATE food SET image_url = '/images/food-' || id || '.webp'
+WHERE image_url IS NULL AND (id, name) IN (
+  (19, '란저우 라몐'), (20, '양저우 볶음밥'), (21, '퍼'), (22, '분짜'), (23, '반미')
+);

@@ -94,19 +94,18 @@ async function initialize(env) {
   ready = true;
 }
 
-// Existing D1 databases were imported at version 3. Only apply the reviewed v4 batch.
-let version4Ready = false;
-async function applyVersion4(db) {
-  if (version4Ready) return;
-  const applied = () => db.prepare('SELECT 1 FROM catalog_version WHERE version=4').first();
+// Only run reviewed D1 batches.
+let catalogChecked = false;
+async function applyVersion(db, version, expectedCount) {
+  const applied = () => db.prepare('SELECT 1 FROM catalog_version WHERE version=?').bind(version).first();
   if (!await applied()) {
-    const script = updates.split(/^-- version 4\s*$/m)[1].split(/^-- version /m)[0];
+    const script = updates.split('-- version ' + version + '\n')[1].split(/^-- version /m)[0];
     const statements = script.replace(/^[ \t]*--.*$/gm, '').trim().split(/;\s*$/m)
       .map(sql => sql.trim()).filter(Boolean);
-    if (statements.length !== 6) throw new Error('Unexpected v4 SQL');
+    if (statements.length !== expectedCount) throw new Error('Unexpected migration SQL');
     try {
       await db.batch([
-        db.prepare('INSERT INTO catalog_version(version) VALUES (4)'),
+        db.prepare('INSERT INTO catalog_version(version) VALUES (?)').bind(version),
         ...statements.map(sql => db.prepare(sql)),
       ]);
     } catch (error) {
@@ -114,7 +113,6 @@ async function applyVersion4(db) {
       if (!await applied()) throw error;
     }
   }
-  version4Ready = true;
 }
 
 async function lookup(db, id, term) {
@@ -155,11 +153,14 @@ export default {
       result = settings ? await old.rankingSettings() : await old.lookup(id, term);
       return result === null ? missing() : Response.json(result, { headers: { 'X-Plat-Storage': 'legacy' } });
     }
-    try {
-      await applyVersion4(env.DB);
-    } catch (error) {
-      console.error("D1 version 4 rolled back", error);
-      version4Ready = true; // Keep serving the existing catalog without retrying on every request.
+    if (!catalogChecked) {
+      try {
+        await applyVersion(env.DB, 4, 6);
+        await applyVersion(env.DB, 5, 1);
+      } catch (error) {
+        console.error("D1 migration rolled back", error);
+      }
+      catalogChecked = true;
     }
     result = settings ? await env.DB.prepare(ranking).first() : await lookup(env.DB, id, term);
     return result === null ? missing() : Response.json(result, {
