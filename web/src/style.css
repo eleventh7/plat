@@ -255,3 +255,7 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
   #language { width: 92px; padding: 0 3px; font-size: 13px; }
 }
 .food-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+#recipe li { display: block; padding-left: 44px; position: relative; }
+#recipe li::before { position: absolute; top: 18px; left: 0; }
+#recipe strong { display: block; color: #085d53; }
+#recipe p + p { margin-top: 14px; }

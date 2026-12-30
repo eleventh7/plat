@@ -38,6 +38,12 @@ assert.equal(current, versions.at(-1).version);
 assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
 await migrate(adapter, updates);
 const recipe = db.prepare(file('queries/recipe'));
+const bibimbap = recipe.all(6);
+assert.equal(bibimbap.length, 12);
+for (const name of ["소고기", "시금치", "콩나물", "고사리", "표고버섯", "비빔장"]) {
+  assert.ok(bibimbap[0].materials.includes(name));
+  assert.ok(bibimbap.some(step => step.instruction.includes(name)));
+}
 for (let id = 1; id <= 69; id++) {
   const steps = recipe.all(id);
   assert.ok(steps.length >= 4, 'Incomplete recipe ' + id);

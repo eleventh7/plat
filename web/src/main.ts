@@ -784,10 +784,23 @@ function recipeButton(detail: Detail, food?: Food) {
       prep.append(image);
     }
     const materials = html('div');
-    materials.append(html('h3', '', '준비 재료 · 2인분'), html('p', '', steps[0].materials));
+    materials.append(html('h3', '', '준비 재료 · 2인분'));
+    // Keep Korean recipe prose intact even when a comma separates dictionary terms.
+    function recipeLine(tag: 'p' | 'li', body: string) {
+      const line = document.createElement(tag);
+      line.lang = 'ko';
+      const divider = body.indexOf(' · ');
+      if (divider > 0) {
+        const heading = document.createElement('strong');
+        heading.textContent = body.slice(0, divider);
+        line.append(heading, body.slice(divider + 3));
+      } else line.textContent = body;
+      return line;
+    }
+    for (const row of steps[0].materials.split('\n')) materials.append(recipeLine('p', row));
     prep.append(materials);
     const list = html('ol');
-    for (const step of steps) list.append(html('li', '', step.instruction));
+    for (const step of steps) list.append(recipeLine('li', step.instruction));
     article.replaceChildren(prep, html('h3', '', '조리 순서'), list);
     recipeDialog.showModal();
     article.scrollTop = 0;
