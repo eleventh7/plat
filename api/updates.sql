@@ -1818,3 +1818,15 @@ INSERT INTO recipe_step_translation VALUES
   (11069, 'fr', 2, 'Graissez légèrement une poêle à feu moyen avec le reste du beurre. Versez une petite louche de pâte et inclinez pour couvrir le fond.'),
   (11069, 'fr', 3, 'Quand les bords se soulèvent, retournez et cuisez encore 30 secondes ou jusqu’à cuisson complète. Répétez avec le reste de pâte.'),
   (11069, 'fr', 4, 'Sur chaque crêpe chaude, pressez un peu de citron, saupoudrez de sucre et pliez deux fois.');
+
+-- version 16
+INSERT INTO city(country_id, name, lat, lng)
+SELECT id, '여수', 34.76, 127.66 FROM country
+WHERE name = '대한민국'
+  AND NOT EXISTS (SELECT 1 FROM city WHERE country_id = country.id AND name = '여수');
+
+UPDATE food SET city_id = (
+  SELECT c.id FROM city c JOIN country co ON c.country_id = co.id
+  WHERE co.name = '대한민국' AND c.name = '여수'
+)
+WHERE id = 38 AND name = '간장게장';
