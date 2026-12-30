@@ -62,4 +62,10 @@ for (const id of [10, 23]) {
   assert.equal(baking.bonus(2), 0);
 }
 assert.ok(detail(2).shared.some(row => row.id === 1));
-assert.ok(detail(23).shared.some(row => row.id === 22));
+assert.equal(detail(23).ingredients.find(i => i.name === '바게트').role, '주재료');
+for (const id of [23, 24]) {
+  const food = detail(id);
+  assert.equal(food.ingredients.find(i => i.name === '돼지고기').role, '부재료');
+  assert.ok(!food.shared.some(row => row.ingredients.includes('돼지고기')));
+  assert.ok(db.prepare(sql('queries/shared')).all(id, '돼지고기').some(row => row.id === 22));
+}

@@ -360,3 +360,17 @@ SELECT v.column1,i.id,v.column3 FROM (VALUES
 
 INSERT OR IGNORE INTO category_group(category,family) VALUES
   ('납작빵','빵류'), ('고리빵','빵류'), ('케밥','구이류'), ('꼬치구이','구이류'), ('덮밥','밥류');
+
+-- version 8
+INSERT OR IGNORE INTO ingredient(name) VALUES ('바게트');
+
+INSERT INTO food_ingredient(food_id, ingredient_id, role)
+SELECT f.id, i.id, '주재료'
+FROM food f JOIN ingredient i ON i.name = '바게트'
+WHERE f.name = '반미'
+ON CONFLICT(food_id, ingredient_id) DO UPDATE SET role = excluded.role;
+
+UPDATE food_ingredient SET role = '부재료'
+WHERE food_id IN (SELECT id FROM food WHERE name IN ('반미', '반쎄오'))
+  AND ingredient_id = (SELECT id FROM ingredient WHERE name = '돼지고기')
+  AND role = '주재료';
