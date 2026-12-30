@@ -13,7 +13,10 @@ export type Rect = { left: number; top: number; right: number; bottom: number };
 export type Placement<T> = {
   food: T; x: number; y: number; anchorX: number; anchorY: number;
   size: number; width: number; height: number; mode: MarkerMode;
+  /** Slot around the anchor, in marker sizes. Handed back next frame so the marker stays put. */
+  slot: Slot;
 };
+export type Slot = readonly [number, number];
 export type Cluster<T> = {
   foods: T[]; label: string; x: number; y: number; anchorX: number; anchorY: number;
   width: number; height: number;
@@ -23,12 +26,14 @@ export type Cluster<T> = {
 export type MapLayout<T> = { placements: Placement<T>[]; clusters: Cluster<T>[]; offscreen: number };
 export type LayoutOptions<T> = {
   activeId?: number;
-  /** Foods that must get their own marker regardless of map_min_zoom, caps and collisions. */
+  /** Foods that get their own marker regardless of map_min_zoom and caps, for as long as there is room. */
   forcedIds?: ReadonlySet<number>;
   /** Screen areas covered by UI (panel, search bar, buttons). Markers avoid them. */
   obstacles?: readonly Rect[];
   /** Pixel width of a 12px bold label. Defaults to an estimate. */
   textWidth?: (text: string) => number;
+  /** Slots from the previous frame. A marker keeps its slot while it is free instead of hopping. */
+  previous?: ReadonlyMap<number, Slot>;
   /** Name used on a badge when all of its foods share it, e.g. the city. */
   place?: (food: T) => string;
   /** Wider name used when the badge spans several places, e.g. the country. */
@@ -42,10 +47,15 @@ const CLUSTER_RADIUS = 48;
 const BADGE_HEIGHT = 26;
 const CHIP_HEIGHT = 22;
 
+// [zoom, marker size]; sizes in between are interpolated so photos grow with the map.
+const SIZES = [[5, 36], [12, 40], [22, 56], [32, 72], [45, 96], [60, 128]] as const;
 export function markerStyle(k: number): { size: number; mode: MarkerMode } {
-  if (k < 22) return { size: k < 12 ? 36 : 40, mode: 'compact' };
-  const size = k < 32 ? 56 : k < 45 ? 72 : k < 60 ? 96 : 128;
-  return { size, mode: 'card' };
+  const mode = k < 22 ? 'compact' : 'card';
+  const next = SIZES.findIndex(([zoom]) => k < zoom);
+  if (next === 0) return { size: SIZES[0][1], mode };
+  if (next < 0) return { size: SIZES[SIZES.length - 1][1], mode };
+  const [k0, s0] = SIZES[next - 1]; const [k1, s1] = SIZES[next];
+  return { size: s0 + (s1 - s0) * Math.log(k / k0) / Math.log(k1 / k0), mode };
 }
 
 const estimateWidth = (text: string) => [...text].reduce((sum, ch) => sum + (ch.charCodeAt(0) > 0x2e7f ? 12 : 7), 0);
@@ -111,20 +121,33 @@ export function layoutFoodMarkers<T extends MapFood>(
     const baseX = Math.min(Math.max(anchorX, w / 2 + 2), Math.max(w / 2 + 2, width - w / 2 - 2));
     const baseY = Math.min(Math.max(anchorY, h / 2 + 2), Math.max(h / 2 + 2, height - h / 2 - 2));
     const candidates: [number, number][] = [[baseX, baseY]];
-    // Forced foods always fan out; the rest only once the user has zoomed into a city.
-    if (forced || k >= SPREAD_ZOOM) {
-      // Forced foods sit a little further apart so the relation line between neighbours stays visible.
-      const space = forced ? LINK_GAP : GAP;
-      for (const [dx, dy] of ringOffsets(w + space, h + space, forced ? 8 : 3)) candidates.push([baseX + dx, baseY + dy]);
+    const kept = options.previous?.get(food.id);
+    const moved = !!kept && Math.hypot(kept[0], kept[1]) > 0.01;
+    if (kept && moved && (forced || k >= SPREAD_ZOOM)) {
+      // Go home only once there is clear room; otherwise a marker flickers between two slots.
+      if (!isFree(rectOf(baseX, baseY, w, h), GAP * 2)) candidates.pop();
+      candidates.push([baseX + kept[0] * w, baseY + kept[1] * h]);
     }
     let point = candidates.find(([x, y]) => isFree(rectOf(x, y, w, h)));
-    // A forced food never overlaps another while any free spot is left on screen.
+    // Forced foods always fan out; the rest only once the user has zoomed into a city.
+    if (!point && (forced || k >= SPREAD_ZOOM)) {
+      // Forced foods sit a little further apart so the relation line between neighbours stays visible.
+      const space = forced ? LINK_GAP : GAP;
+      const slots: [number, number][] = [[0, 0], ...ringOffsets(w + space, h + space, forced ? 8 : 3)];
+      const free = slots.find(([dx, dy]) => isFree(rectOf(baseX + dx, baseY + dy, w, h)));
+      if (free) point = [baseX + free[0], baseY + free[1]];
+    }
+    // A forced food never overlaps another while any free spot is left on screen, even a tight one.
     if (!point && forced) {
-      const fine = fineOffsets().find(([dx, dy]) => isFree(rectOf(baseX + dx, baseY + dy, w, h)));
-      point = fine ? [baseX + fine[0], baseY + fine[1]] : [baseX, baseY];
+      const at = (gap: number) => fineOffsets().find(([dx, dy]) => isFree(rectOf(baseX + dx, baseY + dy, w, h), gap));
+      const fine = at(GAP) ?? at(2);
+      if (fine) point = [baseX + fine[0], baseY + fine[1]];
+      // With a food selected every link needs its photo; otherwise a "+1" chip is clearer than a pile.
+      else if (activeId !== undefined) point = [baseX, baseY];
     }
     if (!point) { leftovers.push({ food, anchorX, anchorY }); continue; }
-    placements.push({ food, x: point[0], y: point[1], anchorX, anchorY, size, width: w, height: h, mode });
+    placements.push({ food, x: point[0], y: point[1], anchorX, anchorY, size, width: w, height: h, mode,
+      slot: [(point[0] - baseX) / w, (point[1] - baseY) / h] });
     taken.push(rectOf(point[0], point[1], w, h));
     area += cost;
   }
