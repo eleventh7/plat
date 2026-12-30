@@ -1,3 +1,4 @@
+import { t, locale, label as translate, searchKey, matchesName, setupLanguage } from './language';
 import { Interest, type RankingSettings } from './interest';
 import './style.css';
 import { layoutFoodMarkers, SPREAD_ZOOM, type Cluster, type MapFood, type MapLayout, type Rect, type Slot } from './map-layout';
@@ -90,7 +91,7 @@ const element = <K extends keyof SVGElementTagNameMap>(name: K): SVGElementTagNa
 const html = <K extends keyof HTMLElementTagNameMap>(name: K, className = '', text = ''): HTMLElementTagNameMap[K] => {
   const node = document.createElement(name);
   if (className) node.className = className;
-  if (text) node.textContent = text;
+  if (text) node.textContent = translate(text);
   return node;
 };
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -330,6 +331,10 @@ function updateStatus() {
   else if (layout.offscreen) message = `지도를 옮기면 음식 ${layout.offscreen}개가 더 있어요`;
   else message = `음식 ${total}개 · 사진을 누르면 이어지는 음식이 보여요`;
   status.classList.toggle("error", Boolean(errorMessage));
+  if (locale !== 'ko' && !errorMessage) {
+    message = active ? [t(active.name), t('같은 재료') + ' ' + active.shared.length,
+      t('음식 목록') + ' ' + total].join(' · ') : t('음식 목록') + ' · ' + total;
+  }
   if (status.textContent !== message) status.textContent = message;
 }
 // Markers live as long as their food stays on the map. Removing one ends the touch that started on
@@ -372,8 +377,8 @@ function createNode(key: string, food: Food, isCluster: boolean): MapNode {
       photo.alt = ''; photo.draggable = false; image.append(photo);
     } else image.textContent = food.map_icon?.trim() || '🍽️';
     button.append(image, html('span', 'food-label', food.name));
-    const title = element('title'); title.textContent = `${food.name} · ${food.city}`; group.append(title);
-    button.title = `${food.name} · ${food.city}`;
+    const title = element('title'); title.textContent = `${t(food.name)} · ${t(food.city)}`; group.append(title);
+    button.title = `${t(food.name)} · ${t(food.city)}`;
     button.setAttribute('aria-label', button.title);
   }
   button.addEventListener('click', () => {
@@ -441,12 +446,13 @@ function layoutOverlay() {
     node.cluster = cluster;
     node.host = pinned ? `f${cluster.attachedTo}` : undefined;
     [node.toX, node.toY, node.toW, node.toH] = [cluster.x - cluster.anchorX, cluster.y - cluster.anchorY, cluster.width, cluster.height];
-    if (node.button.textContent !== cluster.label) {
-      node.button.textContent = cluster.label;
+    const badge = cluster.label.replace(/^(.+?)(?= \d+$)/, name => t(name));
+    if (node.button.textContent !== badge) {
+      node.button.textContent = badge;
       node.button.className = pinned ? 'cluster-badge chip' : 'cluster-badge';
     }
-    const names = cluster.foods.slice(0, 5).map(food => food.name).join(', ') + (ids.length > 5 ? ' 등' : '');
-    const title = `음식 ${ids.length}개 펼쳐 보기 · ${names}`;
+    const names = cluster.foods.slice(0, 5).map(food => t(food.name)).join(', ') + (ids.length > 5 ? '…' : '');
+    const title = locale !== 'ko' ? t('음식 목록') + ' · ' + names : `음식 ${ids.length}개 펼쳐 보기 · ${names}`;
     if (node.button.title !== title) { node.button.title = title; node.button.setAttribute('aria-label', title); }
   }
   for (const [key, node] of nodes) {
@@ -466,7 +472,7 @@ function layoutOverlay() {
 const layoutReady = () => layoutCost < 5 || performance.now() - layoutAt > layoutCost * 5;
 function layoutPlaces() {
   const centre = projection.invert?.(transform.invert(viewCenter));
-  const hint = transform.k >= COUNTRY_DETAIL_ZOOM && centre ? describePlace(places, centre[0], centre[1]) : '';
+  const hint = transform.k >= COUNTRY_DETAIL_ZOOM && centre ? describePlace(places, centre[0], centre[1], locale, t) : '';
   if (placeHint.textContent !== hint) {
     if (!placeHint.textContent !== !hint) uiRects.delete(placeHint);
     placeHint.textContent = hint;
@@ -482,7 +488,7 @@ function layoutPlaces() {
       && !badges.some(label => label.startsWith(`${place.name} `));
     let spot = -1; let to: [number, number] = [0, 0];
     if (wanted) {
-      const w = textWidth(place.name) + 6;
+      const w = textWidth(t(place.name)) + 6;
       const cover = boxes.find(r => ax >= r.left - 4 && ax <= r.right + 4 && ay >= r.top - 4 && ay <= r.bottom + 4);
       // Beside the dot, or along the edge of the photo that covers it.
       const options: [number, number][] = cover
@@ -504,7 +510,7 @@ function layoutPlaces() {
     if (!node) {
       const group = element('g'); group.classList.add('place');
       const dot = element('circle'); dot.setAttribute('r', '2.5');
-      const text = element('text'); text.textContent = place.name;
+      const text = element('text'); text.textContent = t(place.name);
       group.append(dot, text); placeLabels.append(group);
       node = { place, group, dx: NaN, dy: 0, toX: 0, toY: 0, spot, shown: false };
       placeNodes.set(place.name, node);
@@ -610,7 +616,7 @@ function drawLines() {
     let label = texts[index];
     if (!label) { label = element('text'); label.classList.add('ingredient-label'); lines.append(label); }
     label.setAttribute('x', x.toFixed(1)); label.setAttribute('y', y.toFixed(1));
-    if (label.textContent !== text) label.textContent = text;
+    if (label.textContent !== translate(text)) label.textContent = translate(text);
   });
   for (let i = labels.length; i < texts.length; i++) texts[i].remove();
 }
@@ -690,7 +696,7 @@ function saveButton(food: Food) {
   const button = html('button', 'save-food');
   button.type = 'button';
   button.dataset.saveId = String(food.id);
-  button.setAttribute('aria-label', food.name + ' 즐겨찾기');
+  button.setAttribute('aria-label', t(food.name) + ' · ' + t('즐겨찾기'));
   button.addEventListener('click', () => {
     const next = readFavorites();
     if (next.has(food.id)) next.delete(food.id);
@@ -698,7 +704,7 @@ function saveButton(food: Food) {
     try {
       localStorage.setItem(storageKey, JSON.stringify([...next]));
     } catch {
-      saveNotice.textContent = '저장할 수 없어요. 브라우저의 사이트 데이터 설정을 확인해 주세요.';
+      saveNotice.textContent = t('저장할 수 없어요. 브라우저의 사이트 데이터 설정을 확인해 주세요.');
       return;
     }
     saveNotice.textContent = '';
@@ -712,7 +718,7 @@ function saveButton(food: Food) {
 function refreshFavorites() {
   const available = new Map(allFoods.map(food => [food.id, food]));
   const saved = [...favorites].reverse().flatMap(id => available.get(id) ?? []);
-  savedTab.textContent = `즐겨찾기 · ${saved.length}`;
+  savedTab.textContent = `${t('즐겨찾기')} · ${saved.length}`;
   if (!savedBody.hidden) {
     savedBody.replaceChildren(html('p', 'saved-note', '이 브라우저에 저장한 음식이에요.'));
     if (!saved.length) savedBody.append(html('p', 'empty', '음식 이름 옆의 ☆을 눌러 여기에 저장하세요.'));
@@ -725,7 +731,7 @@ function refreshFavorites() {
   panel.querySelectorAll<HTMLButtonElement>('.save-food').forEach(button => {
     const on = favorites.has(Number(button.dataset.saveId));
     button.textContent = on ? '★' : '☆';
-    button.title = on ? '즐겨찾기 해제' : '즐겨찾기 추가';
+    button.title = t(on ? '즐겨찾기 해제' : '즐겨찾기 추가');
     button.setAttribute('aria-pressed', String(on));
   });
 }
@@ -768,13 +774,13 @@ function recipeButton(detail: Detail, food?: Food) {
   button.setAttribute('aria-haspopup', 'dialog');
   button.addEventListener('click', () => {
     const steps = detail.recipe;
-    recipeDialog.querySelector('h2')!.textContent = steps[0].title;
+    recipeDialog.querySelector('h2')!.textContent = locale === 'ko' ? steps[0].title : t(detail.name) + ' · 한국어';
     const article = recipeDialog.querySelector('article')!;
     const prep = html('section');
     if (food?.image_url) {
       const image = html('img');
       image.src = food.image_url;
-      image.alt = food.name;
+      image.alt = t(food.name);
       prep.append(image);
     }
     const materials = html('div');
@@ -806,9 +812,11 @@ document.querySelector('#all-foods')!.addEventListener('click', () => {
 });
 
 function renderList(foods: Food[], heading?: string, note?: string) {
+  refreshContent = () => renderList(foods, heading, note);
   const nodes: HTMLElement[] = [];
   if (heading) {
-    nodes.push(html('span', 'eyebrow', 'PLAT · FOOD LIST'), html('h1', '', heading));
+    nodes.push(html('span', 'eyebrow', 'PLAT · FOOD LIST'), html('h1', '', locale === 'ko' ? heading : note ? t('음식 목록') + ' · ' + foods.length :
+      foods.length ? t('검색 결과') + ' · ' + foods.length : t('검색 결과가 없어요')));
     if (note) nodes.push(html('p', '', note));
   } else {
     nodes.push(html('span', 'eyebrow', 'WORLD FOOD ATLAS'), html('h1', '', '한 음식에서 다음 음식으로'),
@@ -818,7 +826,7 @@ function renderList(foods: Food[], heading?: string, note?: string) {
     const countries = html('div', 'countries');
     for (const country of new Set(foods.map(f => f.country))) {
       const button = html('button', '', country);
-      button.addEventListener('click', () => { input.value = country; void search(country, true); });
+      button.addEventListener('click', () => { input.value = t(country); void search(country, true); });
       countries.append(button);
     }
     nodes.push(countries);
@@ -831,11 +839,11 @@ function renderList(foods: Food[], heading?: string, note?: string) {
   }
   nodes.push(items);
   if (!foods.length) {
-    nodes.push(html('p', 'empty', query
-      ? `‘${query}’ 검색 결과을 찾지 못했어요. 감자, 김치처럼 다른 재료 이름으로 다시 찾아보세요.`
+    nodes.push(html('p', 'empty', locale !== 'ko' ? t('검색 결과가 없어요') : query
+      ? `‘${query}’ 검색 결과를 찾지 못했어요. 감자, 김치처럼 다른 재료 이름으로 다시 찾아보세요.`
       : '아직 등록된 음식이 없어요.'));
   }
-  foodTab.textContent = '음식 목록';
+  foodTab.textContent = t('음식 목록');
   panelBody.replaceChildren(...nodes);
   showTab(false);
   panelBody.scrollTop = 0;
@@ -846,6 +854,36 @@ function focusFood(food: Food) {
   const [x, y] = project(food.lng, food.lat);
   const k = Math.max(transform.k, 45); // 96px photo card, or keep a closer view.
   moveTo(zoomIdentity.translate(cx, cy).scale(k).translate(-x, -y));
+}
+
+let refreshContent = () => {};
+function renderDetail(detail: Detail, found: Food | undefined, count: number) {
+  refreshContent = () => renderDetail(detail, found, count);
+  const ingredients = ['주재료', '반죽 재료', '부재료'].flatMap(role => {
+    const names = detail.ingredients.filter(i => i.role === role).map(i => i.name);
+    return names.length ? [html('p', 'ingredients', `${role} · ${names.join(', ')}`)] : [];
+  });
+  const items = html('div', 'related-list');
+  detail.same_category.forEach(food => items.append(listButton(food, food.categories)));
+  const sharedItems = html('div', 'related-list');
+  detail.shared.forEach(food => sharedItems.append(listButton(food, `같은 재료 · ${food.ingredients.join(', ')}`)));
+  const photo = html("img", "detail-photo");
+  if (found?.image_url) { photo.src = found.image_url; photo.alt = t(detail.name); }
+  const title = html('div', 'save-row');
+  title.append(html('h1', '', detail.name));
+  if (found) title.append(saveButton(found));
+  foodTab.textContent = t('음식 설명');
+  panelBody.replaceChildren(
+    html('span', 'eyebrow', found ? [found.country, found.city, found.classification].filter(Boolean).join(' · ') : 'PLAT'), title,
+    ...(detail.recipe?.length ? [recipeButton(detail, found)] : []),
+    ...(found?.image_url ? [photo] : []), Object.assign(html('p', '', detail.description), { lang: 'ko' }),
+    ...ingredients,
+    ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),
+    ...(detail.same_category.length ? [html('h2', '', '초록 점선 · 같은 카테고리'), items] : []),
+    ...(count === 1 ? [html('p', 'empty', '아직 이어진 음식이 없어요.')] : []),
+  );
+  showTab(false);
+  panelBody.scrollTop = 0;
 }
 
 async function selectFood(id: number) {
@@ -860,31 +898,7 @@ async function selectFood(id: number) {
     const found = allFoods.find(food => food.id === id);
     const linked = new Set([id, ...detail.same_category.map(f => f.id), ...detail.shared.map(f => f.id)]);
     setMatches(allFoods.filter(food => linked.has(food.id)), id);
-    const ingredients = ['주재료', '반죽 재료', '부재료'].flatMap(role => {
-      const names = detail.ingredients.filter(i => i.role === role).map(i => i.name);
-      return names.length ? [html('p', 'ingredients', `${role} · ${names.join(', ')}`)] : [];
-    });
-    const items = html('div', 'related-list');
-    detail.same_category.forEach(food => items.append(listButton(food, food.categories)));
-    const sharedItems = html('div', 'related-list');
-    detail.shared.forEach(food => sharedItems.append(listButton(food, `같은 재료 · ${food.ingredients.join(', ')}`)));
-    const photo = html("img", "detail-photo");
-    if (found?.image_url) { photo.src = found.image_url; photo.alt = detail.name; }
-    const title = html('div', 'save-row');
-    title.append(html('h1', '', detail.name));
-    if (found) title.append(saveButton(found));
-    foodTab.textContent = '음식 설명';
-    panelBody.replaceChildren(
-      html('span', 'eyebrow', found ? [found.country, found.city, found.classification].filter(Boolean).join(' · ') : 'PLAT'), title,
-      ...(detail.recipe?.length ? [recipeButton(detail, found)] : []),
-      ...(found?.image_url ? [photo] : []), html('p', '', detail.description),
-      ...ingredients,
-      ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),
-      ...(detail.same_category.length ? [html('h2', '', '초록 점선 · 같은 카테고리'), items] : []),
-      ...(linked.size === 1 ? [html('p', 'empty', '아직 이어진 음식이 없어요.')] : []),
-    );
-    showTab(false);
-    panelBody.scrollTop = 0;
+    renderDetail(detail, found, linked.size);
     setSheet(true);
     if (found && svg) focusFood(found);
     drawOverlay();
@@ -893,10 +907,16 @@ async function selectFood(id: number) {
 async function search(value: string, fitCountry = false) {
   const ticket = ++requestId;
   try {
-    const term = value.trim();
+    const term = searchKey(value.trim());
     const foods = await getJson<Food[]>(`/api/foods?ingredient=${encodeURIComponent(term)}`);
     if (ticket !== requestId) return;
     errorMessage = '';
+    if (locale !== 'ko' && term) {
+      const ids = new Set(foods.map(f => f.id));
+      for (const food of allFoods) {
+        if (!ids.has(food.id) && [food.name, food.country, food.city].some(n => matchesName(n, value.trim()))) foods.push(food);
+      }
+    }
     active = undefined; setMatches(foods); query = term; highlighted = new Set();
     renderList(foods, !term ? undefined : foods.length ? `‘${term}’ 검색 결과 ${foods.length}개` : `‘${term}’ 검색 결과가 없어요`);
     if (!foods.length) setSheet(true);
@@ -1036,6 +1056,18 @@ container.addEventListener('click', event => {
 zoomInButton.addEventListener('click', () => zoomBy(1.6));
 zoomOutButton.addEventListener('click', () => zoomBy(1 / 1.6));
 document.querySelector<HTMLButtonElement>('#zoom-home')!.addEventListener('click', () => showFoods());
+setupLanguage(() => {
+  const saved = !savedBody.hidden;
+  refreshContent();
+  showTab(saved);
+  if (svg) {
+    nodes.clear();
+    markers.replaceChildren();
+    placeNodes.clear();
+    placeLabels.replaceChildren();
+    drawOverlay();
+  }
+});
 async function start() {
   try {
     updateStatus();
