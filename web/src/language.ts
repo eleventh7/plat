@@ -1,7 +1,7 @@
 import messages from './messages.json';
 
 // Korean is the canonical catalog key. Columns follow this order.
-const languages = ['en', 'ja', 'zh', 'ko'];
+const languages = ['en', 'ja', 'zh', 'fr', 'ko'];
 const dictionary = new Map<string, string[]>(Object.entries(messages));
 const selector = document.querySelector<HTMLSelectElement>('#language')!;
 const key = 'plat.language';
@@ -18,7 +18,7 @@ export function label(text: string) {
   if (locale === 'ko') return text;
   return text.split(' · ').map(part => part.split(', ').map(item => item.split(' › ').map(t).join(' › ')).join(', ')).join(' · ');
 }
-const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/œ/g, 'oe').replace(/’/g, "'").trim();
 const aliases = new Map<string, string>();
 for (const [ko, translations] of dictionary) {
   for (const word of translations) if (!aliases.has(normalize(word))) aliases.set(normalize(word), ko);

@@ -61,7 +61,7 @@ export function describePlace(places: readonly Place[], lng: number, lat: number
   const turn = Math.round(Math.atan2(east, lat - best.lat) / (Math.PI / 4));
   const km = Math.round(distance / 10) * 10;
   if (locale !== 'ko') {
-    const compass = ['N','NE','E','SE','S','SW','W','NW'];
+    const compass = locale === 'fr' ? ['N','NE','E','SE','S','SO','O','NO'] : ['N','NE','E','SE','S','SW','W','NW'];
     return location + ' · ' + compass[(turn + 8) % 8] + ' ' + km.toLocaleString(locale) + ' km';
   }
   return `${best.country} ${best.name}에서 ${DIRECTIONS[(turn + 8) % 8]}쪽 ${km.toLocaleString('ko-KR')}km`;
