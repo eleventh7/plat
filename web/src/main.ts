@@ -1,6 +1,7 @@
 import { Interest, type RankingSettings } from './interest';
 import './style.css';
-import { layoutFoodMarkers, SPREAD_ZOOM, type Cluster, type MapFood, type MapLayout, type Rect } from './map-layout';
+import { layoutFoodMarkers, SPREAD_ZOOM, type Cluster, type MapFood, type MapLayout, type Rect, type Slot } from './map-layout';
+import { describePlace, referencePlaces, type Place } from './places';
 import { geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo';
 import { select } from 'd3-selection';
 import 'd3-transition';
@@ -24,11 +25,13 @@ const controls = document.querySelector<HTMLElement>('#map-controls')!;
 const zoomInButton = document.querySelector<HTMLButtonElement>('#zoom-in')!;
 const zoomOutButton = document.querySelector<HTMLButtonElement>('#zoom-out')!;
 const container = document.querySelector<HTMLElement>('#map')!;
+const placeHint = document.querySelector<HTMLElement>('#place-hint')!;
 const ns = 'http://www.w3.org/2000/svg';
 const MIN_ZOOM = 5;
 const MAX_ZOOM = 80;
 const KOREA: [[number, number], [number, number]] = [[125.9, 33.2], [129.6, 38.6]];
 const narrow = window.matchMedia('(max-width:650px)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const projection = geoMercator().scale(155);
 let allFoods: Food[] = [];
 let visibleFoods: Food[] = [];
@@ -54,8 +57,8 @@ function setMatches(foods: Food[], selectedId?: number) {
   representatives = visibleFoods.filter(f => f.id === selectedId || best.get(f.country) === f);
 }
 
-function overviewMode() {
-  return transform.k < COUNTRY_DETAIL_ZOOM &&
+function overviewMode(k = transform.k) {
+  return k < COUNTRY_DETAIL_ZOOM &&
     visibleFoods.some(f => f.country !== visibleFoods[0].country);
 }
 
@@ -63,6 +66,7 @@ let active: Detail | undefined;
 let query = '';
 let svg: SVGSVGElement;
 let land: SVGGElement;
+let placeLabels: SVGGElement;
 let lines: SVGGElement;
 let markers: SVGGElement;
 let behavior: ZoomBehavior<SVGSVGElement, unknown>;
@@ -111,15 +115,22 @@ function relativeRect(node: Element): Rect {
   const box = node.getBoundingClientRect();
   return { left: box.left - base.left, top: box.top - base.top, right: box.right - base.left, bottom: box.bottom - base.top };
 }
+// Reading a rect right after writing markers forces a page layout, so keep them until the UI changes.
+const uiRects = new Map<Element, Rect>();
+function uiRect(node: Element): Rect {
+  let rect = uiRects.get(node);
+  if (!rect) uiRects.set(node, rect = relativeRect(node));
+  return rect;
+}
 /** UI drawn on top of the map. Markers are laid out around these. */
 function obstacles(): Rect[] {
-  return [brand, form, panel, controls, status].map(relativeRect).filter(r => r.right > r.left && r.bottom > r.top);
+  return [brand, form, panel, controls, status, placeHint].map(uiRect).filter(r => r.right > r.left && r.bottom > r.top);
 }
 /** The part of the map the panel and the search bar leave uncovered. */
 function visibleRect(): Rect {
   const full = { left: 0, top: 0, right: width, bottom: height };
-  const top = relativeRect(form).bottom + 8;
-  const sheet = relativeRect(panel);
+  const top = uiRect(form).bottom + 8;
+  const sheet = uiRect(panel);
   const rect = narrow.matches
     ? { left: 0, top, right: width, bottom: sheet.top }
     : { left: sheet.right + 12, top, right: width - 8, bottom: height - 8 };
@@ -128,13 +139,81 @@ function visibleRect(): Rect {
 const centerOf = (r: Rect): [number, number] => [(r.left + r.right) / 2, (r.top + r.bottom) / 2];
 
 // --- Camera -----------------------------------------------------------------
-function moveTo(target: ZoomTransform, animate = true, done?: () => void) {
-  const selection = select(svg).interrupt('food').interrupt();
+type View = [number, number, number]; // centre x, centre y and visible width, in map units
+/** How far apart two views are, in screens. */
+const screensApart = (a: View, b: View) => Math.hypot(b[0] - a[0], b[1] - a[1]) / Math.max(a[2], b[2]);
+/**
+ * Camera path between two views. Nearby views zoom at an even pace around the point they share and
+ * never zoom out on the way. Views more than a screen apart rise, travel and descend instead.
+ */
+function cameraPath(a: View, b: View): (t: number) => View {
+  const from = Math.log(a[2]); const to = Math.log(b[2]);
+  if (screensApart(a, b) < 1.2) {
+    return t => {
+      const w = Math.exp(from + (to - from) * t);
+      const p = Math.abs(to - from) < 1e-4 ? t : (w - a[2]) / (b[2] - a[2]);
+      return [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p, w];
+    };
+  }
+  const widest = Math.max(width, height) / MIN_ZOOM;
+  const peak = Math.min(widest, Math.max(a[2], b[2], Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.9));
+  const rise = Math.max(0, Math.log(peak) - (from + to) / 2);
+  const widthAt = (t: number) =>
+    Math.min(Math.max(widest, a[2], b[2]), Math.exp(from + (to - from) * t + rise * Math.sin(Math.PI * t) ** 2));
+  // Travel in proportion to the visible width, so the ground passes by at an even speed.
+  const steps = 60;
+  const passed = [0];
+  for (let i = 1; i <= steps; i++) passed.push(passed[i - 1] + widthAt((i - 0.5) / steps));
+  return t => {
+    const i = Math.min(steps - 1, Math.floor(t * steps));
+    const p = (passed[i] + (passed[i + 1] - passed[i]) * (t * steps - i)) / passed[steps];
+    return [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p, widthAt(t)];
+  };
+}
+const viewOf = (t: ZoomTransform): View => [...t.invert([width / 2, height / 2]), Math.max(width, height) / t.k];
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
+const easeInOut = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
+function moveTo(target: ZoomTransform, animate = true, done?: () => void, quick = false) {
+  stopWheel();
+  const selection = select(svg).interrupt();
+  if (!animate || reducedMotion.matches) { selection.call(behavior.transform, target); done?.(); return; }
   cameraTarget = target;
-  if (!animate) { selection.call(behavior.transform, target); cameraTarget = undefined; done?.(); return; }
-  selection.transition().duration(650).call(behavior.transform, target)
-    .on('end', () => { cameraTarget = undefined; done?.(); })
-    .on('interrupt', () => { done?.(); });
+  planned = new Map(arrange(target, new Map()).placements.map(p => [p.food.id, p.slot]));
+  const from = viewOf(transform); const to = viewOf(target);
+  const far = screensApart(from, to);
+  const duration = quick ? 320 : far < 1.2 ? 420 + 110 * Math.abs(Math.log(to[2] / from[2])) : Math.min(1900, 1100 + 250 * Math.log(far));
+  selection.transition().duration(duration).ease(quick ? easeOut : easeInOut).call(behavior.transform, target)
+    .on('end interrupt cancel', () => { cameraTarget = undefined; done?.(); });
+}
+// A mouse wheel arrives in coarse steps, so glide towards the zoom it asks for around the pointer.
+let wheel: { k: number; x: number; y: number; time: number; frame: number } | undefined;
+function stopWheel() {
+  if (wheel) cancelAnimationFrame(wheel.frame);
+  wheel = undefined;
+}
+function onWheel(event: WheelEvent) {
+  event.preventDefault();
+  const unit = event.deltaMode === 1 ? 0.05 : event.deltaMode ? 1 : 0.002;
+  const delta = -event.deltaY * unit * (event.ctrlKey ? 10 : 1);
+  const k = clamp((wheel?.k ?? transform.k) * 2 ** delta, MIN_ZOOM, MAX_ZOOM);
+  const base = container.getBoundingClientRect();
+  const [x, y] = [event.clientX - base.left, event.clientY - base.top];
+  select(svg).interrupt();
+  if (wheel) Object.assign(wheel, { k, x, y });
+  else wheel = { k, x, y, time: performance.now(), frame: requestAnimationFrame(glide) };
+}
+function glide() {
+  if (!wheel) return;
+  const now = performance.now();
+  const part = reducedMotion.matches ? 1 : 1 - Math.exp(-Math.min(50, now - wheel.time) / 65);
+  const { x, y } = wheel;
+  let k = transform.k * (wheel.k / transform.k) ** part;
+  const last = Math.abs(Math.log(wheel.k / k)) < 0.002;
+  if (last) k = wheel.k;
+  const [px, py] = transform.invert([x, y]);
+  select(svg).call(behavior.transform, zoomIdentity.translate(x, y).scale(k).translate(-px, -py));
+  if (last) wheel = undefined;
+  else { wheel.time = now; wheel.frame = requestAnimationFrame(glide); }
 }
 /** Zoom so the projected points fill the uncovered map area, centred inside it. */
 function fitTransform(points: [number, number][], minK: number, maxK: number, padX: number, padY: number): ZoomTransform {
@@ -173,7 +252,7 @@ function zoomBy(factor: number) {
   const [cx, cy] = centerOf(visibleRect());
   const [px, py] = base.invert([cx, cy]);
   const k = clamp(base.k * factor, MIN_ZOOM, MAX_ZOOM);
-  moveTo(zoomIdentity.translate(cx, cy).scale(k).translate(-px, -py));
+  moveTo(zoomIdentity.translate(cx, cy).scale(k).translate(-px, -py), true, undefined, true);
 }
 function openCluster(cluster: Cluster<Food>) {
   const foods = cluster.foods;
@@ -230,6 +309,7 @@ function updateStatus() {
   let message: string;
   if (errorMessage) message = errorMessage;
   else if (!svg) message = '지도를 불러오는 중이에요';
+  else if (active && cameraTarget && !layout.placements.some(p => p.food.id === active?.id)) message = `${active.name} · 지도를 옮기는 중이에요`;
   else if (active && !layout.placements.some(p => p.food.id === active?.id)) {
     message = `${active.name} · 화면 밖에 있어요. 드래그하거나 전체 보기를 눌러 보세요`;
   }
@@ -247,120 +327,319 @@ function updateStatus() {
   else message = `음식 ${total}개 · 사진을 누르면 이어지는 음식이 보여요`;
   if (status.textContent !== message) status.textContent = message;
 }
-function drawOverlay() {
-  if (!svg) return;
-  // Markers are rebuilt on every frame, so remember which one had keyboard focus.
-  const focused = document.activeElement instanceof HTMLElement && markers.contains(document.activeElement)
-    ? Number(document.activeElement.dataset.focusId) : undefined;
-  markers.replaceChildren(); lines.replaceChildren();
-  viewCenter = centerOf(visibleRect());
-  const overview = overviewMode();
+// Markers live as long as their food stays on the map. Removing one ends the touch that started on
+// it, so a rebuilt marker would break a pinch, and its photo would blink.
+type MapNode = {
+  group: SVGGElement; object: SVGForeignObjectElement; button: HTMLButtonElement;
+  /** The place it belongs to, or the marker it is pinned to. */
+  food: Food; host?: string; ids: number[]; cluster?: Cluster<Food>;
+  /** Offset from that place: where it is drawn now, and where it is heading. */
+  dx: number; dy: number; toX: number; toY: number;
+  w: number; h: number; toW: number; toH: number;
+  x: number; y: number; leaving: number;
+};
+type PlaceNode = { place: Place; group: SVGGElement; dx: number; dy: number; toX: number; toY: number; spot: number; shown: boolean };
+const nodes = new Map<string, MapNode>();
+const placeNodes = new Map<string, PlaceNode>();
+let places: Place[] = referencePlaces;
+let slots = new Map<number, Slot>();
+// Where markers will sit when the current camera move ends, so they head there from the start.
+let planned = new Map<number, Slot>();
+let touches = 0;
+let frameRequest = 0;
+let layoutDue = false;
+let paintedAt = 0;
+let statusTimer = 0;
+const FADE = 160;
+const FAN_OUT_LIMIT = 24;
+let layoutCost = 0;
+let layoutAt = 0;
+
+function createNode(key: string, food: Food, isCluster: boolean): MapNode {
+  const group = element('g'); group.classList.add(isCluster ? 'food-cluster' : 'food-marker');
+  const object = element('foreignObject');
+  const button = html('button'); button.type = 'button';
+  const node: MapNode = { group, object, button, food, ids: [], dx: NaN, dy: 0, toX: 0, toY: 0, w: 0, h: 0, toW: 0, toH: 0, x: 0, y: 0, leaving: 0 };
+  if (!isCluster) {
+    const image = html('span', 'food-image');
+    if (food.image_url) {
+      const photo = html('img'); photo.src = food.image_url;
+      photo.alt = ''; photo.draggable = false; image.append(photo);
+    } else image.textContent = food.map_icon?.trim() || '🍽️';
+    button.append(image, html('span', 'food-label', food.name));
+    const title = element('title'); title.textContent = `${food.name} · ${food.city}`; group.append(title);
+    button.title = `${food.name} · ${food.city}`;
+    button.setAttribute('aria-label', button.title);
+  }
+  button.addEventListener('click', () => {
+    if (node.leaving) return;
+    if (node.cluster) openCluster(node.cluster); else void selectFood(food.id);
+  });
+  button.addEventListener('mouseenter', () => setHighlight(node.ids));
+  button.addEventListener('mouseleave', () => setHighlight([]));
+  button.addEventListener('focus', () => setHighlight(node.ids));
+  button.addEventListener('blur', () => setHighlight([]));
+  object.append(button); group.append(object);
+  // Badges stay above photos without reordering elements that may be under a finger.
+  if (isCluster) markers.append(group); else markers.insertBefore(group, markers.querySelector('.food-cluster'));
+  nodes.set(key, node);
+  return node;
+}
+function arrange(view: ZoomTransform, previous: ReadonlyMap<number, Slot>): MapLayout<Food> {
+  const overview = overviewMode(view.k);
   const mapped = overview ? representatives : visibleFoods;
-  layout = layoutFoodMarkers(mapped, transform.k, width, height, position, {
+  return layoutFoodMarkers(mapped, view.k, width, height, food => view.apply(project(food.lng, food.lat)), {
     activeId: active?.id,
-    forcedIds: active || overview || query ? new Set(mapped.map(food => food.id)) : expanded,
+    // Fanning out a long result list only piles photos up; beyond this, badges read better.
+    forcedIds: active || overview || (query && mapped.length <= FAN_OUT_LIMIT) ? new Set(mapped.map(food => food.id)) : expanded,
     obstacles: obstacles(),
     textWidth,
+    previous,
     place: food => food.city,
     region: food => food.country,
   });
-  updateStatus();
-  const { placements, clusters } = layout;
-  const byId = new Map(placements.map(p => [p.food.id, p]));
-  const appendLine = (x1: number, y1: number, x2: number, y2: number, className?: string) => {
-    const line = element('line');
-    if (className) line.classList.add(className);
-    Object.entries({ x1, y1, x2, y2 }).forEach(([key, value]) => line.setAttribute(key, String(value)));
-    if (className === 'category-link') lines.append(line); else lines.prepend(line);
+}
+/** Decide what is on the map and where it should sit; paint() moves it there. */
+function layoutOverlay() {
+  layoutDue = false;
+  layoutAt = performance.now();
+  viewCenter = centerOf(visibleRect());
+  layout = arrange(transform, cameraTarget ? planned : slots);
+  slots = new Map(layout.placements.map(p => [p.food.id, p.slot]));
+  const focusedKey = [...nodes].find(([, node]) => node.button === document.activeElement)?.[0];
+  const seen = new Set<string>();
+  const keep = (key: string, food: Food, isCluster: boolean, ids: number[]) => {
+    const node = nodes.get(key) ?? createNode(key, food, isCluster);
+    seen.add(key);
+    if (node.leaving) {
+      // Reappear in place rather than gliding in from an old spot.
+      if (performance.now() - node.leaving > FADE / 2) node.dx = NaN;
+      node.leaving = 0; node.group.classList.remove('leaving'); node.button.tabIndex = 0;
+    }
+    node.food = food;
+    if (node.ids.join(' ') !== ids.join(' ')) node.group.dataset.foodIds = ids.join(' ');
+    node.ids = ids;
+    return node;
   };
-  const ingredientLabels: SVGTextElement[] = [];
+  for (const p of layout.placements) {
+    const node = keep(`f${p.food.id}`, p.food, false, [p.food.id]);
+    [node.toX, node.toY, node.toW, node.toH] = [p.x - p.anchorX, p.y - p.anchorY, p.width, p.height];
+    node.group.classList.toggle('selected', p.food.id === active?.id);
+    const look = `food-card ${p.mode}`;
+    if (node.button.className !== look) node.button.className = look;
+    node.button.style.setProperty('--marker-size', `${p.size.toFixed(1)}px`);
+  }
+  for (const cluster of layout.clusters) {
+    const pinned = cluster.attachedTo !== undefined;
+    const ids = cluster.foods.map(food => food.id);
+    const node = keep(pinned ? `h${cluster.attachedTo}` : `c${ids[0]}`, cluster.foods[0], true, ids);
+    node.cluster = cluster;
+    node.host = pinned ? `f${cluster.attachedTo}` : undefined;
+    [node.toX, node.toY, node.toW, node.toH] = [cluster.x - cluster.anchorX, cluster.y - cluster.anchorY, cluster.width, cluster.height];
+    if (node.button.textContent !== cluster.label) {
+      node.button.textContent = cluster.label;
+      node.button.className = pinned ? 'cluster-badge chip' : 'cluster-badge';
+    }
+    const names = cluster.foods.slice(0, 5).map(food => food.name).join(', ') + (ids.length > 5 ? ' 등' : '');
+    const title = `음식 ${ids.length}개 펼쳐 보기 · ${names}`;
+    if (node.button.title !== title) { node.button.title = title; node.button.setAttribute('aria-label', title); }
+  }
+  for (const [key, node] of nodes) {
+    if (seen.has(key) || node.leaving) continue;
+    node.leaving = performance.now(); node.group.classList.add('leaving'); node.button.tabIndex = -1;
+  }
+  // Keyboard focus follows a food that moved into, or out of, a badge.
+  const lost = focusedKey !== undefined && nodes.get(focusedKey);
+  if (lost && lost.leaving) {
+    [...nodes.values()].find(node => !node.leaving && node.ids.includes(lost.ids[0]))?.button.focus({ preventScroll: true });
+  }
+  layoutPlaces();
+  applyHighlight();
+  layoutCost = performance.now() - layoutAt;
+}
+/** Markers follow the map on every frame; where layout is slow, new positions are worked out less often. */
+const layoutReady = () => layoutCost < 5 || performance.now() - layoutAt > layoutCost * 5;
+function layoutPlaces() {
+  const centre = projection.invert?.(transform.invert(viewCenter));
+  const hint = transform.k >= COUNTRY_DETAIL_ZOOM && centre ? describePlace(places, centre[0], centre[1]) : '';
+  if (placeHint.textContent !== hint) {
+    if (!placeHint.textContent !== !hint) uiRects.delete(placeHint);
+    placeHint.textContent = hint;
+  }
+  const boxes: Rect[] = [...layout.placements, ...layout.clusters]
+    .map(p => ({ left: p.x - p.width / 2, right: p.x + p.width / 2, top: p.y - p.height / 2, bottom: p.y + p.height / 2 }));
+  const taken = [...boxes, ...obstacles()];
+  const badges = layout.clusters.map(cluster => cluster.label);
+  for (const place of places) {
+    const [ax, ay] = transform.apply(project(place.lng, place.lat));
+    let node = placeNodes.get(place.name);
+    const wanted = transform.k >= place.minZoom && ax > 0 && ax < width && ay > 0 && ay < height
+      && !badges.some(label => label.startsWith(`${place.name} `));
+    let spot = -1; let to: [number, number] = [0, 0];
+    if (wanted) {
+      const w = textWidth(place.name) + 6;
+      const cover = boxes.find(r => ax >= r.left - 4 && ax <= r.right + 4 && ay >= r.top - 4 && ay <= r.bottom + 4);
+      // Beside the dot, or along the edge of the photo that covers it.
+      const options: [number, number][] = cover
+        ? [[(cover.left + cover.right) / 2 - ax, cover.bottom + 11 - ay], [(cover.left + cover.right) / 2 - ax, cover.top - 11 - ay],
+          [cover.right + w / 2 + 3 - ax, (cover.top + cover.bottom) / 2 - ay], [cover.left - w / 2 - 3 - ax, (cover.top + cover.bottom) / 2 - ay]]
+        : [[0, 13], [0, -13], [w / 2 + 6, 0], [-w / 2 - 6, 0]];
+      const fits = ([dx, dy]: [number, number]) => {
+        const r = { left: ax + dx - w / 2, right: ax + dx + w / 2, top: ay + dy - 8, bottom: ay + dy + 8 };
+        return r.left > 0 && r.right < width && r.top > 0 && r.bottom < height
+          && !taken.some(o => r.left < o.right && r.right > o.left && r.top < o.bottom && r.bottom > o.top);
+      };
+      spot = node?.shown && node.spot >= 0 && fits(options[node.spot]) ? node.spot : options.findIndex(fits);
+      if (spot >= 0) {
+        to = options[spot];
+        taken.push({ left: ax + to[0] - w / 2, right: ax + to[0] + w / 2, top: ay + to[1] - 8, bottom: ay + to[1] + 8 });
+      }
+    }
+    if (spot < 0 && !node) continue;
+    if (!node) {
+      const group = element('g'); group.classList.add('place');
+      const dot = element('circle'); dot.setAttribute('r', '2.5');
+      const text = element('text'); text.textContent = place.name;
+      group.append(dot, text); placeLabels.append(group);
+      node = { place, group, dx: NaN, dy: 0, toX: 0, toY: 0, spot, shown: false };
+      placeNodes.set(place.name, node);
+    }
+    if (spot >= 0) {
+      if (!node.shown) node.dx = NaN;
+      [node.toX, node.toY, node.spot] = [to[0], to[1], spot];
+    }
+    node.shown = spot >= 0;
+    node.group.classList.toggle('shown', node.shown);
+  }
+}
+/** Draw the current frame. Returns true while something is still gliding into place. */
+function paint(): boolean {
+  const now = performance.now();
+  const part = reducedMotion.matches ? 1 : 1 - Math.exp(-Math.min(50, Math.max(8, now - paintedAt)) / 85);
+  paintedAt = now;
+  let moving = false;
+  const approach = (value: number, target: number) => {
+    if (Math.abs(target - value) < 0.3) return target;
+    moving = true;
+    return value + (target - value) * part;
+  };
+  // Photos first: "+N" chips are pinned to them.
+  for (const [key, node] of [...nodes].sort((a, b) => Number(!!a[1].host) - Number(!!b[1].host))) {
+    // Never drop an element that may be under a finger.
+    if (node.leaving && now - node.leaving > FADE && !touches) { node.group.remove(); nodes.delete(key); continue; }
+    if (node.leaving) moving = true;
+    const host = node.host ? nodes.get(node.host) : undefined;
+    const [ax, ay] = host ? [host.x, host.y] : position(node.food);
+    if (Number.isNaN(node.dx)) [node.dx, node.dy, node.w, node.h] = [node.toX, node.toY, node.toW, node.toH];
+    node.dx = approach(node.dx, node.toX); node.dy = approach(node.dy, node.toY);
+    const w = approach(node.w, node.toW); const h = approach(node.h, node.toH);
+    node.x = ax + node.dx; node.y = ay + node.dy;
+    node.group.setAttribute('transform', `translate(${node.x.toFixed(2)},${node.y.toFixed(2)})`);
+    if (w !== node.w || h !== node.h || !node.object.hasAttribute('width')) {
+      [node.w, node.h] = [w, h];
+      Object.entries({ x: -w / 2, y: -h / 2, width: w, height: h }).forEach(([name, value]) => node.object.setAttribute(name, value.toFixed(2)));
+    }
+  }
+  for (const node of placeNodes.values()) {
+    const [ax, ay] = transform.apply(project(node.place.lng, node.place.lat));
+    if (!node.shown && (ax < -200 || ax > width + 200 || ay < -200 || ay > height + 200)) continue;
+    if (Number.isNaN(node.dx)) [node.dx, node.dy] = [node.toX, node.toY];
+    node.dx = approach(node.dx, node.toX); node.dy = approach(node.dy, node.toY);
+    node.group.setAttribute('transform', `translate(${ax.toFixed(2)},${ay.toFixed(2)})`);
+    const text = node.group.lastElementChild!;
+    text.setAttribute('x', node.dx.toFixed(1)); text.setAttribute('y', node.dy.toFixed(1));
+  }
+  drawLines();
+  return moving;
+}
+function drawLines() {
+  type Line = { className: string; from: [number, number]; to: [number, number] };
+  const wanted: Line[] = []; const links: Line[] = []; const categories: Line[] = [];
+  const labels: { x: number; y: number; text: string }[] = [];
+  for (const node of nodes.values()) {
+    if (node.leaving || node.host || Math.hypot(node.dx, node.dy) <= 1) continue;
+    wanted.push({ className: 'anchor-link', from: position(node.food), to: [node.x, node.y] });
+  }
   if (active) {
+    const mapped = overviewMode() ? representatives : visibleFoods;
     // Hidden matches remain in the list, without dangling map links.
     const spot = (id: number): [number, number] | undefined => {
-      const placed = byId.get(id);
-      if (placed) return [placed.x, placed.y];
+      const node = nodes.get(`f${id}`);
+      if (node && !node.leaving) return [node.x, node.y];
       const food = mapped.find(item => item.id === id);
       return food && position(food);
     };
     const origin = spot(active.id);
-    for (const related of active.same_category) {
-      const target = spot(related.id);
-      if (origin && target) appendLine(origin[0], origin[1], target[0], target[1], 'category-link');
+    if (origin) {
+      for (const related of active.same_category) {
+        const target = spot(related.id);
+        if (target) categories.push({ className: 'category-link', from: origin, to: target });
+      }
+      for (const food of active.shared) {
+        const target = spot(food.id);
+        if (!target) continue;
+        links.push({ className: 'ingredient-link', from: origin, to: target });
+        const [x, y] = [(origin[0] + target[0]) / 2, (origin[1] + target[1]) / 2];
+        const visible = x > 0 && x < width && y > 0 && y < height;
+        const roomy = Math.hypot(target[0] - origin[0], target[1] - origin[1]) > 150;
+        if (visible && roomy && !labels.some(p => Math.hypot(p.x - x, p.y - y) < 40)) labels.push({ x, y, text: food.ingredients.join(' · ') });
+      }
     }
-    const drawnAt: [number, number][] = [];
-    for (const food of active.shared) {
-      const target = spot(food.id);
-      if (!origin || !target) continue;
-      appendLine(origin[0], origin[1], target[0], target[1], 'ingredient-link');
-      const mid: [number, number] = [(origin[0] + target[0]) / 2, (origin[1] + target[1]) / 2];
-      const visible = mid[0] > 0 && mid[0] < width && mid[1] > 0 && mid[1] < height;
-      const roomy = Math.hypot(target[0] - origin[0], target[1] - origin[1]) > 150;
-      if (!visible || !roomy || drawnAt.some(p => Math.hypot(p[0] - mid[0], p[1] - mid[1]) < 40)) continue;
-      drawnAt.push(mid);
-      const label = element('text'); label.classList.add('ingredient-label');
-      label.setAttribute('x', String(mid[0])); label.setAttribute('y', String(mid[1]));
-      label.textContent = food.ingredients.join(' · ');
-      ingredientLabels.push(label);
-    }
-    lines.append(...ingredientLabels);
   }
-  const frame = (x: number, y: number, w: number, h: number, ids: number[], className: string) => {
-    const group = element('g'); group.classList.add(className);
-    group.dataset.foodIds = ids.join(' ');
-    group.setAttribute('transform', `translate(${x},${y})`);
-    const object = element('foreignObject');
-    object.setAttribute('x', String(-w / 2)); object.setAttribute('y', String(-h / 2));
-    object.setAttribute('width', String(w)); object.setAttribute('height', String(h));
-    group.append(object); markers.append(group);
-    return { group, object };
-  };
-  for (const { food, x, y, anchorX, anchorY, size, width: w, height: h, mode } of placements) {
-    if (x !== anchorX || y !== anchorY) appendLine(anchorX, anchorY, x, y, 'anchor-link');
-    const { group, object } = frame(x, y, w, h, [food.id], 'food-marker');
-    if (food.id === active?.id) group.classList.add('selected');
-    const title = element('title'); title.textContent = `${food.name} · ${food.city}`; group.prepend(title);
-    const button = html('button', `food-card ${mode}`); button.type = 'button';
-    button.title = `${food.name} · ${food.city}`;
-    button.setAttribute('aria-label', button.title);
-    button.style.setProperty("--marker-size", `${size}px`);
-    button.dataset.focusId = String(food.id);
-    const image = html('span', 'food-image');
-    if (food.image_url) {
-      const photo = html('img'); photo.src = food.image_url;
-      photo.alt = ''; image.append(photo);
-    } else image.textContent = food.map_icon?.trim() || '🍽️';
-    button.append(image);
-    if (mode === 'card') button.append(html('span', 'food-label', food.name));
-    button.addEventListener('click', () => void selectFood(food.id));
-    linkHover(button, [food.id]);
-    object.append(button);
-  }
-  for (const cluster of clusters) {
-    const ids = cluster.foods.map(food => food.id);
-    if (!cluster.attachedTo && Math.hypot(cluster.x - cluster.anchorX, cluster.y - cluster.anchorY) > 1) {
-      appendLine(cluster.anchorX, cluster.anchorY, cluster.x, cluster.y, 'anchor-link');
-    }
-    const { object } = frame(cluster.x, cluster.y, cluster.width, cluster.height, ids, 'food-cluster');
-    const button = html('button', cluster.attachedTo ? 'cluster-badge chip' : 'cluster-badge', cluster.label);
-    button.type = 'button';
-    const names = cluster.foods.slice(0, 5).map(food => food.name).join(', ') + (cluster.foods.length > 5 ? ' 등' : '');
-    button.title = `음식 ${cluster.foods.length}개 펼쳐 보기 · ${names}`;
-    button.setAttribute('aria-label', button.title);
-    button.dataset.focusId = String(ids[0]);
-    button.addEventListener('click', () => openCluster(cluster));
-    linkHover(button, ids);
-    object.append(button);
-  }
-  applyHighlight();
-  if (focused !== undefined) {
-    const owner = Array.from(markers.querySelectorAll<SVGGElement>('g[data-food-ids]'))
-      .find(group => (group.dataset.foodIds ?? '').split(' ').includes(String(focused)));
-    owner?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
-  }
+  wanted.push(...links, ...categories);
+  const pool = lines.querySelectorAll('line');
+  wanted.forEach(({ className, from, to }, index) => {
+    const line = pool[index] ?? lines.insertBefore(element('line'), lines.querySelector('text'));
+    if (line.getAttribute('class') !== className) line.setAttribute('class', className);
+    // At city zoom a link can run for thousands of pixels; draw only a little past the screen.
+    const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    const reach = Math.hypot(width, height) + Math.hypot(from[0] - width / 2, from[1] - height / 2);
+    const cut = length > reach ? reach / length : 1;
+    line.setAttribute('x1', from[0].toFixed(1)); line.setAttribute('y1', from[1].toFixed(1));
+    line.setAttribute('x2', (from[0] + (to[0] - from[0]) * cut).toFixed(1));
+    line.setAttribute('y2', (from[1] + (to[1] - from[1]) * cut).toFixed(1));
+  });
+  for (let i = wanted.length; i < pool.length; i++) pool[i].remove();
+  const texts = lines.querySelectorAll('text');
+  labels.forEach(({ x, y, text }, index) => {
+    let label = texts[index];
+    if (!label) { label = element('text'); label.classList.add('ingredient-label'); lines.append(label); }
+    label.setAttribute('x', x.toFixed(1)); label.setAttribute('y', y.toFixed(1));
+    if (label.textContent !== text) label.textContent = text;
+  });
+  for (let i = labels.length; i < texts.length; i++) texts[i].remove();
+}
+function requestFrame() {
+  frameRequest ||= requestAnimationFrame(() => {
+    frameRequest = 0;
+    if (layoutDue && layoutReady()) layoutOverlay();
+    if (paint() || layoutDue) requestFrame();
+  });
+}
+/** Redraw after the content or the UI around the map changed. */
+function drawOverlay() {
+  if (!svg) return;
+  layoutOverlay();
+  updateStatus();
+  if (paint()) requestFrame();
+}
+/** Redraw while the camera moves. The hint waits until the map rests, so it does not flicker. */
+function followCamera(now: boolean) {
+  layoutDue = true;
+  if (now) {
+    if (layoutReady()) layoutOverlay();
+    if (paint() || layoutDue) requestFrame();
+  } else requestFrame();
+  window.clearTimeout(statusTimer);
+  statusTimer = window.setTimeout(() => {
+    // Slots are kept while moving. At rest, let photos that drifted return to the nearest free spot.
+    if (!touches && !cameraTarget && !wheel) { slots = new Map(); drawOverlay(); } else updateStatus();
+  }, 140);
 }
 
 // --- Panel ------------------------------------------------------------------
 function syncSheet() {
+  uiRects.clear();
   root.style.setProperty('--sheet-h', `${Math.round(panel.getBoundingClientRect().height)}px`);
 }
 function setSheet(open: boolean) {
@@ -520,25 +799,8 @@ function renderList(foods: Food[], heading?: string, note?: string) {
 function focusFood(food: Food) {
   const [cx, cy] = centerOf(visibleRect());
   const [x, y] = project(food.lng, food.lat);
-  const start = transform;
-  const k = Math.max(start.k, 45); // 96px photo card, or keep a closer view.
-  const target = zoomIdentity.translate(cx, cy).scale(k).translate(-x, -y);
-  const [sx, sy] = start.apply([x, y]);
-  const selection = select(svg).interrupt('food').interrupt();
-  // Avoid flying across continents at city scale.
-  if (Math.hypot(sx - cx, sy - cy) > Math.max(width, height) * 1.5 ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    moveTo(target, false);
-    return;
-  }
-  // Keep scale monotone even when the target is far from the current center.
-  cameraTarget = target;
-  selection.transition('food').duration(500).tween('focus', () => t => {
-    const scale = start.k + (k - start.k) * t;
-    const view = zoomIdentity.translate(sx + (cx - sx) * t, sy + (cy - sy) * t)
-      .scale(scale).translate(-x, -y);
-    selection.call(behavior.transform, view);
-  }).on('end interrupt', () => { cameraTarget = undefined; });
+  const k = Math.max(transform.k, 45); // 96px photo card, or keep a closer view.
+  moveTo(zoomIdentity.translate(cx, cy).scale(k).translate(-x, -y));
 }
 
 async function selectFood(id: number) {
@@ -577,8 +839,8 @@ async function selectFood(id: number) {
     showTab(false);
     panelBody.scrollTop = 0;
     syncSheet();
-    drawOverlay();
     if (found && svg) focusFood(found);
+    drawOverlay();
   } catch (error) { errorMessage = String(error); updateStatus(); }
 }
 async function search(value: string, fitCountry = false) {
@@ -606,6 +868,7 @@ async function initializeMap() {
   svg = element('svg'); svg.classList.add('atlas');
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
   land = element('g'); land.classList.add('land');
+  placeLabels = element('g'); placeLabels.classList.add('place-labels'); placeLabels.setAttribute('aria-hidden', 'true');
   lines = element('g'); lines.classList.add('food-links');
   markers = element('g'); markers.classList.add('food-markers');
   for (const feature of world.features) {
@@ -615,31 +878,36 @@ async function initializeMap() {
     const shape = element('path'); shape.classList.add('korea-outline');
     shape.setAttribute('d', geoPath(projection)(feature) ?? ''); land.append(shape);
   }
-  svg.append(land, lines, markers); container.append(svg);
+  svg.append(land, placeLabels, lines, markers); container.append(svg);
   behavior = zoom<SVGSVGElement, unknown>().scaleExtent([MIN_ZOOM, MAX_ZOOM])
-    // Interpolate viewport width between endpoints without zooming out mid-pan.
-    .interpolate((a, b) => t => [
-      a[0] + (b[0] - a[0]) * t,
-      a[1] + (b[1] - a[1]) * t,
-      a[2] + (b[2] - a[2]) * t,
-    ]).on('zoom', event => {
+    .interpolate(cameraPath)
+    .filter(event => {
+      // The wheel has its own handler, and a double click on a photo opens it.
+      if (event.type === 'wheel') return false;
+      const twice = event.type === 'dblclick' || event.type === 'touchend';
+      if (twice && event.target instanceof Element && event.target.closest('g[data-food-ids]')) return false;
+      return !event.ctrlKey && !event.button;
+    }).on('start', event => { if (event.sourceEvent) stopWheel(); })
+    .on('zoom', event => {
     transform = event.transform;
-    if (event.sourceEvent) {
-      select(svg).interrupt('food');
-      cameraTarget = undefined;
-    }
     // Zooming well back out closes a fanned-out badge again.
     if (expanded.size && expandedArmed && transform.k < expandedZoom * 0.7) expanded = new Set();
     land.setAttribute('transform', transform.toString());
     zoomInButton.setAttribute('aria-disabled', String(transform.k >= MAX_ZOOM));
     zoomOutButton.disabled = transform.k <= MIN_ZOOM;
     zoomOutButton.setAttribute('aria-disabled', String(transform.k <= MIN_ZOOM));
-    drawOverlay();
+    // Touch and mouse moves can arrive several times per frame; animations already run once per frame.
+    followCamera(!event.sourceEvent);
   });
   select(svg).call(behavior);
+  svg.addEventListener('wheel', onWheel, { passive: false });
+  for (const type of ['touchstart', 'touchend', 'touchcancel'] as const) {
+    svg.addEventListener(type, event => { touches = event.touches.length; if (!touches) requestFrame(); }, { passive: true, capture: true });
+  }
   showFoods(false);
   window.addEventListener('resize', () => {
     // Keep the same place, zoom and selection: only the frame around them changes.
+    uiRects.clear();
     const base = cameraTarget ?? transform;
     const centre = projection.invert?.(base.invert(viewCenter));
     width = container.clientWidth; height = container.clientHeight;
@@ -655,10 +923,11 @@ async function initializeMap() {
     moveTo(zoomIdentity.translate(cx, cy).scale(base.k).translate(-px, -py), false);
   });
   // The sheet height drives where the mobile controls and status line sit.
-  new ResizeObserver(() => {
+  const watcher = new ResizeObserver(() => {
     syncSheet();
     drawOverlay();
-  }).observe(panel);
+  });
+  [panel, status, brand, form].forEach(node => watcher.observe(node));
   svg.addEventListener('pointermove', event => {
     if (highlighted.size && event.target instanceof Element && !event.target.closest('g[data-food-ids]')) setHighlight([]);
   });
@@ -682,6 +951,10 @@ async function start() {
     ]);
     if (settings) interest = new Interest(settings);
     allFoods = foods;
+    // Every city with food gets a label, also in countries added later.
+    const known = new Set(foods.map(food => food.city));
+    places = [...new Map(foods.map(food => [food.city, { name: food.city, country: food.country, lng: food.lng, lat: food.lat, minZoom: COUNTRY_DETAIL_ZOOM }])).values(),
+      ...referencePlaces.filter(place => !known.has(place.name))];
     setMatches(allFoods);
     renderList(allFoods);
     await initializeMap();
