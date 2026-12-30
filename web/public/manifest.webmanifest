@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "플라 — 세계 음식 지도",
+  "short_name": "PLAT",
+  "description": "지도에서 음식을 고르고, 재료가 이어지는 다른 나라 음식을 찾아보세요.",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#112b41",
+  "theme_color": "#112b41",
+  "categories": ["food", "travel"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

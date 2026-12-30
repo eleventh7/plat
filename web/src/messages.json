@@ -1,4 +1,7 @@
 {
+  "앱으로 설치": ["Install app", "アプリをインストール", "安装应用", "Installer l’application"],
+  "오프라인": ["Offline", "オフライン", "离线", "Hors ligne"],
+  "인터넷에 연결되지 않아 불러오지 못했어요": ["No internet connection, so this could not be loaded", "インターネットに接続されていないため、読み込めませんでした", "没有网络连接，无法加载", "Chargement impossible sans connexion Internet"],
   "음식": ["Dishes", "料理", "菜品", "Plats"],
   "언어": ["Language", "言語", "语言", "Langue"],
   "자동": ["Auto", "自動", "自动", "Auto"],

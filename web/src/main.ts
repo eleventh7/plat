@@ -3,6 +3,7 @@ import { Interest, type RankingSettings } from './interest';
 import './style.css';
 import { layoutFoodMarkers, SPREAD_ZOOM, type Cluster, type MapFood, type MapLayout, type Rect, type Slot } from './map-layout';
 import { describePlace, referencePlaces, type Place } from './places';
+import { canInstall, install, startPwa } from './pwa';
 import { geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo';
 import { select } from 'd3-selection';
 import 'd3-transition';
@@ -99,7 +100,9 @@ const html = <K extends keyof HTMLElementTagNameMap>(name: K, className = '', te
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const project = (lng: number, lat: number): [number, number] => projection([lng, lat]) ?? [0, 0];
 async function getJson<T>(path: string): Promise<T> {
-  const response = await fetch(path);
+  const response = await fetch(path).catch(() => {
+    throw t('인터넷에 연결되지 않아 불러오지 못했어요');
+  });
   if (!response.ok) throw new Error(locale === 'ko' ? `불러오기 실패: ${response.status}` : `Unable to load data (HTTP ${response.status})`);
   return response.json() as Promise<T>;
 }
@@ -337,6 +340,7 @@ function updateStatus() {
     message = active ? [t(active.name), t('같은 재료') + ' ' + active.shared.length,
       t('음식 목록') + ' ' + total].join(' · ') : t('음식 목록') + ' · ' + total;
   }
+  if (!navigator.onLine) message = `${t('오프라인')} · ${message}`;
   if (status.textContent !== message) status.textContent = message;
 }
 // Markers live as long as their food stays on the map. Removing one ends the touch that started on
@@ -852,6 +856,7 @@ function renderList(foods: Food[], heading?: string, note?: string) {
       countries.append(button);
     }
     nodes.push(countries);
+    if (canInstall()) nodes.push(installButton());
   }
   const items = html('div', 'food-list'); items.id = 'food-list';
   for (const food of foods) {
@@ -1085,6 +1090,18 @@ container.addEventListener('click', event => {
 zoomInButton.addEventListener('click', () => zoomBy(1.6));
 zoomOutButton.addEventListener('click', () => zoomBy(1 / 1.6));
 document.querySelector<HTMLButtonElement>('#zoom-home')!.addEventListener('click', () => showFoods());
+window.addEventListener('online', updateStatus);
+window.addEventListener('offline', updateStatus);
+function installButton(): HTMLButtonElement {
+  const button = html('button', 'install-button', '앱으로 설치');
+  button.type = 'button';
+  button.addEventListener('click', () => { button.remove(); void install(); });
+  return button;
+}
+startPwa(() => {
+  document.querySelector('.install-button')?.remove();
+  if (canInstall()) document.querySelector('.countries')?.after(installButton());
+});
 setupLanguage(() => {
   const saved = !savedBody.hidden;
   if (query && searchKey(input.value) === query) input.value = t(query);
