@@ -840,7 +840,8 @@ function renderList(foods: Food[], heading?: string, note?: string) {
       foods.length ? t('검색 결과') + ' · ' + foods.length : t('검색 결과가 없어요')));
     if (note) nodes.push(html('p', '', note));
   } else {
-    nodes.push(html('span', 'eyebrow', 'WORLD FOOD ATLAS'), html('h1', '', '한 음식에서 다음 음식으로'),
+    nodes.push(html('span', 'eyebrow', 'WORLD FOOD ATLAS'), html('h1', '', '오늘은 무엇을 먹을까.'),
+      html('p', 'atlas-intro', '그 작은 고민이 설레는 여행이 되도록.'),
       html('p', '', '지도 위의 음식 사진을 누르면 관련 음식이 연결됩니다. 나라를 선택해 지도를 확대해 보세요.'));
   }
   if (!heading) {

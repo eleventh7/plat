@@ -41,7 +41,7 @@ export function setupLanguage(refresh: () => void) {
     document.documentElement.lang = locale;
     selector.options[0].textContent = t('자동') + ' · ' + locale.toUpperCase();
     document.title = locale === 'ko' ? '플라 | 세계 음식 지도' : 'PLAT | ' + t('세계 음식 지도');
-    document.querySelector('.brand small')!.textContent = (locale === 'ko' ? '플라 · ' : '') + t('세계 음식 지도');
+    document.querySelector('.brand small')!.textContent = t('음식이라는 작은 힐링을 위해.');
     for (const {node,a,value} of attrs) node.setAttribute(a, t(value));
     for (const {node,value} of labels) node.textContent = t(value);
   }
