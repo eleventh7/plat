@@ -1,4 +1,5 @@
 {
+  "음식": ["Dishes", "料理", "菜品", "Plats"],
   "언어": ["Language", "言語", "语言", "Langue"],
   "자동": ["Auto", "自動", "自动", "Auto"],
   "찾기": ["Search", "検索", "搜索", "Chercher"],
@@ -18,7 +19,7 @@
   "현재 음식에 지도 맞추기": ["Fit map to results", "検索結果を地図に収める", "缩放至搜索结果", "Cadrer les résultats"],
   "레시피 닫기": ["Close recipe", "レシピを閉じる", "关闭食谱", "Fermer la recette"],
   "닫기 ×": ["Close ×", "閉じる ×", "关闭 ×", "Fermer ×"],
-  "레시피 보기": ["View recipe (Korean)", "レシピを見る（韓国語）", "查看食谱（韩语）", "Voir la recette (en coréen)"],
+  "레시피 보기": ["View recipe", "レシピを見る（韓国語）", "查看食谱（韩语）", "Voir la recette (en coréen)"],
   "준비 재료 · 2인분": ["Ingredients · Serves 2", "材料 · 2人分", "食材 · 2人份", "Ingrédients · 2 personnes"],
   "조리 순서": ["Directions", "作り方", "烹饪步骤", "Préparation"],
   "한 음식에서 다음 음식으로": ["Explore related dishes", "料理から料理へ", "探索相关美食", "Découvrir des plats similaires"],

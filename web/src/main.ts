@@ -11,7 +11,8 @@ import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zo
 type Food = MapFood & { classification?: string; map_icon?: string; description: string; image_url: string | null; city: string; lat: number; lng: number; country: string };
 type CategoryMatch = { id: number; name: string; categories: string; lat: number; lng: number };
 type Shared = { id: number; name: string; lat: number; lng: number; ingredients: string[] };
-type Detail = { recipe: { title: string; materials: string; instruction: string }[]; id: number; name: string; description: string; ingredients: { name: string; role: string }[]; same_category: CategoryMatch[]; shared: Shared[] };
+type RecipeStep = { title: string; materials: string; instruction: string };
+type Detail = { recipe: RecipeStep[]; english?: (RecipeStep & { description: string })[]; id: number; name: string; description: string; ingredients: { name: string; role: string }[]; same_category: CategoryMatch[]; shared: Shared[] };
 type Collection = { type: 'FeatureCollection'; features: GeoPermissibleObjects[] };
 
 const root = document.querySelector<HTMLElement>('main')!;
@@ -98,7 +99,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 const project = (lng: number, lat: number): [number, number] => projection([lng, lat]) ?? [0, 0];
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(path);
-  if (!response.ok) throw new Error(`불러오기 실패: ${response.status}`);
+  if (!response.ok) throw new Error(locale === 'ko' ? `불러오기 실패: ${response.status}` : `Unable to load data (HTTP ${response.status})`);
   return response.json() as Promise<T>;
 }
 const measureContext = document.createElement('canvas').getContext('2d');
@@ -768,13 +769,18 @@ window.addEventListener('storage', event => {
 const recipeDialog = document.querySelector<HTMLDialogElement>('#recipe')!;
 recipeDialog.querySelector('button')!.addEventListener('click', () => recipeDialog.close());
 
+function englishRecipe(detail: Detail) {
+  if (locale === 'en' && detail.english?.length && detail.english.length === detail.recipe.length) return detail.english;
+}
+
 function recipeButton(detail: Detail, food?: Food) {
+  const english = englishRecipe(detail);
   const button = html('button', 'recipe-button', '레시피 보기');
   button.type = 'button';
   button.setAttribute('aria-haspopup', 'dialog');
   button.addEventListener('click', () => {
-    const steps = detail.recipe;
-    recipeDialog.querySelector('h2')!.textContent = locale === 'ko' ? steps[0].title : t(detail.name) + ' · 한국어';
+    const steps = english ?? detail.recipe;
+    recipeDialog.querySelector('h2')!.textContent = locale === 'ko' || english ? steps[0].title : t(detail.name) + ' · 한국어';
     const article = recipeDialog.querySelector('article')!;
     const prep = html('section');
     if (food?.image_url) {
@@ -785,10 +791,10 @@ function recipeButton(detail: Detail, food?: Food) {
     }
     const materials = html('div');
     materials.append(html('h3', '', '준비 재료 · 2인분'));
-    // Keep Korean recipe prose intact even when a comma separates dictionary terms.
+    // Recipe prose is already localized. Do not translate individual words again.
     function recipeLine(tag: 'p' | 'li', body: string) {
       const line = document.createElement(tag);
-      line.lang = 'ko';
+      line.lang = english ? 'en' : 'ko';
       const divider = body.indexOf(' · ');
       if (divider > 0) {
         const heading = document.createElement('strong');
@@ -888,8 +894,10 @@ function renderDetail(detail: Detail, found: Food | undefined, count: number) {
   foodTab.textContent = t('음식 설명');
   panelBody.replaceChildren(
     html('span', 'eyebrow', found ? [found.country, found.city, found.classification].filter(Boolean).join(' · ') : 'PLAT'), title,
-    ...(detail.recipe?.length ? [recipeButton(detail, found)] : []),
-    ...(found?.image_url ? [photo] : []), Object.assign(html('p', '', detail.description), { lang: 'ko' }),
+    ...(detail.recipe?.length ? (locale === 'en' && !englishRecipe(detail)
+      ? [html('p', 'empty', 'English recipe unavailable.')]
+      : [recipeButton(detail, found)]) : []),
+    ...(found?.image_url ? [photo] : []), Object.assign(html('p', '', englishRecipe(detail)?.[0].description ?? detail.description), { lang: englishRecipe(detail) ? 'en' : 'ko' }),
     ...ingredients,
     ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),
     ...(detail.same_category.length ? [html('h2', '', '초록 점선 · 같은 카테고리'), items] : []),
@@ -1071,6 +1079,8 @@ zoomOutButton.addEventListener('click', () => zoomBy(1 / 1.6));
 document.querySelector<HTMLButtonElement>('#zoom-home')!.addEventListener('click', () => showFoods());
 setupLanguage(() => {
   const saved = !savedBody.hidden;
+  if (query && searchKey(input.value) === query) input.value = t(query);
+  saveNotice.textContent = '';
   refreshContent();
   showTab(saved);
   if (svg) {

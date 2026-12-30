@@ -44,7 +44,15 @@ for (const name of ["소고기", "시금치", "콩나물", "고사리", "표고�
   assert.ok(bibimbap[0].materials.includes(name));
   assert.ok(bibimbap.some(step => step.instruction.includes(name)));
 }
-for (let id = 1; id <= 69; id++) {
+const english = db.prepare(file('queries/english'));
+for (const { id } of db.prepare('SELECT id FROM food').all()) {
+  const translated = english.all(id);
+  assert.deepEqual(translated.map(s => s.step_no), recipe.all(id).map(s => s.step_no));
+  for (const step of translated) {
+    for (const key of ['title', 'description', 'materials', 'instruction']) {
+      assert.ok(step[key].trim() && !/[가-힣]/u.test(step[key]), 'Missing English ' + key + ' for ' + id);
+    }
+  }
   const steps = recipe.all(id);
   assert.ok(steps.length >= 4, 'Incomplete recipe ' + id);
   steps.forEach((step, index) => {

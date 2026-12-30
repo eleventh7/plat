@@ -16,6 +16,7 @@ export function t(key: string) {
 }
 export function label(text: string) {
   if (locale === 'ko') return text;
+  if (dictionary.has(text)) return t(text);
   return text.split(' · ').map(part => part.split(', ').map(item => item.split(' › ').map(t).join(' › ')).join(', ')).join(' · ');
 }
 const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/œ/g, 'oe').replace(/’/g, "'").trim();
