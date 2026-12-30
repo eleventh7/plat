@@ -176,8 +176,8 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
   .map-controls { right: 12px; bottom: calc(var(--sheet-h) + 12px); }
 }
 
-.countries { display: flex; gap: 8px; margin: 12px 0; }
-.countries button { flex: 1; background: #e0f2ee; color: #14524b; border: 1px solid #afdad1; border-radius: 18px; padding: 9px; font-weight: 700; cursor: pointer; }
+.countries { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.countries button { flex: 1 0 auto; min-width: 84px; background: #e0f2ee; color: #14524b; border: 1px solid #afdad1; border-radius: 18px; padding: 9px; font-weight: 700; cursor: pointer; }
 .countries button:hover { background: #bfebe1; }
 .detail-photo { display: block; width: 100%; height: clamp(130px, 21vh, 220px); object-fit: cover; border-radius: 12px; }
 

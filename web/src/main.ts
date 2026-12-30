@@ -217,7 +217,15 @@ function glide() {
 }
 /** Zoom so the projected points fill the uncovered map area, centred inside it. */
 function fitTransform(points: [number, number][], minK: number, maxK: number, padX: number, padY: number): ZoomTransform {
-  const rect = visibleRect();
+  const fit = (rect: Rect) => fitInside(rect, points, minK, maxK, padX, padY);
+  const fitted = fit(visibleRect());
+  // A photo under the zoom buttons cannot be seen or pressed, so then keep that side free as well.
+  const box = relativeRect(controls);
+  const covered = points.map(p => fitted.apply(p))
+    .some(([x, y]) => x > box.left - 34 && x < box.right + 34 && y > box.top - 34 && y < box.bottom + 34);
+  return covered ? fit({ ...visibleRect(), right: box.left }) : fitted;
+}
+function fitInside(rect: Rect, points: [number, number][], minK: number, maxK: number, padX: number, padY: number): ZoomTransform {
   const xs = points.map(p => p[0]); const ys = points.map(p => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   const spanX = Math.max(40, rect.right - rect.left - padX * 2);
