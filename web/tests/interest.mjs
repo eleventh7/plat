@@ -50,3 +50,16 @@ assert.equal(changed.bonus(1), 10);
 changed.record(detail(3));
 assert.equal(changed.bonus(1), 7);
 assert.equal(changed.bonus(5), 2);
+
+for (const id of [10, 23]) {
+  const food = detail(id);
+  assert.equal(food.ingredients.find(i => i.name === '밀가루').role, '반죽 재료');
+  assert.ok(!food.shared.some(row => row.ingredients.includes('밀가루')));
+  assert.ok(!db.prepare(sql('queries/shared')).all(2, '밀가루').some(row => row.id === id));
+  const baking = new Interest(settings());
+  baking.record(food);
+  baking.record(food);
+  assert.equal(baking.bonus(2), 0);
+}
+assert.ok(detail(2).shared.some(row => row.id === 1));
+assert.ok(detail(23).shared.some(row => row.id === 22));

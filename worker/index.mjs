@@ -32,7 +32,7 @@ export class FoodCatalog extends DurableObject {
   // Internal RPC only. Copy the live records, including priorities and recipes.
   async snapshot() {
     const tables = ['country', 'city', 'ingredient', 'food', 'food_ingredient',
-      'food_category', 'food_relation', 'recipe', 'recipe_step', 'ranking_settings', 'catalog_version'];
+      'category_group', 'food_category', 'food_relation', 'recipe', 'recipe_step', 'ranking_settings', 'catalog_version'];
     const definitions = this.sql.exec(
       "SELECT name, tbl_name, sql FROM sqlite_master WHERE type IN ('table','index') AND sql IS NOT NULL ORDER BY type DESC"
     ).toArray().filter(row => tables.includes(row.tbl_name));
@@ -157,6 +157,7 @@ export default {
       try {
         await applyVersion(env.DB, 4, 6);
         await applyVersion(env.DB, 5, 1);
+        await applyVersion(env.DB, 6, 3);
       } catch (error) {
         console.error("D1 migration rolled back", error);
       }

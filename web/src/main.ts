@@ -7,7 +7,7 @@ import { select } from 'd3-selection';
 import 'd3-transition';
 import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 
-type Food = MapFood & { map_icon?: string; description: string; image_url: string | null; city: string; lat: number; lng: number; country: string };
+type Food = MapFood & { classification?: string; map_icon?: string; description: string; image_url: string | null; city: string; lat: number; lng: number; country: string };
 type CategoryMatch = { id: number; name: string; categories: string; lat: number; lng: number };
 type Shared = { id: number; name: string; lat: number; lng: number; ingredients: string[] };
 type Detail = { id: number; name: string; description: string; ingredients: { name: string; role: string }[]; same_category: CategoryMatch[]; shared: Shared[] };
@@ -813,7 +813,7 @@ async function selectFood(id: number) {
     const found = allFoods.find(food => food.id === id);
     const linked = new Set([id, ...detail.same_category.map(f => f.id), ...detail.shared.map(f => f.id)]);
     setMatches(allFoods.filter(food => linked.has(food.id)), id);
-    const ingredients = ['주재료', '부재료'].flatMap(role => {
+    const ingredients = ['주재료', '반죽 재료', '부재료'].flatMap(role => {
       const names = detail.ingredients.filter(i => i.role === role).map(i => i.name);
       return names.length ? [html('p', 'ingredients', `${role} · ${names.join(', ')}`)] : [];
     });
@@ -828,7 +828,7 @@ async function selectFood(id: number) {
     if (found) title.append(saveButton(found));
     foodTab.textContent = '음식 설명';
     panelBody.replaceChildren(
-      html('span', 'eyebrow', found ? found.country + ' · ' + found.city : 'PLAT'), title,
+      html('span', 'eyebrow', found ? [found.country, found.city, found.classification].filter(Boolean).join(' · ') : 'PLAT'), title,
       ...(found?.image_url ? [photo] : []), html('p', '', detail.description),
       ...ingredients,
       ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),

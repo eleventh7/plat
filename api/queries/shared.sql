@@ -4,6 +4,7 @@ FROM (SELECT mine.ingredient_id, other.food_id
       JOIN food_ingredient other
         ON other.ingredient_id = mine.ingredient_id AND other.food_id != mine.food_id
       WHERE mine.food_id = ?
+        AND mine.role != '반죽 재료' AND other.role != '반죽 재료'
         AND ((mine.role='주재료' AND other.role='주재료')
              OR mine.ingredient_id IN (SELECT id FROM ingredient WHERE name=?))
       ORDER BY mine.ingredient_id) s

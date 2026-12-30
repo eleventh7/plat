@@ -87,3 +87,16 @@ UPDATE food SET image_url = '/images/food-' || id || '.webp'
 WHERE image_url IS NULL AND (id, name) IN (
   (19, '란저우 라몐'), (20, '양저우 볶음밥'), (21, '퍼'), (22, '분짜'), (23, '반미')
 );
+
+-- version 6
+CREATE TABLE category_group (
+  category TEXT PRIMARY KEY NOT NULL,
+  family TEXT NOT NULL
+);
+INSERT INTO category_group(category, family) VALUES
+  ('피자', '피자류'), ('샌드위치', '빵류'), ('식빵', '빵류'),
+  ('바게트', '빵류'), ('베이글', '빵류'), ('페이스트리', '빵류'), ('단과자빵', '빵류');
+UPDATE food_ingredient SET role='반죽 재료'
+WHERE ingredient_id=(SELECT id FROM ingredient WHERE name='밀가루')
+  AND food_id IN (SELECT fc.food_id FROM food_category fc JOIN category_group g
+                  ON fc.category=g.category WHERE g.family IN ('피자류','빵류'));
