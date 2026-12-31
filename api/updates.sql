@@ -1830,3 +1830,3229 @@ UPDATE food SET city_id = (
   WHERE co.name = '대한민국' AND c.name = '여수'
 )
 WHERE id = 38 AND name = '간장게장';
+
+-- version 17
+-- Full beginner recipes in ko, en and fr for foods 1, 2, 3, 4, 5, 6, 7, 8, 9, 10.
+
+DELETE FROM recipe_step_translation WHERE recipe_id IN (11001,11002,11003,11004,11005,11006,11007,11008,11009,11010);
+
+DELETE FROM recipe_step WHERE recipe_id IN (11001,11002,11003,11004,11005,11006,11007,11008,11009,11010);
+
+WITH titles(id, title) AS (VALUES
+  (11001, '감자수제비 · 멸치육수로 끓이기'),
+  (11002, '칼국수 · 멸치육수와 생면'),
+  (11003, '감자옹심이 · 맑은 멸치육수'),
+  (11004, '감자 된장찌개 · 멸치육수와 두부'),
+  (11005, '감자전 · 감자와 앙금으로 부치기'),
+  (11006, '비빔밥 · 소고기와 여섯 가지 채소'),
+  (11007, '닭갈비 · 닭다리살과 양배추'),
+  (11008, '김치찌개 · 돼지고기와 두부'),
+  (11009, '감자 뇨끼 · 세이지 버터'),
+  (11010, '마르게리타 피자 · 반죽부터 만들기')
+)
+UPDATE recipe SET title = (SELECT title FROM titles WHERE titles.id = recipe.id)
+WHERE id IN (SELECT id FROM titles);
+
+INSERT INTO recipe_step(recipe_id, step_no, instruction) VALUES
+  (11001, 0, '전체 약 1시간 · 준비 20분, 반죽 휴지 30분(그동안 육수를 끓여요), 조리 10분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 큰 볼, 지름 20cm 냄비 2개, 체, 비닐 랩, 도마와 칼
+반죽 · 중력분 180g, 물 90ml, 소금 ¼작은술, 식용유 1작은술
+육수 · 물 1.2L, 국물용 마른 멸치 15g(큰 것 약 12마리), 다시마 5g(5×10cm 1장)
+건더기 · 감자 200g(중간 크기 1개), 애호박 70g(¼개), 양파 50g(¼개), 대파 20g(흰 부분 10cm)
+양념 · 국간장 1큰술, 다진 마늘 ½작은술, 소금 ¼작은술, 후추 1꼬집'),
+  (11001, 1, '반죽 뭉치기 · 볼에 밀가루와 소금 ¼작은술을 섞어요. 물 90ml를 세 번에 나눠 부으며 젓가락으로 저어요. 날가루가 거의 안 보이면 식용유 1작은술을 넣고 손으로 한 덩어리로 뭉쳐요. 가루가 남으면 물을 1작은술만 더 넣어요.'),
+  (11001, 2, '치대고 쉬게 하기 · 손바닥 아래쪽으로 반죽을 밀었다 접기를 5분 반복해요. 겉이 매끈하고 귓불처럼 말랑하면 돼요. 랩으로 감싸 실온에 30분 두면 얇게 잘 늘어나요.'),
+  (11001, 3, '육수 끓이기 · 멸치는 머리와 배 속의 검은 내장을 떼요. 냄비에 물 1.2L, 멸치, 다시마를 넣고 중불에 올려요. 끓기 시작하면 다시마를 건지고 중약불에서 뚜껑 없이 15분 더 끓여요.'),
+  (11001, 4, '육수 거르기 · 불을 끄고 체에 걸러 멸치를 버려요. 맑은 육수가 900ml 정도 나와요. 모자라면 물을 채워 900ml로 맞춰요.'),
+  (11001, 5, '채소 썰기 · 감자는 껍질을 벗기고 싹과 초록색 부분을 깊게 도려내요. 반으로 갈라 5mm 두께로 썰어요. 애호박은 길게 반 갈라 5mm 반달로, 양파는 5mm 폭으로, 대파는 3mm 폭으로 송송 썰어요.'),
+  (11001, 6, '감자 먼저 끓이기 · 육수를 센불에서 끓여요. 감자와 국간장 1큰술을 넣고 다시 끓으면 중불로 줄여 4분 끓여요. 감자 가장자리가 살짝 투명해져요.'),
+  (11001, 7, '반죽 떼어 넣기 · 손에 물을 묻히고 반죽 끝을 2~3mm 두께로 얇게 늘여요. 한입 크기로 뜯어 끓는 국물에 한 장씩 넣어요. 3분 안에 다 넣고 바닥에 붙지 않게 국자로 한 번 저어요. 두꺼운 조각은 속이 안 익으니 다시 눌러 펴요.'),
+  (11001, 8, '채소 넣고 익히기 · 애호박, 양파, 마늘을 넣고 중불에서 4~5분 더 끓여요. 반죽이 모두 떠오르고 투명해지면 가장 두꺼운 조각을 갈라 봐요. 가운데 흰 가루가 보이면 1분 더 끓여요.'),
+  (11001, 9, '간 맞추고 담기 · 국물을 맛보고 싱거우면 소금을 ¼작은술 안에서 조금씩 넣어요. 짜면 뜨거운 물을 2큰술씩 넣어요. 대파와 후추를 넣고 30초 뒤 불을 꺼요. 불기 전에 두 그릇에 나눠 바로 먹어요.'),
+  (11002, 0, '전체 약 45분 · 준비 10분, 육수 20분, 조리 10분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 22cm 이상 냄비 2개, 체, 집게나 긴 젓가락, 도마와 칼
+면 · 시판 생칼국수 300g
+육수 · 물 1.4L, 국물용 마른 멸치 20g(큰 것 약 16마리), 다시마 5g(5×10cm 1장)
+채소 · 애호박 140g(½개), 양파 50g(¼개), 대파 40g(½대)
+양념 · 국간장 1큰술, 다진 마늘 1작은술, 소금 ¼작은술, 후추 1꼬집'),
+  (11002, 1, '육수 끓이기 · 멸치는 머리와 배 속의 검은 내장을 떼요. 냄비에 물 1.4L, 멸치, 다시마를 넣고 중불에 올려요. 끓기 시작하면 다시마를 건지고 중약불에서 뚜껑 없이 15분 더 끓여요. 다시마를 오래 끓이면 국물이 미끈하고 써져요.'),
+  (11002, 2, '육수 거르기 · 체에 걸러 멸치를 버리고 육수 1.1L를 준비해요. 모자라면 물로 채워요. 생면의 가루가 국물을 졸이고 걸쭉하게 만들어서 넉넉해야 해요.'),
+  (11002, 3, '채소 썰기 · 애호박은 5cm 길이, 3mm 두께로 채 썰어요. 양파도 3mm 폭으로 썰고 대파는 3mm 폭으로 송송 썰어요.'),
+  (11002, 4, '면 준비하기 · 면을 체에 담고 살살 흔들어 덧가루를 털어요. 엉킨 가닥은 손끝으로 풀어요. 가루가 많으면 국물이 풀처럼 되니, 아주 많이 묻었을 때만 찬물에 3초 헹궈요. 봉지에 적힌 삶는 시간도 확인해요.'),
+  (11002, 5, '국물 간하기 · 육수를 센불에서 팔팔 끓여요. 국간장 1큰술과 마늘 1작은술을 넣어요.'),
+  (11002, 6, '면 삶기 · 면을 흩뿌리듯 넣고 바로 젓가락으로 바닥까지 저어요. 다시 끓으면 중불로 줄이고 3분 끓여요. 거품이 넘치려 하면 불을 줄이거나 찬물 2큰술을 부어요.'),
+  (11002, 7, '채소 넣기 · 애호박과 양파를 넣고 3~4분 더 끓여요. 면 한 가닥을 잘라 가운데 흰 심이 없고 쫄깃하면 다 익은 거예요. 심이 보이면 1분씩 더 끓여요.'),
+  (11002, 8, '간 맞추고 담기 · 국물을 맛보고 싱거우면 소금을 ¼작은술 안에서 조금씩 넣어요. 너무 걸쭉하면 뜨거운 물을 50ml 넣어요. 대파와 후추를 넣고 불을 꺼요. 두 그릇에 면을 먼저 담고 국물을 부어 바로 먹어요.'),
+  (11003, 0, '전체 약 1시간 10분 · 감자 갈기와 앙금 30분, 육수 20분, 빚고 끓이기 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 강판이나 믹서, 고운 면포, 큰 볼 2개, 지름 22cm 냄비 2개, 체
+옹심이 · 감자 600g(중간 크기 3개), 감자전분 2큰술, 소금 ¼작은술
+육수 · 물 1.2L, 국물용 마른 멸치 15g(큰 것 약 12마리), 다시마 5g(5×10cm 1장)
+채소 · 애호박 70g(¼개), 대파 40g(½대)
+양념 · 국간장 1큰술, 다진 마늘 ½작은술, 소금 ¼작은술'),
+  (11003, 1, '육수 내기 · 멸치는 머리와 검은 내장을 떼요. 물 1.2L에 멸치와 다시마를 넣고 중불에서 끓여요. 끓기 시작하면 다시마를 건지고 중약불로 15분 더 끓여요. 체에 걸러 900ml로 맞추고, 모자라면 물을 채워요.'),
+  (11003, 2, '채소 썰기 · 애호박은 길게 반 갈라 5mm 반달로 썰어요. 대파는 3mm 폭으로 송송 썰어요. 감자를 갈면 금방 색이 변하니 먼저 썰어 둬요.'),
+  (11003, 3, '감자 갈기 · 감자는 껍질을 벗기고 싹과 초록색 부분을 깊게 도려내요. 강판에 곱게 갈아요. 믹서를 쓰면 2cm로 썰어 물 3큰술을 넣고 갈아요. 갈변은 맛에 큰 영향이 없어요.'),
+  (11003, 4, '물기 짜기 · 볼 위에 면포를 펴고 간 감자를 담아 꼭 짜요. 건더기가 부슬부슬 뭉칠 만큼 짜야 해요. 덜 짜면 반죽이 풀어져요. 짜낸 물은 버리지 마세요.'),
+  (11003, 5, '앙금 얻기 · 짜낸 물을 10분 그대로 둬요. 바닥에 하얀 전분이 가라앉으면 윗물만 천천히 따라 버려요. 바닥의 단단한 앙금은 남겨요.'),
+  (11003, 6, '반죽하기 · 앙금에 감자 건더기, 감자전분 2큰술, 소금 ¼작은술을 넣고 손으로 고루 주물러요. 한 줌 쥐었을 때 갈라지지 않고 뭉치면 돼요. 질면 전분을 1작은술씩, 부서지면 물을 1작은술씩 넣어요.'),
+  (11003, 7, '동그랗게 빚기 · 반죽을 지름 2cm로 떼어 손바닥에서 꼭 쥔 다음 굴려요. 크기가 같아야 함께 익어요. 약 24개가 나와요.'),
+  (11003, 8, '끓이기 · 육수를 센불에서 팔팔 끓이고 국간장 1큰술과 마늘을 넣어요. 옹심이를 하나씩 넣고 바닥에 붙지 않게 살살 한 번 저어요. 중불에서 모두 떠오를 때까지 5분쯤 끓여요. 하나를 먼저 넣어 풀어지면 남은 반죽에 전분을 1큰술 더 섞어요.'),
+  (11003, 9, '속까지 익히기 · 애호박을 넣고 4~5분 더 끓여요. 하나를 갈라 가운데까지 반투명하고 쫀득하면 돼요. 하얗고 서걱거리면 2분 더 끓여요.'),
+  (11003, 10, '마무리 · 국물을 맛보고 소금을 ¼작은술 안에서 조금씩 넣어요. 대파를 넣고 30초 뒤 불을 꺼요. 두 그릇에 나눠 담고, 속이 뜨거우니 조심해서 먹어요.'),
+  (11004, 0, '전체 약 45분 · 준비 10분, 육수 20분, 조리 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 18cm 냄비 2개, 체, 도마와 칼, 계량컵
+육수 · 물 900ml, 국물용 마른 멸치 10g(큰 것 약 8마리), 다시마 5g(5×10cm 1장)
+건더기 · 감자 200g(중간 크기 1개), 애호박 90g(⅓개), 양파 50g(¼개), 두부 150g(½모), 대파 20g(10cm)
+양념 · 된장 2큰술, 다진 마늘 1작은술, 고춧가루 ½작은술(안 넣어도 돼요)
+곁들임 · 따뜻한 밥 2공기'),
+  (11004, 1, '육수 내기 · 멸치는 머리와 검은 내장을 떼요. 물 900ml에 멸치와 다시마를 넣고 중불에서 끓여요. 끓기 시작하면 다시마를 건지고 중약불에서 뚜껑 없이 15분 더 끓여요.'),
+  (11004, 2, '육수 거르기 · 체에 걸러 멸치를 버리고 육수를 600ml로 맞춰요. 모자라면 물을 채우고, 남으면 나중에 간 맞출 때 써요.'),
+  (11004, 3, '단단한 채소 썰기 · 감자는 껍질을 벗기고 싹과 초록색 부분을 깊게 도려내요. 감자, 애호박, 양파를 1.5cm 크기로 썰어요. 크기가 비슷해야 고르게 익어요.'),
+  (11004, 4, '두부와 파 준비하기 · 두부는 찬물에 살짝 헹궈 물기를 빼고 2cm 크기로 썰어요. 대파는 5mm 폭으로 송송 썰어요.'),
+  (11004, 5, '된장 풀기 · 육수 600ml를 냄비에 넣고 중불에 올려요. 체에 된장 2큰술을 담아 국물에 살짝 담그고 숟가락 등으로 문질러 풀어요. 체가 없으면 그릇에 육수 3큰술과 된장을 먼저 섞어요.'),
+  (11004, 6, '감자 익히기 · 끓기 시작하면 감자를 넣어요. 중불에서 뚜껑을 비스듬히 덮고 7분 끓여요. 젓가락이 뻑뻑하게 들어가면 반쯤 익은 거예요. 거품은 숟가락으로 걷어요.'),
+  (11004, 7, '채소 더하기 · 애호박, 양파, 마늘, 고춧가루를 넣고 3~4분 더 끓여요. 애호박 가장자리가 투명해지고 감자가 힘없이 찔리면 돼요.'),
+  (11004, 8, '두부 데우기 · 두부와 대파를 넣고 중약불에서 2분 끓여요. 두부가 부서지지 않게 젓지 말고 국물만 끼얹어요. 두부 속까지 뜨거워지면 불을 꺼요.'),
+  (11004, 9, '간 맞추고 먹기 · 된장마다 짠맛이 달라요. 짜면 남은 육수나 뜨거운 물을 2큰술씩, 싱거우면 된장을 ½작은술씩 풀어요. 따뜻한 밥과 함께 먹어요.'),
+  (11005, 0, '전체 약 45분 · 준비 15분, 앙금 가라앉히기 10분, 부치기 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 강판, 고운 체, 큰 볼 2개, 지름 24~26cm 코팅 팬, 넓은 뒤집개
+반죽 · 감자 500g(중간 크기 3개), 소금 ¼작은술, 감자전분 1큰술(반죽이 질 때만 써요)
+부침 · 식용유 3큰술
+초간장 · 간장 1큰술, 식초 1큰술, 물 1작은술, 설탕 ¼작은술'),
+  (11005, 1, '초간장 섞기 · 작은 그릇에 간장 1큰술, 식초 1큰술, 물 1작은술, 설탕 ¼작은술을 넣고 설탕이 녹을 때까지 저어요.'),
+  (11005, 2, '감자 손질하기 · 감자를 씻어 껍질을 벗기고 싹과 초록색 부분을 깊게 도려내요. 키친타월로 겉의 물기를 닦아 미끄럽지 않게 해요.'),
+  (11005, 3, '감자 갈기 · 볼 위에 체를 걸치고 강판에 감자를 곱게 갈아 체에 담아요. 손가락이 닿을 만큼 작아지면 남은 조각은 칼로 잘게 다져요.'),
+  (11005, 4, '물 빼기 · 체를 가볍게 흔들고 숟가락으로 살짝 눌러 물을 받아요. 아래로 물이 뚝뚝 떨어지지 않을 정도면 돼요. 너무 꽉 짜면 전이 퍽퍽해져요.'),
+  (11005, 5, '앙금 얻기 · 받은 물을 10분 그대로 둬요. 하얀 전분이 바닥에 굳으면 윗물을 천천히 따라 버리고 앙금만 남겨요.'),
+  (11005, 6, '반죽 섞기 · 앙금에 갈아 둔 감자와 소금 ¼작은술을 넣고 바닥까지 긁어 섞어요. 숟가락으로 떴을 때 천천히 떨어지면 맞아요. 물이 고이면 감자전분 1큰술을 넣어요.'),
+  (11005, 7, '첫 장 부치기 · 팬을 중불에서 1분 달구고 식용유 1½큰술을 둘러요. 반죽을 조금 떨어뜨려 바로 지글거리면 반죽의 절반을 넣고 5mm 두께로 펴요. 4~5분 건드리지 말고 구워요.'),
+  (11005, 8, '뒤집기 · 가장자리가 갈색이 되고 팬을 흔들 때 전이 움직이면 뒤집개를 깊이 넣어 뒤집어요. 움직이지 않으면 1분 더 기다려요. 중불에서 3~4분 더 구워 양쪽이 노릇하고 가운데가 반투명해지게 해요.'),
+  (11005, 9, '둘째 장 굽고 먹기 · 남은 기름 1½큰술과 반죽으로 같은 방법으로 구워요. 겹쳐 두면 눅눅해지니 식힘망이나 키친타월에 펼쳐 둬요. 뜨거울 때 초간장을 찍어 먹어요.'),
+  (11006, 0, '전체 약 1시간 40분 · 쌀 불리기 30분, 밥 짓기 25분(그동안 채소를 준비해요), 채소와 고기 조리 45분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 뚜껑 있는 두꺼운 냄비나 전기밥솥, 지름 20cm 냄비, 팬, 체, 볼 여러 개, 집게
+밥과 달걀 · 쌀 180g, 밥물 230ml(완성된 밥 약 400g), 달걀 2개, 식용유 1작은술
+데칠 나물 · 시금치 120g, 콩나물 120g, 소금 ¼작은술, 다진 마늘 ½작은술, 참기름 1작은술, 깨 1작은술
+볶을 채소 · 당근 ½개(70g), 애호박 ⅓개(100g), 생표고버섯 3개, 삶아서 바로 볶을 수 있는 고사리 80g, 식용유 4작은술, 소금 두 꼬집, 간장 2작은술, 다진 마늘 ½작은술
+소고기 양념 · 다진 소고기 120g, 간장 2작은술, 설탕 1작은술, 다진 마늘 ½작은술, 참기름 1작은술
+비빔장 · 고추장 2큰술, 물 1큰술, 참기름 1작은술, 설탕 ½작은술, 깨 1작은술'),
+  (11006, 1, '밥 짓기 · 쌀을 물에 2~3번 살살 헹구고 찬물에 30분 불려 체에 밭쳐요. 두꺼운 냄비에 쌀과 물 230ml를 넣고 뚜껑을 덮어 중불에서 끓여요. 끓으면 약불로 줄여 12분, 불을 끄고 10분 뜸 들여요. 중간에 뚜껑을 열지 마세요. 밥솥이면 눈금대로 물을 맞춰요.'),
+  (11006, 2, '채소 씻기 · 시금치는 뿌리를 자르고 잎 사이 흙이 남지 않게 여러 번 헹궈요. 콩나물은 갈색으로 변한 부분과 콩 껍질을 골라내고 씻어 체에 밭쳐요. 냄비에 물 1L를 끓이기 시작해요.'),
+  (11006, 3, '썰어 두기 · 당근은 5cm 길이로 잘라 2mm 두께로 얇게 채 썰어요. 애호박은 세로로 반 갈라 3mm 두께의 반달 모양으로 썰어요. 표고버섯은 질긴 밑동을 떼고 얇게 썰어요. 이미 삶은 고사리는 헹궈 물기를 짠 뒤 5cm 길이로 잘라요. 마른 고사리는 그대로 쓰지 마세요.'),
+  (11006, 4, '비빔장 만들기 · 작은 그릇에 고추장 2큰술과 물 1큰술을 먼저 풀어요. 설탕 ½작은술, 참기름과 깨 각 1작은술을 섞어요. 숟가락에서 천천히 흐를 정도면 돼요.'),
+  (11006, 5, '시금치 데치기 · 물이 팔팔 끓으면 줄기를 먼저 넣고 10초 뒤 잎까지 담가 20초 더 데쳐요. 집게로 건져 바로 찬물에 헹궈요. 물기를 가볍게 짠 뒤 길이가 길면 반으로 잘라요. 데친 물은 버려요.'),
+  (11006, 6, '콩나물 익히기 · 냄비에 새 물 1L를 끓여 콩나물을 넣어요. 뚜껑을 연 채 다시 끓기 시작하면 4~5분 더 삶아요. 콩 머리까지 완전히 익으면 체에 건져 넓게 펴서 한김 식혀요.'),
+  (11006, 7, '나물 따로 무치기 · 시금치와 콩나물을 각각 다른 그릇에 담아요. 각 그릇에 소금 ⅛작은술, 다진 마늘 ¼작은술, 참기름과 깨 각 ½작은술을 넣어요. 시금치는 뭉친 잎을 풀고 콩나물은 부러지지 않게 살살 버무려요.'),
+  (11006, 8, '소고기 밑간하기 · 다진 소고기에 간장 2작은술, 설탕 1작은술, 다진 마늘 ½작은술, 참기름 1작은술을 넣고 섞어요. 채소를 볶는 동안 냉장고에 두고 생고기를 만진 손과 도구는 깨끗이 씻어요.'),
+  (11006, 9, '당근과 애호박 볶기 · 팬을 중불로 달궈 식용유 1작은술을 두르고 당근과 소금 한 꼬집을 넣어 2분 볶아요. 채가 부드럽게 휘면 덜어요. 같은 팬에 식용유 1작은술을 더 두르고 애호박과 소금 한 꼬집을 넣어 가장자리가 반투명해질 때까지 2~3분 볶아 따로 덜어요.'),
+  (11006, 10, '표고버섯과 고사리 볶기 · 팬에 식용유 1작은술을 두르고 표고버섯을 중불에서 2분 볶다가 간장 1작은술을 섞어 덜어요. 식용유 1작은술을 더 두르고 삶은 고사리, 간장 1작은술, 다진 마늘 ½작은술, 물 2큰술을 넣어요. 4~5분 볶아 부드러워지고 물기가 거의 사라지면 덜어요.'),
+  (11006, 11, '소고기 볶기 · 중불로 달군 팬에 양념한 고기를 얇게 펴요. 주걱으로 덩어리를 잘게 풀며 4~5분 볶아요. 가장 두꺼운 부분까지 75°C 이상에서 1분간 익히고 국물이 거의 없어지면 깨끗한 접시에 담아요.'),
+  (11006, 12, '달걀 부치기 · 깨끗한 팬에 식용유 1작은술을 두르고 중약불로 낮춰요. 달걀 2개를 서로 닿지 않게 깨 넣어요. 흰자가 굳으면 뒤집어 노른자까지 단단히 익혀요.'),
+  (11006, 13, '담고 비비기 · 넓은 그릇 두 개에 따뜻한 밥을 한 공기씩 담아요. 여섯 가지 채소와 소고기를 반씩 나눠 밥 가장자리에 색이 번갈아 오도록 놓고 가운데 달걀을 얹어요. 한 그릇에 비빔장 1큰술부터 넣어 비빈 뒤 맛을 보고 조금씩 더 넣어요.'),
+  (11007, 0, '전체 약 1시간 · 준비 20분, 재우기 20분, 조리 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 28cm 이상 넓은 팬과 뚜껑, 큰 볼, 생고기용 도마, 주걱, 있으면 음식 온도계
+닭 · 뼈 없는 닭다리살 400g(약 4장)
+채소 · 양배추 150g(큰 잎 3장), 고구마 150g(작은 것 1개), 양파 100g(½개), 대파 40g(½대), 깻잎 6장
+양념 · 고추장 2큰술, 고춧가루 1큰술, 간장 1큰술, 설탕 1큰술, 맛술 1큰술, 다진 마늘 1큰술, 참기름 1작은술, 후추 1꼬집
+익힐 때 · 식용유 1큰술, 물 80ml'),
+  (11007, 1, '채소 먼저 썰기 · 양배추는 4cm 네모로, 양파는 1cm 폭으로, 대파는 4cm 길이로 썰어요. 고구마는 깨끗이 씻어 껍질째 7mm 두께 반달로 썰어요. 두꺼우면 닭보다 늦게 익어요. 깻잎은 2cm 폭으로 썰어요.'),
+  (11007, 2, '양념 섞기 · 큰 볼에 양념 재료를 모두 넣고 설탕 알갱이가 안 보일 때까지 저어요. 채소에 쓸 1큰술은 생닭이 닿기 전에 작은 그릇에 덜어 둬요.'),
+  (11007, 3, '닭 썰기 · 생닭은 씻지 말고 키친타월로 물기를 닦아요. 씻으면 물이 튀어 세균이 퍼져요. 두꺼운 기름 덩어리를 떼고 4cm 크기로 썰어요.'),
+  (11007, 4, '재우기 · 닭을 볼의 양념에 버무리고 덮어 냉장고에 20분 둬요. 생닭이 닿은 손, 도마, 칼은 세제로 바로 씻어요.'),
+  (11007, 5, '닭 굽기 시작하기 · 팬을 중불에서 1분 달구고 식용유 1큰술을 둘러요. 닭을 겹치지 않게 펴고 3분 구워요. 겉이 하얗게 변하면 뒤집어요. 양념이 타려 하면 바로 중약불로 줄여요.'),
+  (11007, 6, '고구마와 함께 덮어 익히기 · 고구마와 물 80ml를 넣어요. 뚜껑을 덮고 중약불에서 8분 익혀요. 4분쯤에 한 번 열어 바닥을 긁듯이 저어요. 물이 말랐으면 물을 2큰술 더 넣어요.'),
+  (11007, 7, '채소 넣기 · 양배추, 양파, 대파와 덜어 둔 양념을 넣어요. 뚜껑을 열고 중불에서 5~6분 뒤적여요. 양배추 숨이 죽고 양념이 재료에 윤기 나게 달라붙으면 돼요.'),
+  (11007, 8, '익힘 확인하기 · 가장 큰 닭 조각의 가운데에 온도계를 넣어 75°C 이상이 1분 유지되는지 봐요. 온도계가 없으면 반으로 잘라 분홍빛이 없고 맑은 즙이 나오는지 봐요. 고구마는 젓가락이 쑥 들어가야 해요.'),
+  (11007, 9, '마무리 · 불을 끄고 깻잎을 섞어요. 짜면 양배추를 조금 더 넣어 볶고, 싱거우면 간장을 ½작은술씩 더해요. 접시 두 개에 나누고 따뜻한 밥이나 상추와 먹어요.'),
+  (11008, 0, '전체 약 50분 · 준비 10분, 조리 40분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 20cm 두꺼운 냄비와 뚜껑, 도마 2개(생고기용과 채소용), 집게, 국자
+주재료 · 잘 익은 신김치 250g(약 1½컵), 돼지 앞다리살 150g, 두부 150g(½모)
+채소 · 양파 50g(¼개), 대파 40g(½대)
+국물 · 물 600ml, 김칫국물 50ml
+양념 · 식용유 1작은술, 고춧가루 1작은술, 다진 마늘 1작은술, 국간장 1작은술, 설탕 ½작은술(김치가 많이 실 때)
+곁들임 · 따뜻한 밥 2공기'),
+  (11008, 1, '채소와 두부 썰기 · 양파는 5mm 폭으로, 대파는 5mm 두께로 어슷하게 썰어요. 두부는 물기를 빼고 1cm 두께, 3×4cm 크기로 썰어요. 생고기를 만지기 전에 먼저 해요.'),
+  (11008, 2, '김치 준비하기 · 김치 속을 가볍게 털고 3cm 폭으로 썰어요. 국물 50ml는 따로 받아 둬요. 신 냄새가 나는 잘 익은 김치여야 맛이 깊어요.'),
+  (11008, 3, '고기 썰기 · 돼지고기는 씻지 말고 키친타월로 닦아 한입 크기, 5mm 두께로 썰어요. 생고기가 닿은 손과 도구는 바로 씻어요.'),
+  (11008, 4, '고기 볶기 · 냄비를 중불에서 1분 달구고 식용유 1작은술을 둘러요. 고기를 펴 넣고 3분 볶아 겉의 분홍빛을 없애요. 바닥에 붙으면 물 1큰술을 넣고 긁어요.'),
+  (11008, 5, '김치 볶기 · 김치를 넣고 중불에서 5분 볶아요. 김치가 투명하고 부드러워지며 기름이 붉어져요. 이때 충분히 볶아야 신맛이 부드러워져요. 고춧가루 1작은술을 넣고 30초만 더 볶아요.'),
+  (11008, 6, '끓이기 · 물 600ml와 김칫국물 50ml를 붓고 센불에서 끓여요. 끓으면 거품을 걷고 중약불로 줄여요. 뚜껑을 비스듬히 덮고 20분 끓여요. 김치 줄기가 숟가락으로 눌러 잘리면 돼요.'),
+  (11008, 7, '양념과 채소 넣기 · 양파, 마늘, 국간장 1작은술을 넣고 5분 끓여요. 맛을 보고 너무 시면 설탕 ½작은술을 넣어요.'),
+  (11008, 8, '두부 넣기 · 두부와 대파를 얹고 국물을 끼얹으며 3분 끓여요. 두부가 부서지니 젓지 말아요.'),
+  (11008, 9, '확인하고 먹기 · 가장 두꺼운 고기를 갈라 분홍빛이 없는지 봐요. 온도계로는 가운데가 75°C 이상 1분이면 돼요. 짜면 뜨거운 물을 50ml씩, 싱거우면 김칫국물을 1큰술씩 넣고 한 번 더 끓여요. 밥과 함께 먹어요.'),
+  (11009, 0, '전체 약 1시간 20분 · 감자 삶기 35분, 반죽과 빚기 30분, 삶고 버무리기 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 20cm 냄비, 넓은 냄비, 팬, 감자 으깨개나 체, 포크, 구멍 국자, 칼
+반죽 · 분이 많은 감자 400g(중간 크기 2개), 중력분 100g, 덧가루용 밀가루 2큰술, 소금 ½작은술
+삶는 물 · 물 2L, 소금 2작은술
+세이지 버터 · 무염 버터 30g, 세이지 잎 5장, 파르메산 치즈 간 것 20g, 후추 1꼬집'),
+  (11009, 1, '감자 삶기 · 감자를 씻어 껍질째 냄비에 넣고 찬물을 감자 위 2cm까지 부어요. 중불에서 끓기 시작한 뒤 25~30분 삶아요. 칼끝이 가운데까지 걸리지 않고 들어가면 돼요. 껍질째 삶아야 물을 덜 먹어요.'),
+  (11009, 2, '으깨고 김 빼기 · 물을 버리고 감자를 마른행주로 잡아 뜨거울 때 껍질을 벗겨요. 덩어리가 없게 으깨 도마에 넓게 펴고 5분 김을 빼요. 식은 뒤 덩어리지면 다시 펴기 어려워요.'),
+  (11009, 3, '반죽 섞기 · 미지근한 감자에 소금 ½작은술과 밀가루 100g을 뿌려요. 손이나 스크레이퍼로 접고 누르며 1분 안에 한 덩어리로 만들어요. 오래 치대면 질겨져요. 손에 많이 붙으면 밀가루를 1큰술만 더해요.'),
+  (11009, 4, '시험 삶기 · 작은 조각 하나를 끓는 물에 넣어요. 풀어지면 반죽에 밀가루 1큰술을 더 섞어요. 모양이 유지되면 그대로 진행해요.'),
+  (11009, 5, '모양 만들기 · 도마에 덧가루를 얇게 뿌려요. 반죽을 네 덩이로 나눠 손바닥으로 지름 1.5cm 줄처럼 굴려요. 2cm씩 잘라 포크 등에 살짝 굴려 홈을 내요. 서로 붙지 않게 펼쳐 둬요.'),
+  (11009, 6, '소스 준비하기 · 팬에 버터 30g과 세이지를 넣고 약불에서 3분 녹여요. 버터 거품이 줄고 고소한 냄새가 나면 불을 꺼요. 검게 변하면 쓴맛이 나니 다시 만들어요.'),
+  (11009, 7, '뇨끼 삶기 · 넓은 냄비에 물 2L와 소금 2작은술을 끓여요. 뇨끼 절반을 넣고 바닥을 한 번 살살 저어요. 모두 떠오른 뒤 1분 더 삶아 구멍 국자로 건져요. 나머지도 같은 방법으로 삶아요.'),
+  (11009, 8, '버무려 담기 · 소스 팬을 약불에 올리고 뇨끼와 삶은 물 3큰술을 넣어 1~2분 살살 굴려요. 소스가 윤기 나게 묻으면 두 접시에 담고 치즈와 후추를 뿌려요. 뻑뻑하면 삶은 물을 1큰술씩 더해요.'),
+  (11010, 0, '전체 약 2시간 30분 · 반죽 15분, 발효 1시간 45분(오븐 예열 30분 포함), 굽기와 마무리 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 두꺼운 오븐 팬, 큰 볼, 유산지, 체, 랩, 오븐 장갑
+반죽 · 강력분 150g, 미지근한 물(35°C 안팎) 95ml, 인스턴트 드라이이스트 ½작은술, 소금 ½작은술, 올리브유 1작은술, 덧가루용 밀가루 1큰술
+소스 · 통조림 토마토 100g, 소금 1꼬집, 올리브유 1작은술
+토핑 · 생모차렐라 120g(1개), 바질 6장, 올리브유 1작은술'),
+  (11010, 1, '반죽 뭉치기 · 볼에 강력분과 이스트를 섞고 물 95ml를 부어 저어요. 날가루가 사라지면 소금과 올리브유 1작은술을 넣어요. 물이 손목에 따뜻한 정도를 넘으면 이스트가 죽으니 뜨겁지 않게 해요.'),
+  (11010, 2, '치대기 · 반죽을 손바닥으로 밀고 접기를 8분 반복해요. 매끈하고 조금 떼어 늘였을 때 바로 찢어지지 않으면 돼요. 질어서 붙으면 밀가루를 1작은술씩만 더해요.'),
+  (11010, 3, '첫 발효 · 볼에 담아 랩을 씌우고 따뜻한 실내에 1시간 15분 둬요. 두 배로 부풀면 돼요. 손가락으로 눌러 자국이 천천히 돌아오면 알맞아요. 덜 부풀면 15분씩 더 기다려요.'),
+  (11010, 4, '치즈와 소스 준비하기 · 모차렐라를 1cm 두께로 찢어 키친타월에 30분 올려 물기를 빼요. 젖은 채 올리면 가운데가 축축해져요. 토마토는 손으로 으깨 체에 5분 밭치고 소금 1꼬집과 올리브유 1작은술을 섞어요.'),
+  (11010, 5, '오븐 예열하기 · 오븐 팬을 뒤집어 가장 윗단 가까이에 넣고 250°C로 30분 예열해요. 팬까지 뜨거워야 바닥이 바삭해요. 오븐이 낮으면 최고 온도로 맞춰요.'),
+  (11010, 6, '반죽 펴기 · 유산지에 덧가루를 뿌리고 반죽을 올려요. 가장자리 1.5cm는 누르지 말고 가운데부터 손끝으로 밀어 지름 28cm로 펴요. 자꾸 줄어들면 덮어 10분 쉬게 한 뒤 다시 펴요.'),
+  (11010, 7, '토핑 올리기 · 소스를 가장자리를 남기고 숟가락 등으로 얇게 펴요. 치즈를 띄엄띄엄 올려요. 많이 올리면 물이 생겨 덜 익어요.'),
+  (11010, 8, '굽기 · 유산지째 뜨거운 팬 위로 밀어 넣고 8~10분 구워요. 유산지에 적힌 내열 온도를 먼저 확인하고, 250°C보다 낮으면 그 온도에 맞춰 3~5분 더 구워요. 가장자리에 갈색 점이 생기고 바닥을 들었을 때 노릇하면 돼요.'),
+  (11010, 9, '마무리 · 오븐 장갑을 끼고 꺼내 2분 식혀요. 바질과 올리브유 1작은술을 올리고 8조각으로 잘라 두 사람이 나눠 먹어요.');
+
+INSERT INTO recipe_translation(recipe_id, locale, title, description, materials) VALUES
+  (11001, 'en', 'Gamja-sujebi · Hand-torn noodle soup with potato', 'Thin hand-torn wheat dumplings simmered with potato and zucchini in a clear anchovy stock.', 'About 1 hour in all · 20 min prep, 30 min dough rest (make the stock meanwhile), 10 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · large bowl, two 20 cm saucepans, strainer, plastic wrap, cutting board and knife
+Dough · 180 g all-purpose flour, 90 ml water, ¼ tsp salt, 1 tsp cooking oil
+Stock · 1.2 L water, 15 g large dried anchovies for stock (about 12), 5 g dried kelp (one 5 × 10 cm piece)
+Vegetables · 200 g potato (1 medium), 70 g zucchini (¼), 50 g onion (¼), 20 g green onion (10 cm of the white part)
+Seasoning · 1 tbsp Korean soup soy sauce, ½ tsp minced garlic, ¼ tsp salt, 1 pinch pepper'),
+  (11001, 'fr', 'Gamja-sujebi · Soupe de pâte déchirée à la pomme de terre', 'De fins morceaux de pâte de blé déchirés à la main, mijotés avec pomme de terre et courgette dans un bouillon clair d’anchois.', 'Environ 1 h au total · 20 min de préparation, 30 min de repos de la pâte (préparez le bouillon pendant ce temps), 10 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · grand saladier, 2 casseroles de 20 cm, passoire fine, film alimentaire, planche et couteau
+Pâte · 180 g de farine de blé ordinaire, 90 ml d’eau, ¼ de c. à café de sel, 1 c. à café d’huile
+Bouillon · 1,2 l d’eau, 15 g de gros anchois séchés à bouillon (environ 12), 5 g d’algue kombu (1 morceau de 5 × 10 cm)
+Légumes · 200 g de pomme de terre (1 moyenne), 70 g de courgette (¼), 50 g d’oignon (¼), 20 g de cébette (10 cm de blanc)
+Assaisonnement · 1 c. à soupe de sauce soja coréenne pour soupe, ½ c. à café d’ail haché, ¼ de c. à café de sel, 1 pincée de poivre'),
+  (11002, 'en', 'Kalguksu · Knife-cut noodles in anchovy stock', 'Fresh knife-cut wheat noodles simmered with zucchini in a savory anchovy and kelp stock.', 'About 45 min in all · 10 min prep, 20 min stock, 10 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · two saucepans at least 22 cm wide, strainer, tongs or long chopsticks, cutting board and knife
+Noodles · 300 g store-bought fresh kalguksu noodles
+Stock · 1.4 L water, 20 g large dried anchovies for stock (about 16), 5 g dried kelp (one 5 × 10 cm piece)
+Vegetables · 140 g zucchini (½), 50 g onion (¼), 40 g green onion (½ large)
+Seasoning · 1 tbsp Korean soup soy sauce, 1 tsp minced garlic, ¼ tsp salt, 1 pinch pepper'),
+  (11002, 'fr', 'Kalguksu · Nouilles coupées au couteau et bouillon d’anchois', 'Des nouilles de blé fraîches coupées au couteau, mijotées avec de la courgette dans un bouillon d’anchois et d’algue.', 'Environ 45 min au total · 10 min de préparation, 20 min de bouillon, 10 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · 2 casseroles d’au moins 22 cm, passoire fine, pince ou longues baguettes, planche et couteau
+Nouilles · 300 g de nouilles kalguksu fraîches du commerce
+Bouillon · 1,4 l d’eau, 20 g de gros anchois séchés à bouillon (environ 16), 5 g d’algue kombu (1 morceau de 5 × 10 cm)
+Légumes · 140 g de courgette (½), 50 g d’oignon (¼), 40 g de poireau fin ou cébette (½ tige)
+Assaisonnement · 1 c. à soupe de sauce soja coréenne pour soupe, 1 c. à café d’ail haché, ¼ de c. à café de sel, 1 pincée de poivre'),
+  (11003, 'en', 'Gamja-ongsimi · Potato dumplings in clear anchovy stock', 'Chewy round dumplings of grated potato and potato starch simmered in a clear stock.', 'About 1 hour 10 min in all · 30 min grating and settling, 20 min stock, 20 min shaping and cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · grater or blender, fine cloth, 2 large bowls, two 22 cm saucepans, strainer
+Dumplings · 600 g potatoes (3 medium), 2 tbsp potato starch, ¼ tsp salt
+Stock · 1.2 L water, 15 g large dried anchovies for stock (about 12), 5 g dried kelp (one 5 × 10 cm piece)
+Vegetables · 70 g zucchini (¼), 40 g green onion (½ large)
+Seasoning · 1 tbsp Korean soup soy sauce, ½ tsp minced garlic, ¼ tsp salt'),
+  (11003, 'fr', 'Gamja-ongsimi · Boulettes de pomme de terre en bouillon clair', 'Des boulettes élastiques de pomme de terre râpée et de fécule, mijotées dans un bouillon clair.', 'Environ 1 h 10 au total · 30 min pour râper et décanter, 20 min de bouillon, 20 min de façonnage et cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · râpe ou mixeur, linge fin, 2 grands saladiers, 2 casseroles de 22 cm, passoire fine
+Boulettes · 600 g de pommes de terre (3 moyennes), 2 c. à soupe de fécule de pomme de terre, ¼ de c. à café de sel
+Bouillon · 1,2 l d’eau, 15 g de gros anchois séchés à bouillon (environ 12), 5 g d’algue kombu (1 morceau de 5 × 10 cm)
+Légumes · 70 g de courgette (¼), 40 g de cébette (½ grosse tige)
+Assaisonnement · 1 c. à soupe de sauce soja coréenne pour soupe, ½ c. à café d’ail haché, ¼ de c. à café de sel'),
+  (11004, 'en', 'Gamja doenjang-jjigae · Soybean paste stew with potato', 'A homely stew of fermented soybean paste, potato, zucchini and tofu in anchovy stock.', 'About 45 min in all · 10 min prep, 20 min stock, 15 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · two 18 cm saucepans, strainer, cutting board and knife, measuring jug
+Stock · 900 ml water, 10 g large dried anchovies for stock (about 8), 5 g dried kelp (one 5 × 10 cm piece)
+Main ingredients · 200 g potato (1 medium), 90 g zucchini (⅓), 50 g onion (¼), 150 g tofu (½ block), 20 g green onion (10 cm)
+Seasoning · 2 tbsp doenjang (Korean soybean paste), 1 tsp minced garlic, ½ tsp Korean chili flakes (optional)
+To serve · 2 bowls of warm cooked rice'),
+  (11004, 'fr', 'Gamja doenjang-jjigae · Ragoût au soja fermenté et pomme de terre', 'Un ragoût familial de pâte de soja fermenté, pomme de terre, courgette et tofu dans un bouillon d’anchois.', 'Environ 45 min au total · 10 min de préparation, 20 min de bouillon, 15 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · 2 casseroles de 18 cm, passoire fine, planche et couteau, verre doseur
+Bouillon · 900 ml d’eau, 10 g de gros anchois séchés à bouillon (environ 8), 5 g d’algue kombu (1 morceau de 5 × 10 cm)
+Garniture · 200 g de pomme de terre (1 moyenne), 90 g de courgette (⅓), 50 g d’oignon (¼), 150 g de tofu (½ bloc), 20 g de cébette (10 cm)
+Assaisonnement · 2 c. à soupe de doenjang (pâte de soja coréenne), 1 c. à café d’ail haché, ½ c. à café de piment coréen en flocons (facultatif)
+Accompagnement · 2 bols de riz chaud'),
+  (11005, 'en', 'Gamja-jeon · Crisp potato pancake', 'A crisp-edged, chewy pancake made with little more than grated potato and its own starch.', 'About 45 min in all · 15 min prep, 10 min settling, 20 min frying · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · grater, fine strainer, 2 large bowls, nonstick pan 24–26 cm wide, wide spatula
+Batter · 500 g potatoes (3 medium), ¼ tsp salt, 1 tbsp potato starch (only if the batter is wet)
+For frying · 3 tbsp cooking oil
+Dipping sauce · 1 tbsp soy sauce, 1 tbsp vinegar, 1 tsp water, ¼ tsp sugar'),
+  (11005, 'fr', 'Gamja-jeon · Galette croustillante de pomme de terre', 'Une galette croustillante au bord et moelleuse au centre, faite de pomme de terre râpée et de sa propre fécule.', 'Environ 45 min au total · 15 min de préparation, 10 min de décantation, 20 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · râpe fine, passoire fine, 2 grands saladiers, poêle antiadhésive de 24–26 cm, spatule large
+Pâte · 500 g de pommes de terre (3 moyennes), ¼ de c. à café de sel, 1 c. à soupe de fécule de pomme de terre (seulement si la pâte est trop humide)
+Cuisson · 3 c. à soupe d’huile
+Sauce · 1 c. à soupe de sauce soja, 1 c. à soupe de vinaigre, 1 c. à café d’eau, ¼ de c. à café de sucre'),
+  (11006, 'en', 'Bibimbap · Beef and six vegetables', 'Mix warm rice with six separately seasoned vegetables, savory ground beef, a fried egg and a spoonful of gochujang sauce.', 'About 1 hour 40 min in all · 30 min soaking the rice, 25 min cooking it (prepare the vegetables meanwhile), 45 min for vegetables and beef · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · heavy lidded saucepan or rice cooker, 20 cm saucepan, frying pan, strainer, several bowls, tongs
+Rice and eggs · 180 g short-grain rice, 230 ml water (makes about 400 g cooked rice), 2 eggs, 1 tsp cooking oil
+Blanched vegetables · 120 g spinach, 120 g soybean sprouts, ¼ tsp salt, ½ tsp minced garlic, 1 tsp sesame oil, 1 tsp sesame seeds
+Sautéed vegetables · 70 g carrot, 100 g zucchini, 3 fresh shiitakes, 80 g fully cooked ready-to-use bracken, 4 tsp cooking oil, 2 pinches salt, 2 tsp soy sauce, ½ tsp minced garlic
+Seasoned beef · 120 g ground beef, 2 tsp soy sauce, 1 tsp sugar, ½ tsp minced garlic, 1 tsp sesame oil
+Mixing sauce · 2 tbsp gochujang, 1 tbsp water, 1 tsp sesame oil, ½ tsp sugar, 1 tsp sesame seeds'),
+  (11006, 'fr', 'Bibimbap · Bœuf et six légumes', 'Du riz chaud garni de six légumes assaisonnés séparément, de bœuf haché et d’un œuf au plat. Mélangez le tout avec la sauce au gochujang.', 'Environ 1 h 40 au total · 30 min de trempage du riz, 25 min de cuisson (préparez les légumes pendant ce temps), 45 min pour les légumes et le bœuf · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · casserole épaisse avec couvercle ou cuiseur à riz, casserole de 20 cm, poêle, passoire, plusieurs bols, pince
+Riz et œufs · 180 g de riz à grain court, 230 ml d’eau (soit environ 400 g de riz cuit), 2 œufs, 1 c. à café d’huile
+Légumes blanchis · 120 g d’épinards, 120 g de germes de soja, ¼ de c. à café de sel, ½ c. à café d’ail haché, 1 c. à café d’huile de sésame et autant de graines de sésame
+Légumes sautés · 70 g de carotte, 100 g de courgette, 3 shiitakés frais, 80 g de pousses de fougère déjà cuites et prêtes à poêler, 4 c. à café d’huile, 2 pincées de sel, 2 c. à café de sauce soja, ½ c. à café d’ail haché
+Bœuf mariné · 120 g de bœuf haché, 2 c. à café de sauce soja, 1 c. à café de sucre, ½ c. à café d’ail haché, 1 c. à café d’huile de sésame
+Sauce · 2 c. à soupe de gochujang, 1 c. à soupe d’eau, 1 c. à café d’huile de sésame, ½ c. à café de sucre, 1 c. à café de graines de sésame'),
+  (11007, 'en', 'Dakgalbi · Spicy stir-fried chicken and cabbage', 'Chuncheon-style chicken thigh cooked with cabbage and sweet potato in a sweet, spicy gochujang sauce.', 'About 1 hour in all · 20 min prep, 20 min marinating, 20 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · wide lidded pan at least 28 cm, large bowl, cutting board for raw meat, spatula, food thermometer if you have one
+Chicken · 400 g boneless chicken thighs (about 4)
+Vegetables · 150 g cabbage (3 large leaves), 150 g sweet potato (1 small), 100 g onion (½), 40 g green onion (½ large), 6 perilla leaves
+Sauce · 2 tbsp gochujang, 1 tbsp Korean chili flakes, 1 tbsp soy sauce, 1 tbsp sugar, 1 tbsp mirin, 1 tbsp minced garlic, 1 tsp sesame oil, 1 pinch pepper
+For cooking · 1 tbsp cooking oil, 80 ml water'),
+  (11007, 'fr', 'Dakgalbi · Poulet épicé sauté au chou', 'Une spécialité de Chuncheon : cuisse de poulet, chou et patate douce dans une sauce sucrée et pimentée au gochujang.', 'Environ 1 h au total · 20 min de préparation, 20 min de marinade, 20 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · grande poêle d’au moins 28 cm avec couvercle, grand saladier, planche réservée à la viande crue, spatule, thermomètre de cuisine si possible
+Poulet · 400 g de hauts de cuisse désossés (environ 4)
+Légumes · 150 g de chou blanc (3 grandes feuilles), 150 g de patate douce (1 petite), 100 g d’oignon (½), 40 g de cébette (½ grosse tige), 6 feuilles de périlla
+Sauce · 2 c. à soupe de gochujang, 1 c. à soupe de piment coréen en flocons, 1 c. à soupe de sauce soja, 1 c. à soupe de sucre, 1 c. à soupe de mirin, 1 c. à soupe d’ail haché, 1 c. à café d’huile de sésame, 1 pincée de poivre
+Cuisson · 1 c. à soupe d’huile, 80 ml d’eau'),
+  (11008, 'en', 'Kimchi-jjigae · Kimchi stew with pork and tofu', 'A bubbling, tangy stew of well-fermented kimchi, pork shoulder and tofu.', 'About 50 min in all · 10 min prep, 40 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · heavy 20 cm pot with lid, 2 cutting boards (raw meat and vegetables), tongs, ladle
+Main ingredients · 250 g well-fermented sour kimchi (about 1½ cups), 150 g pork shoulder, 150 g tofu (½ block)
+Vegetables · 50 g onion (¼), 40 g green onion (½ large)
+Broth · 600 ml water, 50 ml kimchi juice
+Seasoning · 1 tsp cooking oil, 1 tsp Korean chili flakes, 1 tsp minced garlic, 1 tsp Korean soup soy sauce, ½ tsp sugar (if the kimchi is very sour)
+To serve · 2 bowls of warm cooked rice'),
+  (11008, 'fr', 'Kimchi-jjigae · Ragoût de kimchi au porc et au tofu', 'Un ragoût acidulé et bouillonnant de kimchi bien fermenté, d’épaule de porc et de tofu.', 'Environ 50 min au total · 10 min de préparation, 40 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · cocotte épaisse de 20 cm avec couvercle, 2 planches (viande crue et légumes), pince, louche
+Ingrédients principaux · 250 g de kimchi bien fermenté et acide (environ 1½ tasse), 150 g d’épaule de porc, 150 g de tofu (½ bloc)
+Légumes · 50 g d’oignon (¼), 40 g de cébette (½ grosse tige)
+Bouillon · 600 ml d’eau, 50 ml de jus de kimchi
+Assaisonnement · 1 c. à café d’huile, 1 c. à café de piment coréen en flocons, 1 c. à café d’ail haché, 1 c. à café de sauce soja coréenne pour soupe, ½ c. à café de sucre (si le kimchi est très acide)
+Accompagnement · 2 bols de riz chaud'),
+  (11009, 'en', 'Potato gnocchi · Sage butter', 'Soft potato dumplings tossed in sage butter, the way they are enjoyed at Verona’s carnival season.', 'About 1 hour 20 min in all · 35 min boiling potatoes, 30 min dough and shaping, 15 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 20 cm saucepan, wide pot, frying pan, potato masher or sieve, fork, slotted spoon, knife
+Dough · 400 g floury potatoes (2 medium), 100 g all-purpose flour, 2 tbsp flour for dusting, ½ tsp salt
+Cooking water · 2 L water, 2 tsp salt
+Sage butter · 30 g unsalted butter, 5 sage leaves, 20 g grated Parmesan, 1 pinch pepper'),
+  (11009, 'fr', 'Gnocchis de pomme de terre · Beurre à la sauge', 'De tendres gnocchis roulés dans un beurre à la sauge, comme on les aime à Vérone pendant le carnaval.', 'Environ 1 h 20 au total · 35 min de cuisson des pommes de terre, 30 min de pâte et façonnage, 15 min pour pocher et enrober · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · casserole de 20 cm, grand faitout, poêle, presse-purée ou tamis, fourchette, écumoire, couteau
+Pâte · 400 g de pommes de terre farineuses (2 moyennes), 100 g de farine ordinaire, 2 c. à soupe de farine pour le plan, ½ c. à café de sel
+Eau de cuisson · 2 l d’eau, 2 c. à café de sel
+Beurre à la sauge · 30 g de beurre doux, 5 feuilles de sauge, 20 g de parmesan râpé, 1 pincée de poivre'),
+  (11010, 'en', 'Margherita pizza · Dough from scratch', 'Thin homemade dough with tomato, fresh mozzarella and basil, adapted from Naples to a home oven.', 'About 2 hours 30 min in all · 15 min dough, 1 hour 45 min rising (includes 30 min preheating), 20 min baking and finishing · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, heavy baking tray, large bowl, baking paper, strainer, plastic wrap, oven gloves
+Dough · 150 g bread flour, 95 ml lukewarm water (around 35°C), ½ tsp instant dry yeast, ½ tsp salt, 1 tsp olive oil, 1 tbsp flour for dusting
+Sauce · 100 g canned tomatoes, 1 pinch salt, 1 tsp olive oil
+Topping · 120 g fresh mozzarella (1 ball), 6 basil leaves, 1 tsp olive oil'),
+  (11010, 'fr', 'Pizza Margherita · Pâte maison', 'Une pâte fine maison, de la tomate, de la mozzarella fraîche et du basilic : la pizza napolitaine adaptée au four domestique.', 'Environ 2 h 30 au total · 15 min de pâte, 1 h 45 de levée (dont 30 min de préchauffage), 20 min de cuisson et finition · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, plaque épaisse, grand saladier, papier cuisson, passoire, film alimentaire, gants de cuisine
+Pâte · 150 g de farine à pain, 95 ml d’eau tiède (environ 35 °C), ½ c. à café de levure sèche instantanée, ½ c. à café de sel, 1 c. à café d’huile d’olive, 1 c. à soupe de farine pour le plan
+Sauce · 100 g de tomates en conserve, 1 pincée de sel, 1 c. à café d’huile d’olive
+Garniture · 120 g de mozzarella fraîche (1 boule), 6 feuilles de basilic, 1 c. à café d’huile d’olive')
+ON CONFLICT(recipe_id, locale) DO UPDATE SET title = excluded.title, description = excluded.description, materials = excluded.materials;
+
+INSERT INTO recipe_step_translation(recipe_id, locale, step_no, instruction) VALUES
+  (11001, 'en', 1, 'Bring the dough together · Mix the flour and ¼ tsp salt in a bowl. Add the 90 ml water in three additions, stirring with chopsticks. When almost no dry flour shows, add 1 tsp oil and press into one lump by hand. If flour remains, add just 1 tsp more water.'),
+  (11001, 'en', 2, 'Knead and rest · Push the dough away with the heel of your hand and fold it back for 5 minutes. It is ready when smooth and as soft as an earlobe. Wrap it and leave at room temperature for 30 minutes so it stretches thinly.'),
+  (11001, 'en', 3, 'Simmer the stock · Pull off the anchovy heads and the black guts inside the bellies. Put the 1.2 L water, anchovies and kelp in a pan over medium heat. When it starts to boil, lift out the kelp and simmer uncovered on medium-low for 15 minutes more.'),
+  (11001, 'en', 4, 'Strain the stock · Turn off the heat, strain and discard the anchovies. You should have about 900 ml of clear stock. If you have less, top it up with water to 900 ml.'),
+  (11001, 'en', 5, 'Cut the vegetables · Peel the potato and cut out any sprouts and green parts deeply. Halve it and slice 5 mm thick. Halve the zucchini lengthwise and cut 5 mm half-moons. Slice the onion 5 mm wide and the green onion into 3 mm rings.'),
+  (11001, 'en', 6, 'Start the potato · Bring the stock to a boil over high heat. Add the potato and 1 tbsp soup soy sauce. When it boils again, lower to medium and cook 4 minutes. The potato edges turn slightly translucent.'),
+  (11001, 'en', 7, 'Tear in the dough · Wet your hands and stretch the edge of the dough to 2–3 mm thick. Tear off bite-size pieces and drop them one by one into the boiling soup. Finish within 3 minutes and stir once so nothing sticks. Flatten thick pieces again, because their centers stay raw.'),
+  (11001, 'en', 8, 'Add the vegetables · Add the zucchini, onion and garlic and cook 4–5 minutes more over medium heat. When all the pieces float and look translucent, cut open the thickest one. If you see a white floury center, cook 1 minute more.'),
+  (11001, 'en', 9, 'Season and serve · Taste the soup. If it is bland, add salt little by little, up to ¼ tsp. If it is salty, add hot water 2 tbsp at a time. Add the green onion and pepper and turn off the heat after 30 seconds. Divide between two bowls and eat at once, before the dough swells.'),
+  (11001, 'fr', 1, 'Former la pâte · Mélangez la farine et ¼ de c. à café de sel. Versez les 90 ml d’eau en trois fois en remuant avec des baguettes. Quand il ne reste presque plus de farine sèche, ajoutez 1 c. à café d’huile et rassemblez à la main. S’il reste de la farine, ajoutez seulement 1 c. à café d’eau.'),
+  (11001, 'fr', 2, 'Pétrir et laisser reposer · Poussez la pâte avec la paume puis repliez-la pendant 5 min. Elle doit être lisse et souple comme un lobe d’oreille. Filmez et laissez 30 min à température ambiante : elle s’étirera finement.'),
+  (11001, 'fr', 3, 'Faire le bouillon · Retirez la tête et les viscères noirs des anchois. Mettez 1,2 l d’eau, les anchois et l’algue dans une casserole à feu moyen. Dès l’ébullition, retirez l’algue et laissez frémir sans couvercle à feu moyen-doux 15 min de plus.'),
+  (11001, 'fr', 4, 'Filtrer · Éteignez, filtrez et jetez les anchois. Il doit rester environ 900 ml de bouillon clair. S’il en manque, complétez avec de l’eau jusqu’à 900 ml.'),
+  (11001, 'fr', 5, 'Couper les légumes · Pelez la pomme de terre et retirez largement les germes et parties vertes. Coupez-la en deux puis en tranches de 5 mm. Fendez la courgette en long et taillez des demi-lunes de 5 mm. Émincez l’oignon sur 5 mm et la cébette sur 3 mm.'),
+  (11001, 'fr', 6, 'Commencer par la pomme de terre · Portez le bouillon à ébullition à feu vif. Ajoutez la pomme de terre et 1 c. à soupe de sauce soja. À la reprise de l’ébullition, baissez à feu moyen et cuisez 4 min. Les bords deviennent légèrement translucides.'),
+  (11001, 'fr', 7, 'Déchirer la pâte · Mouillez vos mains et étirez le bord de la pâte à 2–3 mm d’épaisseur. Déchirez des bouchées et déposez-les une à une dans le bouillon bouillant. Terminez en 3 min et remuez une fois pour que rien n’attache. Aplatissez les morceaux épais, sinon le cœur reste cru.'),
+  (11001, 'fr', 8, 'Ajouter les légumes · Ajoutez la courgette, l’oignon et l’ail et cuisez encore 4 à 5 min à feu moyen. Quand la pâte flotte et devient translucide, ouvrez le morceau le plus épais. Si le centre est blanc et farineux, cuisez 1 min de plus.'),
+  (11001, 'fr', 9, 'Assaisonner et servir · Goûtez. Si c’est fade, ajoutez du sel peu à peu, sans dépasser ¼ de c. à café. Si c’est trop salé, ajoutez de l’eau chaude par 2 c. à soupe. Ajoutez la cébette et le poivre, puis éteignez après 30 secondes. Répartissez dans deux bols et mangez aussitôt, avant que la pâte ne gonfle.'),
+  (11002, 'en', 1, 'Simmer the stock · Pull off the anchovy heads and the black guts inside the bellies. Put the 1.4 L water, anchovies and kelp in a pan over medium heat. When it starts to boil, lift out the kelp and simmer uncovered on medium-low for 15 minutes more. Kelp boiled too long makes the stock slimy and bitter.'),
+  (11002, 'en', 2, 'Strain the stock · Strain, discard the anchovies and measure 1.1 L of stock. Top up with water if needed. You need plenty, because the flour on fresh noodles thickens and reduces the soup.'),
+  (11002, 'en', 3, 'Cut the vegetables · Cut the zucchini into strips 5 cm long and 3 mm thick. Slice the onion 3 mm wide and the green onion into 3 mm rings.'),
+  (11002, 'en', 4, 'Prepare the noodles · Shake the noodles gently in a strainer to remove loose flour. Separate tangled strands with your fingertips. Too much flour turns the soup gluey, so rinse for 3 seconds in cold water only if they are very floury. Check the cooking time on the packet.'),
+  (11002, 'en', 5, 'Season the soup · Bring the stock to a rolling boil over high heat. Add 1 tbsp soup soy sauce and 1 tsp garlic.'),
+  (11002, 'en', 6, 'Boil the noodles · Scatter in the noodles and stir at once, right down to the bottom. When it boils again, lower to medium and cook 3 minutes. If foam is about to spill over, lower the heat or add 2 tbsp cold water.'),
+  (11002, 'en', 7, 'Add the vegetables · Add the zucchini and onion and cook 3–4 minutes more. Cut one noodle. It is done when there is no white core and it feels springy. If you see a core, cook 1 minute at a time.'),
+  (11002, 'en', 8, 'Season and serve · Taste. If it is bland, add salt little by little, up to ¼ tsp. If it is too thick, add 50 ml hot water. Add the green onion and pepper and turn off the heat. Put the noodles in two bowls first, pour over the soup and eat at once.'),
+  (11002, 'fr', 1, 'Faire le bouillon · Retirez la tête et les viscères noirs des anchois. Mettez 1,4 l d’eau, les anchois et l’algue dans une casserole à feu moyen. Dès l’ébullition, retirez l’algue et laissez frémir sans couvercle à feu moyen-doux 15 min de plus. Trop cuite, l’algue rend le bouillon visqueux et amer.'),
+  (11002, 'fr', 2, 'Filtrer · Filtrez, jetez les anchois et mesurez 1,1 l de bouillon. Complétez avec de l’eau si besoin. Il en faut assez, car la farine des nouilles fraîches épaissit et réduit la soupe.'),
+  (11002, 'fr', 3, 'Couper les légumes · Taillez la courgette en bâtonnets de 5 cm de long et 3 mm d’épaisseur. Émincez l’oignon sur 3 mm et la cébette en rondelles de 3 mm.'),
+  (11002, 'fr', 4, 'Préparer les nouilles · Secouez doucement les nouilles dans une passoire pour ôter la farine. Démêlez-les du bout des doigts. Trop de farine donne une soupe collante : si elles en sont très couvertes, et seulement alors, rincez-les 3 secondes à l’eau froide. Vérifiez le temps de cuisson du paquet.'),
+  (11002, 'fr', 5, 'Assaisonner le bouillon · Portez le bouillon à gros bouillons à feu vif. Ajoutez 1 c. à soupe de sauce soja et 1 c. à café d’ail.'),
+  (11002, 'fr', 6, 'Cuire les nouilles · Dispersez les nouilles dans la casserole et remuez aussitôt jusqu’au fond. À la reprise de l’ébullition, baissez à feu moyen et cuisez 3 min. Si la mousse menace de déborder, baissez le feu ou versez 2 c. à soupe d’eau froide.'),
+  (11002, 'fr', 7, 'Ajouter les légumes · Ajoutez la courgette et l’oignon et cuisez encore 3 à 4 min. Coupez une nouille : elle est cuite s’il n’y a plus de cœur blanc et qu’elle est élastique. Sinon, prolongez par tranches de 1 min.'),
+  (11002, 'fr', 8, 'Assaisonner et servir · Goûtez. Si c’est fade, ajoutez du sel peu à peu, sans dépasser ¼ de c. à café. Si c’est trop épais, ajoutez 50 ml d’eau chaude. Ajoutez la cébette et le poivre, puis éteignez. Mettez d’abord les nouilles dans deux bols, versez la soupe et mangez aussitôt.'),
+  (11003, 'en', 1, 'Make the stock · Remove the anchovy heads and black guts. Heat the 1.2 L water with the anchovies and kelp over medium heat. When it starts to boil, lift out the kelp and simmer on medium-low for 15 minutes more. Strain and measure 900 ml, topping up with water if needed.'),
+  (11003, 'en', 2, 'Cut the vegetables · Halve the zucchini lengthwise and cut 5 mm half-moons. Slice the green onion into 3 mm rings. Do this first, because grated potato darkens quickly.'),
+  (11003, 'en', 3, 'Grate the potatoes · Peel the potatoes and cut out sprouts and green parts deeply. Grate them finely. With a blender, cut into 2 cm pieces and blend with 3 tbsp water. Browning hardly affects the taste.'),
+  (11003, 'en', 4, 'Squeeze out the liquid · Line a bowl with the cloth, add the grated potato and squeeze hard until the pulp is crumbly but clumps. If it stays wet, the dumplings fall apart. Keep the liquid.'),
+  (11003, 'en', 5, 'Collect the starch · Leave the squeezed liquid undisturbed for 10 minutes. When white starch settles on the bottom, slowly pour off only the water on top. Keep the firm starch at the bottom.'),
+  (11003, 'en', 6, 'Mix the dough · Add the potato pulp, 2 tbsp potato starch and ¼ tsp salt to the settled starch and knead by hand. A squeezed handful should hold together without cracking. If it is wet, add starch 1 tsp at a time. If it crumbles, add water 1 tsp at a time.'),
+  (11003, 'en', 7, 'Shape the balls · Pinch off 2 cm pieces, squeeze each firmly in your palm, then roll. Equal sizes cook evenly. You get about 24.'),
+  (11003, 'en', 8, 'Simmer · Bring the stock to a full boil over high heat and add 1 tbsp soup soy sauce and the garlic. Drop in the balls one by one and stir gently once so they do not stick. Cook over medium heat about 5 minutes until all float. Test one first. If it breaks up, mix 1 tbsp more starch into the rest.'),
+  (11003, 'en', 9, 'Cook to the center · Add the zucchini and cook 4–5 minutes more. Cut one open. It should be translucent and chewy to the center. If it is white and gritty, cook 2 minutes more.'),
+  (11003, 'en', 10, 'Finish · Taste and add salt little by little, up to ¼ tsp. Add the green onion and turn off the heat after 30 seconds. Divide between two bowls. Take care, the centers are very hot.'),
+  (11003, 'fr', 1, 'Faire le bouillon · Retirez la tête et les viscères noirs des anchois. Chauffez 1,2 l d’eau avec les anchois et l’algue à feu moyen. Dès l’ébullition, retirez l’algue et laissez frémir à feu moyen-doux 15 min de plus. Filtrez et mesurez 900 ml, en complétant avec de l’eau si besoin.'),
+  (11003, 'fr', 2, 'Couper les légumes · Fendez la courgette en long et taillez des demi-lunes de 5 mm. Coupez la cébette en rondelles de 3 mm. Faites-le d’abord, car la pomme de terre râpée noircit vite.'),
+  (11003, 'fr', 3, 'Râper les pommes de terre · Pelez-les et retirez largement les germes et parties vertes. Râpez-les finement. Au mixeur, coupez-les en morceaux de 2 cm et mixez avec 3 c. à soupe d’eau. Le brunissement change peu le goût.'),
+  (11003, 'fr', 4, 'Presser · Posez le linge sur un saladier, versez la pulpe et pressez fort jusqu’à ce qu’elle soit friable mais se tienne. Trop humide, elle se déferait à la cuisson. Gardez le liquide.'),
+  (11003, 'fr', 5, 'Récupérer la fécule · Laissez reposer le liquide 10 min sans y toucher. Quand la fécule blanche est au fond, versez lentement l’eau du dessus et jetez-la. Gardez le dépôt ferme.'),
+  (11003, 'fr', 6, 'Mélanger la pâte · Ajoutez au dépôt la pulpe, 2 c. à soupe de fécule et ¼ de c. à café de sel, puis malaxez. Une poignée serrée doit se tenir sans se fendre. Trop humide, ajoutez de la fécule par 1 c. à café. Trop friable, ajoutez de l’eau par 1 c. à café.'),
+  (11003, 'fr', 7, 'Façonner · Prélevez des morceaux de 2 cm, serrez-les fort dans la paume puis roulez-les. De même taille, ils cuisent ensemble. Vous en obtenez environ 24.'),
+  (11003, 'fr', 8, 'Pocher · Portez le bouillon à forte ébullition à feu vif, puis ajoutez 1 c. à soupe de sauce soja et l’ail. Déposez les boulettes une à une et remuez doucement une fois. Cuisez environ 5 min à feu moyen, jusqu’à ce qu’elles flottent. Testez-en une d’abord : si elle se défait, ajoutez 1 c. à soupe de fécule au reste.'),
+  (11003, 'fr', 9, 'Cuire à cœur · Ajoutez la courgette et cuisez encore 4 à 5 min. Ouvrez une boulette : elle doit être translucide et élastique jusqu’au centre. Si elle est blanche et granuleuse, cuisez 2 min de plus.'),
+  (11003, 'fr', 10, 'Terminer · Goûtez et salez peu à peu, sans dépasser ¼ de c. à café. Ajoutez la cébette et éteignez après 30 secondes. Répartissez dans deux bols. Attention, le centre est brûlant.'),
+  (11004, 'en', 1, 'Make the stock · Remove the anchovy heads and black guts. Heat the 900 ml water with the anchovies and kelp over medium heat. When it starts to boil, lift out the kelp and simmer uncovered on medium-low for 15 minutes more.'),
+  (11004, 'en', 2, 'Strain the stock · Strain, discard the anchovies and measure 600 ml. Top up with water if short. Keep any extra for adjusting the taste later.'),
+  (11004, 'en', 3, 'Cut the firm vegetables · Peel the potato and cut out sprouts and green parts deeply. Cut the potato, zucchini and onion into 1.5 cm pieces. Similar sizes cook evenly.'),
+  (11004, 'en', 4, 'Prepare tofu and green onion · Rinse the tofu briefly in cold water, drain and cut into 2 cm cubes. Slice the green onion 5 mm wide.'),
+  (11004, 'en', 5, 'Dissolve the paste · Put the 600 ml stock in a pan over medium heat. Hold a strainer with 2 tbsp doenjang in the liquid and rub it through with the back of a spoon. Without a strainer, first mix the paste with 3 tbsp stock in a bowl.'),
+  (11004, 'en', 6, 'Cook the potato · When it starts to boil, add the potato. Set the lid ajar and cook 7 minutes over medium heat. It is half done when a chopstick goes in with resistance. Skim off foam with a spoon.'),
+  (11004, 'en', 7, 'Add the vegetables · Add the zucchini, onion, garlic and chili flakes and cook 3–4 minutes more. The zucchini edges should be translucent and the potato easy to pierce.'),
+  (11004, 'en', 8, 'Heat the tofu · Add the tofu and green onion and simmer 2 minutes on medium-low. Do not stir, just spoon the broth over so the tofu stays whole. Turn off the heat when it is hot inside.'),
+  (11004, 'en', 9, 'Adjust and serve · Every doenjang has a different saltiness. If it is salty, add leftover stock or hot water 2 tbsp at a time. If it is bland, dissolve in ½ tsp more paste at a time. Eat with warm rice.'),
+  (11004, 'fr', 1, 'Faire le bouillon · Retirez la tête et les viscères noirs des anchois. Chauffez 900 ml d’eau avec les anchois et l’algue à feu moyen. Dès l’ébullition, retirez l’algue et laissez frémir sans couvercle à feu moyen-doux 15 min de plus.'),
+  (11004, 'fr', 2, 'Filtrer · Filtrez, jetez les anchois et mesurez 600 ml. Complétez avec de l’eau s’il en manque. Gardez l’excédent pour ajuster le goût.'),
+  (11004, 'fr', 3, 'Couper les légumes fermes · Pelez la pomme de terre et retirez largement les germes et parties vertes. Coupez pomme de terre, courgette et oignon en dés de 1,5 cm. De taille égale, ils cuisent régulièrement.'),
+  (11004, 'fr', 4, 'Préparer tofu et cébette · Rincez vite le tofu à l’eau froide, égouttez-le et coupez-le en cubes de 2 cm. Émincez la cébette sur 5 mm.'),
+  (11004, 'fr', 5, 'Délayer la pâte · Mettez les 600 ml de bouillon à feu moyen. Plongez une passoire contenant 2 c. à soupe de doenjang et frottez avec le dos d’une cuillère. Sans passoire, mélangez d’abord la pâte avec 3 c. à soupe de bouillon dans un bol.'),
+  (11004, 'fr', 6, 'Cuire la pomme de terre · À l’ébullition, ajoutez la pomme de terre. Couvrez à moitié et cuisez 7 min à feu moyen. Elle est à moitié cuite quand une baguette y entre en résistant. Écumez à la cuillère.'),
+  (11004, 'fr', 7, 'Ajouter les légumes · Ajoutez courgette, oignon, ail et piment et cuisez encore 3 à 4 min. Les bords de la courgette deviennent translucides et la pomme de terre se perce sans effort.'),
+  (11004, 'fr', 8, 'Chauffer le tofu · Ajoutez le tofu et la cébette et laissez frémir 2 min à feu moyen-doux. Ne remuez pas, arrosez seulement de bouillon pour ne pas briser le tofu. Éteignez quand il est chaud à cœur.'),
+  (11004, 'fr', 9, 'Ajuster et servir · Chaque doenjang est plus ou moins salé. Trop salé, ajoutez du bouillon ou de l’eau chaude par 2 c. à soupe. Trop fade, délayez de la pâte par ½ c. à café. Servez avec le riz chaud.'),
+  (11005, 'en', 1, 'Mix the dipping sauce · In a small dish, stir 1 tbsp soy sauce, 1 tbsp vinegar, 1 tsp water and ¼ tsp sugar until the sugar dissolves.'),
+  (11005, 'en', 2, 'Prepare the potatoes · Wash and peel the potatoes and cut out sprouts and green parts deeply. Dry the surface with paper towel so they are not slippery.'),
+  (11005, 'en', 3, 'Grate the potatoes · Set the strainer over a bowl. Grate the potatoes finely into the strainer. When a piece gets too small to hold safely, chop it finely with a knife.'),
+  (11005, 'en', 4, 'Drain the liquid · Shake the strainer lightly and press gently with a spoon, collecting the liquid. Stop when it no longer drips. Squeezing it completely dry makes a dry pancake.'),
+  (11005, 'en', 5, 'Collect the starch · Leave the liquid undisturbed for 10 minutes. When white starch is firm on the bottom, slowly pour off the water and keep the starch.'),
+  (11005, 'en', 6, 'Mix the batter · Add the grated potato and ¼ tsp salt to the starch and mix, scraping the bottom. It should drop slowly from a spoon. If water pools, add 1 tbsp potato starch.'),
+  (11005, 'en', 7, 'Fry the first pancake · Heat the pan over medium heat for 1 minute and add 1½ tbsp oil. If a drop of batter sizzles at once, add half the batter and spread it 5 mm thick. Leave it alone for 4–5 minutes.'),
+  (11005, 'en', 8, 'Flip · When the edges are brown and the pancake slides as you shake the pan, slip the spatula well under and flip. If it does not move, wait 1 minute more. Fry 3–4 minutes more over medium heat until both sides are golden and the middle is translucent.'),
+  (11005, 'en', 9, 'Fry the second and eat · Repeat with the remaining 1½ tbsp oil and batter. Stacked pancakes turn soggy, so spread them on a rack or paper towel. Eat hot with the dipping sauce.'),
+  (11005, 'fr', 1, 'Mélanger la sauce · Dans un petit bol, remuez 1 c. à soupe de sauce soja, 1 c. à soupe de vinaigre, 1 c. à café d’eau et ¼ de c. à café de sucre jusqu’à dissolution.'),
+  (11005, 'fr', 2, 'Préparer les pommes de terre · Lavez et pelez les pommes de terre, puis retirez largement les germes et parties vertes. Essuyez-les avec du papier absorbant pour qu’elles ne glissent pas.'),
+  (11005, 'fr', 3, 'Râper · Posez la passoire sur un saladier. Râpez finement les pommes de terre dedans. Quand un morceau devient trop petit pour vos doigts, hachez-le au couteau.'),
+  (11005, 'fr', 4, 'Égoutter · Secouez la passoire et pressez légèrement à la cuillère en recueillant le liquide. Arrêtez quand il ne goutte plus. Trop pressée, la galette serait sèche.'),
+  (11005, 'fr', 5, 'Récupérer la fécule · Laissez reposer le liquide 10 min. Quand la fécule blanche est prise au fond, versez lentement l’eau et jetez-la, puis gardez la fécule.'),
+  (11005, 'fr', 6, 'Mélanger la pâte · Ajoutez à la fécule la pomme de terre râpée et ¼ de c. à café de sel en raclant bien le fond. La pâte doit tomber lentement de la cuillère. Si de l’eau se forme, ajoutez 1 c. à soupe de fécule.'),
+  (11005, 'fr', 7, 'Cuire la première galette · Chauffez la poêle 1 min à feu moyen et versez 1½ c. à soupe d’huile. Si une goutte de pâte grésille aussitôt, versez la moitié de la pâte et étalez-la sur 5 mm d’épaisseur. Laissez cuire 4 à 5 min sans y toucher.'),
+  (11005, 'fr', 8, 'Retourner · Quand les bords sont bruns et que la galette glisse en secouant la poêle, passez bien la spatule dessous et retournez-la. Si elle n’avance pas, attendez 1 min de plus. Cuisez encore 3 à 4 min à feu moyen : les deux faces sont dorées et le centre translucide.'),
+  (11005, 'fr', 9, 'Cuire la seconde et servir · Recommencez avec 1½ c. à soupe d’huile et le reste de pâte. Empilées, les galettes ramollissent : posez-les sur une grille ou du papier absorbant. Mangez chaud avec la sauce.'),
+  (11006, 'en', 1, 'Cook the rice · Rinse the rice gently 2–3 times, soak in cold water for 30 minutes and drain. Put it in a heavy pan with 230 ml water, cover and bring to a boil over medium heat. Lower the heat and cook 12 minutes, then turn it off and rest 10 minutes. Do not lift the lid. In a rice cooker, follow its water line.'),
+  (11006, 'en', 2, 'Wash the greens · Trim the spinach roots and rinse until no grit remains. Discard brown sprouts and loose bean skins. Rinse and drain the sprouts. Bring 1 L water to a boil.'),
+  (11006, 'en', 3, 'Cut the vegetables · Slice the carrot into matchsticks 5 cm long and 2 mm thick. Halve the zucchini lengthwise and slice into 3 mm half-moons. Remove tough mushroom stems and thinly slice the caps. Rinse and squeeze the cooked bracken and cut into 5 cm lengths. Do not use untreated dried bracken.'),
+  (11006, 'en', 4, 'Make the sauce · Loosen 2 tbsp gochujang with 1 tbsp water. Stir in ½ tsp sugar and 1 tsp each of sesame oil and seeds. It should flow slowly off a spoon.'),
+  (11006, 'en', 5, 'Blanch the spinach · Lower the stems into boiling water first. After 10 seconds submerge the leaves for another 20 seconds. Lift out, rinse under cold water and gently squeeze dry. Halve long leaves. Discard the water.'),
+  (11006, 'en', 6, 'Cook the sprouts · Bring 1 L fresh water to a boil. Add sprouts and leave uncovered. When the water returns to a boil, cook for 4–5 minutes more until the beans are fully cooked. Drain and spread out to cool slightly.'),
+  (11006, 'en', 7, 'Season separately · Put spinach and sprouts in separate bowls. Add ⅛ tsp salt, ¼ tsp minced garlic and ½ tsp each of sesame oil and seeds to each bowl. Loosen the spinach leaves and gently toss the sprouts.'),
+  (11006, 'en', 8, 'Season the beef · Mix the beef with 2 tsp soy sauce, 1 tsp sugar, ½ tsp minced garlic and 1 tsp sesame oil. Refrigerate while cooking the vegetables. Wash hands and utensils that touched raw meat.'),
+  (11006, 'en', 9, 'Sauté carrot and zucchini · Heat 1 tsp oil over medium heat. Cook the carrot with a pinch of salt for 2 minutes until flexible. Set aside. Add 1 tsp oil and sauté the zucchini with another pinch of salt for 2–3 minutes until the edges turn translucent.'),
+  (11006, 'en', 10, 'Cook mushrooms and bracken · Sauté mushrooms in 1 tsp oil for 2 minutes. Add 1 tsp soy sauce and set aside. Add 1 tsp oil, the cooked bracken, 1 tsp soy sauce, ½ tsp garlic and 2 tbsp water. Stir for 4–5 minutes until tender and nearly dry.'),
+  (11006, 'en', 11, 'Brown the beef · Spread the beef in a hot pan over medium heat. Break it up with a spatula for 4–5 minutes. Keep the thickest part at 75°C or above for 1 minute. Transfer to a clean plate once most liquid evaporates.'),
+  (11006, 'en', 12, 'Fry the eggs · Heat 1 tsp oil in a clean pan over medium-low heat. Crack in the eggs, leaving space between them. Flip once the whites set and cook until the yolks are firm.'),
+  (11006, 'en', 13, 'Assemble and mix · Divide the warm rice between two wide bowls. Arrange the six vegetables and beef in separate piles, alternating colors. Place an egg in the center. Start with 1 tbsp sauce per bowl, mix and taste before adding more.'),
+  (11006, 'fr', 1, 'Cuire le riz · Rincez doucement le riz 2 à 3 fois, faites-le tremper 30 min à l’eau froide puis égouttez. Mettez-le dans une casserole épaisse avec 230 ml d’eau, couvrez et portez à ébullition à feu moyen. Baissez à feu doux 12 min, éteignez et laissez reposer 10 min. Ne soulevez pas le couvercle. Avec un cuiseur, suivez son repère d’eau.'),
+  (11006, 'fr', 2, 'Laver les légumes · Retirez les racines des épinards et rincez les feuilles jusqu’à éliminer toute trace de terre. Retirez les germes brunis et les enveloppes détachées des graines de soja. Rincez et égouttez. Portez 1 l d’eau à ébullition.'),
+  (11006, 'fr', 3, 'Préparer les découpes · Taillez la carotte en bâtonnets de 5 cm sur 2 mm. Coupez la courgette en deux dans la longueur puis en demi-rondelles de 3 mm. Retirez les pieds durs des shiitakés et émincez les chapeaux. Rincez et pressez les pousses de fougère cuites puis coupez-les en tronçons de 5 cm. N’utilisez pas de fougère séchée sans préparation préalable.'),
+  (11006, 'fr', 4, 'Préparer la sauce · Délayez 2 c. à soupe de gochujang dans 1 c. à soupe d’eau. Ajoutez ½ c. à café de sucre, 1 c. à café d’huile de sésame et autant de graines de sésame. La sauce doit couler lentement de la cuillère.'),
+  (11006, 'fr', 5, 'Blanchir les épinards · Plongez d’abord les tiges dans l’eau bouillante. Après 10 secondes, immergez les feuilles pendant 20 secondes. Retirez-les avec une pince et rincez aussitôt à l’eau froide. Pressez délicatement et coupez les longues feuilles en deux. Jetez l’eau de cuisson.'),
+  (11006, 'fr', 6, 'Cuire les germes de soja · Portez à ébullition 1 l d’eau fraîche. Ajoutez les germes sans couvrir. À la reprise de l’ébullition, comptez encore 4 à 5 min pour bien cuire les graines à cœur. Égouttez et étalez pour laisser tiédir.'),
+  (11006, 'fr', 7, 'Assaisonner séparément · Répartissez les épinards et les germes dans deux bols. Dans chacun, mettez ⅛ de c. à café de sel, ¼ de c. à café d’ail et ½ c. à café de chacun des deux ingrédients suivants, huile et graines de sésame. Démêlez les feuilles et mélangez délicatement les germes.'),
+  (11006, 'fr', 8, 'Faire mariner le bœuf · Mélangez le bœuf avec 2 c. à café de sauce soja, 1 c. à café de sucre, ½ c. à café d’ail et 1 c. à café d’huile de sésame. Réservez au réfrigérateur. Lavez vos mains et les ustensiles ayant touché la viande crue.'),
+  (11006, 'fr', 9, 'Faire sauter la carotte et la courgette · Chauffez 1 c. à café d’huile à feu moyen. Faites revenir la carotte avec une pincée de sel pendant 2 min, jusqu’à ce qu’elle plie facilement. Réservez. Ajoutez 1 c. à café d’huile et faites sauter la courgette avec une pincée de sel pendant 2 à 3 min. Réservez quand les bords deviennent translucides.'),
+  (11006, 'fr', 10, 'Cuire les champignons et la fougère · Faites sauter les shiitakés 2 min dans 1 c. à café d’huile. Ajoutez 1 c. à café de sauce soja et réservez. Versez dans la poêle 1 c. à café d’huile, les pousses de fougère, 1 c. à café de sauce soja, ½ c. à café d’ail et 2 c. à soupe d’eau. Remuez 4 à 5 min jusqu’à évaporation presque complète.'),
+  (11006, 'fr', 11, 'Faire revenir le bœuf · Étalez la viande dans la poêle chaude à feu moyen. Émiettez-la à la spatule pendant 4 à 5 min. Maintenez le cœur à 75 °C minimum pendant 1 min. Transférez dans une assiette propre une fois le jus presque évaporé.'),
+  (11006, 'fr', 12, 'Cuire les œufs · Chauffez 1 c. à café d’huile dans une poêle propre à feu moyen-doux. Cassez les œufs en les espaçant. Quand les blancs sont pris, retournez-les et poursuivez la cuisson jusqu’à ce que les jaunes soient fermes.'),
+  (11006, 'fr', 13, 'Dresser et mélanger · Répartissez le riz chaud dans deux grands bols. Disposez les six légumes et le bœuf en petits tas en alternant les couleurs. Posez un œuf au centre. Commencez par 1 c. à soupe de sauce par bol, mélangez et goûtez avant d’en ajouter.'),
+  (11007, 'en', 1, 'Cut the vegetables first · Cut the cabbage into 4 cm squares, the onion 1 cm wide and the green onion into 4 cm lengths. Scrub the sweet potato and cut it unpeeled into 7 mm half-moons. Thicker pieces cook slower than the chicken. Slice the perilla 2 cm wide.'),
+  (11007, 'en', 2, 'Mix the sauce · Stir all the sauce ingredients in a large bowl until no sugar grains show. Before any raw chicken touches it, set 1 tbsp aside in a small dish for the vegetables.'),
+  (11007, 'en', 3, 'Cut the chicken · Do not wash raw chicken, because splashes spread bacteria. Pat it dry with paper towel. Remove thick lumps of fat and cut into 4 cm pieces.'),
+  (11007, 'en', 4, 'Marinate · Toss the chicken in the bowl of sauce, cover and refrigerate 20 minutes. Wash your hands, board and knife with detergent right away.'),
+  (11007, 'en', 5, 'Start the chicken · Heat the pan over medium heat for 1 minute and add 1 tbsp oil. Spread the chicken in one layer and cook 3 minutes. Flip when the underside turns white. If the sauce starts to burn, lower to medium-low at once.'),
+  (11007, 'en', 6, 'Cover with the sweet potato · Add the sweet potato and 80 ml water. Cover and cook 8 minutes on medium-low. Open once after about 4 minutes and stir, scraping the bottom. If it is dry, add 2 tbsp water.'),
+  (11007, 'en', 7, 'Add the vegetables · Add the cabbage, onion, green onion and reserved sauce. Stir uncovered over medium heat for 5–6 minutes until the cabbage wilts and the sauce clings and shines.'),
+  (11007, 'en', 8, 'Check it is cooked · Put a thermometer in the center of the largest chicken piece. It must hold 75°C or above for 1 minute. Without one, cut it in half: no pink, and clear juices. A chopstick should slide into the sweet potato.'),
+  (11007, 'en', 9, 'Finish · Turn off the heat and mix in the perilla. If it is salty, cook in a little more cabbage. If it is bland, add soy sauce ½ tsp at a time. Divide between two plates and eat with warm rice or lettuce.'),
+  (11007, 'fr', 1, 'Couper d’abord les légumes · Coupez le chou en carrés de 4 cm, l’oignon sur 1 cm et la cébette en tronçons de 4 cm. Brossez la patate douce et coupez-la avec la peau en demi-lunes de 7 mm. Plus épaisse, elle cuirait moins vite que le poulet. Émincez la périlla sur 2 cm.'),
+  (11007, 'fr', 2, 'Mélanger la sauce · Remuez tous les ingrédients de la sauce dans un grand saladier jusqu’à dissolution du sucre. Avant tout contact avec le poulet cru, réservez-en 1 c. à soupe pour les légumes.'),
+  (11007, 'fr', 3, 'Couper le poulet · Ne lavez pas le poulet cru : les éclaboussures répandent des bactéries. Séchez-le au papier absorbant. Retirez les gros morceaux de gras et coupez en morceaux de 4 cm.'),
+  (11007, 'fr', 4, 'Mariner · Enrobez le poulet de sauce, couvrez et réfrigérez 20 min. Lavez aussitôt mains, planche et couteau au détergent.'),
+  (11007, 'fr', 5, 'Commencer la cuisson · Chauffez la poêle 1 min à feu moyen et versez 1 c. à soupe d’huile. Étalez le poulet en une couche et cuisez 3 min. Retournez quand le dessous blanchit. Si la sauce commence à brûler, passez aussitôt à feu moyen-doux.'),
+  (11007, 'fr', 6, 'Couvrir avec la patate douce · Ajoutez la patate douce et 80 ml d’eau. Couvrez et cuisez 8 min à feu moyen-doux. Ouvrez une fois au bout de 4 min et remuez en raclant le fond. Si c’est sec, ajoutez 2 c. à soupe d’eau.'),
+  (11007, 'fr', 7, 'Ajouter les légumes · Ajoutez chou, oignon, cébette et sauce réservée. Remuez sans couvercle 5 à 6 min à feu moyen, jusqu’à ce que le chou tombe et que la sauce nappe et brille.'),
+  (11007, 'fr', 8, 'Vérifier la cuisson · Plantez un thermomètre au centre du plus gros morceau : il doit rester à 75 °C ou plus pendant 1 min. Sans thermomètre, coupez-le en deux : pas de rose et un jus clair. Une baguette doit entrer sans effort dans la patate douce.'),
+  (11007, 'fr', 9, 'Terminer · Éteignez et mélangez la périlla. Trop salé, faites sauter un peu plus de chou avec. Trop fade, ajoutez de la sauce soja par ½ c. à café. Répartissez dans deux assiettes et servez avec du riz chaud ou de la laitue.'),
+  (11008, 'en', 1, 'Cut the vegetables and tofu · Slice the onion 5 mm wide and the green onion diagonally 5 mm thick. Drain the tofu and cut it into 3 × 4 cm pieces 1 cm thick. Do this before you handle raw meat.'),
+  (11008, 'en', 2, 'Prepare the kimchi · Shake off some of the filling and cut the kimchi 3 cm wide. Save 50 ml of the juice. Ripe kimchi with a sour smell gives a deeper taste.'),
+  (11008, 'en', 3, 'Cut the pork · Do not wash the pork. Pat it dry and cut into bite-size pieces 5 mm thick. Wash your hands and the tools at once.'),
+  (11008, 'en', 4, 'Cook the pork · Heat the pot over medium heat for 1 minute and add 1 tsp oil. Spread in the pork and stir 3 minutes until no pink shows outside. If it sticks, add 1 tbsp water and scrape.'),
+  (11008, 'en', 5, 'Fry the kimchi · Add the kimchi and stir 5 minutes over medium heat until translucent and soft and the oil turns red. Frying it long enough softens the sourness. Add 1 tsp chili flakes and stir just 30 seconds.'),
+  (11008, 'en', 6, 'Simmer · Pour in 600 ml water and 50 ml kimchi juice and bring to a boil over high heat. Skim the foam and lower to medium-low. Set the lid ajar and simmer 20 minutes, until a spoon can cut the kimchi stems.'),
+  (11008, 'en', 7, 'Add seasoning and onion · Add the onion, garlic and 1 tsp soup soy sauce and cook 5 minutes. Taste. If it is too sour, add ½ tsp sugar.'),
+  (11008, 'en', 8, 'Add the tofu · Lay the tofu and green onion on top and cook 3 minutes, spooning broth over. Do not stir or the tofu breaks.'),
+  (11008, 'en', 9, 'Check and serve · Cut open the thickest piece of pork and make sure there is no pink. A thermometer in the center should hold 75°C or above for 1 minute. If it is salty, add hot water 50 ml at a time. If it is bland, add kimchi juice 1 tbsp at a time and boil again. Eat with rice.'),
+  (11008, 'fr', 1, 'Couper légumes et tofu · Émincez l’oignon sur 5 mm et la cébette en biais sur 5 mm. Égouttez le tofu et coupez-le en morceaux de 3 × 4 cm, épais de 1 cm. Faites-le avant de toucher la viande crue.'),
+  (11008, 'fr', 2, 'Préparer le kimchi · Secouez un peu la garniture et coupez le kimchi sur 3 cm. Gardez 50 ml de jus. Un kimchi mûr, à l’odeur acide, donne plus de goût.'),
+  (11008, 'fr', 3, 'Couper le porc · Ne lavez pas le porc. Séchez-le et coupez-le en bouchées de 5 mm d’épaisseur. Lavez aussitôt mains et ustensiles.'),
+  (11008, 'fr', 4, 'Saisir le porc · Chauffez la cocotte 1 min à feu moyen et versez 1 c. à café d’huile. Étalez le porc et remuez 3 min, jusqu’à ce que l’extérieur ne soit plus rose. S’il attache, ajoutez 1 c. à soupe d’eau et grattez.'),
+  (11008, 'fr', 5, 'Faire revenir le kimchi · Ajoutez le kimchi et remuez 5 min à feu moyen. Il devient translucide et tendre, et l’huile rougit. Cette étape adoucit l’acidité. Ajoutez 1 c. à café de piment et remuez seulement 30 secondes.'),
+  (11008, 'fr', 6, 'Mijoter · Versez 600 ml d’eau et 50 ml de jus de kimchi et portez à ébullition à feu vif. Écumez et baissez à feu moyen-doux. Couvrez à moitié et laissez mijoter 20 min, jusqu’à ce qu’une cuillère coupe les côtes du kimchi.'),
+  (11008, 'fr', 7, 'Assaisonner · Ajoutez l’oignon, l’ail et 1 c. à café de sauce soja et cuisez 5 min. Goûtez. Si c’est trop acide, ajoutez ½ c. à café de sucre.'),
+  (11008, 'fr', 8, 'Ajouter le tofu · Posez le tofu et la cébette dessus et cuisez 3 min en arrosant de bouillon. Ne remuez pas, le tofu se briserait.'),
+  (11008, 'fr', 9, 'Vérifier et servir · Ouvrez le morceau de porc le plus épais : il ne doit plus être rose. Au thermomètre, le centre doit rester à 75 °C ou plus pendant 1 min. Trop salé, ajoutez de l’eau chaude par 50 ml. Trop fade, ajoutez du jus de kimchi par 1 c. à soupe et refaites bouillir. Servez avec le riz.'),
+  (11009, 'en', 1, 'Boil the potatoes · Wash the potatoes, put them unpeeled in a pan and cover with cold water by 2 cm. Boil 25–30 minutes over medium heat, counting from when it starts to boil. A knife tip should slide to the center without catching. The skins keep water out.'),
+  (11009, 'en', 2, 'Mash and steam dry · Drain. Hold each hot potato in a dry towel and peel it. Mash until lump-free, spread out on a board and let it steam for 5 minutes. Cold lumps are hard to smooth later.'),
+  (11009, 'en', 3, 'Mix the dough · Sprinkle ½ tsp salt and 100 g flour over the lukewarm potato. Fold and press into one lump within 1 minute. Long kneading makes it tough. If it sticks badly, add only 1 tbsp more flour.'),
+  (11009, 'en', 4, 'Test one · Drop one small piece into boiling water. If it falls apart, mix 1 tbsp more flour into the dough. If it holds its shape, carry on.'),
+  (11009, 'en', 5, 'Shape · Dust the board lightly. Divide the dough into four and roll each into a rope 1.5 cm thick. Cut every 2 cm and roll lightly over the back of a fork to make ridges. Spread them out so they do not touch.'),
+  (11009, 'en', 6, 'Prepare the butter · Melt 30 g butter with the sage over low heat for 3 minutes. When the foam settles and it smells nutty, turn off the heat. If it turns black it is bitter, so start again.'),
+  (11009, 'en', 7, 'Boil the gnocchi · Bring 2 L water with 2 tsp salt to a boil in a wide pot. Add half the gnocchi and stir the bottom gently once. After they all float, cook 1 minute more and lift out with a slotted spoon. Repeat with the rest.'),
+  (11009, 'en', 8, 'Toss and serve · Put the butter pan over low heat, add the gnocchi and 3 tbsp cooking water and roll gently 1–2 minutes. When glossy, divide between two plates and top with cheese and pepper. If it is dry, add cooking water 1 tbsp at a time.'),
+  (11009, 'fr', 1, 'Cuire les pommes de terre · Lavez-les, mettez-les avec la peau dans une casserole et couvrez d’eau froide 2 cm au-dessus. À partir de l’ébullition, comptez 25 à 30 min à feu moyen. La pointe d’un couteau doit atteindre le centre sans résistance. La peau limite l’absorption d’eau.'),
+  (11009, 'fr', 2, 'Écraser et laisser sécher · Égouttez. Tenez chaque pomme de terre chaude dans un torchon sec et pelez-la. Écrasez sans grumeaux, étalez sur une planche et laissez s’évaporer 5 min. Froids, les grumeaux ne se défont plus.'),
+  (11009, 'fr', 3, 'Mélanger la pâte · Parsemez la purée tiède de ½ c. à café de sel et de 100 g de farine. Pliez et pressez pour former une boule en 1 min maximum. Trop pétrie, elle durcit. Si elle colle beaucoup, ajoutez seulement 1 c. à soupe de farine.'),
+  (11009, 'fr', 4, 'Faire un essai · Plongez un petit morceau dans l’eau bouillante. S’il se défait, ajoutez 1 c. à soupe de farine à la pâte. S’il se tient, continuez.'),
+  (11009, 'fr', 5, 'Façonner · Farinez légèrement la planche. Divisez la pâte en quatre et roulez des boudins de 1,5 cm. Coupez tous les 2 cm et roulez sur le dos d’une fourchette pour marquer des stries. Espacez-les pour qu’ils ne collent pas.'),
+  (11009, 'fr', 6, 'Préparer le beurre · Faites fondre 30 g de beurre avec la sauge 3 min à feu doux. Quand la mousse retombe et que l’odeur devient noisettée, éteignez. S’il noircit, il est amer : recommencez.'),
+  (11009, 'fr', 7, 'Pocher · Portez 2 l d’eau et 2 c. à café de sel à ébullition dans un grand faitout. Ajoutez la moitié des gnocchis et remuez doucement le fond une fois. Quand tous flottent, comptez 1 min puis sortez-les à l’écumoire. Recommencez avec le reste.'),
+  (11009, 'fr', 8, 'Enrober et servir · Remettez la poêle à feu doux, ajoutez les gnocchis et 3 c. à soupe d’eau de cuisson et roulez 1 à 2 min. Quand ils brillent, répartissez dans deux assiettes avec fromage et poivre. Si c’est sec, ajoutez de l’eau de cuisson par 1 c. à soupe.'),
+  (11010, 'en', 1, 'Bring the dough together · Mix the bread flour and yeast in a bowl, pour in the 95 ml water and stir. When no dry flour shows, add the salt and 1 tsp olive oil. The water should only feel warm on your wrist, because hot water kills yeast.'),
+  (11010, 'en', 2, 'Knead · Push and fold the dough with your palm for 8 minutes. It is ready when smooth and a small piece stretches without tearing at once. If it is too sticky, add flour just 1 tsp at a time.'),
+  (11010, 'en', 3, 'First rise · Put it in the bowl, cover with wrap and leave in a warm room for 1 hour 15 minutes until doubled. A finger dent should spring back slowly. If it has not risen enough, wait 15 minutes at a time.'),
+  (11010, 'en', 4, 'Prepare cheese and sauce · Tear the mozzarella into pieces 1 cm thick and drain on paper towel for 30 minutes. Wet cheese makes the center soggy. Crush the tomatoes by hand, drain in a strainer for 5 minutes and mix with 1 pinch salt and 1 tsp olive oil.'),
+  (11010, 'en', 5, 'Preheat the oven · Put the tray upside down near the top of the oven and preheat to 250°C for 30 minutes. A hot tray makes the base crisp. If your oven does not go that high, use its maximum.'),
+  (11010, 'en', 6, 'Stretch the dough · Dust the baking paper and place the dough on it. Leave a 1.5 cm rim unpressed and push outward from the center with your fingertips to a 28 cm circle. If it keeps shrinking, cover, rest 10 minutes and try again.'),
+  (11010, 'en', 7, 'Add the topping · Spread the sauce thinly with the back of a spoon, leaving the rim clear. Space out the cheese. Too much topping releases water and stays undercooked.'),
+  (11010, 'en', 8, 'Bake · Slide the paper onto the hot tray and bake 8–10 minutes. First check the heat limit printed on the paper. If it is below 250°C, use that temperature and bake 3–5 minutes longer. The rim should have brown spots and the base should be golden when you lift it.'),
+  (11010, 'en', 9, 'Finish · Take it out with oven gloves and cool 2 minutes. Add the basil and 1 tsp olive oil, cut into 8 slices and share between two people.'),
+  (11010, 'fr', 1, 'Former la pâte · Mélangez la farine et la levure, versez les 95 ml d’eau et remuez. Quand il n’y a plus de farine sèche, ajoutez le sel et 1 c. à café d’huile. L’eau doit être juste tiède sur le poignet, car trop chaude elle tue la levure.'),
+  (11010, 'fr', 2, 'Pétrir · Poussez et repliez la pâte avec la paume pendant 8 min. Elle est prête quand elle est lisse et qu’un petit morceau s’étire sans se déchirer aussitôt. Si elle colle trop, ajoutez la farine par 1 c. à café.'),
+  (11010, 'fr', 3, 'Première levée · Mettez-la dans le saladier, filmez et laissez 1 h 15 dans une pièce chaude, jusqu’à ce qu’elle double. La trace d’un doigt doit revenir lentement. Sinon, attendez par tranches de 15 min.'),
+  (11010, 'fr', 4, 'Préparer fromage et sauce · Déchirez la mozzarella en morceaux de 1 cm d’épaisseur et égouttez-la 30 min sur du papier absorbant. Trop humide, elle détrempe le centre. Écrasez les tomates à la main, égouttez-les 5 min et mélangez avec 1 pincée de sel et 1 c. à café d’huile.'),
+  (11010, 'fr', 5, 'Préchauffer · Retournez la plaque, placez-la en haut du four et préchauffez à 250 °C pendant 30 min. Une plaque brûlante rend le fond croustillant. Si votre four chauffe moins, réglez-le au maximum.'),
+  (11010, 'fr', 6, 'Étaler la pâte · Farinez le papier cuisson et posez-y la pâte. Sans écraser un bord de 1,5 cm, poussez du centre vers l’extérieur du bout des doigts jusqu’à 28 cm de diamètre. Si elle se rétracte, couvrez, attendez 10 min et recommencez.'),
+  (11010, 'fr', 7, 'Garnir · Étalez finement la sauce au dos d’une cuillère sans couvrir le bord. Espacez le fromage. Trop de garniture rend de l’eau et cuit mal.'),
+  (11010, 'fr', 8, 'Cuire · Glissez le papier sur la plaque brûlante et cuisez 8 à 10 min. Vérifiez d’abord la température maximale indiquée sur le papier. Si elle est inférieure à 250 °C, réglez-vous dessus et cuisez 3 à 5 min de plus. Le bord doit être tacheté de brun et le dessous doré.'),
+  (11010, 'fr', 9, 'Terminer · Sortez la pizza avec des gants et laissez 2 min. Ajoutez le basilic et 1 c. à café d’huile, coupez en 8 parts et partagez à deux.');
+
+-- version 18
+-- Full beginner recipes in ko, en and fr for foods 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.
+
+DELETE FROM recipe_step_translation WHERE recipe_id IN (11011,11012,11013,11014,11015,11016,11017,11018,11019,11020);
+
+DELETE FROM recipe_step WHERE recipe_id IN (11011,11012,11013,11014,11015,11016,11017,11018,11019,11020);
+
+WITH titles(id, title) AS (VALUES
+  (11011, '카르보나라 · 관찰레와 페코리노'),
+  (11012, '밀라노식 리소토 · 사프란과 버터'),
+  (11013, '초밥 · 익힌 연어 초밥 12개'),
+  (11014, '오코노미야키 · 돼지고기와 양배추'),
+  (11015, '돈코츠 라멘 · 사골육수로 줄인 집 버전'),
+  (11016, '니쿠자가 · 소고기 감자조림'),
+  (11017, '마파두부 · 소고기와 두반장'),
+  (11018, '베이징덕 · 팬과 오븐으로 굽는 오리 가슴살'),
+  (11019, '란저우 라몐 · 맑은 소고기 국물'),
+  (11020, '양저우 볶음밥 · 새우와 햄')
+)
+UPDATE recipe SET title = (SELECT title FROM titles WHERE titles.id = recipe.id)
+WHERE id IN (SELECT id FROM titles);
+
+INSERT INTO recipe_step(recipe_id, step_no, instruction) VALUES
+  (11011, 0, '전체 약 30분 · 준비 10분, 조리 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 큰 냄비, 지름 26cm 팬, 볼, 강판, 집게, 계량컵
+면 · 스파게티 180g, 물 2L, 소금 2작은술
+소스 · 관찰레 80g(없으면 판체타), 살균 난황 3개분(약 55g), 페코리노 로마노 50g, 굵게 간 후추 ½작은술'),
+  (11011, 1, '재료 썰고 갈기 · 관찰레는 딱딱한 껍질을 잘라 내고 5mm 두께, 3cm 길이 막대로 썰어요. 페코리노는 강판에 아주 곱게 갈아요. 굵으면 소스에 덩어리가 생겨요.'),
+  (11011, 2, '난황 소스 섞기 · 볼에 난황, 치즈 40g, 후추를 넣고 되직한 크림처럼 될 때까지 저어요. 남은 치즈 10g은 마지막에 써요. 날달걀 대신 살균 난황을 쓰면 약한 열로 만들어도 더 안전해요.'),
+  (11011, 3, '물 끓이기 · 큰 냄비에 물 2L를 센불에서 끓이고 소금 2작은술을 넣어요. 관찰레와 치즈가 짜서 면수 소금은 적게 넣어요.'),
+  (11011, 4, '관찰레 굽기 · 관찰레를 찬 팬에 넣고 중약불에 올려요. 8~10분 저으며 기름을 천천히 빼요. 겉이 노릇하고 바삭하면 불을 끄고 고기만 접시에 덜어요. 기름은 팬에 2큰술 남겨요.'),
+  (11011, 5, '면 삶기 · 끓는 물에 스파게티를 넣고 처음 1분 동안 저어요. 봉지에 적힌 시간보다 1분 짧게 삶아요. 면을 건지기 전에 면수 200ml를 떠 둬요.'),
+  (11011, 6, '면에 기름 입히기 · 관찰레 기름이 있는 팬을 중불에 올려요. 면과 면수 4큰술을 넣고 1분 뒤적여요. 면을 씹어 가운데가 살짝 단단하면 돼요.'),
+  (11011, 7, '불 끄고 식히기 · 팬을 불에서 완전히 내리고 1분 기다려요. 이 단계가 중요해요. 팬이 너무 뜨거우면 달걀이 스크램블처럼 뭉쳐요.'),
+  (11011, 8, '소스 만들기 · 난황 소스에 면수 2큰술을 먼저 섞어 팬에 부어요. 집게로 30초~1분 빠르게 저으면 크림처럼 면에 붙어요. 되직하면 면수를 1큰술씩 넣어요. 너무 묽으면 가장 약한 불에서 10초씩만 저어요.'),
+  (11011, 9, '담기 · 관찰레를 섞고 접시 두 개에 나눠 담아요. 남은 치즈 10g을 뿌리고 식으면 굳으니 바로 먹어요. 크림은 넣지 않는 방식이에요.'),
+  (11012, 0, '전체 약 45분 · 준비 15분, 조리 30분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 바닥이 두꺼운 넓은 냄비, 육수용 작은 냄비, 국자, 나무 주걱, 강판
+쌀 · 리소토용 쌀 160g(아르보리오나 카르나롤리)
+육수 · 저염 치킨 육수나 채소 육수 750ml(큐브라면 제품 표시대로 물에 풀어요)
+향과 맛 · 사프란 0.1g(1꼬집), 양파 50g(¼개), 드라이 화이트와인 60ml(없으면 육수로 바꿔요)
+마무리 · 무염 버터 30g, 파르메산 치즈 30g, 소금 1꼬집, 후추 1꼬집'),
+  (11012, 1, '육수 데우기 · 작은 냄비에 육수를 넣고 약불에 올려요. 조리하는 동안 김이 오를 만큼 따뜻하게 둬요. 찬 육수를 넣으면 쌀이 고르게 익지 않아요.'),
+  (11012, 2, '사프란 우리기 · 따뜻한 육수 100ml를 컵에 덜고 사프란을 손끝으로 부숴 넣어요. 10분 두면 진한 노란색이 나와요.'),
+  (11012, 3, '재료 준비하기 · 양파를 3mm로 아주 잘게 다져요. 치즈는 곱게 갈고 버터는 반씩 나눠 절반을 냉장고에 둬요. 쌀은 씻지 말아요. 겉의 전분이 소스를 크림처럼 만들어요.'),
+  (11012, 4, '양파 볶기 · 두꺼운 냄비에 버터 15g을 중약불로 녹여요. 양파를 넣고 5분 볶아 투명하고 부드럽게 해요. 갈색이 되기 시작하면 불을 줄여요.'),
+  (11012, 5, '쌀 볶기 · 쌀을 넣고 중불에서 2분 저어요. 쌀 가장자리가 투명하고 가운데만 하얗게 보이면 와인 60ml를 부어요. 알코올 냄새가 날아가고 거의 마를 때까지 1~2분 저어요.'),
+  (11012, 6, '육수 나눠 넣기 · 뜨거운 육수를 한 국자(약 100ml) 넣고 중약불에서 천천히 저어요. 주걱으로 바닥을 그었을 때 길이 잠깐 보이면 다음 국자를 넣어요. 이 과정을 약 13분 반복해요.'),
+  (11012, 7, '사프란 넣기 · 사프란 육수를 모두 붓고 3~4분 더 저어요. 쌀알을 씹어 가운데가 살짝만 단단하면 돼요. 딱딱하면 육수나 뜨거운 물을 50ml씩 넣고 더 익혀요.'),
+  (11012, 8, '버터와 치즈 섞기 · 불을 끄고 찬 버터 15g과 치즈를 넣어 1분 힘차게 저어요. 뚜껑을 덮고 1분 둬요. 접시를 기울였을 때 천천히 퍼지는 농도가 좋아요.'),
+  (11012, 9, '간 보고 담기 · 맛을 보고 소금 1꼬집과 후추로 맞춰요. 너무 되면 육수를 1큰술씩 섞어요. 접시 두 개에 펴 담고 바로 먹어요.'),
+  (11013, 0, '전체 약 1시간 30분 · 쌀 불리기 30분, 밥 짓기 25분, 연어와 밥 식히기 20분, 빚기 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 뚜껑 있는 두꺼운 냄비나 밥솥, 찜기, 넓은 그릇, 주걱, 부채, 잘 드는 칼, 음식 온도계
+밥 · 쌀 160g, 물 190ml(완성된 밥 약 350g)
+배합초 · 쌀식초 2큰술, 설탕 1큰술, 소금 ½작은술
+올릴 재료 · 껍질과 가시를 뺀 연어 200g, 소금 1꼬집, 와사비 1작은술
+손물과 곁들임 · 물 100ml와 식초 1작은술, 간장 1큰술, 초생강 20g'),
+  (11013, 1, '쌀 씻고 불리기 · 쌀을 물에 3번 살살 헹궈 맑아지게 해요. 찬물에 30분 불리고 체에 10분 밭쳐요.'),
+  (11013, 2, '밥 짓기 · 냄비에 쌀과 물 190ml를 넣고 뚜껑을 덮어 중불에서 끓여요. 끓으면 약불로 12분, 불을 끄고 10분 뜸 들여요. 중간에 열지 마세요. 초밥용 밥은 조금 고슬고슬해야 해요.'),
+  (11013, 3, '배합초 만들기 · 작은 그릇에 식초 2큰술, 설탕 1큰술, 소금 ½작은술을 넣고 녹을 때까지 저어요. 안 녹으면 전자레인지에 10초만 데워요.'),
+  (11013, 4, '연어 찌기 · 연어의 물기를 닦고 소금 1꼬집을 뿌려요. 김이 오른 찜기에 접시째 넣고 중불에서 8~10분 쪄요. 가장 두꺼운 곳의 온도가 63°C 이상이고 살이 불투명하게 갈라지면 돼요. 이 레시피는 날생선을 쓰지 않는 집용 초밥이에요.'),
+  (11013, 5, '연어 식혀 썰기 · 깨끗한 접시에 옮겨 냉장고에서 15분 식혀요. 결과 비스듬하게 7×3cm, 5mm 두께로 12장 썰어요. 따뜻할 때 썰면 부서지고, 부서진 조각은 눌러 올려도 괜찮아요.'),
+  (11013, 6, '밥에 간하기 · 뜨거운 밥을 넓은 그릇에 펴고 배합초를 고루 뿌려요. 주걱을 세워 자르듯 섞고 부채로 3분 식혀요. 으깨지 않아야 밥알이 살아요. 체온 정도로 식으면 젖은 행주를 덮어요.'),
+  (11013, 7, '밥 쥐기 · 물 100ml와 식초 1작은술을 섞어 손에 살짝 묻혀요. 밥을 약 28g씩 12개로 나눠요. 손바닥에서 두세 번만 가볍게 쥐어 5cm 길이 타원으로 만들어요. 세게 쥐면 떡처럼 뭉쳐요.'),
+  (11013, 8, '연어 올리기 · 연어 안쪽에 와사비를 쌀알만큼 발라요. 밥 위에 덮고 두 손가락으로 윗면과 옆면을 살짝 눌러 붙여요. 와사비를 못 먹으면 빼도 돼요.'),
+  (11013, 9, '담아 먹기 · 접시 두 개에 6개씩 담고 간장과 초생강을 곁들여요. 간장은 밥이 아니라 연어 쪽에 찍어야 부서지지 않아요. 만든 뒤 바로 먹고, 실온에 2시간 넘게 둔 것은 버려요.'),
+  (11014, 0, '전체 약 45분 · 준비 15분, 굽기 30분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 24cm 이상 코팅 팬과 뚜껑, 큰 볼, 넓은 뒤집개 2개, 칼과 도마
+반죽 · 양배추 250g(큰 잎 5장), 박력분이나 중력분 100g, 달걀 2개, 물 100ml, 가쓰오 다시 가루 ½작은술, 대파 20g(10cm), 소금 1꼬집
+고기 · 얇은 삼겹살 100g(약 6장)
+굽기 · 식용유 1큰술
+토핑 · 오코노미야키 소스 3큰술, 마요네즈 1큰술, 가쓰오부시 3g, 파래 가루 1작은술'),
+  (11014, 1, '양배추 썰기 · 양배추를 씻어 물기를 꼼꼼히 털어요. 굵은 심은 얇게 저미고 잎은 5mm 폭, 3cm 길이로 썰어요. 굵으면 부칠 때 갈라져요. 대파는 3mm 폭으로 썰어요.'),
+  (11014, 2, '반죽 만들기 · 볼에 물 100ml와 다시 가루, 소금 1꼬집을 섞어요. 밀가루를 넣고 날가루가 안 보일 때까지만 저어요. 많이 저으면 딱딱해져요. 냉장고에 10분 둬요.'),
+  (11014, 3, '굽기 직전에 섞기 · 반죽에 양배추, 대파, 달걀을 넣어요. 숟가락으로 바닥에서 퍼 올리듯 10번쯤만 섞어 공기를 남겨요. 미리 섞으면 양배추에서 물이 나와요.'),
+  (11014, 4, '첫 장 올리기 · 팬을 중불에서 1분 달구고 식용유 1½작은술을 둘러요. 반죽 절반을 부어 지름 16cm, 두께 2cm로 둥글게 모아요. 누르지 말아요. 삼겹살 절반을 겹치지 않게 얹어요.'),
+  (11014, 5, '아랫면 굽기 · 중약불로 줄이고 뚜껑 없이 5분 구워요. 가장자리가 마르고 바닥이 갈색이면 뒤집을 때예요.'),
+  (11014, 6, '뒤집기 · 뒤집개 2개를 양쪽 깊이 넣어 한 번에 뒤집어요. 어려우면 접시에 밀어 옮긴 뒤 팬을 덮어 함께 뒤집어요. 부서진 부분은 옆에서 밀어 모으면 다시 붙어요.'),
+  (11014, 7, '덮어 익히기 · 뚜껑을 덮고 중약불에서 5분 익혀요. 뚜껑을 열고 다시 뒤집어 2분 더 구워요. 가운데를 젓가락으로 찔러 묽은 반죽이 안 묻고, 삼겹살에 분홍빛이 없어야 해요.'),
+  (11014, 8, '둘째 장 굽기 · 고기가 닿은 도구를 씻어요. 남은 식용유 1½작은술, 반죽, 고기로 같은 방법으로 구워요. 첫 장은 뚜껑을 덮어 따뜻하게 둬요.'),
+  (11014, 9, '소스 바르기 · 접시 두 개에 고기가 위로 오게 담아요. 소스를 1½큰술씩 바르고 마요네즈를 가늘게 뿌려요. 파래 가루와 가쓰오부시를 올려 뜨거울 때 먹어요.'),
+  (11015, 0, '전체 약 1시간 50분 · 준비 15분, 고기 삶기 1시간 10분, 고기 졸이기와 면 삶기 25분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 20cm 냄비, 면 삶는 큰 냄비, 작은 팬, 체, 집게, 음식 온도계
+국물 · 무염 시판 돼지 사골육수 900ml, 물 300ml, 마늘 4쪽, 생강 10g(3쪽), 대파 초록 부분 30g
+차슈 · 통삼겹살 300g(두께 4cm 안팎)
+고기 양념 · 간장 3큰술, 맛술 2큰술, 설탕 1큰술, 물 50ml
+면과 고명 · 가는 생라멘 면 260g, 달걀 2개, 대파 흰 부분 20g, 소금 ¼작은술'),
+  (11015, 1, '집 버전 알아보기 · 전문점 국물은 돼지 뼈를 10시간 넘게 끓여요. 여기서는 시판 사골육수에 삼겹살과 향채를 끓여 진한 맛을 더해요. 육수 포장에 소금이 들어 있으면 마지막 소금은 빼요.'),
+  (11015, 2, '재료 준비하기 · 마늘은 칼 옆면으로 눌러 으깨고 생강은 3mm로 썰어요. 대파 흰 부분은 2mm 폭으로 송송 썰어요. 삼겹살은 씻지 말고 키친타월로 닦아요.'),
+  (11015, 3, '고기 삶기 · 냄비에 사골육수, 물 300ml, 삼겹살, 마늘, 생강, 대파 초록 부분을 넣어요. 중불에서 끓으면 거품을 걷고 약불로 줄여요. 뚜껑을 비스듬히 덮고 60분 삶아요. 고기가 국물 위로 나오면 20분마다 뒤집어요.'),
+  (11015, 4, '고기 익힘 보기 · 젓가락이 고기 가운데까지 부드럽게 들어가야 해요. 온도계로 가장 두꺼운 곳이 75°C 이상에서 1분 유지되는지 봐요. 뻣뻣하면 10분씩 더 삶아요.'),
+  (11015, 5, '달걀 삶기 · 다른 냄비에 물을 끓여 냉장 달걀을 살살 넣고 중불에서 10분 삶아요. 찬물에 5분 식혀 껍질을 벗겨요. 이 시간이면 노른자까지 거의 단단해요.'),
+  (11015, 6, '고기 졸이기 · 작은 팬에 고기 양념을 모두 넣고 중불에서 끓여요. 삶은 고기를 넣고 6~8분 굴리며 졸여 양념이 숟가락에 묻을 만큼 되면 불을 꺼요. 양념은 버리지 말고 2큰술을 남겨요. 고기는 10분 두었다가 5mm 두께로 썰어요.'),
+  (11015, 7, '국물 마무리하기 · 고기 삶은 국물을 체에 걸러 800ml로 맞춰요. 모자라면 물을 더해요. 다시 끓여 떠오른 기름을 절반쯤 걷고, 기름과 국물이 섞이게 거품기로 30초 저어요.'),
+  (11015, 8, '면 삶기 · 큰 냄비에 물 2L를 끓여요. 면을 풀어 넣고 봉지 시간대로 삶아요. 보통 1~2분이에요. 체에 건져 물기를 세게 털어야 국물이 싱거워지지 않아요.'),
+  (11015, 9, '담기 · 뜨거운 물로 데운 그릇 두 개에 남긴 고기 양념을 1큰술씩 넣고 국물을 400ml씩 부어요. 면, 차슈, 반으로 자른 달걀, 대파를 올려요. 싱거우면 소금을 조금씩 넣고 면이 불기 전에 먹어요.'),
+  (11016, 0, '전체 약 55분 · 준비 15분, 조리 30분, 뜸 들이기 10분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 22cm 두꺼운 냄비, 유산지나 냄비보다 작은 뚜껑, 주걱, 국자
+주재료 · 감자 400g(중간 크기 2~3개), 얇게 썬 소고기 150g, 양파 200g(1개), 당근 100g(½개)
+국물 · 물 300ml, 가쓰오 다시 가루 ½작은술
+양념 · 간장 3큰술, 맛술 2큰술, 설탕 1큰술, 식용유 1작은술
+곁들임 · 따뜻한 밥 2공기'),
+  (11016, 1, '감자 손질하기 · 감자 껍질을 벗기고 싹과 초록색 부분을 깊게 도려내요. 4cm 크기로 썰고 날카로운 모서리를 살짝 깎아요. 모서리가 둥글면 덜 부서져요. 찬물에 5분 담갔다 물기를 빼요.'),
+  (11016, 2, '다른 재료 썰기 · 양파는 2cm 폭 쐐기 모양으로 썰어요. 당근은 껍질을 벗겨 2cm 크기로 돌려가며 썰어요. 소고기는 마지막에 6cm 길이로 자르고 손과 도구를 씻어요.'),
+  (11016, 3, '고기 겉 익히기 · 냄비를 중불에서 1분 달구고 식용유 1작은술을 둘러요. 소고기를 펴 넣고 1~2분 볶아 붉은색이 거의 사라지면 접시에 덜어요. 오래 볶으면 질겨져요.'),
+  (11016, 4, '채소 볶기 · 같은 냄비에 양파, 당근, 감자를 넣고 중불에서 3분 볶아요. 감자 겉에 기름이 고루 묻어 윤기가 나면 돼요. 바닥에 고기 조각이 붙으면 물 1큰술로 긁어요.'),
+  (11016, 5, '국물 넣기 · 물 300ml, 다시 가루, 설탕, 맛술을 넣고 센불에서 끓여요. 끓으면 떠오르는 거품을 국자로 걷고 중약불로 줄여요.'),
+  (11016, 6, '덮어 조리기 · 유산지를 냄비 크기로 둥글게 잘라 가운데 구멍을 내고 재료 위에 바로 덮어요. 국물이 적어도 위까지 양념이 돌게 하는 방법이에요. 10분 익혀요.'),
+  (11016, 7, '간장과 고기 넣기 · 간장 3큰술과 소고기를 넣고 다시 종이를 덮어 8~10분 졸여요. 젓지 말고 냄비만 두 번 흔들어요. 간장을 나중에 넣어야 감자가 부드럽게 익어요.'),
+  (11016, 8, '확인하고 졸이기 · 젓가락이 감자와 당근 가운데까지 쉽게 들어가면 종이를 걷어요. 국물이 재료의 ⅓ 높이가 될 때까지 중불에서 2~3분 졸여요. 감자가 딱딱하면 물 50ml를 넣고 5분 더 익혀요.'),
+  (11016, 9, '맛 배게 하기 · 불을 끄고 뚜껑을 덮어 10분 둬요. 식으면서 양념이 속으로 들어가요. 두 그릇에 국물과 함께 담아 밥과 먹어요. 짜면 뜨거운 물을 2큰술씩 넣어요.'),
+  (11017, 0, '전체 약 35분 · 준비 15분, 조리 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 26cm 팬이나 웍, 냄비, 구멍 국자, 주걱, 작은 그릇 2개
+주재료 · 부드러운 부침용 두부 350g, 다진 소고기 80g, 대파 30g(15cm)
+향과 양념 · 두반장 1큰술, 고춧가루 1작은술, 다진 마늘 1작은술, 다진 생강 1작은술, 간장 1작은술, 설탕 ½작은술, 화자오 가루 ½작은술, 식용유 2큰술
+국물 · 물 200ml, 치킨스톡 가루 ½작은술
+전분물 · 감자전분 2작은술, 찬물 2큰술
+데칠 물 · 물 800ml, 소금 ½작은술
+곁들임 · 따뜻한 밥 2공기'),
+  (11017, 1, '재료 준비하기 · 두부는 2cm로 깍둑썰어요. 대파는 5mm 폭으로 썰고 흰 부분과 초록 부분을 나눠요. 물 200ml에 치킨스톡 가루를 풀어 둬요. 조리가 빨라서 모두 손 닿는 곳에 둬야 해요.'),
+  (11017, 2, '전분물 만들기 · 작은 그릇에 전분 2작은술과 찬물 2큰술을 섞어요. 전분은 금방 가라앉으니 쓰기 직전에 다시 저어요. 뜨거운 물에 풀면 덩어리져요.'),
+  (11017, 3, '두부 데치기 · 냄비에 물 800ml와 소금 ½작은술을 끓여요. 두부를 넣고 약불에서 2분 데쳐요. 데치는 것은 끓는 물에 잠깐 담가 익히는 일이에요. 이렇게 하면 두부가 단단해져 덜 부서져요. 구멍 국자로 건져요.'),
+  (11017, 4, '고기 볶기 · 팬을 중불에서 1분 달구고 식용유 2큰술을 둘러요. 다진 소고기를 넣고 덩어리를 부수며 4분 볶아요. 분홍빛이 없고 바삭한 갈색 부스러기가 되면 돼요.'),
+  (11017, 5, '양념 볶기 · 약불로 줄이고 두반장, 고춧가루, 마늘, 생강, 대파 흰 부분을 넣어요. 1분 저으면 기름이 붉어져요. 까맣게 타면 쓰니 연기가 나면 바로 팬을 불에서 내려요.'),
+  (11017, 6, '두부 끓이기 · 풀어 둔 육수와 간장, 설탕을 넣고 중불에서 끓여요. 두부를 넣고 중약불에서 4분 끓여요. 주걱으로 젓지 말고 팬을 흔들거나 등으로 살살 밀어요.'),
+  (11017, 7, '걸쭉하게 만들기 · 전분물을 다시 저어 ⅓만 두르고 20초 저어요. 이것을 세 번 나눠 반복해요. 숟가락 뒷면에 소스가 얇게 붙으면 돼요. 되직하면 뜨거운 물을 1큰술씩 넣어요.'),
+  (11017, 8, '마무리 · 1분 더 끓여 전분의 날맛을 없애고 불을 꺼요. 화자오 가루와 대파 초록 부분을 뿌려요. 화자오는 입이 얼얼한 향신료라 처음이면 반만 넣어요. 두 그릇에 나눠 밥과 먹어요.'),
+  (11018, 0, '전체 약 1시간 30분 · 준비 15분, 껍질 말리기 30분, 굽기 30분, 쉬기와 썰기 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 오븐에 넣을 수 있는 팬(없으면 팬과 오븐 팬), 집게, 음식 온도계, 찜기, 붓
+오리 · 껍질 붙은 오리 가슴살 400g(2쪽), 소금 ½작은술, 오향분 ¼작은술
+바르는 시럽 · 꿀 1큰술, 식초 1큰술, 간장 1작은술
+곁들임 · 시판 춘빙(얇은 밀전병) 8장, 오이 100g(½개), 대파 흰 부분 40g(20cm)
+소스 · 해선장 2큰술, 물 1큰술, 참기름 ½작은술'),
+  (11018, 1, '간편 버전 알아보기 · 전통 베이징덕은 오리 한 마리를 말려 화덕에 통째로 구워요. 이 레시피는 초보자가 다루기 쉬운 가슴살로 바삭한 껍질과 싸 먹는 방식을 살려요.'),
+  (11018, 2, '껍질 손질하기 · 오리는 씻지 말고 키친타월로 꼼꼼히 닦아요. 칼끝으로 껍질에만 1cm 간격의 얕은 사선 칼집을 내요. 살까지 자르면 육즙이 빠져요. 살 쪽에 소금과 오향분을 문질러요.'),
+  (11018, 3, '껍질 말리기 · 껍질이 위로 오게 접시에 놓고 덮지 말고 냉장고에 30분 둬요. 겉이 말라야 바삭해요. 다른 음식과 닿지 않게 아래 칸에 두고, 손과 도구를 씻어요.'),
+  (11018, 4, '채소와 소스 준비하기 · 오이는 씨를 긁어내고 오이와 대파를 7cm 길이, 3mm 폭으로 채 썰어요. 해선장, 물 1큰술, 참기름을 섞어요. 다른 그릇에 꿀, 식초, 간장을 섞어 시럽을 만들어요. 오븐을 190°C로 예열해요.'),
+  (11018, 5, '기름 빼며 굽기 · 기름을 두르지 않은 찬 팬에 껍질을 아래로 놓고 중약불을 켜요. 10~12분 천천히 구워요. 나오는 기름은 불을 끄고 숟가락으로 내열 그릇에 조심히 덜어요. 껍질이 갈색이고 납작해지면 뒤집어 1분 더 구워요.'),
+  (11018, 6, '시럽 바르고 오븐에 굽기 · 껍질 위에 시럽을 바르고 껍질이 위로 오게 오븐에 8~10분 구워요. 가장 두꺼운 살 옆면에 온도계를 넣어 75°C 이상이 1분 유지되면 꺼내요. 모자라면 2분씩 더 구워요. 팬 손잡이가 뜨거우니 장갑을 껴요.'),
+  (11018, 7, '쉬게 하기 · 깨끗한 도마에 껍질이 위로 오게 놓고 8분 둬요. 바로 썰면 육즙이 흘러 퍽퍽해요. 이때 춘빙을 김 오른 찜기에 2분 데우고 마르지 않게 행주로 덮어요.'),
+  (11018, 8, '썰어 싸 먹기 · 오리를 5mm 두께로 비스듬히 썰어요. 춘빙에 소스 ½작은술을 바르고 오리 2조각, 오이, 대파를 올려 말아요. 한 사람이 4장씩 먹어요. 껍질이 눅눅하면 팬에 껍질만 닿게 30초 다시 구워요.'),
+  (11019, 0, '전체 약 2시간 20분 · 준비 15분, 고기 삶기 1시간 45분, 마무리 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 22cm 깊은 냄비, 면 삶는 큰 냄비, 체, 집게, 국자
+고기와 국물 · 소고기 양지 300g, 물 1.8L, 대파 40g(½대), 생강 15g(5쪽)
+향신료 · 팔각 1개, 화자오 ½작은술, 계피 3cm(1조각)
+면과 채소 · 시판 생수타면 또는 생칼국수 300g, 무 150g(5cm 토막), 고수 10g, 대파 초록 부분 10g
+양념 · 소금 1작은술, 국간장 1작은술, 고추기름 2작은술, 흑식초 1작은술'),
+  (11019, 1, '집 버전 알아보기 · 란저우 라몐은 원래 반죽을 손으로 여러 번 늘여 면을 뽑아요. 이 기술은 연습이 많이 필요해서 시판 생면을 쓰고 맑은 국물을 처음부터 만들어요.'),
+  (11019, 2, '핏물 빼기 · 양지를 찬물에 15분 담가 핏물을 빼요. 물이 튀지 않게 볼 안에서만 하고 싱크대를 닦아요. 끓는 물에 고기를 넣고 3분 데친 뒤 물을 버리고 거품을 씻어요. 이렇게 해야 국물이 맑아요.'),
+  (11019, 3, '국물 끓이기 · 깊은 냄비에 데친 고기, 물 1.8L, 대파, 생강, 향신료를 넣어요. 중불에서 끓으면 약불로 줄여 작은 방울만 올라오게 해요. 뚜껑을 비스듬히 덮고 90분 끓여요. 세게 끓이면 국물이 탁해져요.'),
+  (11019, 4, '채소 준비하기 · 그동안 무는 껍질을 벗겨 5×3cm, 3mm 두께로 썰어요. 고수는 뿌리를 잘라 씻고 2cm로 썰어요. 대파 초록 부분은 3mm로 썰어요.'),
+  (11019, 5, '고기 꺼내기 · 젓가락이 고기 가운데까지 쉽게 들어가면 건져요. 뻣뻣하면 15분씩 더 끓여요. 고기를 접시에 담아 랩을 덮고 15분 식힌 뒤 결 반대로 3mm 두께로 썰어요. 뜨거울 때 썰면 부서져요.'),
+  (11019, 6, '국물 거르고 무 익히기 · 국물을 체에 걸러 900ml로 맞춰요. 모자라면 물을 넣어요. 숟가락으로 기름을 걷고 무, 소금 1작은술, 국간장 1작은술을 넣어요. 중불에서 8분 끓여 무가 투명해지게 해요.'),
+  (11019, 7, '면 삶기 · 큰 냄비에 물 2L를 끓여요. 면의 덧가루를 털어 넣고 젓가락으로 풀어요. 봉지 시간대로 보통 3~6분 삶아 가운데 흰 심이 없으면 체에 건져 물기를 털어요.'),
+  (11019, 8, '담기 · 그릇 두 개에 면을 나누고 무와 소고기를 올려요. 팔팔 끓는 국물을 450ml씩 부어요. 고수, 대파, 고추기름 1작은술씩을 얹고 흑식초는 입맛에 맞춰 몇 방울씩 넣어요. 짜면 뜨거운 물을 50ml씩 더해요.'),
+  (11020, 0, '전체 약 1시간 20분 · 쌀 불리기 30분, 밥 짓고 식히기 35분(그동안 재료를 썰어요), 볶기 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 뚜껑 있는 냄비나 밥솥, 지름 28cm 팬이나 웍, 넓은 쟁반, 주걱, 그릇 3개
+밥 · 쌀 180g, 물 200ml(완성된 밥 약 380g)
+재료 · 달걀 2개, 껍질 벗긴 새우 100g, 익힌 햄 60g, 냉동 완두콩 40g, 당근 40g, 대파 40g(½대)
+양념 · 식용유 2큰술, 소금 ½작은술, 간장 1작은술, 후추 1꼬집, 참기름 ½작은술'),
+  (11020, 1, '밥 짓기 · 쌀을 2~3번 헹궈 30분 불리고 물기를 빼요. 냄비에 쌀과 물 200ml를 넣고 뚜껑을 덮어 중불에서 끓여요. 끓으면 약불 12분, 불을 끄고 10분 뜸 들여요. 물을 조금 적게 잡아야 볶을 때 고슬고슬해요.'),
+  (11020, 2, '밥 식히기 · 밥을 넓은 쟁반에 얇게 펴 10분 식히며 김을 날려요. 찬밥 380g이 있으면 그대로 써도 돼요. 익힌 밥은 실온에 2시간 넘게 두지 마세요.'),
+  (11020, 3, '재료 썰기 · 햄과 당근은 7mm 크기로 썰고 대파는 3mm 폭으로 썰어요. 달걀은 소금 1꼬집을 덜어 넣고 풀어요. 새우는 등 쪽의 검은 줄을 이쑤시개로 빼고 물기를 닦아 1.5cm로 썰어요. 손과 도구를 씻어요.'),
+  (11020, 4, '달걀 익히기 · 팬을 중불에서 1분 달구고 식용유 1큰술을 둘러요. 달걀을 붓고 주걱으로 크게 저어 40초쯤 익혀요. 흐르는 부분이 없어지면 접시에 덜어요.'),
+  (11020, 5, '새우 익히기 · 식용유 1큰술을 두르고 새우를 넣어 중불에서 2분 볶아요. 투명한 회색이 분홍색과 흰색으로 바뀌고 가운데까지 불투명하면 돼요. 달걀 접시에 함께 덜어요.'),
+  (11020, 6, '채소와 햄 볶기 · 같은 팬에 대파 절반과 당근을 넣고 2분 볶아요. 햄과 완두콩을 언 채로 넣고 2분 더 볶아 물기를 날려요.'),
+  (11020, 7, '밥 볶기 · 밥을 넣고 센불로 올려요. 주걱 옆면으로 덩어리를 눌러 가르며 3분 볶아요. 짓이기면 끈적해져요. 밥알이 하나씩 떨어지고 톡톡 튀는 소리가 나면 돼요.'),
+  (11020, 8, '합치고 간하기 · 달걀, 새우, 남은 소금, 후추를 넣고 1분 섞어요. 간장은 팬 가장자리에 둘러 향을 내요. 불을 끄고 남은 대파와 참기름을 섞어요. 두 접시에 담고 싱거우면 간장을 몇 방울 더해요.');
+
+INSERT INTO recipe_translation(recipe_id, locale, title, description, materials) VALUES
+  (11011, 'en', 'Carbonara · Guanciale and pecorino', 'Roman pasta coated in a silky sauce of egg yolk, pecorino and guanciale fat, with no cream.', 'About 30 min in all · 10 min prep, 20 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · large pot, 26 cm frying pan, bowl, fine grater, tongs, measuring jug
+Pasta · 180 g spaghetti, 2 L water, 2 tsp salt
+Sauce · 80 g guanciale (or pancetta), 3 pasteurized egg yolks (about 55 g), 50 g Pecorino Romano, ½ tsp coarsely ground pepper'),
+  (11011, 'fr', 'Pâtes à la carbonara · Guanciale et pecorino', 'Des pâtes romaines nappées d’une sauce onctueuse de jaune d’œuf, de pecorino et de gras de guanciale, sans crème.', 'Environ 30 min au total · 10 min de préparation, 20 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · grand faitout, poêle de 26 cm, bol, râpe fine, pince, verre doseur
+Pâtes · 180 g de spaghettis, 2 l d’eau, 2 c. à café de sel
+Sauce · 80 g de guanciale (ou de pancetta), 3 jaunes d’œufs pasteurisés (environ 55 g), 50 g de pecorino romano, ½ c. à café de poivre concassé'),
+  (11012, 'en', 'Risotto alla Milanese · Saffron and butter', 'Creamy golden risotto from Milan, perfumed with saffron and finished with butter and Parmesan.', 'About 45 min in all · 15 min prep, 30 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · wide heavy pan, small saucepan for stock, ladle, wooden spoon, grater
+Rice · 160 g risotto rice (Arborio or Carnaroli)
+Stock · 750 ml low-salt chicken or vegetable stock (dissolve cubes in water as the packet says)
+Flavor · 0.1 g saffron (1 pinch), 50 g onion (¼), 60 ml dry white wine (or use stock)
+To finish · 30 g unsalted butter, 30 g Parmesan, 1 pinch salt, 1 pinch pepper'),
+  (11012, 'fr', 'Risotto à la milanaise · Safran et beurre', 'Un risotto crémeux et doré de Milan, parfumé au safran et lié au beurre et au parmesan.', 'Environ 45 min au total · 15 min de préparation, 30 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · grande casserole à fond épais, petite casserole pour le bouillon, louche, cuillère en bois, râpe
+Riz · 160 g de riz à risotto (arborio ou carnaroli)
+Bouillon · 750 ml de bouillon de volaille ou de légumes peu salé (cube dilué selon l’emballage)
+Parfum · 0,1 g de safran (1 pincée), 50 g d’oignon (¼), 60 ml de vin blanc sec (ou du bouillon)
+Finition · 30 g de beurre doux, 30 g de parmesan, 1 pincée de sel, 1 pincée de poivre'),
+  (11013, 'en', 'Sushi · 12 pieces with cooked salmon', 'Hand-pressed vinegared rice topped with steamed salmon, a beginner-friendly version without raw fish.', 'About 1 hour 30 min in all · 30 min soaking, 25 min cooking rice, 20 min salmon and cooling, 15 min shaping · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · heavy lidded pan or rice cooker, steamer, wide bowl, rice paddle, fan, sharp knife, food thermometer
+Rice · 160 g short-grain rice, 190 ml water (makes about 350 g cooked rice)
+Sushi vinegar · 2 tbsp rice vinegar, 1 tbsp sugar, ½ tsp salt
+Topping · 200 g skinless boneless salmon, 1 pinch salt, 1 tsp wasabi
+Hand water and sides · 100 ml water with 1 tsp vinegar, 1 tbsp soy sauce, 20 g pickled ginger'),
+  (11013, 'fr', 'Sushi · 12 pièces au saumon cuit', 'Du riz vinaigré façonné à la main et du saumon vapeur : une version pour débutants, sans poisson cru.', 'Environ 1 h 30 au total · 30 min de trempage, 25 min de cuisson du riz, 20 min pour le saumon et refroidir, 15 min de façonnage · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · casserole épaisse avec couvercle ou cuiseur à riz, cuit-vapeur, grand plat creux, spatule à riz, éventail, couteau bien aiguisé, thermomètre de cuisine
+Riz · 160 g de riz à grain court, 190 ml d’eau (soit environ 350 g de riz cuit)
+Vinaigre à sushi · 2 c. à soupe de vinaigre de riz, 1 c. à soupe de sucre, ½ c. à café de sel
+Garniture · 200 g de saumon sans peau ni arêtes, 1 pincée de sel, 1 c. à café de wasabi
+Eau pour les mains et accompagnement · 100 ml d’eau avec 1 c. à café de vinaigre, 1 c. à soupe de sauce soja, 20 g de gingembre mariné'),
+  (11014, 'en', 'Okonomiyaki · Pork and cabbage', 'Osaka’s savory cabbage pancake topped with crisp pork belly, tangy sauce and dancing bonito flakes.', 'About 45 min in all · 15 min prep, 30 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · nonstick pan at least 24 cm with lid, large bowl, 2 wide spatulas, knife and board
+Batter · 250 g cabbage (5 large leaves), 100 g cake or all-purpose flour, 2 eggs, 100 ml water, ½ tsp bonito dashi powder, 20 g green onion (10 cm), 1 pinch salt
+Pork · 100 g thinly sliced pork belly (about 6 slices)
+For cooking · 1 tbsp cooking oil
+Topping · 3 tbsp okonomiyaki sauce, 1 tbsp mayonnaise, 3 g bonito flakes, 1 tsp green laver powder'),
+  (11014, 'fr', 'Okonomiyaki · Porc et chou', 'La galette salée d’Osaka au chou, couverte de poitrine de porc croustillante, de sauce et de flocons de bonite.', 'Environ 45 min au total · 15 min de préparation, 30 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle antiadhésive d’au moins 24 cm avec couvercle, grand saladier, 2 spatules larges, couteau et planche
+Pâte · 250 g de chou blanc (5 grandes feuilles), 100 g de farine ordinaire, 2 œufs, 100 ml d’eau, ½ c. à café de dashi de bonite en poudre, 20 g de cébette (10 cm), 1 pincée de sel
+Viande · 100 g de poitrine de porc en tranches fines (environ 6)
+Cuisson · 1 c. à soupe d’huile
+Garniture · 3 c. à soupe de sauce okonomiyaki, 1 c. à soupe de mayonnaise, 3 g de flocons de bonite, 1 c. à café d’algue verte en poudre'),
+  (11015, 'en', 'Tonkotsu ramen · Home version with ready pork-bone stock', 'Thin noodles in a rich pork-bone broth with tender soy-glazed pork belly, simplified for a home kitchen.', 'About 1 hour 50 min in all · 15 min prep, 1 hour 10 min simmering pork, 25 min glazing and noodles · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 20 cm saucepan, large pot for noodles, small frying pan, strainer, tongs, food thermometer
+Broth · 900 ml unsalted store-bought pork-bone stock, 300 ml water, 4 garlic cloves, 10 g ginger (3 slices), 30 g green onion tops
+Pork · 300 g pork belly in one piece (about 4 cm thick)
+Pork glaze · 3 tbsp soy sauce, 2 tbsp mirin, 1 tbsp sugar, 50 ml water
+Noodles and topping · 260 g thin fresh ramen noodles, 2 eggs, 20 g white part of green onion, ¼ tsp salt'),
+  (11015, 'fr', 'Ramen tonkotsu · Version maison avec bouillon d’os prêt', 'Des nouilles fines dans un riche bouillon d’os de porc, avec une poitrine fondante laquée au soja, en version simplifiée.', 'Environ 1 h 50 au total · 15 min de préparation, 1 h 10 pour cuire le porc, 25 min pour le laquer et cuire les nouilles · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · casserole de 20 cm, grand faitout, petite poêle, passoire, pince, thermomètre de cuisine
+Bouillon · 900 ml de bouillon d’os de porc non salé du commerce, 300 ml d’eau, 4 gousses d’ail, 10 g de gingembre (3 tranches), 30 g de vert de cébette
+Porc · 300 g de poitrine de porc en un morceau (environ 4 cm d’épaisseur)
+Laquage · 3 c. à soupe de sauce soja, 2 c. à soupe de mirin, 1 c. à soupe de sucre, 50 ml d’eau
+Nouilles et garniture · 260 g de nouilles à ramen fraîches et fines, 2 œufs, 20 g de blanc de cébette, ¼ de c. à café de sel'),
+  (11016, 'en', 'Nikujaga · Beef and potato stew', 'Japanese home cooking: thin beef, potatoes and onion simmered in a sweet soy broth.', 'About 55 min in all · 15 min prep, 30 min cooking, 10 min resting · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · heavy 22 cm pot, baking paper or a lid smaller than the pot, spatula, ladle
+Main ingredients · 400 g potatoes (2–3 medium), 150 g thinly sliced beef, 200 g onion (1), 100 g carrot (½)
+Broth · 300 ml water, ½ tsp bonito dashi powder
+Seasoning · 3 tbsp soy sauce, 2 tbsp mirin, 1 tbsp sugar, 1 tsp cooking oil
+To serve · 2 bowls of warm cooked rice'),
+  (11016, 'fr', 'Nikujaga · Bœuf mijoté aux pommes de terre', 'Un plat familial japonais : bœuf en fines tranches, pommes de terre et oignon mijotés dans un bouillon sucré au soja.', 'Environ 55 min au total · 15 min de préparation, 30 min de cuisson, 10 min de repos · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · cocotte épaisse de 22 cm, papier cuisson ou couvercle plus petit que la cocotte, spatule, louche
+Ingrédients principaux · 400 g de pommes de terre (2 à 3 moyennes), 150 g de bœuf en tranches fines, 200 g d’oignon (1), 100 g de carotte (½)
+Bouillon · 300 ml d’eau, ½ c. à café de dashi de bonite en poudre
+Assaisonnement · 3 c. à soupe de sauce soja, 2 c. à soupe de mirin, 1 c. à soupe de sucre, 1 c. à café d’huile
+Accompagnement · 2 bols de riz chaud'),
+  (11017, 'en', 'Mapo tofu · Beef and chili bean paste', 'Silky tofu and minced beef in a fiery, tingling sauce of fermented chili bean paste and Sichuan pepper.', 'About 35 min in all · 15 min prep, 20 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 26 cm frying pan or wok, saucepan, slotted spoon, spatula, 2 small bowls
+Main ingredients · 350 g medium-soft tofu, 80 g ground beef, 30 g green onion (15 cm)
+Seasoning · 1 tbsp doubanjiang (chili bean paste), 1 tsp chili flakes, 1 tsp minced garlic, 1 tsp minced ginger, 1 tsp soy sauce, ½ tsp sugar, ½ tsp ground Sichuan pepper, 2 tbsp cooking oil
+Broth · 200 ml water, ½ tsp chicken stock powder
+Starch mix · 2 tsp potato starch, 2 tbsp cold water
+For blanching · 800 ml water, ½ tsp salt
+To serve · 2 bowls of warm cooked rice'),
+  (11017, 'fr', 'Tofu mapo · Bœuf et pâte de fèves pimentée', 'Tofu fondant et bœuf haché dans une sauce ardente à la pâte de fèves fermentée et au poivre du Sichuan.', 'Environ 35 min au total · 15 min de préparation, 20 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle de 26 cm ou wok, casserole, écumoire, spatule, 2 petits bols
+Ingrédients principaux · 350 g de tofu mi-ferme, 80 g de bœuf haché, 30 g de cébette (15 cm)
+Assaisonnement · 1 c. à soupe de doubanjiang (pâte de fèves pimentée), 1 c. à café de piment en flocons, 1 c. à café d’ail haché, 1 c. à café de gingembre haché, 1 c. à café de sauce soja, ½ c. à café de sucre, ½ c. à café de poivre du Sichuan moulu, 2 c. à soupe d’huile
+Bouillon · 200 ml d’eau, ½ c. à café de bouillon de volaille en poudre
+Fécule délayée · 2 c. à café de fécule de pomme de terre, 2 c. à soupe d’eau froide
+Pour blanchir · 800 ml d’eau, ½ c. à café de sel
+Accompagnement · 2 bols de riz chaud'),
+  (11018, 'en', 'Peking duck · Pan-roasted duck breast', 'Crisp-skinned duck wrapped in thin pancakes with cucumber, green onion and hoisin, made simple with duck breasts.', 'About 1 hour 30 min in all · 15 min prep, 30 min drying the skin, 30 min roasting, 15 min resting and slicing · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, ovenproof frying pan (or pan plus baking tray), tongs, food thermometer, steamer, brush
+Duck · 400 g skin-on duck breasts (2), ½ tsp salt, ¼ tsp five-spice powder
+Glaze · 1 tbsp honey, 1 tbsp vinegar, 1 tsp soy sauce
+To serve · 8 store-bought thin Chinese pancakes, 100 g cucumber (½), 40 g white part of green onion (20 cm)
+Sauce · 2 tbsp hoisin sauce, 1 tbsp water, ½ tsp sesame oil'),
+  (11018, 'fr', 'Canard laqué de Pékin · Magret à la poêle et au four', 'Du canard à la peau croustillante roulé dans de fines crêpes avec concombre, cébette et sauce hoisin, en version simple.', 'Environ 1 h 30 au total · 15 min de préparation, 30 min pour sécher la peau, 30 min de cuisson, 15 min de repos et découpe · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, poêle allant au four (ou poêle et plaque), pince, thermomètre de cuisine, cuit-vapeur, pinceau
+Canard · 400 g de magrets avec peau (2), ½ c. à café de sel, ¼ de c. à café de cinq-épices
+Laquage · 1 c. à soupe de miel, 1 c. à soupe de vinaigre, 1 c. à café de sauce soja
+Accompagnement · 8 fines crêpes chinoises du commerce, 100 g de concombre (½), 40 g de blanc de cébette (20 cm)
+Sauce · 2 c. à soupe de sauce hoisin, 1 c. à soupe d’eau, ½ c. à café d’huile de sésame'),
+  (11019, 'en', 'Lanzhou Lamian · Noodles in clear beef broth', 'Springy noodles in a clear, spiced beef broth with sliced brisket, radish, cilantro and chili oil.', 'About 2 hours 20 min in all · 15 min prep, 1 hour 45 min simmering, 20 min finishing · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · deep 22 cm pot, large pot for noodles, strainer, tongs, ladle
+Beef and broth · 300 g beef brisket, 1.8 L water, 40 g green onion (½ large), 15 g ginger (5 slices)
+Spices · 1 star anise, ½ tsp Sichuan peppercorns, 3 cm cinnamon stick (1 piece)
+Noodles and vegetables · 300 g store-bought fresh hand-pulled or thick wheat noodles, 150 g white radish (5 cm piece), 10 g cilantro, 10 g green onion tops
+Seasoning · 1 tsp salt, 1 tsp soup soy sauce or light soy sauce, 2 tsp chili oil, 1 tsp black vinegar'),
+  (11019, 'fr', 'Nouilles de Lanzhou · Bouillon de bœuf clair', 'Des nouilles élastiques dans un bouillon de bœuf clair et épicé, avec poitrine tranchée, radis blanc, coriandre et huile pimentée.', 'Environ 2 h 20 au total · 15 min de préparation, 1 h 45 de cuisson du bœuf, 20 min de finition · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · faitout profond de 22 cm, grand faitout pour les nouilles, passoire, pince, louche
+Bœuf et bouillon · 300 g de poitrine de bœuf, 1,8 l d’eau, 40 g de cébette (½ grosse tige), 15 g de gingembre (5 tranches)
+Épices · 1 étoile de badiane, ½ c. à café de poivre du Sichuan en grains, 3 cm de cannelle (1 morceau)
+Nouilles et légumes · 300 g de nouilles de blé fraîches du commerce, 150 g de radis blanc (tronçon de 5 cm), 10 g de coriandre, 10 g de vert de cébette
+Assaisonnement · 1 c. à café de sel, 1 c. à café de sauce soja claire, 2 c. à café d’huile pimentée, 1 c. à café de vinaigre noir'),
+  (11020, 'en', 'Yangzhou fried rice · Shrimp and ham', 'Fluffy fried rice with egg, shrimp, ham, peas and carrot, where every grain stays separate.', 'About 1 hour 20 min in all · 30 min soaking, 35 min cooking and cooling rice (cut everything meanwhile), 15 min frying · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · lidded pan or rice cooker, 28 cm frying pan or wok, wide tray, spatula, 3 bowls
+Rice · 180 g short- or medium-grain rice, 200 ml water (makes about 380 g cooked rice)
+Ingredients · 2 eggs, 100 g peeled shrimp, 60 g cooked ham, 40 g frozen peas, 40 g carrot, 40 g green onion (½ large)
+Seasoning · 2 tbsp cooking oil, ½ tsp salt, 1 tsp soy sauce, 1 pinch pepper, ½ tsp sesame oil'),
+  (11020, 'fr', 'Riz sauté de Yangzhou · Crevettes et jambon', 'Un riz sauté aux grains bien détachés, avec œuf, crevettes, jambon, petits pois et carotte.', 'Environ 1 h 20 au total · 30 min de trempage, 35 min pour cuire et refroidir le riz (coupez tout pendant ce temps), 15 min pour sauter · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · casserole avec couvercle ou cuiseur à riz, poêle de 28 cm ou wok, grand plateau, spatule, 3 bols
+Riz · 180 g de riz à grain court ou moyen, 200 ml d’eau (soit environ 380 g de riz cuit)
+Ingrédients · 2 œufs, 100 g de crevettes décortiquées, 60 g de jambon cuit, 40 g de petits pois surgelés, 40 g de carotte, 40 g de cébette (½ grosse tige)
+Assaisonnement · 2 c. à soupe d’huile, ½ c. à café de sel, 1 c. à café de sauce soja, 1 pincée de poivre, ½ c. à café d’huile de sésame')
+ON CONFLICT(recipe_id, locale) DO UPDATE SET title = excluded.title, description = excluded.description, materials = excluded.materials;
+
+INSERT INTO recipe_step_translation(recipe_id, locale, step_no, instruction) VALUES
+  (11011, 'en', 1, 'Cut and grate · Trim the hard rind off the guanciale and cut it into sticks 5 mm thick and 3 cm long. Grate the pecorino very finely. Coarse cheese leaves lumps in the sauce.'),
+  (11011, 'en', 2, 'Mix the yolk sauce · Stir the yolks, 40 g of the cheese and the pepper in a bowl to a thick cream. Keep the remaining 10 g cheese for the end. Pasteurized yolks are safer than raw eggs, because this sauce is heated only gently.'),
+  (11011, 'en', 3, 'Boil the water · Bring 2 L water to a boil in a large pot over high heat and add 2 tsp salt. Keep it light, because the guanciale and cheese are salty.'),
+  (11011, 'en', 4, 'Cook the guanciale · Put the guanciale in a cold pan over medium-low heat. Stir 8–10 minutes so the fat melts slowly. When golden and crisp, turn off the heat and lift out only the meat. Leave 2 tbsp of fat in the pan.'),
+  (11011, 'en', 5, 'Boil the pasta · Add the spaghetti to the boiling water and stir for the first 1 minute. Cook it 1 minute less than the packet says. Before draining, save 200 ml of the cooking water.'),
+  (11011, 'en', 6, 'Coat with the fat · Put the pan with the fat over medium heat. Add the pasta and 4 tbsp cooking water and toss 1 minute. The pasta should be just slightly firm in the middle.'),
+  (11011, 'en', 7, 'Take off the heat · Move the pan completely off the heat and wait 1 minute. This matters most. In a pan that is too hot, the egg scrambles.'),
+  (11011, 'en', 8, 'Make the sauce · Stir 2 tbsp cooking water into the yolk mixture, then pour it into the pan. Toss quickly with tongs for 30 seconds to 1 minute until creamy. If it is thick, add cooking water 1 tbsp at a time. If it is thin, stir over the lowest heat only 10 seconds at a time.'),
+  (11011, 'en', 9, 'Serve · Mix in the guanciale and divide between two plates. Sprinkle with the remaining 10 g cheese and eat at once, because it stiffens as it cools.'),
+  (11011, 'fr', 1, 'Couper et râper · Retirez la couenne dure du guanciale et taillez des bâtonnets de 5 mm d’épaisseur et 3 cm de long. Râpez le pecorino très finement. Trop gros, il fait des grumeaux.'),
+  (11011, 'fr', 2, 'Mélanger les jaunes · Dans un bol, remuez les jaunes, 40 g de fromage et le poivre jusqu’à une crème épaisse. Gardez les 10 g restants pour la fin. Des jaunes pasteurisés sont plus sûrs, car la sauce chauffe peu.'),
+  (11011, 'fr', 3, 'Faire bouillir l’eau · Portez 2 l d’eau à ébullition à feu vif et ajoutez 2 c. à café de sel. Salez peu, car le guanciale et le fromage sont déjà salés.'),
+  (11011, 'fr', 4, 'Cuire le guanciale · Mettez-le dans une poêle froide à feu moyen-doux. Remuez 8 à 10 min pour faire fondre le gras lentement. Quand il est doré et croustillant, éteignez et retirez seulement la viande. Laissez 2 c. à soupe de gras.'),
+  (11011, 'fr', 5, 'Cuire les pâtes · Plongez les spaghettis dans l’eau bouillante et remuez pendant la première 1 min. Cuisez 1 min de moins que le temps du paquet. Avant d’égoutter, réservez 200 ml d’eau de cuisson.'),
+  (11011, 'fr', 6, 'Enrober de gras · Remettez la poêle à feu moyen. Ajoutez les pâtes et 4 c. à soupe d’eau de cuisson et remuez 1 min. Le cœur doit rester à peine ferme.'),
+  (11011, 'fr', 7, 'Retirer du feu · Sortez la poêle du feu et attendez 1 min. C’est l’étape la plus importante : dans une poêle trop chaude, l’œuf coagule en morceaux.'),
+  (11011, 'fr', 8, 'Lier la sauce · Délayez les jaunes avec 2 c. à soupe d’eau de cuisson puis versez dans la poêle. Remuez vite à la pince de 30 secondes à 1 min, jusqu’à une sauce crémeuse. Trop épaisse, ajoutez de l’eau par 1 c. à soupe. Trop liquide, remettez au feu le plus doux par tranches de 10 secondes.'),
+  (11011, 'fr', 9, 'Servir · Mélangez le guanciale et répartissez dans deux assiettes. Parsemez des 10 g de fromage restants et mangez aussitôt, car la sauce fige en refroidissant.'),
+  (11012, 'en', 1, 'Warm the stock · Put the stock in a small pan over low heat and keep it steaming while you cook. Cold stock makes the rice cook unevenly.'),
+  (11012, 'en', 2, 'Steep the saffron · Take 100 ml warm stock in a cup and crumble in the saffron with your fingertips. Leave 10 minutes until deep yellow.'),
+  (11012, 'en', 3, 'Prepare the rest · Chop the onion very finely, about 3 mm. Grate the cheese finely. Halve the butter and keep one half in the fridge. Do not rinse the rice. Its surface starch makes the sauce creamy.'),
+  (11012, 'en', 4, 'Soften the onion · Melt 15 g butter in the heavy pan over medium-low heat. Cook the onion 5 minutes until translucent and soft. Lower the heat if it starts to brown.'),
+  (11012, 'en', 5, 'Toast the rice · Add the rice and stir 2 minutes over medium heat. When the edges look clear and only the center is white, add the 60 ml wine. Stir 1–2 minutes until the alcohol smell is gone and it is nearly dry.'),
+  (11012, 'en', 6, 'Add stock in stages · Add one ladle of hot stock (about 100 ml) and stir slowly over medium-low heat. When a spoon drawn across the bottom leaves a brief trail, add the next. Repeat for about 13 minutes.'),
+  (11012, 'en', 7, 'Add the saffron · Pour in all the saffron stock and stir 3–4 minutes more. Bite a grain. It should be only slightly firm in the center. If it is hard, add stock or hot water 50 ml at a time and keep cooking.'),
+  (11012, 'en', 8, 'Beat in butter and cheese · Turn off the heat, add the cold 15 g butter and the cheese and stir hard for 1 minute. Cover for 1 minute. It should spread slowly when you tilt the plate.'),
+  (11012, 'en', 9, 'Season and serve · Taste and adjust with 1 pinch salt and the pepper. If it is too thick, stir in stock 1 tbsp at a time. Spread on two plates and eat at once.'),
+  (11012, 'fr', 1, 'Chauffer le bouillon · Mettez le bouillon dans la petite casserole à feu doux et gardez-le fumant pendant toute la recette. Froid, il cuirait le riz irrégulièrement.'),
+  (11012, 'fr', 2, 'Infuser le safran · Prélevez 100 ml de bouillon chaud et émiettez-y le safran du bout des doigts. Laissez 10 min, jusqu’à un jaune profond.'),
+  (11012, 'fr', 3, 'Préparer le reste · Hachez l’oignon très fin, environ 3 mm. Râpez finement le fromage. Divisez le beurre en deux et gardez une moitié au frais. Ne rincez pas le riz : l’amidon de surface rend la sauce crémeuse.'),
+  (11012, 'fr', 4, 'Faire fondre l’oignon · Faites fondre 15 g de beurre à feu moyen-doux. Cuisez l’oignon 5 min, jusqu’à ce qu’il soit translucide et tendre. Baissez s’il commence à brunir.'),
+  (11012, 'fr', 5, 'Nacrer le riz · Ajoutez le riz et remuez 2 min à feu moyen. Quand les bords sont translucides et le centre blanc, versez les 60 ml de vin. Remuez 1 à 2 min, jusqu’à ce que l’odeur d’alcool parte et que ce soit presque sec.'),
+  (11012, 'fr', 6, 'Ajouter le bouillon peu à peu · Versez une louche de bouillon chaud (environ 100 ml) et remuez lentement à feu moyen-doux. Quand la cuillère laisse un bref sillon au fond, ajoutez la suivante. Répétez pendant environ 13 min.'),
+  (11012, 'fr', 7, 'Ajouter le safran · Versez tout le bouillon safrané et remuez encore 3 à 4 min. Croquez un grain : seul le cœur doit rester légèrement ferme. S’il est dur, ajoutez du bouillon ou de l’eau chaude par 50 ml.'),
+  (11012, 'fr', 8, 'Lier au beurre et au fromage · Éteignez, ajoutez les 15 g de beurre froid et le fromage et remuez vivement 1 min. Couvrez 1 min. Le risotto doit s’étaler lentement quand on incline l’assiette.'),
+  (11012, 'fr', 9, 'Assaisonner et servir · Goûtez, ajustez avec 1 pincée de sel et le poivre. Trop épais, détendez avec du bouillon par 1 c. à soupe. Étalez dans deux assiettes et mangez aussitôt.'),
+  (11013, 'en', 1, 'Wash and soak the rice · Rinse the rice gently 3 times until the water is clear. Soak in cold water for 30 minutes and drain in a strainer for 10 minutes.'),
+  (11013, 'en', 2, 'Cook the rice · Put the rice and 190 ml water in the pan, cover and bring to a boil over medium heat. Cook 12 minutes on low, turn off and rest 10 minutes. Do not open it. Sushi rice should be slightly firm.'),
+  (11013, 'en', 3, 'Mix the vinegar · Stir 2 tbsp vinegar, 1 tbsp sugar and ½ tsp salt in a small bowl until dissolved. If it does not dissolve, microwave for just 10 seconds.'),
+  (11013, 'en', 4, 'Steam the salmon · Pat the salmon dry and sprinkle with 1 pinch salt. Steam on a plate over boiling water for 8–10 minutes at medium heat. The thickest part should reach 63°C or above and flake apart, opaque. This home version uses no raw fish.'),
+  (11013, 'en', 5, 'Cool and slice · Move to a clean plate and chill 15 minutes. Cut diagonally across the grain into 12 slices, 7 × 3 cm and 5 mm thick. Warm fish crumbles, but broken pieces can simply be pressed on.'),
+  (11013, 'en', 6, 'Season the rice · Spread the hot rice in a wide bowl and sprinkle the vinegar over. Cut through it with an upright paddle and fan for 3 minutes. Do not mash the grains. When it is body temperature, cover with a damp cloth.'),
+  (11013, 'en', 7, 'Shape the rice · Mix 100 ml water and 1 tsp vinegar and wet your hands lightly. Divide the rice into 12 portions of about 28 g. Press gently only two or three times in your palm into 5 cm ovals. Hard squeezing makes it dense.'),
+  (11013, 'en', 8, 'Top with salmon · Dab a rice-grain amount of wasabi on the underside of the salmon. Lay it on the rice and press the top and sides lightly with two fingers. Leave out the wasabi if you do not like it.'),
+  (11013, 'en', 9, 'Serve · Put 6 pieces on each of two plates with soy sauce and ginger. Dip the salmon side, not the rice, so it stays whole. Eat right away, and throw out any left at room temperature over 2 hours.'),
+  (11013, 'fr', 1, 'Laver et tremper le riz · Rincez doucement le riz 3 fois, jusqu’à une eau claire. Trempez-le 30 min à l’eau froide puis égouttez 10 min.'),
+  (11013, 'fr', 2, 'Cuire le riz · Mettez le riz et 190 ml d’eau dans la casserole, couvrez et portez à ébullition à feu moyen. Cuisez 12 min à feu doux, éteignez et laissez 10 min. N’ouvrez pas. Le riz à sushi doit rester un peu ferme.'),
+  (11013, 'fr', 3, 'Préparer le vinaigre · Remuez 2 c. à soupe de vinaigre, 1 c. à soupe de sucre et ½ c. à café de sel jusqu’à dissolution. Au besoin, passez 10 secondes au micro-ondes.'),
+  (11013, 'fr', 4, 'Cuire le saumon · Séchez le saumon et salez de 1 pincée. Cuisez-le sur une assiette à la vapeur, 8 à 10 min à feu moyen. La partie la plus épaisse doit atteindre 63 °C et s’effeuiller, opaque. Cette version maison n’utilise pas de poisson cru.'),
+  (11013, 'fr', 5, 'Refroidir et trancher · Posez-le sur une assiette propre et réfrigérez 15 min. Coupez en biais 12 tranches de 7 × 3 cm et 5 mm d’épaisseur. Tiède, il s’émiette, mais les morceaux cassés peuvent être pressés sur le riz.'),
+  (11013, 'fr', 6, 'Assaisonner le riz · Étalez le riz chaud dans un grand plat et arrosez de vinaigre. Mélangez avec la spatule à la verticale, comme pour couper, en éventant 3 min. N’écrasez pas les grains. À température du corps, couvrez d’un linge humide.'),
+  (11013, 'fr', 7, 'Façonner · Mélangez 100 ml d’eau et 1 c. à café de vinaigre et humidifiez vos mains. Divisez le riz en 12 portions d’environ 28 g. Pressez légèrement deux ou trois fois pour former des ovales de 5 cm. Trop serré, le riz devient compact.'),
+  (11013, 'fr', 8, 'Poser le saumon · Déposez un grain de wasabi sous chaque tranche. Posez-la sur le riz et pressez doucement le dessus et les côtés avec deux doigts. Le wasabi est facultatif.'),
+  (11013, 'fr', 9, 'Servir · Mettez 6 pièces dans chacune des deux assiettes avec sauce soja et gingembre. Trempez le côté saumon, pas le riz, pour qu’il ne se défasse pas. Mangez aussitôt et jetez ce qui est resté plus de 2 h à température ambiante.'),
+  (11014, 'en', 1, 'Cut the cabbage · Wash the cabbage and shake it very dry. Shave the thick ribs thin and cut the leaves 5 mm wide and 3 cm long. Large pieces make the pancake crack. Slice the green onion 3 mm wide.'),
+  (11014, 'en', 2, 'Make the batter · Mix 100 ml water, the dashi powder and 1 pinch salt in a bowl. Add the flour and stir only until no dry flour shows. Overmixing makes it tough. Chill 10 minutes.'),
+  (11014, 'en', 3, 'Combine just before cooking · Add the cabbage, green onion and eggs. Fold from the bottom with a spoon only about 10 times to keep air in. Mixed early, the cabbage releases water.'),
+  (11014, 'en', 4, 'Start the first pancake · Heat the pan over medium heat for 1 minute and add 1½ tsp oil. Pour in half the batter and gather it into a round 16 cm wide and 2 cm thick. Do not press. Lay half the pork on top without overlapping.'),
+  (11014, 'en', 5, 'Cook the bottom · Lower to medium-low and cook 5 minutes uncovered. It is time to flip when the edges look dry and the base is brown.'),
+  (11014, 'en', 6, 'Flip · Push 2 spatulas deep under both sides and flip in one move. If that is hard, slide it onto a plate, cover with the pan and turn both over. Broken bits stick again if you push them in from the side.'),
+  (11014, 'en', 7, 'Cover and cook through · Cover and cook 5 minutes on medium-low. Uncover, flip again and cook 2 minutes more. A chopstick in the center should come out without wet batter, and the pork must show no pink.'),
+  (11014, 'en', 8, 'Cook the second · Wash the tools that touched the pork. Repeat with the remaining 1½ tsp oil, batter and pork. Keep the first one warm under a lid.'),
+  (11014, 'en', 9, 'Add the sauce · Place on two plates, pork side up. Brush each with 1½ tbsp sauce and drizzle with mayonnaise. Top with laver powder and bonito flakes and eat hot.'),
+  (11014, 'fr', 1, 'Couper le chou · Lavez le chou et secouez-le jusqu’à ce qu’il soit bien sec. Émincez finement les grosses côtes et coupez les feuilles en lanières de 5 mm sur 3 cm. Trop gros, il fait craquer la galette. Émincez la cébette sur 3 mm.'),
+  (11014, 'fr', 2, 'Faire la pâte · Mélangez 100 ml d’eau, le dashi et 1 pincée de sel. Ajoutez la farine et remuez juste jusqu’à ne plus voir de farine sèche. Trop travaillée, la pâte durcit. Réfrigérez 10 min.'),
+  (11014, 'fr', 3, 'Mélanger au dernier moment · Ajoutez chou, cébette et œufs. Soulevez du fond avec une cuillère environ 10 fois seulement, pour garder l’air. Mélangé trop tôt, le chou rend de l’eau.'),
+  (11014, 'fr', 4, 'Verser la première galette · Chauffez la poêle 1 min à feu moyen avec 1½ c. à café d’huile. Versez la moitié de la pâte et formez un disque de 16 cm, épais de 2 cm, sans appuyer. Posez dessus la moitié du porc sans superposer.'),
+  (11014, 'fr', 5, 'Cuire le dessous · Baissez à feu moyen-doux et cuisez 5 min sans couvercle. Retournez quand les bords sont secs et le dessous brun.'),
+  (11014, 'fr', 6, 'Retourner · Glissez 2 spatules bien au fond des deux côtés et retournez d’un seul geste. Sinon, faites glisser sur une assiette, couvrez avec la poêle et renversez. Repoussez les morceaux cassés, ils se recollent.'),
+  (11014, 'fr', 7, 'Couvrir et cuire à cœur · Couvrez et cuisez 5 min à feu moyen-doux. Découvrez, retournez encore et cuisez 2 min. Une baguette piquée au centre doit ressortir sans pâte liquide et le porc ne doit plus être rose.'),
+  (11014, 'fr', 8, 'Cuire la seconde · Lavez les ustensiles ayant touché le porc. Recommencez avec 1½ c. à café d’huile, le reste de pâte et de porc. Gardez la première au chaud sous un couvercle.'),
+  (11014, 'fr', 9, 'Napper de sauce · Dressez sur deux assiettes, porc au-dessus. Étalez 1½ c. à soupe de sauce sur chacune et ajoutez un filet de mayonnaise. Parsemez d’algue et de bonite et mangez chaud.'),
+  (11015, 'en', 1, 'About this version · Ramen shops boil pork bones for more than 10 hours. Here you simmer pork belly and aromatics in ready-made stock to deepen it. If the stock packet lists salt, skip the salt at the end.'),
+  (11015, 'en', 2, 'Prepare · Crush the garlic with the flat of a knife and slice the ginger 3 mm thick. Slice the white green onion 2 mm wide. Do not wash the pork, just pat it dry.'),
+  (11015, 'en', 3, 'Simmer the pork · Put the stock, 300 ml water, pork, garlic, ginger and green onion tops in the pan. When it boils over medium heat, skim and lower to low. Set the lid ajar and simmer 60 minutes. Turn the pork every 20 minutes if it sticks out of the liquid.'),
+  (11015, 'en', 4, 'Check the pork · A chopstick should slide gently to the center. The thickest part should hold 75°C or above for 1 minute. If it is stiff, simmer 10 minutes more at a time.'),
+  (11015, 'en', 5, 'Boil the eggs · Lower fridge-cold eggs gently into another pan of boiling water and cook 10 minutes over medium heat. Cool in cold water for 5 minutes and peel. The yolks will be almost firm.'),
+  (11015, 'en', 6, 'Glaze the pork · Bring all the glaze ingredients to a boil in the small pan over medium heat. Add the cooked pork and roll it for 6–8 minutes until the glaze coats a spoon. Turn off the heat and save 2 tbsp of the glaze. Rest the pork 10 minutes, then slice 5 mm thick.'),
+  (11015, 'en', 7, 'Finish the broth · Strain the pork broth and measure 800 ml, adding water if short. Bring back to a boil, skim off about half the fat and whisk for 30 seconds so the rest blends in.'),
+  (11015, 'en', 8, 'Boil the noodles · Bring 2 L water to a boil in the large pot. Loosen in the noodles and follow the packet, usually 1–2 minutes. Shake off the water hard, or the broth turns weak.'),
+  (11015, 'en', 9, 'Assemble · Warm two bowls with hot water and empty them. Put 1 tbsp saved glaze in each and pour in 400 ml broth. Add noodles, pork, halved eggs and green onion. If it is bland, add salt little by little. Eat before the noodles swell.'),
+  (11015, 'fr', 1, 'Comprendre cette version · Les restaurants font bouillir les os de porc plus de 10 h. Ici, la poitrine et les aromates enrichissent un bouillon tout prêt. Si l’emballage mentionne du sel, n’en ajoutez pas à la fin.'),
+  (11015, 'fr', 2, 'Préparer · Écrasez l’ail avec le plat du couteau et coupez le gingembre en tranches de 3 mm. Émincez le blanc de cébette sur 2 mm. Ne lavez pas le porc, essuyez-le seulement.'),
+  (11015, 'fr', 3, 'Cuire le porc · Mettez dans la casserole le bouillon, 300 ml d’eau, le porc, l’ail, le gingembre et le vert de cébette. À l’ébullition à feu moyen, écumez et baissez à feu doux. Couvrez à moitié et laissez frémir 60 min. Retournez toutes les 20 min si la viande dépasse.'),
+  (11015, 'fr', 4, 'Vérifier le porc · Une baguette doit glisser sans effort jusqu’au centre. La partie la plus épaisse doit rester à 75 °C ou plus pendant 1 min. Si elle est raide, prolongez par tranches de 10 min.'),
+  (11015, 'fr', 5, 'Cuire les œufs · Plongez doucement les œufs froids dans une autre casserole d’eau bouillante, 10 min à feu moyen. Refroidissez-les 5 min à l’eau froide et écalez-les. Le jaune est alors presque ferme.'),
+  (11015, 'fr', 6, 'Laquer le porc · Portez à ébullition tous les ingrédients du laquage dans la petite poêle à feu moyen. Ajoutez le porc cuit et roulez-le 6 à 8 min, jusqu’à ce que la sauce nappe une cuillère. Éteignez et gardez 2 c. à soupe de sauce. Laissez reposer 10 min puis tranchez sur 5 mm.'),
+  (11015, 'fr', 7, 'Finir le bouillon · Filtrez le bouillon de cuisson et mesurez 800 ml, en ajoutant de l’eau si besoin. Refaites bouillir, retirez environ la moitié du gras et fouettez 30 secondes pour incorporer le reste.'),
+  (11015, 'fr', 8, 'Cuire les nouilles · Portez 2 l d’eau à ébullition dans le grand faitout. Démêlez-y les nouilles et suivez le paquet, souvent 1 à 2 min. Secouez-les énergiquement, sinon le bouillon devient fade.'),
+  (11015, 'fr', 9, 'Dresser · Réchauffez deux bols à l’eau chaude puis videz-les. Mettez 1 c. à soupe de sauce gardée et 400 ml de bouillon dans chacun. Ajoutez nouilles, porc, œufs coupés en deux et cébette. Si c’est fade, salez peu à peu. Mangez avant que les nouilles ne gonflent.'),
+  (11016, 'en', 1, 'Prepare the potatoes · Peel the potatoes and cut out sprouts and green parts deeply. Cut into 4 cm pieces and shave off the sharp edges. Rounded edges break less. Soak in cold water for 5 minutes and drain.'),
+  (11016, 'en', 2, 'Cut the rest · Cut the onion into wedges 2 cm wide. Peel the carrot and cut into 2 cm chunks, turning it as you cut. Cut the beef last into 6 cm lengths, then wash your hands and tools.'),
+  (11016, 'en', 3, 'Sear the beef · Heat the pot over medium heat for 1 minute and add 1 tsp oil. Spread in the beef and stir 1–2 minutes until almost no red shows. Set aside on a plate. Long frying makes it tough.'),
+  (11016, 'en', 4, 'Fry the vegetables · In the same pot, stir the onion, carrot and potatoes 3 minutes over medium heat until the potatoes shine with oil. If bits of beef stick, scrape with 1 tbsp water.'),
+  (11016, 'en', 5, 'Add the broth · Add 300 ml water, the dashi powder, sugar and mirin and bring to a boil over high heat. Skim the foam and lower to medium-low.'),
+  (11016, 'en', 6, 'Cover and simmer · Cut baking paper to the size of the pot, make a hole in the center and lay it directly on the food. It spreads the small amount of broth over the top. Cook 10 minutes.'),
+  (11016, 'en', 7, 'Add soy sauce and beef · Add 3 tbsp soy sauce and the beef, cover with the paper again and simmer 8–10 minutes. Do not stir, just shake the pot twice. Adding soy sauce late keeps the potatoes tender.'),
+  (11016, 'en', 8, 'Check and reduce · When a chopstick goes easily to the center of the potato and carrot, remove the paper. Boil over medium heat 2–3 minutes until the broth is ⅓ as high as the food. If the potato is hard, add 50 ml water and cook 5 minutes more.'),
+  (11016, 'en', 9, 'Rest for flavor · Turn off the heat, cover and leave 10 minutes. The seasoning soaks in as it cools. Serve with the broth in two bowls, with rice. If it is salty, add hot water 2 tbsp at a time.'),
+  (11016, 'fr', 1, 'Préparer les pommes de terre · Pelez-les et retirez largement les germes et parties vertes. Coupez en morceaux de 4 cm et arrondissez les arêtes vives, ils se briseront moins. Trempez 5 min à l’eau froide et égouttez.'),
+  (11016, 'fr', 2, 'Couper le reste · Taillez l’oignon en quartiers de 2 cm. Pelez la carotte et coupez-la en morceaux de 2 cm en la tournant. Coupez le bœuf en dernier, en longueurs de 6 cm, puis lavez mains et ustensiles.'),
+  (11016, 'fr', 3, 'Saisir le bœuf · Chauffez la cocotte 1 min à feu moyen et versez 1 c. à café d’huile. Étalez le bœuf et remuez 1 à 2 min, jusqu’à ce que le rouge ait presque disparu. Réservez. Trop saisi, il durcit.'),
+  (11016, 'fr', 4, 'Faire revenir les légumes · Dans la même cocotte, remuez oignon, carotte et pommes de terre 3 min à feu moyen. L’huile doit faire briller les pommes de terre. Si des sucs attachent, grattez avec 1 c. à soupe d’eau.'),
+  (11016, 'fr', 5, 'Mouiller · Ajoutez 300 ml d’eau, le dashi, le sucre et le mirin et portez à ébullition à feu vif. Écumez et baissez à feu moyen-doux.'),
+  (11016, 'fr', 6, 'Couvrir et mijoter · Découpez un rond de papier cuisson de la taille de la cocotte, percez le centre et posez-le sur les aliments. Il fait circuler le peu de bouillon jusqu’en haut. Cuisez 10 min.'),
+  (11016, 'fr', 7, 'Ajouter soja et bœuf · Ajoutez 3 c. à soupe de sauce soja et le bœuf, remettez le papier et mijotez 8 à 10 min. Ne remuez pas, secouez seulement la cocotte deux fois. Ajouté tard, le soja laisse les pommes de terre tendres.'),
+  (11016, 'fr', 8, 'Vérifier et réduire · Quand une baguette atteint sans effort le centre des pommes de terre et carottes, ôtez le papier. Réduisez 2 à 3 min à feu moyen, jusqu’à ce que le bouillon arrive au ⅓ de la hauteur. Si c’est dur, ajoutez 50 ml d’eau et cuisez 5 min de plus.'),
+  (11016, 'fr', 9, 'Laisser prendre goût · Éteignez, couvrez et laissez 10 min : l’assaisonnement pénètre en refroidissant. Servez avec le bouillon dans deux bols, avec du riz. Trop salé, ajoutez de l’eau chaude par 2 c. à soupe.'),
+  (11017, 'en', 1, 'Prepare everything · Cut the tofu into 2 cm cubes. Slice the green onion 5 mm wide and separate white and green parts. Dissolve the stock powder in 200 ml water. Cooking goes fast, so keep everything within reach.'),
+  (11017, 'en', 2, 'Mix the starch · Stir 2 tsp starch into 2 tbsp cold water in a small bowl. Starch settles quickly, so stir again just before use. Hot water would make lumps.'),
+  (11017, 'en', 3, 'Blanch the tofu · Bring 800 ml water and ½ tsp salt to a boil. Add the tofu and simmer 2 minutes on low. This short bath in hot water firms the tofu so it breaks less. Lift out with a slotted spoon.'),
+  (11017, 'en', 4, 'Brown the beef · Heat the pan over medium heat for 1 minute and add 2 tbsp oil. Add the beef and stir 4 minutes, breaking up lumps, until no pink remains and it forms crisp brown crumbs.'),
+  (11017, 'en', 5, 'Fry the seasoning · Lower the heat to low. Add the bean paste, chili flakes, garlic, ginger and white green onion. Stir 1 minute until the oil turns red. Burnt paste is bitter, so lift the pan off the heat if it smokes.'),
+  (11017, 'en', 6, 'Simmer the tofu · Add the stock, soy sauce and sugar and bring to a boil over medium heat. Add the tofu and simmer 4 minutes on medium-low. Do not stir. Shake the pan or push gently with the back of the spatula.'),
+  (11017, 'en', 7, 'Thicken · Stir the starch again, pour in ⅓ and move it for 20 seconds. Repeat in three additions. It is ready when the sauce thinly coats the back of a spoon. If it is too thick, add hot water 1 tbsp at a time.'),
+  (11017, 'en', 8, 'Finish · Boil 1 minute more to cook out the raw starch taste and turn off the heat. Sprinkle with Sichuan pepper and the green parts. The pepper numbs the mouth, so use half if it is new to you. Divide between two bowls and eat with rice.'),
+  (11017, 'fr', 1, 'Tout préparer · Coupez le tofu en cubes de 2 cm. Émincez la cébette sur 5 mm en séparant blanc et vert. Diluez le bouillon en poudre dans 200 ml d’eau. La cuisson est rapide : gardez tout à portée de main.'),
+  (11017, 'fr', 2, 'Délayer la fécule · Mélangez 2 c. à café de fécule et 2 c. à soupe d’eau froide dans un petit bol. Elle retombe vite, remuez-la juste avant usage. L’eau chaude ferait des grumeaux.'),
+  (11017, 'fr', 3, 'Blanchir le tofu · Portez à ébullition 800 ml d’eau et ½ c. à café de sel. Plongez le tofu 2 min à feu doux. Ce court bain chaud le raffermit et il se brise moins. Sortez-le à l’écumoire.'),
+  (11017, 'fr', 4, 'Faire dorer le bœuf · Chauffez la poêle 1 min à feu moyen et versez 2 c. à soupe d’huile. Ajoutez le bœuf et remuez 4 min en l’émiettant, jusqu’à obtenir des miettes brunes et croustillantes sans rose.'),
+  (11017, 'fr', 5, 'Faire revenir les aromates · Baissez à feu doux. Ajoutez pâte de fèves, piment, ail, gingembre et blanc de cébette. Remuez 1 min, l’huile devient rouge. Brûlée, la pâte est amère : si ça fume, retirez la poêle du feu.'),
+  (11017, 'fr', 6, 'Mijoter le tofu · Ajoutez bouillon, sauce soja et sucre et portez à ébullition à feu moyen. Ajoutez le tofu et mijotez 4 min à feu moyen-doux. Ne remuez pas : secouez la poêle ou poussez avec le dos de la spatule.'),
+  (11017, 'fr', 7, 'Épaissir · Remuez la fécule, versez-en ⅓ et mélangez 20 secondes. Procédez ainsi en trois fois. La sauce est prête quand elle nappe finement le dos d’une cuillère. Trop épaisse, ajoutez de l’eau chaude par 1 c. à soupe.'),
+  (11017, 'fr', 8, 'Terminer · Laissez bouillir 1 min pour ôter le goût de fécule crue et éteignez. Parsemez de poivre du Sichuan et de vert de cébette. Ce poivre engourdit la bouche : pour une première fois, mettez la moitié. Répartissez dans deux bols avec du riz.'),
+  (11018, 'en', 1, 'About this version · Traditional Peking duck is a whole duck, dried and roasted in a special oven. This one uses breasts, which are easy for a beginner, and keeps the crisp skin and the wrapping.'),
+  (11018, 'en', 2, 'Prepare the skin · Do not wash the duck. Pat it very dry. With a knife tip, cut shallow diagonal lines 1 cm apart in the skin only. Cutting into the meat lets juice out. Rub salt and five-spice on the meat side.'),
+  (11018, 'en', 3, 'Dry the skin · Put on a plate skin side up and refrigerate uncovered for 30 minutes. Dry skin gets crisp. Keep it on a low shelf away from other food, and wash your hands and tools.'),
+  (11018, 'en', 4, 'Prepare vegetables and sauce · Scrape the seeds from the cucumber. Cut cucumber and green onion into strips 7 cm long and 3 mm wide. Mix the hoisin, 1 tbsp water and sesame oil. In another bowl mix the honey, vinegar and soy sauce. Preheat the oven to 190°C.'),
+  (11018, 'en', 5, 'Render the fat · Lay the duck skin side down in a cold pan with no oil and turn the heat to medium-low. Cook slowly 10–12 minutes. To remove fat, turn off the heat and spoon it carefully into a heatproof bowl. When the skin is brown and flat, flip and cook 1 minute.'),
+  (11018, 'en', 6, 'Glaze and roast · Brush the glaze on the skin and roast skin side up 8–10 minutes. Insert the thermometer from the side into the thickest meat. Take it out when it holds 75°C or above for 1 minute. If not there, roast 2 minutes more at a time. Wear gloves, the handle is hot.'),
+  (11018, 'en', 7, 'Rest · Place on a clean board skin side up for 8 minutes. Cut at once, it loses its juice and turns dry. Meanwhile steam the pancakes for 2 minutes and cover with a cloth.'),
+  (11018, 'en', 8, 'Slice and wrap · Slice the duck diagonally 5 mm thick. Spread ½ tsp sauce on a pancake, add 2 slices of duck, cucumber and green onion and roll. Each person gets 4. If the skin has softened, press only the skin on a hot pan for 30 seconds.'),
+  (11018, 'fr', 1, 'Comprendre cette version · Le canard de Pékin traditionnel est entier, séché puis rôti dans un four spécial. Ici, le magret, plus facile pour débuter, garde la peau croustillante et les crêpes à rouler.'),
+  (11018, 'fr', 2, 'Préparer la peau · Ne lavez pas le canard, séchez-le soigneusement. De la pointe du couteau, incisez seulement la peau en biais tous les 1 cm. Entailler la chair ferait perdre du jus. Frottez le côté chair de sel et de cinq-épices.'),
+  (11018, 'fr', 3, 'Sécher la peau · Posez-le peau vers le haut sur une assiette, 30 min au réfrigérateur sans couvrir. Une peau sèche devient croustillante. Gardez-le en bas, loin des autres aliments, et lavez mains et ustensiles.'),
+  (11018, 'fr', 4, 'Préparer légumes et sauce · Épépinez le concombre, puis taillez concombre et cébette en bâtonnets de 7 cm sur 3 mm. Mélangez hoisin, 1 c. à soupe d’eau et huile de sésame. Dans un autre bol, mélangez miel, vinaigre et sauce soja. Préchauffez le four à 190 °C.'),
+  (11018, 'fr', 5, 'Faire fondre le gras · Posez le canard côté peau dans une poêle froide sans huile, puis allumez à feu moyen-doux. Cuisez lentement 10 à 12 min. Pour ôter le gras, éteignez et versez-le prudemment à la cuillère dans un bol résistant à la chaleur. Quand la peau est brune et plate, retournez 1 min.'),
+  (11018, 'fr', 6, 'Laquer et enfourner · Badigeonnez la peau et enfournez peau vers le haut 8 à 10 min. Piquez le thermomètre par le côté dans la partie la plus épaisse. Sortez quand 75 °C ou plus tiennent 1 min. Sinon, prolongez par 2 min. Mettez des gants, le manche brûle.'),
+  (11018, 'fr', 7, 'Laisser reposer · Posez sur une planche propre, peau vers le haut, 8 min. Tranché trop tôt, le canard perd son jus et devient sec. Pendant ce temps, réchauffez les crêpes 2 min à la vapeur et couvrez-les d’un linge.'),
+  (11018, 'fr', 8, 'Trancher et rouler · Coupez en biais des tranches de 5 mm. Étalez ½ c. à café de sauce sur une crêpe, ajoutez 2 tranches, concombre et cébette, puis roulez. Comptez 4 crêpes par personne. Si la peau a ramolli, repassez-la seule 30 secondes à la poêle.'),
+  (11019, 'en', 1, 'About this version · Real Lanzhou noodles are stretched by hand again and again. That takes long practice, so this recipe uses ready-made fresh noodles and makes the clear broth from scratch.'),
+  (11019, 'en', 2, 'Clean the beef · Soak the brisket in cold water for 15 minutes to draw out blood. Keep it in the bowl to avoid splashes and wipe the sink afterward. Boil the beef 3 minutes, throw away the water and rinse off the foam. This keeps the broth clear.'),
+  (11019, 'en', 3, 'Simmer the broth · Put the beef, 1.8 L water, green onion, ginger and spices in the deep pot. When it boils over medium heat, lower to low so only small bubbles rise. Set the lid ajar and simmer 90 minutes. Hard boiling makes it cloudy.'),
+  (11019, 'en', 4, 'Prepare the vegetables · Meanwhile peel the radish and cut into 5 × 3 cm slices 3 mm thick. Trim, wash and cut the cilantro into 2 cm pieces. Slice the green onion tops 3 mm wide.'),
+  (11019, 'en', 5, 'Take out the beef · Lift it out when a chopstick goes easily to the center. If it is stiff, simmer 15 minutes more at a time. Cover on a plate, cool 15 minutes and slice 3 mm thick across the grain. Hot beef crumbles.'),
+  (11019, 'en', 6, 'Strain and cook the radish · Strain the broth and measure 900 ml, adding water if short. Spoon off the fat. Add the radish, 1 tsp salt and 1 tsp soy sauce. Cook 8 minutes over medium heat until the radish is translucent.'),
+  (11019, 'en', 7, 'Boil the noodles · Bring 2 L water to a boil in the large pot. Shake off loose flour, add the noodles and separate with chopsticks. Follow the packet, usually 3–6 minutes, until no white core is left. Drain and shake dry.'),
+  (11019, 'en', 8, 'Assemble · Divide the noodles between two bowls and top with radish and beef. Pour 450 ml boiling broth into each. Add cilantro, green onion and 1 tsp chili oil each, and a few drops of black vinegar as you like. If it is salty, add hot water 50 ml at a time.'),
+  (11019, 'fr', 1, 'Comprendre cette version · Les vraies nouilles de Lanzhou sont étirées à la main plusieurs fois, un geste qui demande beaucoup d’entraînement. Ici, les nouilles sont achetées fraîches et le bouillon clair est fait maison.'),
+  (11019, 'fr', 2, 'Nettoyer le bœuf · Trempez la viande 15 min à l’eau froide pour retirer le sang. Restez dans le saladier pour éviter les éclaboussures et nettoyez l’évier. Faites-la bouillir 3 min, jetez l’eau et rincez l’écume : le bouillon restera clair.'),
+  (11019, 'fr', 3, 'Faire le bouillon · Mettez le bœuf, 1,8 l d’eau, cébette, gingembre et épices dans le faitout. À l’ébullition à feu moyen, baissez à feu doux pour n’avoir que de petites bulles. Couvrez à moitié et laissez 90 min. Trop fort, le bouillon se trouble.'),
+  (11019, 'fr', 4, 'Préparer les légumes · Pendant ce temps, pelez le radis et coupez-le en morceaux de 5 × 3 cm, épais de 3 mm. Lavez la coriandre et coupez-la sur 2 cm. Émincez le vert de cébette sur 3 mm.'),
+  (11019, 'fr', 5, 'Sortir le bœuf · Retirez-le quand une baguette atteint facilement le centre. S’il est raide, prolongez par 15 min. Couvrez-le sur une assiette, laissez tiédir 15 min et tranchez sur 3 mm contre le grain. Chaud, il s’émiette.'),
+  (11019, 'fr', 6, 'Filtrer et cuire le radis · Filtrez le bouillon et mesurez 900 ml, en ajoutant de l’eau si besoin. Ôtez le gras à la cuillère. Ajoutez le radis, 1 c. à café de sel et 1 c. à café de sauce soja. Cuisez 8 min à feu moyen, jusqu’à ce qu’il soit translucide.'),
+  (11019, 'fr', 7, 'Cuire les nouilles · Portez 2 l d’eau à ébullition dans le grand faitout. Secouez la farine, ajoutez les nouilles et démêlez-les. Suivez le paquet, souvent 3 à 6 min, jusqu’à ce qu’il n’y ait plus de cœur blanc. Égouttez bien.'),
+  (11019, 'fr', 8, 'Dresser · Répartissez les nouilles dans deux bols avec radis et bœuf. Versez 450 ml de bouillon bouillant dans chacun. Ajoutez coriandre, cébette et 1 c. à café d’huile pimentée par bol, puis quelques gouttes de vinaigre selon votre goût. Trop salé, ajoutez de l’eau chaude par 50 ml.'),
+  (11020, 'en', 1, 'Cook the rice · Rinse the rice 2–3 times, soak 30 minutes and drain. Put it in the pan with 200 ml water, cover and bring to a boil over medium heat. Cook 12 minutes on low, turn off and rest 10 minutes. Slightly less water keeps it fluffy when fried.'),
+  (11020, 'en', 2, 'Cool the rice · Spread it thinly on a wide tray for 10 minutes to let off steam. You can also use 380 g cold cooked rice. Never leave cooked rice at room temperature for more than 2 hours.'),
+  (11020, 'en', 3, 'Cut the ingredients · Dice the ham and carrot 7 mm and slice the green onion 3 mm wide. Beat the eggs with 1 pinch of the salt. Pull out the dark line along each shrimp’s back with a toothpick, pat dry and cut 1.5 cm long. Wash your hands and tools.'),
+  (11020, 'en', 4, 'Cook the eggs · Heat the pan over medium heat for 1 minute and add 1 tbsp oil. Pour in the eggs and stir in large strokes for about 40 seconds. Remove to a plate when nothing runs.'),
+  (11020, 'en', 5, 'Cook the shrimp · Add 1 tbsp oil and stir the shrimp 2 minutes over medium heat. They are done when gray turns pink and white and the center is opaque. Put them with the eggs.'),
+  (11020, 'en', 6, 'Fry vegetables and ham · In the same pan stir half the green onion and the carrot for 2 minutes. Add the ham and frozen peas and cook 2 minutes more to drive off water.'),
+  (11020, 'en', 7, 'Fry the rice · Add the rice and turn the heat to high. Cut through lumps with the edge of the spatula for 3 minutes. Mashing makes it sticky. It is ready when the grains separate and you hear light popping.'),
+  (11020, 'en', 8, 'Combine and season · Add the eggs, shrimp, remaining salt and pepper and toss 1 minute. Pour the soy sauce around the edge of the pan for aroma. Turn off the heat and mix in the remaining green onion and sesame oil. Serve on two plates. If it is bland, add a few drops of soy sauce.'),
+  (11020, 'fr', 1, 'Cuire le riz · Rincez le riz 2 à 3 fois, trempez-le 30 min et égouttez. Mettez-le avec 200 ml d’eau, couvrez et portez à ébullition à feu moyen. Cuisez 12 min à feu doux, éteignez et laissez 10 min. Un peu moins d’eau donne des grains plus détachés.'),
+  (11020, 'fr', 2, 'Refroidir le riz · Étalez-le finement sur un plateau 10 min pour évacuer la vapeur. Vous pouvez aussi prendre 380 g de riz cuit froid. Ne laissez jamais du riz cuit plus de 2 h à température ambiante.'),
+  (11020, 'fr', 3, 'Couper les ingrédients · Coupez jambon et carotte en dés de 7 mm et la cébette sur 3 mm. Battez les œufs avec 1 pincée du sel. Retirez le filet noir du dos des crevettes avec un cure-dent, séchez-les et coupez-les sur 1,5 cm. Lavez mains et ustensiles.'),
+  (11020, 'fr', 4, 'Cuire les œufs · Chauffez la poêle 1 min à feu moyen et versez 1 c. à soupe d’huile. Ajoutez les œufs et remuez à grands gestes environ 40 secondes. Réservez dès que plus rien ne coule.'),
+  (11020, 'fr', 5, 'Cuire les crevettes · Versez 1 c. à soupe d’huile et remuez les crevettes 2 min à feu moyen. Elles sont cuites quand le gris devient rose et blanc et que le cœur est opaque. Mettez-les avec les œufs.'),
+  (11020, 'fr', 6, 'Sauter légumes et jambon · Dans la même poêle, remuez la moitié de la cébette et la carotte 2 min. Ajoutez jambon et petits pois surgelés et cuisez encore 2 min pour évaporer l’eau.'),
+  (11020, 'fr', 7, 'Sauter le riz · Ajoutez le riz et passez à feu vif. Fendez les paquets avec le tranchant de la spatule pendant 3 min. Écrasé, il devient collant. Il est prêt quand les grains se détachent et crépitent légèrement.'),
+  (11020, 'fr', 8, 'Assembler et assaisonner · Ajoutez œufs, crevettes, reste de sel et poivre et mélangez 1 min. Versez la sauce soja sur le bord de la poêle pour l’arôme. Éteignez, puis ajoutez le reste de cébette et l’huile de sésame. Servez dans deux assiettes. Si c’est fade, ajoutez quelques gouttes de soja.');
+
+-- version 19
+-- Full beginner recipes in ko, en and fr for foods 21, 22, 23, 24, 25, 26, 27, 28, 29, 30.
+
+DELETE FROM recipe_step_translation WHERE recipe_id IN (11021,11022,11023,11024,11025,11026,11027,11028,11029,11030);
+
+DELETE FROM recipe_step WHERE recipe_id IN (11021,11022,11023,11024,11025,11026,11027,11028,11029,11030);
+
+WITH titles(id, title) AS (VALUES
+  (11021, '퍼 · 소고기 쌀국수'),
+  (11022, '분짜 · 돼지고기 완자와 느억짬'),
+  (11023, '반미 · 돼지고기와 절인 채소'),
+  (11024, '반쎄오 · 새우와 돼지고기'),
+  (11025, '아다나 케밥 · 팬에 굽는 양고기 꼬치'),
+  (11026, '이스켄데르 케밥 · 얇은 소고기로 만드는 집 버전'),
+  (11027, '카이세리 만트 · 작은 만두와 마늘 요거트'),
+  (11028, '다진 고기 피데 · 배 모양 빵'),
+  (11029, '라흐마준 · 얇은 고기 빵'),
+  (11030, '메네멘 · 토마토와 달걀')
+)
+UPDATE recipe SET title = (SELECT title FROM titles WHERE titles.id = recipe.id)
+WHERE id IN (SELECT id FROM titles);
+
+INSERT INTO recipe_step(recipe_id, step_no, instruction) VALUES
+  (11021, 0, '전체 약 2시간 15분 · 준비 15분, 고기 삶기 1시간 40분(그동안 면을 불려요), 마무리 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 22cm 깊은 냄비, 면 삶는 냄비, 마른 팬, 체, 집게, 있으면 다시백
+고기와 국물 · 소고기 양지 300g, 물 1.8L, 양파 150g(1개), 생강 30g(엄지 크기)
+향신료 · 팔각 1개, 계피 3cm(1조각), 정향 2개
+면 · 폭 3~5mm 건쌀국수 160g
+양념 · 느억맘(베트남 생선 소스) 2큰술, 설탕 1작은술, 소금 ¼작은술
+고명 · 숙주 80g, 고수 10g, 쪽파 10g, 라임 ½개, 홍고추 ½개(안 넣어도 돼요)'),
+  (11021, 1, '핏물 빼기 · 양지를 찬물에 15분 담가요. 끓는 물에 넣고 3분 데친 뒤 물을 버리고 겉의 거품을 살살 씻어요. 싱크대와 손, 도구를 세제로 씻어요.'),
+  (11021, 2, '향채 굽기 · 양파를 반으로 가르고 생강은 5mm로 썰어요. 기름 없는 팬에 단면을 아래로 놓고 중불에서 5분 구워요. 진한 갈색이 되면 뒤집어 2분 더 구워요. 이 갈색이 국물의 색과 단맛을 내요. 양파 ¼은 고명용으로 굽지 말고 남겨요.'),
+  (11021, 3, '향신료 볶기 · 같은 팬에 팔각, 계피, 정향을 넣고 약불에서 1분 볶아 향이 나면 꺼내요. 다시백에 넣으면 나중에 건지기 쉬워요.'),
+  (11021, 4, '국물 끓이기 · 깊은 냄비에 고기, 물 1.8L, 구운 향채, 향신료를 넣어요. 중불에서 끓으면 거품을 걷고 약불로 줄여 작은 방울만 올라오게 해요. 뚜껑을 비스듬히 덮고 90분 끓여요. 향신료는 40분 뒤에 건져야 쓰지 않아요.'),
+  (11021, 5, '면과 고명 준비하기 · 쌀국수를 미지근한 물에 30분 담가 부드럽게 휘게 해요. 숙주는 끓는 물에 1분 데쳐요. 고수와 쪽파는 씻어 2cm로 썰고, 남긴 양파는 아주 얇게 썰어 찬물에 5분 담가 매운맛을 빼요.'),
+  (11021, 6, '고기 썰기 · 젓가락이 고기 가운데까지 쉽게 들어가면 건져요. 뻣뻣하면 15분씩 더 끓여요. 랩을 덮어 15분 식히고 결 반대로 2~3mm 두께로 썰어요.'),
+  (11021, 7, '국물 간하기 · 국물을 체에 걸러 900ml로 맞추고 모자라면 물을 더해요. 다시 끓여 느억맘 2큰술과 설탕 1작은술을 넣어요. 면에 부으면 싱거워지니 그냥 마실 때 조금 짭짤한 정도로 소금을 더해요.'),
+  (11021, 8, '면 삶기 · 다른 냄비에 물 2L를 끓여 불린 면을 20~40초 삶아요. 한 가닥을 씹어 심이 없고 쫄깃하면 바로 체에 건져 물기를 털어요. 오래 삶으면 끊어져요.'),
+  (11021, 9, '담기 · 그릇 두 개에 면, 숙주, 고기, 양파를 나눠 담아요. 팔팔 끓는 국물을 450ml씩 붓고 고수와 쪽파를 올려요. 라임을 짜고 고추를 곁들여요. 먼저 국물 맛을 본 뒤 라임을 조금씩 넣어요.'),
+  (11022, 0, '전체 약 1시간 · 준비 20분, 재우기 20분, 굽기와 면 삶기 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 26cm 팬, 냄비, 체, 볼 2개, 집게, 음식 온도계
+완자 · 다진 돼지고기 300g(지방이 조금 섞인 것), 다진 양파 40g, 다진 마늘 1작은술, 느억맘 1큰술, 설탕 1큰술, 후추 ¼작은술, 식용유 2작은술
+느억짬 소스 · 따뜻한 물 150ml, 느억맘 2큰술, 설탕 2큰술, 라임즙 2큰술(라임 1개), 다진 마늘 ½작은술, 홍고추 ½개
+절임 채소 · 당근 50g, 무 50g, 식초 1큰술, 설탕 1작은술, 소금 1꼬집
+면과 채소 · 가는 건쌀국수(버미셀리) 150g, 상추 8장, 고수 10g, 민트 10장'),
+  (11022, 1, '채소 절이기 · 당근과 무를 껍질 벗겨 2mm 두께, 3cm 크기로 얇게 썰어요. 식초 1큰술, 설탕 1작은술, 소금 1꼬집에 버무려 20분 둬요. 숨이 죽어 휘면 물기를 짜요.'),
+  (11022, 2, '완자 양념하기 · 볼에 돼지고기, 양파, 마늘, 느억맘 1큰술, 설탕 1큰술, 후추를 넣어요. 한 방향으로 2분 저어 끈기가 생기게 해요. 끈기가 있어야 구울 때 안 부서져요.'),
+  (11022, 3, '빚고 재우기 · 손에 물을 묻혀 고기를 8개로 나눠요. 지름 6cm, 두께 1.5cm로 납작하게 눌러요. 덮어서 냉장고에 20분 두고 손과 도구를 씻어요.'),
+  (11022, 4, '소스 만들기 · 따뜻한 물 150ml에 설탕 2큰술을 먼저 녹여요. 느억맘 2큰술과 라임즙 2큰술을 넣고 식힌 뒤 마늘과 송송 썬 고추를 넣어요. 짠맛, 단맛, 신맛이 비슷하게 느껴지면 맞아요.'),
+  (11022, 5, '채소와 면 준비하기 · 상추와 허브를 흐르는 물에 씻어 물기를 털어요. 끓는 물에 쌀국수를 넣고 봉지 시간대로 보통 3~5분 삶아요. 찬물에 헹궈 전분을 씻고 체에 10분 밭쳐요.'),
+  (11022, 6, '완자 굽기 · 팬을 중불에서 1분 달구고 식용유 2작은술을 둘러요. 완자를 간격을 두고 올려 4분 굽고 뒤집어 4분 더 구워요. 설탕이 들어 있어 타기 쉬우니 진한 갈색이 되면 바로 중약불로 줄여요.'),
+  (11022, 7, '익힘 확인하기 · 가장 두꺼운 완자 옆면으로 온도계를 넣어 가운데가 75°C 이상 1분인지 봐요. 온도계가 없으면 갈라서 분홍빛이 없는지 봐요. 덜 익었으면 물 1큰술을 넣고 뚜껑을 덮어 2분 더 익혀요.'),
+  (11022, 8, '담아 먹기 · 작은 그릇 두 개에 소스를 나누고 구운 완자와 절임 채소를 담가요. 면, 상추, 허브는 큰 접시에 담아요. 면을 한입씩 소스에 적셔 고기, 허브와 먹어요. 소스가 짜면 물을 1큰술씩 넣어요.'),
+  (11023, 0, '전체 약 1시간 · 채소 절이기와 고기 재우기 25분, 고기 굽기 15분, 빵 굽고 조립하기 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐이나 에어프라이어, 지름 26cm 팬, 볼 2개, 채칼이나 칼, 빵칼, 집게
+빵 · 길이 20cm 작은 바게트 2개
+고기 · 돼지 목살 200g(두께 1cm), 느억맘 2작은술, 설탕 2작은술, 다진 마늘 1작은술, 후추 1꼬집, 식용유 1작은술
+절임 채소 · 무 70g, 당근 70g, 소금 ½작은술, 식초 3큰술, 설탕 2큰술, 따뜻한 물 3큰술
+속재료 · 오이 80g(½개), 고수 10g, 마요네즈 2큰술, 간장 1작은술, 홍고추 ½개(안 넣어도 돼요)'),
+  (11023, 1, '채소 절이기 · 무와 당근을 껍질 벗겨 6cm 길이, 3mm 두께로 채 썰어요. 소금 ½작은술에 5분 버무린 뒤 물에 헹궈 꼭 짜요. 따뜻한 물 3큰술에 설탕 2큰술을 녹이고 식초 3큰술을 섞어 채소를 20분 담가요.'),
+  (11023, 2, '고기 재우기 · 돼지고기는 씻지 말고 물기를 닦아 5mm 두께로 썰어요. 느억맘, 설탕, 마늘, 후추에 버무려 덮고 냉장고에 15분 둬요. 손, 칼, 도마를 바로 씻어요.'),
+  (11023, 3, '속재료 준비하기 · 오이는 씻어 길게 5mm 두께로 썰어요. 고수는 씻어 물기를 빼고 6cm로 잘라요. 마요네즈와 간장을 섞어요.'),
+  (11023, 4, '고기 굽기 · 팬을 중불에서 1분 달구고 식용유 1작은술을 둘러요. 고기를 겹치지 않게 놓고 3분 굽고 뒤집어 3분 더 구워요. 설탕 때문에 타기 쉬우니 검어지면 바로 불을 줄여요.'),
+  (11023, 5, '익힘 확인하기 · 가장 두꺼운 조각을 갈라 분홍빛이 없는지 봐요. 온도계로는 75°C 이상 1분이면 돼요. 깨끗한 접시에 옮겨 3분 쉬게 해요.'),
+  (11023, 6, '빵 바삭하게 굽기 · 오븐을 180°C로 예열해 바게트를 4~5분 데워요. 겉을 눌렀을 때 바삭 소리가 나면 꺼내요. 빵이 딱딱하면 굽기 전에 겉에 물을 살짝 뿌려요.'),
+  (11023, 7, '빵 가르기 · 옆면을 길게 가르되 한쪽 1cm를 남겨 책처럼 펼쳐요. 속이 너무 두꺼우면 빵 속을 조금 떼어 내요. 그래야 속이 잘 들어가고 먹기 쉬워요.'),
+  (11023, 8, '속 채워 먹기 · 안쪽 양면에 마요네즈 소스를 발라 빵이 젖지 않게 해요. 고기, 물기를 꼭 짠 절임, 오이, 고수, 고추를 차례로 넣어요. 살짝 눌러 닫고 바로 먹어요. 싱거우면 간장을 몇 방울 더해요.'),
+  (11024, 0, '전체 약 1시간 · 반죽 휴지 20분(그동안 재료를 준비해요), 소스 5분, 부치기 25분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 26cm 코팅 팬과 뚜껑, 볼, 거품기, 국자, 넓은 뒤집개
+반죽 · 쌀가루 120g(마른 것), 감자전분 1큰술, 강황 ½작은술, 소금 ¼작은술, 코코넛밀크 100ml, 물 180ml, 쪽파 10g
+속 · 껍질 벗긴 새우 100g, 얇은 삼겹살 80g, 숙주 100g, 양파 50g(¼개), 느억맘 1작은술, 식용유 2큰술
+소스 · 따뜻한 물 3큰술, 느억맘 1큰술, 설탕 1큰술, 라임즙 1큰술, 다진 마늘 ½작은술
+쌈 채소 · 상추 10장, 고수 10g, 민트 10장'),
+  (11024, 1, '반죽 섞기 · 볼에 쌀가루, 전분, 강황, 소금을 섞어요. 물과 코코넛밀크를 조금씩 부으며 거품기로 덩어리 없이 풀어요. 20분 두면 가루가 물을 먹어 덜 찢어져요. 생크림보다 훨씬 묽은 농도가 맞아요.'),
+  (11024, 2, '소스와 채소 준비하기 · 따뜻한 물 3큰술에 설탕 1큰술을 녹이고 느억맘, 라임즙, 마늘을 섞어요. 상추와 허브는 흐르는 물에 씻어 물기를 털고, 숙주는 씻어 체에 밭쳐요. 쪽파는 5mm로 썰어 반죽에 넣어요.'),
+  (11024, 3, '속 썰기 · 양파는 얇게 채 썰어요. 새우는 등의 검은 줄을 빼고 물기를 닦아 길게 반으로 갈라요. 삼겹살은 3cm로 썰고 손과 도구를 씻어요.'),
+  (11024, 4, '속 먼저 익히기 · 팬을 중불에서 1분 달구고 식용유 1작은술을 둘러요. 삼겹살과 양파를 4분 볶고 새우와 느억맘을 넣어 2분 더 볶아요. 고기에 분홍빛이 없고 새우가 가운데까지 불투명하면 반씩 나눠 덜어요.'),
+  (11024, 5, '반죽 붓기 · 팬을 닦고 중불에서 1분 달군 뒤 식용유 2½작은술을 둘러요. 반죽을 바닥까지 다시 저어요. 절반을 붓고 바로 팬을 돌려 얇게 펴요. 치익 소리가 나고 작은 구멍이 생기면 온도가 맞아요.'),
+  (11024, 6, '속 넣고 덮기 · 한쪽 절반에 볶은 속의 반과 숙주 50g을 올려요. 뚜껑을 덮고 중불에서 3분 익혀요. 숙주가 살짝 숨이 죽어요.'),
+  (11024, 7, '바삭하게 굽기 · 뚜껑을 열고 3~4분 더 구워 물기를 날려요. 가장자리가 갈색이 되어 저절로 들리면 반으로 접어요. 아직 붙어 있으면 1분 더 두세요. 억지로 떼면 찢어져요.'),
+  (11024, 8, '둘째 장 굽고 먹기 · 남은 식용유와 반죽, 속으로 같은 방법으로 구워요. 겹치지 말고 접시에 담아요. 한입 크기로 잘라 상추에 허브와 함께 싸서 소스에 찍어요. 소스가 짜면 물을 1큰술씩 더해요.'),
+  (11025, 0, '전체 약 1시간 10분 · 준비 20분, 냉장 30분, 굽기 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 넓은 금속 꼬치 4개(없으면 꼬치 없이 길게 빚어요), 지름 28cm 두꺼운 팬이나 그릴 팬, 볼, 집게, 음식 온도계
+고기 · 다진 양고기 350g(지방 20% 안팎), 홍피망 60g(½개), 고춧가루 2작은술, 소금 ¾작은술, 커민 가루 ½작은술
+곁들임 · 토마토 1개, 풋고추 2개, 양파 80g(½개), 파슬리 10g, 레몬 ½개, 소금 1꼬집, 납작한 빵 2장, 식용유 1작은술'),
+  (11025, 1, '피망 다지기 · 피망은 씨를 빼고 3mm로 잘게 다져요. 키친타월에 싸서 물기를 꼭 짜요. 물이 남으면 고기가 꼬치에서 떨어져요.'),
+  (11025, 2, '고기 치대기 · 차가운 양고기에 피망, 고춧가루, 소금 ¾작은술, 커민을 넣어요. 손으로 4분 치대요. 한 줌 들어 올렸을 때 손바닥에 붙어 떨어지지 않으면 돼요. 고기가 따뜻해지면 기름이 녹으니 냉장고에서 바로 꺼내 써요.'),
+  (11025, 3, '꼬치에 붙이기 · 고기를 4등분해요. 손에 물을 묻히고 꼬치를 감싸 길이 15cm, 두께 1.5cm로 납작하게 눌러요. 위아래 끝을 꼭 여며요. 꼬치가 없으면 같은 모양으로 길게 빚어요.'),
+  (11025, 4, '차게 굳히기 · 유산지를 깐 접시에 놓고 덮어 냉장고에 30분 둬요. 차가워야 모양이 잡혀요. 생고기가 닿은 손, 볼, 도마를 세제로 씻어요.'),
+  (11025, 5, '양파 샐러드 만들기 · 양파를 2mm로 얇게 썰어 소금 1꼬집에 5분 주무른 뒤 헹궈 짜요. 씻어 다진 파슬리와 레몬즙 1작은술을 섞어요. 토마토는 반으로 잘라요.'),
+  (11025, 6, '꼬치 굽기 · 팬을 중불에서 2분 달구고 식용유 1작은술을 얇게 발라요. 꼬치를 올려 4분 건드리지 말고 구워요. 바닥이 갈색이 되어 저절로 떨어지면 뒤집어 4분 구워요. 옆면도 1분씩 구워요.'),
+  (11025, 7, '익힘 확인하기 · 가장 두꺼운 곳에 온도계를 넣어 75°C 이상이 1분 유지되는지 봐요. 온도계가 없으면 갈라 분홍빛이 없는지 봐요. 덜 익었으면 약불에서 뚜껑을 덮고 2분씩 더 익혀요.'),
+  (11025, 8, '채소와 빵 굽기 · 고기를 깨끗한 접시에 옮겨 3분 쉬게 해요. 같은 팬에 토마토와 고추를 4분 구워 겉을 그을리고, 빵은 고기 기름이 묻게 30초씩 데워요.'),
+  (11025, 9, '담아 먹기 · 접시 두 개에 빵을 깔고 꼬치를 2개씩 올려요. 구운 채소, 양파 샐러드, 남은 레몬을 곁들여요. 빵에 고기를 싸서 먹고, 매우면 플레인 요거트를 곁들여요.'),
+  (11026, 0, '전체 약 1시간 30분 · 준비 15분, 재우기 45분, 소스와 고기 굽기 30분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 28cm 팬, 작은 냄비 2개, 볼, 강판, 집게
+고기 · 불고기용으로 얇게 썬 소고기 등심 300g, 양파 60g(간 것), 플레인 요거트 2큰술, 올리브유 1큰술, 소금 ½작은술, 말린 오레가노 ½작은술, 후추 ¼작은술
+토마토소스 · 토마토 퓌레 180g, 버터 10g, 다진 마늘 ½작은술, 물 50ml, 소금 ¼작은술, 설탕 ½작은술
+담을 때 · 두툼한 피데나 납작한 빵 200g(1장), 플레인 요거트 120g, 버터 25g, 고춧가루 ½작은술, 토마토 1개, 풋고추 2개'),
+  (11026, 1, '집 버전 알아보기 · 원래는 고기를 층층이 쌓아 세로로 돌려 구운 되네르를 써요. 집에서는 얇은 소고기를 양념해 센 불에 구워 비슷한 맛을 내요.'),
+  (11026, 2, '고기 재우기 · 강판에 간 양파를 체에 눌러 즙만 받아요. 양파즙에 요거트 2큰술, 올리브유, 소금 ½작은술, 오레가노, 후추를 섞어 고기를 버무려요. 덮어 냉장고에 45분 두고 손과 도구를 씻어요.'),
+  (11026, 3, '토마토소스 끓이기 · 작은 냄비에 버터 10g을 약불로 녹이고 마늘을 30초 저어요. 퓌레, 물 50ml, 소금 ¼작은술, 설탕을 넣고 약불에서 8분 끓여요. 숟가락에서 천천히 떨어지면 뚜껑을 덮어 따뜻하게 둬요.'),
+  (11026, 4, '요거트 꺼내 두기 · 요거트 120g을 부드럽게 저어 실온에 15분 둬요. 너무 차가우면 고기가 금방 식어요. 토마토는 네 조각으로, 고추는 반으로 갈라요.'),
+  (11026, 5, '빵 굽기 · 빵을 3cm 네모로 썰어요. 기름 없는 팬에 넣고 중불에서 3~4분 뒤적여 겉만 바삭하게 해요. 접시 두 개에 나눠 담아요.'),
+  (11026, 6, '고기 굽기 · 팬을 센불에서 2분 달궈요. 고기의 절반만 펴 넣고 1분 30초 굽고 뒤집어 1분 더 구워요. 한꺼번에 넣으면 물이 생겨 삶아져요. 분홍빛이 없고 가장자리가 갈색이면 덜고 나머지도 구워요.'),
+  (11026, 7, '채소 굽기 · 같은 팬에 토마토와 고추를 중불에서 3분 구워 겉에 갈색 자국을 내요.'),
+  (11026, 8, '빵 적시고 쌓기 · 빵 위에 토마토소스를 절반 끼얹어 살짝 적셔요. 고기를 올리고 남은 소스를 뿌려요. 옆에 요거트를 60g씩 담고 구운 채소를 놓아요.'),
+  (11026, 9, '뜨거운 버터 붓기 · 작은 냄비에 버터 25g을 중약불로 녹여요. 거품이 나고 고소한 냄새가 나면 불을 끄고 고춧가루를 섞어요. 바로 고기 위에 둘러 먹어요. 버터가 튈 수 있으니 얼굴을 가까이 대지 마세요.'),
+  (11027, 0, '전체 약 1시간 20분 · 준비 15분, 빚기 40분, 삶기와 소스 25분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 큰 냄비, 작은 냄비, 칼과 도마, 구멍 국자, 넓은 쟁반, 젖은 행주
+만두 · 네모난 완탕피 16장(8×8cm), 다진 소고기 120g, 양파 40g(¼개), 소금 ¼작은술, 후추 1꼬집, 덧가루용 밀가루 1큰술
+삶는 물 · 물 2L, 소금 2작은술
+마늘 요거트 · 플레인 요거트 150g, 마늘 1쪽, 소금 1꼬집
+고추 버터 · 버터 20g, 토마토 페이스트 1작은술, 고춧가루 1작은술, 말린 민트 ½작은술(안 넣어도 돼요)'),
+  (11027, 1, '요거트 준비하기 · 마늘을 곱게 으깨 요거트, 소금 1꼬집과 섞어요. 빚는 동안 실온에 둬요. 차가우면 만두가 금방 식어요. 만드는 시간이 1시간을 넘을 것 같으면 냉장고에 넣었다 쓰세요.'),
+  (11027, 2, '소 만들기 · 양파를 2mm로 아주 잘게 다져 물기를 짜요. 소고기, 소금 ¼작은술, 후추와 섞어 2분 치대요. 소가 고와야 작은 피에 잘 들어가요.'),
+  (11027, 3, '피 자르기 · 완탕피를 4장씩 겹쳐 십자로 잘라 4cm 네모 64장을 만들어요. 금방 마르니 쓸 것만 꺼내고 나머지는 젖은 행주로 덮어요.'),
+  (11027, 4, '빚기 · 피 가운데에 소를 콩알만큼(약 ¼작은술) 놓아요. 가장자리에 물을 살짝 바르고 네 귀퉁이를 가운데로 모아 이음새를 꼭 눌러요. 많이 넣으면 터져요. 밀가루를 뿌린 쟁반에 서로 닿지 않게 놓아요.'),
+  (11027, 5, '물 끓이기 · 큰 냄비에 물 2L와 소금 2작은술을 끓여요. 만두를 빚은 손과 도마를 씻어요.'),
+  (11027, 6, '만두 삶기 · 만두를 넣고 바닥에 붙지 않게 한 번 저어요. 중불에서 모두 떠오른 뒤 4분 더 삶아요. 하나를 갈라 고기에 분홍빛이 없고 피가 부드러운지 봐요. 덜 익었으면 1분씩 더 삶아요. 구멍 국자로 건져요.'),
+  (11027, 7, '고추 버터 만들기 · 작은 냄비에 버터를 약불로 녹여요. 토마토 페이스트를 1분 볶고 불을 끈 뒤 고춧가루를 섞어요. 뜨거울 때 고춧가루를 오래 볶으면 타서 써요. 뻑뻑하면 만두 삶은 물 1큰술을 넣어요.'),
+  (11027, 8, '담기 · 접시 두 개에 만두를 나누고 마늘 요거트를 반씩 얹어요. 고추 버터를 둘러 붉은 줄을 내고 민트를 뿌려요. 요거트가 되면 삶은 물을 1작은술씩 섞어 숟가락에서 흐르게 해요.'),
+  (11028, 0, '전체 약 2시간 · 반죽 15분, 발효 1시간(그동안 속을 볶아 식혀요), 모양 잡기 15분, 굽기와 식히기 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 오븐 팬, 유산지, 큰 볼, 밀대, 팬, 붓
+반죽 · 강력분 200g, 미지근한 물(35°C 안팎) 120ml, 인스턴트 드라이이스트 1작은술, 설탕 ½작은술, 소금 ½작은술, 올리브유 1큰술, 덧가루용 밀가루 1큰술
+속 · 다진 소고기 180g, 양파 80g(½개), 피망 60g(½개), 토마토 100g(작은 것 1개), 토마토 페이스트 1큰술, 소금 ½작은술, 후추 ¼작은술, 올리브유 1작은술
+마무리 · 달걀노른자 1개, 우유 1작은술, 레몬 ½개'),
+  (11028, 1, '반죽 만들기 · 볼에 강력분, 이스트, 설탕을 섞고 물 120ml를 부어 저어요. 뭉치면 소금 ½작은술과 올리브유 1큰술을 넣고 8분 치대요. 매끈하고 말랑하면 돼요. 많이 붙으면 밀가루를 1작은술씩 더해요.'),
+  (11028, 2, '발효하기 · 볼에 랩을 씌워 따뜻한 실내에 1시간 둬요. 두 배로 부풀고 손가락 자국이 천천히 돌아오면 돼요. 추운 날은 15분씩 더 기다려요.'),
+  (11028, 3, '채소 다지기 · 양파와 피망은 5mm로 다져요. 토마토는 씨를 숟가락으로 빼고 5mm로 썰어요. 씨의 물이 많으면 빵이 젖어요.'),
+  (11028, 4, '속 볶기 · 팬에 올리브유 1작은술을 두르고 중불에서 양파와 피망을 3분 볶아요. 소고기를 넣어 부수며 5분 볶고 토마토, 페이스트, 소금 ½작은술, 후추를 넣어 5분 더 볶아요. 팬 바닥에 물이 없고 고기에 분홍빛이 없어야 해요. 접시에 펴 15분 식혀요.'),
+  (11028, 5, '오븐 예열하기 · 오븐 팬을 넣고 230°C로 예열해요. 노른자와 우유를 섞어 둬요. 유산지의 내열 온도도 확인해요.'),
+  (11028, 6, '반죽 밀기 · 반죽을 가볍게 눌러 가스를 빼고 두 덩이로 나눠요. 덧가루를 뿌린 유산지 위에서 길이 28cm, 폭 14cm 타원으로 밀어요. 줄어들면 10분 덮어 쉬게 해요.'),
+  (11028, 7, '배 모양 만들기 · 가장자리 2cm를 남기고 속을 반씩 펴요. 긴 옆면을 안으로 접고 양 끝을 모아 꼭 비틀어 꼬집어요. 끝이 벌어지면 물을 조금 바르고 다시 붙여요. 가장자리에 노른자를 발라요.'),
+  (11028, 8, '굽기 · 유산지째 뜨거운 팬에 옮겨 13~16분 구워요. 가장자리가 진한 갈색이고 바닥을 들었을 때 노릇하며, 두드리면 속이 빈 소리가 나면 돼요. 위만 빨리 타면 포일을 덮어요.'),
+  (11028, 9, '식혀 먹기 · 장갑을 끼고 꺼내 식힘망에서 5분 식혀요. 3cm 폭으로 잘라 한 사람이 하나씩, 레몬즙을 뿌려 먹어요. 남은 것은 2시간 안에 냉장해요.'),
+  (11029, 0, '전체 약 1시간 30분 · 반죽 15분, 휴지 40분(그동안 토핑을 만들어요), 밀기와 굽기 35분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 두꺼운 오븐 팬, 유산지, 밀대, 큰 볼, 칼이나 푸드 프로세서, 체
+반죽 · 강력분 160g, 미지근한 물(35°C 안팎) 95ml, 인스턴트 드라이이스트 ½작은술, 소금 ½작은술, 올리브유 1작은술, 덧가루용 밀가루 2큰술
+토핑 · 다진 양고기 150g(소고기도 돼요), 토마토 100g(작은 것 1개), 양파 40g(¼개), 피망 40g(⅓개), 파슬리 10g, 토마토 페이스트 1큰술, 고춧가루 1작은술, 소금 ½작은술, 올리브유 1작은술
+곁들임 · 레몬 ½개, 파슬리 5g, 양파 40g(¼개)'),
+  (11029, 1, '반죽 만들기 · 강력분과 이스트를 섞고 물 95ml를 부어 저어요. 소금 ½작은술과 올리브유 1작은술을 넣고 6분 치대 매끈하게 해요. 2덩이로 나눠 동글리고 랩을 덮어 40분 둬요.'),
+  (11029, 2, '토핑 채소 다지기 · 토마토는 씨를 빼요. 토마토, 양파 40g, 피망, 파슬리 10g을 2mm로 아주 잘게 다져요. 체에 5분 밭쳐 물을 빼요. 굵거나 젖으면 고기가 고르게 안 익고 빵이 눅눅해요.'),
+  (11029, 3, '토핑 섞기 · 양고기에 다진 채소, 페이스트, 고춧가루, 소금 ½작은술, 올리브유 1작은술을 넣고 숟가락으로 비벼 잼처럼 부드럽게 만들어요. 냉장고에 두고 손과 도구를 씻어요.'),
+  (11029, 4, '오븐 예열하기 · 오븐 팬을 뒤집어 윗단에 넣고 240°C로 25분 예열해요. 유산지의 내열 온도가 낮으면 그 온도에 맞추고 2~3분 더 구워요.'),
+  (11029, 5, '얇게 밀기 · 유산지에 덧가루를 뿌리고 반죽 하나를 지름 24cm, 두께 2mm로 밀어요. 비쳐 보일 만큼 얇아야 말아 먹을 수 있어요. 줄어들면 5분 쉬게 해요.'),
+  (11029, 6, '고기 바르기 · 토핑의 절반을 올려 손끝이나 숟가락 등으로 가장자리까지 1~2mm로 얇게 눌러 펴요. 두껍게 쌓이면 속이 안 익어요.'),
+  (11029, 7, '굽기 · 유산지째 뜨거운 팬에 밀어 넣고 7~9분 구워요. 가장자리가 갈색이고 고기 가운데에 분홍빛이 없으면 돼요. 바삭하게 부서지기 전에 꺼내야 말려요.'),
+  (11029, 8, '둘째 장 굽기 · 첫 장을 깨끗한 행주로 덮어 부드럽게 둬요. 남은 반죽과 토핑을 같은 방법으로 구워요.'),
+  (11029, 9, '말아 먹기 · 곁들일 양파를 2mm로 얇게 썰고 파슬리 5g을 씻어요. 한 장씩 접시에 놓고 양파, 파슬리를 올려 레몬즙을 짜요. 돌돌 말아 먹어요. 딱딱해졌으면 행주로 싸서 5분 두면 부드러워져요.'),
+  (11030, 0, '전체 약 25분 · 준비 8분, 조리 17분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 24cm 팬, 칼과 도마, 작은 그릇, 나무 주걱
+재료 · 달걀 4개, 잘 익은 토마토 400g(중간 크기 3개), 맵지 않은 풋고추 80g(4개), 양파 50g(¼개, 안 넣어도 돼요)
+양념 · 올리브유 2큰술, 토마토 페이스트 1작은술, 소금 ½작은술, 고춧가루 ½작은술, 후추 1꼬집
+곁들임 · 바게트나 시미트 등 빵 150g, 파슬리 5g'),
+  (11030, 1, '토마토 껍질 벗기기 · 토마토 밑에 얕게 십자를 내고 끓는 물에 30초 담갔다 찬물에 옮겨요. 벌어진 껍질을 손으로 벗기고 1cm로 썰어요. 즙은 버리지 말아요. 껍질을 그대로 써도 되지만 조금 질겨요.'),
+  (11030, 2, '다른 재료 준비하기 · 고추는 반으로 갈라 씨를 빼고 1cm로 썰어요. 양파는 5mm로 다져요. 고추를 만진 손으로 눈을 만지지 마세요. 파슬리는 씻어 다져요.'),
+  (11030, 3, '양파와 고추 볶기 · 팬을 중약불에 올리고 올리브유 2큰술을 둘러요. 양파를 3분 볶고 고추를 넣어 3분 더 볶아요. 갈색이 아니라 부드럽고 윤기 나게 익혀요.'),
+  (11030, 4, '토마토 졸이기 · 토마토와 즙, 페이스트, 소금 ½작은술, 고춧가루를 넣어요. 중불에서 7~8분 저어가며 끓여요. 주걱으로 바닥을 그었을 때 물이 천천히 돌아오면 돼요. 아직 묽으면 2분 더 졸여요.'),
+  (11030, 5, '달걀 확인하기 · 달걀을 하나씩 작은 그릇에 깨 껍질과 상태를 보고 모아요. 포크로 노른자만 가볍게 두세 번 터뜨려요. 완전히 풀면 결이 사라져요. 달걀을 만진 손을 씻어요.'),
+  (11030, 6, '달걀 넣기 · 약불로 줄이고 달걀을 고루 부어요. 30초 그대로 두었다가 주걱으로 가장자리에서 가운데로 크게 밀어요. 20초마다 한 번씩만 저어요.'),
+  (11030, 7, '익힘 맞추기 · 2~3분 익혀 흐르는 흰자와 노른자가 없어지면 불을 꺼요. 겉은 촉촉해도 투명한 부분이 없어야 해요. 너무 단단해지기 전에 꺼야 남은 열로 알맞게 익어요.'),
+  (11030, 8, '담아 먹기 · 후추와 파슬리를 뿌리고 팬째 상에 올리거나 두 접시에 나눠요. 빵으로 떠서 바로 먹어요. 시면 설탕 1꼬집, 싱거우면 소금 1꼬집을 더해요.');
+
+INSERT INTO recipe_translation(recipe_id, locale, title, description, materials) VALUES
+  (11021, 'en', 'Phở · Beef rice noodle soup', 'Northern Vietnamese noodle soup with fragrant beef broth, tender brisket, rice noodles, herbs and lime.', 'About 2 hours 15 min in all · 15 min prep, 1 hour 40 min simmering (soak the noodles meanwhile), 20 min finishing · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · deep 22 cm pot, noodle pot, dry frying pan, strainer, tongs, spice bag if you have one
+Beef and broth · 300 g beef brisket, 1.8 L water, 150 g onion (1), 30 g ginger (thumb-size)
+Spices · 1 star anise, 3 cm cinnamon stick (1 piece), 2 cloves
+Noodles · 160 g dried flat rice noodles, 3–5 mm wide
+Seasoning · 2 tbsp fish sauce, 1 tsp sugar, ¼ tsp salt
+Toppings · 80 g mung bean sprouts, 10 g cilantro, 10 g thin green onion, ½ lime, ½ red chili (optional)'),
+  (11021, 'fr', 'Phở · Soupe de nouilles de riz au bœuf', 'La soupe du nord du Vietnam : bouillon de bœuf parfumé, poitrine tendre, nouilles de riz, herbes et citron vert.', 'Environ 2 h 15 au total · 15 min de préparation, 1 h 40 de cuisson (trempez les nouilles pendant ce temps), 20 min de finition · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · faitout profond de 22 cm, casserole pour les nouilles, poêle sèche, passoire, pince, sachet à épices si possible
+Bœuf et bouillon · 300 g de poitrine de bœuf, 1,8 l d’eau, 150 g d’oignon (1), 30 g de gingembre (la taille d’un pouce)
+Épices · 1 étoile de badiane, 3 cm de cannelle (1 morceau), 2 clous de girofle
+Nouilles · 160 g de nouilles de riz plates sèches, larges de 3–5 mm
+Assaisonnement · 2 c. à soupe de nuoc-mâm, 1 c. à café de sucre, ¼ de c. à café de sel
+Garniture · 80 g de germes de haricot mungo, 10 g de coriandre, 10 g de ciboule fine, ½ citron vert, ½ piment rouge (facultatif)'),
+  (11022, 'en', 'Bún chả · Pork patties with nước chấm', 'Hanoi’s caramelized pork patties served in a sweet, sour and salty dipping sauce with rice noodles and herbs.', 'About 1 hour in all · 20 min prep, 20 min chilling, 20 min frying and noodles · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 26 cm frying pan, saucepan, strainer, 2 bowls, tongs, food thermometer
+Patties · 300 g ground pork (with a little fat), 40 g finely chopped onion, 1 tsp minced garlic, 1 tbsp fish sauce, 1 tbsp sugar, ¼ tsp pepper, 2 tsp cooking oil
+Nước chấm · 150 ml warm water, 2 tbsp fish sauce, 2 tbsp sugar, 2 tbsp lime juice (1 lime), ½ tsp minced garlic, ½ red chili
+Quick pickle · 50 g carrot, 50 g white radish, 1 tbsp vinegar, 1 tsp sugar, 1 pinch salt
+Noodles and greens · 150 g thin dried rice noodles (vermicelli), 8 lettuce leaves, 10 g cilantro, 10 mint leaves'),
+  (11022, 'fr', 'Bún chả · Galettes de porc et nước chấm', 'Les galettes de porc caramélisées de Hanoï, servies dans une sauce sucrée, acide et salée avec vermicelles de riz et herbes.', 'Environ 1 h au total · 20 min de préparation, 20 min au frais, 20 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle de 26 cm, casserole, passoire, 2 saladiers, pince, thermomètre de cuisine
+Galettes · 300 g de porc haché (un peu gras), 40 g d’oignon haché, 1 c. à café d’ail haché, 1 c. à soupe de nuoc-mâm, 1 c. à soupe de sucre, ¼ de c. à café de poivre, 2 c. à café d’huile
+Nước chấm · 150 ml d’eau tiède, 2 c. à soupe de nuoc-mâm, 2 c. à soupe de sucre, 2 c. à soupe de jus de citron vert (1 citron), ½ c. à café d’ail haché, ½ piment rouge
+Légumes marinés · 50 g de carotte, 50 g de radis blanc, 1 c. à soupe de vinaigre, 1 c. à café de sucre, 1 pincée de sel
+Vermicelles et herbes · 150 g de vermicelles de riz secs, 8 feuilles de laitue, 10 g de coriandre, 10 feuilles de menthe'),
+  (11023, 'en', 'Bánh mì · Pork and pickled vegetables', 'A crisp baguette filled with savory pork, tangy pickles, cucumber and cilantro, as sold on the streets of Vietnam.', 'About 1 hour in all · 25 min pickling and marinating, 15 min frying pork, 15 min toasting and filling · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven or air fryer, 26 cm frying pan, 2 bowls, julienne peeler or knife, bread knife, tongs
+Bread · 2 small baguettes, 20 cm long
+Pork · 200 g pork shoulder (1 cm thick), 2 tsp fish sauce, 2 tsp sugar, 1 tsp minced garlic, 1 pinch pepper, 1 tsp cooking oil
+Pickle · 70 g white radish, 70 g carrot, ½ tsp salt, 3 tbsp vinegar, 2 tbsp sugar, 3 tbsp warm water
+Filling · 80 g cucumber (½), 10 g cilantro, 2 tbsp mayonnaise, 1 tsp soy sauce, ½ red chili (optional)'),
+  (11023, 'fr', 'Bánh mì · Porc et légumes marinés', 'Une baguette croustillante garnie de porc parfumé, de légumes acidulés, de concombre et de coriandre, comme dans les rues du Vietnam.', 'Environ 1 h au total · 25 min pour mariner légumes et porc, 15 min de cuisson du porc, 15 min pour le pain et le montage · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four ou friteuse à air, poêle de 26 cm, 2 saladiers, éplucheur à julienne ou couteau, couteau à pain, pince
+Pain · 2 petites baguettes de 20 cm
+Porc · 200 g d’échine de porc (1 cm d’épaisseur), 2 c. à café de nuoc-mâm, 2 c. à café de sucre, 1 c. à café d’ail haché, 1 pincée de poivre, 1 c. à café d’huile
+Légumes marinés · 70 g de radis blanc, 70 g de carotte, ½ c. à café de sel, 3 c. à soupe de vinaigre, 2 c. à soupe de sucre, 3 c. à soupe d’eau tiède
+Garniture · 80 g de concombre (½), 10 g de coriandre, 2 c. à soupe de mayonnaise, 1 c. à café de sauce soja, ½ piment rouge (facultatif)'),
+  (11024, 'en', 'Bánh xèo · Shrimp and pork', 'A sizzling golden rice crepe folded over shrimp, pork and bean sprouts, wrapped in lettuce and dipped in sauce.', 'About 1 hour in all · 20 min batter rest (prepare the filling meanwhile), 5 min sauce, 25 min frying · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 26 cm nonstick pan with lid, bowl, whisk, ladle, wide spatula
+Batter · 120 g dry rice flour, 1 tbsp potato starch, ½ tsp turmeric, ¼ tsp salt, 100 ml coconut milk, 180 ml water, 10 g thin green onion
+Filling · 100 g peeled shrimp, 80 g thinly sliced pork belly, 100 g mung bean sprouts, 50 g onion (¼), 1 tsp fish sauce, 2 tbsp cooking oil
+Sauce · 3 tbsp warm water, 1 tbsp fish sauce, 1 tbsp sugar, 1 tbsp lime juice, ½ tsp minced garlic
+For wrapping · 10 lettuce leaves, 10 g cilantro, 10 mint leaves'),
+  (11024, 'fr', 'Bánh xèo · Crevettes et porc', 'Une crêpe de riz dorée et croustillante, repliée sur crevettes, porc et germes, à rouler dans la laitue et tremper en sauce.', 'Environ 1 h au total · 20 min de repos de la pâte (préparez la garniture pendant ce temps), 5 min de sauce, 25 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle antiadhésive de 26 cm avec couvercle, saladier, fouet, louche, spatule large
+Pâte · 120 g de farine de riz sèche, 1 c. à soupe de fécule de pomme de terre, ½ c. à café de curcuma, ¼ de c. à café de sel, 100 ml de lait de coco, 180 ml d’eau, 10 g de ciboule fine
+Garniture · 100 g de crevettes décortiquées, 80 g de poitrine de porc en fines tranches, 100 g de germes de haricot mungo, 50 g d’oignon (¼), 1 c. à café de nuoc-mâm, 2 c. à soupe d’huile
+Sauce · 3 c. à soupe d’eau tiède, 1 c. à soupe de nuoc-mâm, 1 c. à soupe de sucre, 1 c. à soupe de jus de citron vert, ½ c. à café d’ail haché
+Pour envelopper · 10 feuilles de laitue, 10 g de coriandre, 10 feuilles de menthe'),
+  (11025, 'en', 'Adana kebab · Lamb skewers in a pan', 'Spicy hand-kneaded lamb pressed onto flat skewers, served with charred vegetables, onion salad and bread.', 'About 1 hour 10 min in all · 20 min prep, 30 min chilling, 20 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 4 wide metal skewers (or shape without skewers), heavy 28 cm frying or grill pan, bowl, tongs, food thermometer
+Meat · 350 g ground lamb (around 20% fat), 60 g red bell pepper (½), 2 tsp chili flakes, ¾ tsp salt, ½ tsp ground cumin
+To serve · 1 tomato, 2 green chilies, 80 g onion (½), 10 g parsley, ½ lemon, 1 pinch salt, 2 flatbreads, 1 tsp cooking oil'),
+  (11025, 'fr', 'Kebab d’Adana · Brochettes d’agneau à la poêle', 'De l’agneau épicé pétri à la main sur des brochettes plates, servi avec légumes grillés, salade d’oignon et pain.', 'Environ 1 h 10 au total · 20 min de préparation, 30 min au frais, 20 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · 4 larges brochettes en métal (ou façonnez sans), poêle épaisse ou gril de 28 cm, saladier, pince, thermomètre de cuisine
+Viande · 350 g d’agneau haché (environ 20 % de gras), 60 g de poivron rouge (½), 2 c. à café de piment en flocons, ¾ de c. à café de sel, ½ c. à café de cumin moulu
+Accompagnement · 1 tomate, 2 piments verts doux, 80 g d’oignon (½), 10 g de persil, ½ citron, 1 pincée de sel, 2 pains plats, 1 c. à café d’huile'),
+  (11026, 'en', 'İskender kebab · Home version with thin beef', 'Thin marinated beef over crisp bread with tomato sauce, yogurt and sizzling butter, inspired by the dish from Bursa.', 'About 1 hour 30 min in all · 15 min prep, 45 min marinating, 30 min sauce and beef · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 28 cm frying pan, 2 small saucepans, bowl, grater, tongs
+Beef · 300 g sirloin, sliced paper-thin, 60 g onion (grated), 2 tbsp plain yogurt, 1 tbsp olive oil, ½ tsp salt, ½ tsp dried oregano, ¼ tsp pepper
+Tomato sauce · 180 g tomato purée, 10 g butter, ½ tsp minced garlic, 50 ml water, ¼ tsp salt, ½ tsp sugar
+To serve · 200 g thick pide or flatbread (1), 120 g plain yogurt, 25 g butter, ½ tsp chili flakes, 1 tomato, 2 green chilies'),
+  (11026, 'fr', 'Kebab İskender · Version maison au bœuf fin', 'Du bœuf mariné sur du pain croustillant, avec sauce tomate, yaourt et beurre grésillant, d’après la spécialité de Bursa.', 'Environ 1 h 30 au total · 15 min de préparation, 45 min de marinade, 30 min pour la sauce et le bœuf · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle de 28 cm, 2 petites casseroles, saladier, râpe, pince
+Bœuf · 300 g de faux-filet en tranches très fines, 60 g d’oignon (râpé), 2 c. à soupe de yaourt nature, 1 c. à soupe d’huile d’olive, ½ c. à café de sel, ½ c. à café d’origan séché, ¼ de c. à café de poivre
+Sauce tomate · 180 g de purée de tomate, 10 g de beurre, ½ c. à café d’ail haché, 50 ml d’eau, ¼ de c. à café de sel, ½ c. à café de sucre
+Pour servir · 200 g de pide épaisse ou pain plat (1), 120 g de yaourt nature, 25 g de beurre, ½ c. à café de piment en flocons, 1 tomate, 2 piments verts doux'),
+  (11027, 'en', 'Kayseri mantı · Tiny dumplings with garlic yogurt', 'Bite-size beef dumplings under cool garlic yogurt and warm chili butter, a specialty of Kayseri.', 'About 1 hour 20 min in all · 15 min prep, 40 min shaping, 25 min boiling and sauce · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · large pot, small saucepan, knife and board, slotted spoon, wide tray, damp cloth
+Dumplings · 16 square wonton wrappers (8 × 8 cm), 120 g ground beef, 40 g onion (¼), ¼ tsp salt, 1 pinch pepper, 1 tbsp flour for dusting
+Cooking water · 2 L water, 2 tsp salt
+Garlic yogurt · 150 g plain yogurt, 1 garlic clove, 1 pinch salt
+Chili butter · 20 g butter, 1 tsp tomato paste, 1 tsp chili flakes, ½ tsp dried mint (optional)'),
+  (11027, 'fr', 'Mantı de Kayseri · Petits raviolis au yaourt à l’ail', 'De minuscules raviolis au bœuf sous un yaourt à l’ail et un beurre pimenté chaud, spécialité de Kayseri.', 'Environ 1 h 20 au total · 15 min de préparation, 40 min de façonnage, 25 min de cuisson et sauce · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · grand faitout, petite casserole, couteau et planche, écumoire, grand plateau, linge humide
+Raviolis · 16 feuilles carrées à wonton (8 × 8 cm), 120 g de bœuf haché, 40 g d’oignon (¼), ¼ de c. à café de sel, 1 pincée de poivre, 1 c. à soupe de farine pour le plateau
+Eau de cuisson · 2 l d’eau, 2 c. à café de sel
+Yaourt à l’ail · 150 g de yaourt nature, 1 gousse d’ail, 1 pincée de sel
+Beurre pimenté · 20 g de beurre, 1 c. à café de concentré de tomate, 1 c. à café de piment en flocons, ½ c. à café de menthe séchée (facultatif)'),
+  (11028, 'en', 'Minced meat pide · Boat-shaped bread', 'Boat-shaped Turkish bread filled with seasoned minced beef, pepper and tomato, baked until crisp at the edges.', 'About 2 hours in all · 15 min dough, 1 hour rising (cook and cool the filling meanwhile), 15 min shaping, 20 min baking and cooling · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, baking tray, baking paper, large bowl, rolling pin, frying pan, brush
+Dough · 200 g bread flour, 120 ml lukewarm water (around 35°C), 1 tsp instant dry yeast, ½ tsp sugar, ½ tsp salt, 1 tbsp olive oil, 1 tbsp flour for dusting
+Filling · 180 g ground beef, 80 g onion (½), 60 g green bell pepper (½), 100 g tomato (1 small), 1 tbsp tomato paste, ½ tsp salt, ¼ tsp pepper, 1 tsp olive oil
+To finish · 1 egg yolk, 1 tsp milk, ½ lemon'),
+  (11028, 'fr', 'Pide à la viande hachée · Pain en forme de barque', 'Un pain turc en forme de barque, garni de bœuf haché, poivron et tomate, cuit jusqu’à ce que les bords croustillent.', 'Environ 2 h au total · 15 min de pâte, 1 h de levée (cuisez et refroidissez la farce pendant ce temps), 15 min de façonnage, 20 min de cuisson et repos · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, plaque, papier cuisson, grand saladier, rouleau, poêle, pinceau
+Pâte · 200 g de farine à pain, 120 ml d’eau tiède (environ 35 °C), 1 c. à café de levure sèche instantanée, ½ c. à café de sucre, ½ c. à café de sel, 1 c. à soupe d’huile d’olive, 1 c. à soupe de farine pour le plan
+Farce · 180 g de bœuf haché, 80 g d’oignon (½), 60 g de poivron vert (½), 100 g de tomate (1 petite), 1 c. à soupe de concentré de tomate, ½ c. à café de sel, ¼ de c. à café de poivre, 1 c. à café d’huile d’olive
+Finition · 1 jaune d’œuf, 1 c. à café de lait, ½ citron'),
+  (11029, 'en', 'Lahmacun · Thin meat flatbread', 'Paper-thin dough spread with spiced lamb and vegetables, baked fast, then rolled up with lemon and parsley.', 'About 1 hour 30 min in all · 15 min dough, 40 min rest (make the topping meanwhile), 35 min rolling and baking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, heavy baking tray, baking paper, rolling pin, large bowl, knife or food processor, strainer
+Dough · 160 g bread flour, 95 ml lukewarm water (around 35°C), ½ tsp instant dry yeast, ½ tsp salt, 1 tsp olive oil, 2 tbsp flour for dusting
+Topping · 150 g ground lamb (or beef), 100 g tomato (1 small), 40 g onion (¼), 40 g green bell pepper (⅓), 10 g parsley, 1 tbsp tomato paste, 1 tsp chili flakes, ½ tsp salt, 1 tsp olive oil
+To serve · ½ lemon, 5 g parsley, 40 g onion (¼)'),
+  (11029, 'fr', 'Lahmacun · Galette fine à la viande', 'Une pâte très fine couverte d’agneau épicé et de légumes, cuite rapidement puis roulée avec citron et persil.', 'Environ 1 h 30 au total · 15 min de pâte, 40 min de repos (préparez la garniture pendant ce temps), 35 min pour étaler et cuire · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, plaque épaisse, papier cuisson, rouleau, grand saladier, couteau ou robot, passoire
+Pâte · 160 g de farine à pain, 95 ml d’eau tiède (environ 35 °C), ½ c. à café de levure sèche instantanée, ½ c. à café de sel, 1 c. à café d’huile d’olive, 2 c. à soupe de farine pour le plan
+Garniture · 150 g d’agneau haché (ou de bœuf), 100 g de tomate (1 petite), 40 g d’oignon (¼), 40 g de poivron vert (⅓), 10 g de persil, 1 c. à soupe de concentré de tomate, 1 c. à café de piment en flocons, ½ c. à café de sel, 1 c. à café d’huile d’olive
+Pour servir · ½ citron, 5 g de persil, 40 g d’oignon (¼)'),
+  (11030, 'en', 'Menemen · Tomatoes and eggs', 'A juicy Turkish breakfast of peppers and tomatoes cooked down, with eggs softly stirred in.', 'About 25 min in all · 8 min prep, 17 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 24 cm frying pan, knife and board, small bowl, wooden spoon
+Ingredients · 4 eggs, 400 g ripe tomatoes (3 medium), 80 g mild green peppers (4), 50 g onion (¼, optional)
+Seasoning · 2 tbsp olive oil, 1 tsp tomato paste, ½ tsp salt, ½ tsp chili flakes, 1 pinch pepper
+To serve · 150 g bread such as baguette or simit, 5 g parsley'),
+  (11030, 'fr', 'Menemen · Tomates et œufs', 'Un petit-déjeuner turc fondant : poivrons et tomates réduits, dans lesquels on brouille doucement des œufs.', 'Environ 25 min au total · 8 min de préparation, 17 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle de 24 cm, couteau et planche, petit bol, cuillère en bois
+Ingrédients · 4 œufs, 400 g de tomates mûres (3 moyennes), 80 g de piments verts doux (4), 50 g d’oignon (¼, facultatif)
+Assaisonnement · 2 c. à soupe d’huile d’olive, 1 c. à café de concentré de tomate, ½ c. à café de sel, ½ c. à café de piment en flocons, 1 pincée de poivre
+Pour servir · 150 g de pain, baguette ou simit, 5 g de persil')
+ON CONFLICT(recipe_id, locale) DO UPDATE SET title = excluded.title, description = excluded.description, materials = excluded.materials;
+
+INSERT INTO recipe_step_translation(recipe_id, locale, step_no, instruction) VALUES
+  (11021, 'en', 1, 'Clean the beef · Soak the brisket in cold water for 15 minutes. Boil it 3 minutes, pour off the water and gently rinse the foam from the surface. Wash the sink, your hands and tools with detergent.'),
+  (11021, 'en', 2, 'Char the aromatics · Halve the onion and slice the ginger 5 mm thick. Place cut side down in a pan with no oil for 5 minutes over medium heat. When deep brown, flip for 2 minutes. This browning gives color and sweetness. Keep ¼ of the onion raw for topping.'),
+  (11021, 'en', 3, 'Toast the spices · In the same pan warm the star anise, cinnamon and cloves for 1 minute on low until fragrant, then remove. A spice bag makes them easy to lift out later.'),
+  (11021, 'en', 4, 'Simmer the broth · Put the beef, 1.8 L water, charred aromatics and spices in the deep pot. When it boils over medium heat, skim and lower to low so only small bubbles rise. Set the lid ajar and simmer 90 minutes. Take the spices out after 40 minutes so they do not turn bitter.'),
+  (11021, 'en', 5, 'Prepare noodles and toppings · Soak the noodles in lukewarm water for 30 minutes until flexible. Blanch the sprouts 1 minute in boiling water. Wash and cut the herbs into 2 cm lengths. Slice the raw onion paper-thin and soak in cold water for 5 minutes to soften its bite.'),
+  (11021, 'en', 6, 'Slice the beef · Lift it out when a chopstick goes easily to the center. If it is stiff, simmer 15 minutes more at a time. Cover, cool 15 minutes and slice 2–3 mm thick across the grain.'),
+  (11021, 'en', 7, 'Season the broth · Strain and measure 900 ml, adding water if short. Bring back to a boil and add 2 tbsp fish sauce and 1 tsp sugar. The noodles dilute it, so add salt until it tastes slightly too salty on its own.'),
+  (11021, 'en', 8, 'Cook the noodles · Bring 2 L water to a boil in another pot and cook the soaked noodles 20–40 seconds. Bite one. When there is no core and it is springy, drain at once and shake dry. Overcooked noodles break.'),
+  (11021, 'en', 9, 'Assemble · Divide noodles, sprouts, beef and onion between two bowls. Pour 450 ml boiling broth into each and top with the herbs. Serve with lime and chili. Taste the broth first, then add lime little by little.'),
+  (11021, 'fr', 1, 'Nettoyer le bœuf · Trempez la viande 15 min à l’eau froide. Faites-la bouillir 3 min, jetez l’eau et rincez doucement l’écume. Lavez l’évier, vos mains et les ustensiles au détergent.'),
+  (11021, 'fr', 2, 'Griller les aromates · Coupez l’oignon en deux et le gingembre en tranches de 5 mm. Posez-les côté coupé dans une poêle sans huile, 5 min à feu moyen. Quand c’est brun foncé, retournez 2 min. Ce brun donne couleur et douceur. Gardez ¼ de l’oignon cru pour la garniture.'),
+  (11021, 'fr', 3, 'Torréfier les épices · Dans la même poêle, chauffez badiane, cannelle et girofle 1 min à feu doux jusqu’à ce qu’elles embaument. Un sachet permet de les retirer facilement.'),
+  (11021, 'fr', 4, 'Faire le bouillon · Mettez dans le faitout le bœuf, 1,8 l d’eau, aromates grillés et épices. À l’ébullition à feu moyen, écumez et baissez à feu doux, avec de petites bulles seulement. Couvrez à moitié et laissez 90 min. Retirez les épices au bout de 40 min pour éviter l’amertume.'),
+  (11021, 'fr', 5, 'Préparer nouilles et garniture · Trempez les nouilles 30 min à l’eau tiède, jusqu’à ce qu’elles plient. Blanchissez les germes 1 min. Lavez et coupez les herbes sur 2 cm. Émincez très finement l’oignon cru et trempez-le 5 min à l’eau froide pour l’adoucir.'),
+  (11021, 'fr', 6, 'Trancher le bœuf · Sortez-le quand une baguette atteint facilement le centre. S’il est raide, prolongez par 15 min. Couvrez, laissez tiédir 15 min et tranchez sur 2–3 mm contre le grain.'),
+  (11021, 'fr', 7, 'Assaisonner le bouillon · Filtrez et mesurez 900 ml, en ajoutant de l’eau si besoin. Refaites bouillir avec 2 c. à soupe de nuoc-mâm et 1 c. à café de sucre. Les nouilles l’adouciront : salez jusqu’à ce qu’il soit un peu trop salé seul.'),
+  (11021, 'fr', 8, 'Cuire les nouilles · Portez 2 l d’eau à ébullition et cuisez les nouilles trempées 20 à 40 secondes. Croquez-en une : sans cœur dur et élastique, égouttez aussitôt. Trop cuites, elles se cassent.'),
+  (11021, 'fr', 9, 'Dresser · Répartissez nouilles, germes, bœuf et oignon dans deux bols. Versez 450 ml de bouillon bouillant dans chacun et ajoutez les herbes. Servez avec citron vert et piment. Goûtez d’abord, puis ajoutez le citron peu à peu.'),
+  (11022, 'en', 1, 'Pickle the vegetables · Peel the carrot and radish and cut into thin pieces 2 mm thick and 3 cm wide. Toss with 1 tbsp vinegar, 1 tsp sugar and 1 pinch salt and leave 20 minutes. When they bend, squeeze out the liquid.'),
+  (11022, 'en', 2, 'Season the pork · Put the pork, onion, garlic, 1 tbsp fish sauce, 1 tbsp sugar and pepper in a bowl. Stir in one direction for 2 minutes until sticky. This keeps the patties from breaking.'),
+  (11022, 'en', 3, 'Shape and chill · Wet your hands and divide the meat into 8. Flatten to 6 cm wide and 1.5 cm thick. Cover, refrigerate 20 minutes and wash your hands and tools.'),
+  (11022, 'en', 4, 'Make the sauce · Dissolve 2 tbsp sugar in 150 ml warm water first. Add 2 tbsp fish sauce and 2 tbsp lime juice, let it cool, then add the garlic and sliced chili. It is right when salty, sweet and sour feel balanced.'),
+  (11022, 'en', 5, 'Prepare greens and noodles · Wash the lettuce and herbs under running water and shake dry. Boil the noodles as the packet says, usually 3–5 minutes. Rinse off the starch in cold water and drain 10 minutes.'),
+  (11022, 'en', 6, 'Fry the patties · Heat the pan over medium heat for 1 minute and add 2 tsp oil. Space out the patties, cook 4 minutes, flip and cook 4 minutes more. The sugar burns easily, so lower to medium-low as soon as they are deep brown.'),
+  (11022, 'en', 7, 'Check they are cooked · Insert the thermometer from the side into the thickest patty. The center should hold 75°C or above for 1 minute. Without one, cut it open and look for no pink. If underdone, add 1 tbsp water, cover and cook 2 minutes more.'),
+  (11022, 'en', 8, 'Serve · Divide the sauce between two small bowls and add the patties and pickles. Put noodles, lettuce and herbs on a large plate. Dip a bite of noodles in the sauce and eat with pork and herbs. If the sauce is salty, add water 1 tbsp at a time.'),
+  (11022, 'fr', 1, 'Mariner les légumes · Pelez carotte et radis et coupez-les en lamelles de 2 mm d’épaisseur et 3 cm de large. Mélangez avec 1 c. à soupe de vinaigre, 1 c. à café de sucre et 1 pincée de sel, 20 min. Quand elles plient, pressez-les.'),
+  (11022, 'fr', 2, 'Assaisonner le porc · Mettez dans un saladier porc, oignon, ail, 1 c. à soupe de nuoc-mâm, 1 c. à soupe de sucre et poivre. Remuez dans un seul sens 2 min, jusqu’à une texture collante, pour que les galettes se tiennent.'),
+  (11022, 'fr', 3, 'Façonner et refroidir · Mouillez vos mains et divisez la viande en 8. Aplatissez à 6 cm de large et 1,5 cm d’épaisseur. Couvrez, réfrigérez 20 min et lavez mains et ustensiles.'),
+  (11022, 'fr', 4, 'Faire la sauce · Dissolvez d’abord 2 c. à soupe de sucre dans 150 ml d’eau tiède. Ajoutez 2 c. à soupe de nuoc-mâm et 2 c. à soupe de jus, laissez refroidir, puis ajoutez ail et piment émincé. Salé, sucré et acide doivent s’équilibrer.'),
+  (11022, 'fr', 5, 'Préparer herbes et vermicelles · Lavez laitue et herbes à l’eau courante et secouez. Cuisez les vermicelles selon le paquet, souvent 3 à 5 min. Rincez l’amidon à l’eau froide et égouttez 10 min.'),
+  (11022, 'fr', 6, 'Cuire les galettes · Chauffez la poêle 1 min à feu moyen et versez 2 c. à café d’huile. Espacez les galettes, cuisez 4 min, retournez et cuisez encore 4 min. Le sucre brûle vite : baissez à feu moyen-doux dès qu’elles sont bien brunes.'),
+  (11022, 'fr', 7, 'Vérifier la cuisson · Piquez le thermomètre par le côté dans la plus épaisse : le centre doit rester à 75 °C ou plus pendant 1 min. Sans thermomètre, ouvrez-la, sans rose. Sinon, ajoutez 1 c. à soupe d’eau, couvrez et cuisez 2 min de plus.'),
+  (11022, 'fr', 8, 'Servir · Répartissez la sauce dans deux petits bols et plongez-y galettes et légumes marinés. Présentez vermicelles, laitue et herbes sur un grand plat. Trempez une bouchée de vermicelles et mangez avec porc et herbes. Trop salée, allongez la sauce d’eau par 1 c. à soupe.'),
+  (11023, 'en', 1, 'Pickle the vegetables · Peel the radish and carrot and cut into strips 6 cm long and 3 mm thick. Toss with ½ tsp salt for 5 minutes, rinse and squeeze dry. Dissolve 2 tbsp sugar in 3 tbsp warm water, add 3 tbsp vinegar and soak the vegetables 20 minutes.'),
+  (11023, 'en', 2, 'Marinate the pork · Do not wash the pork. Pat dry and slice 5 mm thick. Mix with the fish sauce, sugar, garlic and pepper, cover and refrigerate 15 minutes. Wash your hands, knife and board at once.'),
+  (11023, 'en', 3, 'Prepare the fillings · Wash the cucumber and cut into long slices 5 mm thick. Wash and dry the cilantro and cut into 6 cm lengths. Mix the mayonnaise with the soy sauce.'),
+  (11023, 'en', 4, 'Fry the pork · Heat the pan over medium heat for 1 minute and add 1 tsp oil. Lay the pork in one layer, cook 3 minutes, flip and cook 3 minutes more. The sugar burns easily, so lower the heat if it blackens.'),
+  (11023, 'en', 5, 'Check it is cooked · Cut open the thickest piece and make sure there is no pink. A thermometer should hold 75°C or above for 1 minute. Move to a clean plate and rest 3 minutes.'),
+  (11023, 'en', 6, 'Crisp the bread · Preheat the oven to 180°C and heat the baguettes 4–5 minutes. They are ready when the crust crackles as you press. If the bread is hard, sprinkle a little water on the crust first.'),
+  (11023, 'en', 7, 'Open the bread · Slit along one side, leaving 1 cm uncut so it opens like a book. If the inside is very thick, pull out some crumb. The filling fits better and it is easier to bite.'),
+  (11023, 'en', 8, 'Fill and eat · Spread the mayonnaise on both inner sides so the bread stays dry. Layer pork, well-squeezed pickles, cucumber, cilantro and chili. Press lightly to close and eat right away. If it is bland, add a few drops of soy sauce.'),
+  (11023, 'fr', 1, 'Mariner les légumes · Pelez radis et carotte et taillez des bâtonnets de 6 cm sur 3 mm. Mélangez avec ½ c. à café de sel 5 min, rincez et pressez. Dissolvez 2 c. à soupe de sucre dans 3 c. à soupe d’eau tiède, ajoutez 3 c. à soupe de vinaigre et laissez-y les légumes 20 min.'),
+  (11023, 'fr', 2, 'Mariner le porc · Ne lavez pas le porc. Séchez-le et tranchez-le sur 5 mm. Mélangez avec nuoc-mâm, sucre, ail et poivre, couvrez et réfrigérez 15 min. Lavez aussitôt mains, couteau et planche.'),
+  (11023, 'fr', 3, 'Préparer la garniture · Lavez le concombre et coupez-le en longues tranches de 5 mm. Lavez, séchez et coupez la coriandre sur 6 cm. Mélangez mayonnaise et sauce soja.'),
+  (11023, 'fr', 4, 'Cuire le porc · Chauffez la poêle 1 min à feu moyen et versez 1 c. à café d’huile. Posez le porc en une couche, 3 min, retournez et cuisez encore 3 min. Le sucre brûle vite : baissez si ça noircit.'),
+  (11023, 'fr', 5, 'Vérifier la cuisson · Ouvrez le morceau le plus épais, il ne doit plus être rose. Au thermomètre, 75 °C ou plus pendant 1 min. Posez sur une assiette propre et laissez reposer 3 min.'),
+  (11023, 'fr', 6, 'Rendre le pain croustillant · Préchauffez le four à 180 °C et chauffez les baguettes 4 à 5 min. Elles sont prêtes quand la croûte craque sous la pression. Si le pain est dur, humectez-le d’abord légèrement.'),
+  (11023, 'fr', 7, 'Ouvrir le pain · Fendez un côté en laissant 1 cm attaché, pour l’ouvrir comme un livre. Si la mie est épaisse, retirez-en un peu. La garniture tient mieux et se croque facilement.'),
+  (11023, 'fr', 8, 'Garnir et manger · Tartinez les deux faces de mayonnaise pour protéger le pain. Superposez porc, légumes bien pressés, concombre, coriandre et piment. Pressez légèrement et mangez aussitôt. Si c’est fade, ajoutez quelques gouttes de soja.'),
+  (11024, 'en', 1, 'Mix the batter · Mix the rice flour, starch, turmeric and salt. Whisk in the water and coconut milk little by little until smooth. Rest 20 minutes so the flour absorbs water and tears less. It should be much thinner than cream.'),
+  (11024, 'en', 2, 'Prepare sauce and greens · Dissolve 1 tbsp sugar in 3 tbsp warm water and add the fish sauce, lime juice and garlic. Wash the lettuce and herbs under running water and shake dry. Rinse and drain the sprouts. Slice the green onion 5 mm wide and add to the batter.'),
+  (11024, 'en', 3, 'Cut the filling · Slice the onion thinly. Remove the dark line from the shrimp, pat dry and halve lengthwise. Cut the pork into 3 cm pieces, then wash your hands and tools.'),
+  (11024, 'en', 4, 'Cook the filling first · Heat the pan over medium heat for 1 minute and add 1 tsp oil. Fry the pork and onion 4 minutes, add the shrimp and fish sauce and fry 2 minutes more. When the pork shows no pink and the shrimp are opaque to the center, set aside in two portions.'),
+  (11024, 'en', 5, 'Pour the batter · Wipe the pan, heat 1 minute over medium heat and add 2½ tsp oil. Stir the batter from the bottom again. Pour in half and swirl at once into a thin layer. The heat is right if it sizzles and small holes form.'),
+  (11024, 'en', 6, 'Fill and cover · Put half the filling and 50 g sprouts on one side. Cover and cook 3 minutes over medium heat. The sprouts wilt slightly.'),
+  (11024, 'en', 7, 'Crisp it · Uncover and cook 3–4 minutes more to dry it out. When the edge is brown and lifts by itself, fold in half. If it still sticks, wait 1 minute. Forcing it tears it.'),
+  (11024, 'en', 8, 'Cook the second and eat · Repeat with the remaining oil, batter and filling. Do not stack them. Cut into bites, wrap in lettuce with herbs and dip. If the sauce is salty, add water 1 tbsp at a time.'),
+  (11024, 'fr', 1, 'Mélanger la pâte · Mélangez farine de riz, fécule, curcuma et sel. Versez peu à peu l’eau et le lait de coco en fouettant sans grumeaux. Laissez 20 min : la farine s’hydrate et se déchire moins. La pâte doit être bien plus liquide que de la crème.'),
+  (11024, 'fr', 2, 'Préparer sauce et herbes · Dissolvez 1 c. à soupe de sucre dans 3 c. à soupe d’eau tiède, puis ajoutez nuoc-mâm, jus et ail. Lavez laitue et herbes à l’eau courante et secouez. Rincez et égouttez les germes. Émincez la ciboule sur 5 mm et ajoutez-la à la pâte.'),
+  (11024, 'fr', 3, 'Couper la garniture · Émincez finement l’oignon. Retirez le filet noir des crevettes, séchez-les et fendez-les en long. Coupez le porc sur 3 cm, puis lavez mains et ustensiles.'),
+  (11024, 'fr', 4, 'Cuire d’abord la garniture · Chauffez la poêle 1 min à feu moyen et versez 1 c. à café d’huile. Faites revenir porc et oignon 4 min, puis crevettes et nuoc-mâm 2 min. Quand le porc n’est plus rose et les crevettes opaques à cœur, réservez en deux parts.'),
+  (11024, 'fr', 5, 'Verser la pâte · Essuyez la poêle, chauffez 1 min à feu moyen et versez 2½ c. à café d’huile. Remuez la pâte jusqu’au fond. Versez-en la moitié et tournez aussitôt la poêle pour l’étaler. Elle doit grésiller et former de petits trous.'),
+  (11024, 'fr', 6, 'Garnir et couvrir · Posez sur un côté la moitié de la garniture et 50 g de germes. Couvrez et cuisez 3 min à feu moyen. Les germes tombent légèrement.'),
+  (11024, 'fr', 7, 'Rendre croustillant · Découvrez et cuisez encore 3 à 4 min pour sécher. Quand le bord brunit et se soulève seul, pliez en deux. Si ça colle, attendez 1 min. En forçant, vous la déchireriez.'),
+  (11024, 'fr', 8, 'Cuire la seconde et manger · Recommencez avec le reste d’huile, de pâte et de garniture, sans empiler. Coupez en bouchées, roulez dans la laitue avec les herbes et trempez. Sauce trop salée : ajoutez de l’eau par 1 c. à soupe.'),
+  (11025, 'en', 1, 'Chop the pepper · Seed the bell pepper and chop it to 3 mm. Wrap in paper towel and squeeze hard. Leftover water makes the meat slide off the skewer.'),
+  (11025, 'en', 2, 'Knead the meat · Add the pepper, chili flakes, ¾ tsp salt and cumin to the cold lamb. Knead 4 minutes by hand. It is ready when a handful sticks to your palm without falling. Use it straight from the fridge, because the fat melts when warm.'),
+  (11025, 'en', 3, 'Press onto skewers · Divide the meat into 4. Wet your hands, wrap it around the skewer and flatten to 15 cm long and 1.5 cm thick. Pinch both ends tightly. Without skewers, shape it the same way.'),
+  (11025, 'en', 4, 'Chill · Lay on a plate lined with baking paper, cover and refrigerate 30 minutes. Cold meat holds its shape. Wash your hands, bowl and board with detergent.'),
+  (11025, 'en', 5, 'Make the onion salad · Slice the onion 2 mm thin, rub with 1 pinch salt for 5 minutes, rinse and squeeze. Mix with washed chopped parsley and 1 tsp lemon juice. Halve the tomato.'),
+  (11025, 'en', 6, 'Cook the skewers · Heat the pan over medium heat for 2 minutes and brush with 1 tsp oil. Lay in the skewers and leave them 4 minutes. When the base is brown and releases by itself, flip and cook 4 minutes. Cook the sides 1 minute each.'),
+  (11025, 'en', 7, 'Check they are cooked · Put the thermometer in the thickest part. It should hold 75°C or above for 1 minute. Without one, cut it open and look for no pink. If underdone, cover and cook on low 2 minutes more at a time.'),
+  (11025, 'en', 8, 'Char vegetables and warm bread · Rest the meat on a clean plate for 3 minutes. In the same pan, char the tomato and chilies for 4 minutes and warm the bread 30 seconds per side in the meat fat.'),
+  (11025, 'en', 9, 'Serve · Lay bread on two plates with 2 skewers each. Add the vegetables, onion salad and remaining lemon. Wrap the meat in bread. If it is too hot, add plain yogurt.'),
+  (11025, 'fr', 1, 'Hacher le poivron · Épépinez le poivron et hachez-le à 3 mm. Enveloppez-le de papier absorbant et pressez fort. L’eau restante ferait glisser la viande.'),
+  (11025, 'fr', 2, 'Pétrir la viande · Ajoutez à l’agneau froid poivron, piment, ¾ de c. à café de sel et cumin. Pétrissez 4 min à la main. C’est prêt quand une poignée colle à la paume sans tomber. Sortez la viande au dernier moment, car le gras fond à la chaleur.'),
+  (11025, 'fr', 3, 'Garnir les brochettes · Divisez la viande en 4. Mains mouillées, entourez la brochette et aplatissez à 15 cm de long et 1,5 cm d’épaisseur. Pincez bien les deux bouts. Sans brochette, donnez la même forme.'),
+  (11025, 'fr', 4, 'Raffermir au froid · Posez sur une assiette garnie de papier cuisson, couvrez et réfrigérez 30 min. Froide, la viande garde sa forme. Lavez mains, saladier et planche au détergent.'),
+  (11025, 'fr', 5, 'Faire la salade d’oignon · Émincez l’oignon sur 2 mm, frottez-le avec 1 pincée de sel 5 min, rincez et pressez. Mélangez avec le persil lavé et haché et 1 c. à café de jus de citron. Coupez la tomate en deux.'),
+  (11025, 'fr', 6, 'Cuire les brochettes · Chauffez la poêle 2 min à feu moyen et huilez-la avec 1 c. à café d’huile. Posez les brochettes et n’y touchez pas pendant 4 min. Quand le dessous est brun et se détache seul, retournez 4 min. Cuisez les côtés 1 min chacun.'),
+  (11025, 'fr', 7, 'Vérifier la cuisson · Piquez le thermomètre dans la partie la plus épaisse : 75 °C ou plus pendant 1 min. Sinon, ouvrez-la, sans rose. Si besoin, couvrez à feu doux par tranches de 2 min.'),
+  (11025, 'fr', 8, 'Griller légumes et pain · Laissez reposer la viande 3 min sur une assiette propre. Dans la même poêle, grillez tomate et piments 4 min et chauffez le pain 30 secondes par face dans le gras.'),
+  (11025, 'fr', 9, 'Servir · Posez le pain sur deux assiettes avec 2 brochettes chacune. Ajoutez légumes, salade d’oignon et reste de citron. Roulez la viande dans le pain. Trop piquant, servez avec du yaourt nature.'),
+  (11026, 'en', 1, 'About this version · The original uses döner, meat stacked and roasted on an upright spit. At home, thin marinated beef seared over high heat comes close.'),
+  (11026, 'en', 2, 'Marinate the beef · Press the grated onion through a strainer and keep only the juice. Mix it with 2 tbsp yogurt, the oil, ½ tsp salt, oregano and pepper and coat the beef. Cover, refrigerate 45 minutes and wash your hands and tools.'),
+  (11026, 'en', 3, 'Cook the tomato sauce · Melt 10 g butter in a small pan on low and stir the garlic 30 seconds. Add the purée, 50 ml water, ¼ tsp salt and the sugar and simmer 8 minutes on low. When it drops slowly from a spoon, cover to keep warm.'),
+  (11026, 'en', 4, 'Take out the yogurt · Stir the 120 g yogurt smooth and leave at room temperature for 15 minutes. Very cold yogurt cools the meat. Quarter the tomato and halve the chilies.'),
+  (11026, 'en', 5, 'Toast the bread · Cut the bread into 3 cm squares. Toss in a dry pan 3–4 minutes over medium heat until crisp outside. Divide between two plates.'),
+  (11026, 'en', 6, 'Sear the beef · Heat the pan over high heat for 2 minutes. Spread in only half the beef, cook 1 minute 30 seconds, flip and cook 1 minute more. A crowded pan fills with water and boils the meat. Remove when no pink remains and the edges are brown, then cook the rest.'),
+  (11026, 'en', 7, 'Char the vegetables · In the same pan, cook the tomato and chilies 3 minutes over medium heat until marked with brown.'),
+  (11026, 'en', 8, 'Moisten and stack · Spoon half the tomato sauce over the bread to dampen it. Add the beef and the rest of the sauce. Put 60 g yogurt beside each and add the vegetables.'),
+  (11026, 'en', 9, 'Pour on hot butter · Melt 25 g butter in a small pan over medium-low heat. When it foams and smells nutty, turn off the heat and stir in the chili flakes. Pour over the beef at once and eat. Keep your face away, as butter can spit.'),
+  (11026, 'fr', 1, 'Comprendre cette version · L’original utilise du döner, viande empilée et rôtie sur une broche verticale. À la maison, du bœuf fin mariné et saisi à feu vif s’en approche.'),
+  (11026, 'fr', 2, 'Mariner le bœuf · Pressez l’oignon râpé dans une passoire et gardez le jus. Mélangez-le avec 2 c. à soupe de yaourt, l’huile, ½ c. à café de sel, l’origan et le poivre, puis enrobez le bœuf. Couvrez, réfrigérez 45 min et lavez mains et ustensiles.'),
+  (11026, 'fr', 3, 'Cuire la sauce tomate · Faites fondre 10 g de beurre à feu doux et remuez l’ail 30 secondes. Ajoutez purée, 50 ml d’eau, ¼ de c. à café de sel et sucre et mijotez 8 min à feu doux. Quand la sauce tombe lentement de la cuillère, couvrez.'),
+  (11026, 'fr', 4, 'Sortir le yaourt · Lissez les 120 g de yaourt et laissez-les 15 min à température ambiante. Trop froid, il refroidit la viande. Coupez la tomate en quatre et les piments en deux.'),
+  (11026, 'fr', 5, 'Griller le pain · Coupez le pain en carrés de 3 cm. Remuez-les 3 à 4 min dans une poêle sèche à feu moyen, pour les rendre croustillants dehors. Répartissez dans deux assiettes.'),
+  (11026, 'fr', 6, 'Saisir le bœuf · Chauffez la poêle 2 min à feu vif. Étalez seulement la moitié du bœuf, 1 min 30 secondes, puis retournez 1 min. Trop pleine, la poêle rend de l’eau et la viande bout. Retirez quand il n’y a plus de rose et que les bords sont bruns, puis cuisez le reste.'),
+  (11026, 'fr', 7, 'Griller les légumes · Dans la même poêle, cuisez tomate et piments 3 min à feu moyen, jusqu’à des marques brunes.'),
+  (11026, 'fr', 8, 'Imbiber et monter · Versez la moitié de la sauce sur le pain pour l’humidifier. Ajoutez le bœuf et le reste de sauce. Déposez à côté 60 g de yaourt par assiette et les légumes.'),
+  (11026, 'fr', 9, 'Verser le beurre chaud · Faites fondre 25 g de beurre dans une petite casserole à feu moyen-doux. Quand il mousse et sent la noisette, éteignez et ajoutez le piment. Versez aussitôt sur la viande et mangez. Éloignez le visage, le beurre peut gicler.'),
+  (11027, 'en', 1, 'Prepare the yogurt · Crush the garlic finely and mix with the yogurt and 1 pinch salt. Leave at room temperature while you shape, because cold yogurt chills the dumplings. If shaping will take over 1 hour, keep it in the fridge.'),
+  (11027, 'en', 2, 'Make the filling · Chop the onion very finely, about 2 mm, and squeeze it dry. Mix with the beef, ¼ tsp salt and pepper and knead 2 minutes. A fine filling fits small wrappers better.'),
+  (11027, 'en', 3, 'Cut the wrappers · Stack 4 wrappers at a time and cut crosswise into quarters to get 64 squares of 4 cm. They dry fast, so take out only what you need and cover the rest with a damp cloth.'),
+  (11027, 'en', 4, 'Shape · Put a bean-size bit of filling (about ¼ tsp) in the center. Dab the edges with water, bring the four corners together and press the seams tightly. Too much filling bursts them. Place apart on a floured tray.'),
+  (11027, 'en', 5, 'Boil the water · Bring 2 L water and 2 tsp salt to a boil in the large pot. Wash your hands and the board.'),
+  (11027, 'en', 6, 'Boil the dumplings · Add the dumplings and stir once so they do not stick. After they all float, cook 4 minutes more over medium heat. Cut one open. The meat should have no pink and the wrapper should be soft. If not, cook 1 minute more at a time. Lift out with a slotted spoon.'),
+  (11027, 'en', 7, 'Make the chili butter · Melt the butter in a small pan on low. Fry the tomato paste 1 minute, turn off the heat and stir in the chili flakes. Chili fried too long burns and turns bitter. If it is thick, add 1 tbsp cooking water.'),
+  (11027, 'en', 8, 'Serve · Divide the dumplings between two plates and spoon over the yogurt. Drizzle with chili butter to make red streaks and sprinkle with mint. If the yogurt is thick, stir in cooking water 1 tsp at a time until it runs off a spoon.'),
+  (11027, 'fr', 1, 'Préparer le yaourt · Écrasez finement l’ail et mélangez-le au yaourt avec 1 pincée de sel. Laissez à température ambiante pendant le façonnage : froid, il refroidit les raviolis. Si le façonnage doit dépasser 1 h, gardez-le au réfrigérateur.'),
+  (11027, 'fr', 2, 'Faire la farce · Hachez l’oignon très fin, à 2 mm, et pressez-le. Mélangez-le au bœuf avec ¼ de c. à café de sel et le poivre et pétrissez 2 min. Une farce fine entre mieux dans de petits carrés.'),
+  (11027, 'fr', 3, 'Couper la pâte · Empilez 4 feuilles à la fois et coupez-les en croix pour obtenir 64 carrés de 4 cm. Elles sèchent vite : sortez seulement le nécessaire et couvrez le reste d’un linge humide.'),
+  (11027, 'fr', 4, 'Façonner · Posez au centre une bille de farce de la taille d’un haricot (environ ¼ de c. à café). Humidifiez les bords, réunissez les quatre coins et pressez bien les jointures. Trop pleins, ils éclatent. Espacez-les sur un plateau fariné.'),
+  (11027, 'fr', 5, 'Faire bouillir l’eau · Portez 2 l d’eau et 2 c. à café de sel à ébullition dans le grand faitout. Lavez vos mains et la planche.'),
+  (11027, 'fr', 6, 'Cuire les raviolis · Plongez-les et remuez une fois. Quand tous flottent, cuisez encore 4 min à feu moyen. Ouvrez-en un : pas de rose dans la viande et une pâte tendre. Sinon, prolongez par 1 min. Sortez-les à l’écumoire.'),
+  (11027, 'fr', 7, 'Faire le beurre pimenté · Faites fondre le beurre à feu doux. Cuisez le concentré 1 min, éteignez et ajoutez le piment. Cuit trop longtemps, il brûle et devient amer. Trop épais, ajoutez 1 c. à soupe d’eau de cuisson.'),
+  (11027, 'fr', 8, 'Servir · Répartissez les raviolis dans deux assiettes et nappez de yaourt. Versez le beurre en filets rouges et parsemez de menthe. Si le yaourt est épais, détendez-le avec de l’eau de cuisson par 1 c. à café, jusqu’à ce qu’il coule.'),
+  (11028, 'en', 1, 'Make the dough · Mix the flour, yeast and sugar in a bowl and stir in the 120 ml water. When it clumps, add ½ tsp salt and 1 tbsp olive oil and knead 8 minutes until smooth and soft. If it is very sticky, add flour 1 tsp at a time.'),
+  (11028, 'en', 2, 'Let it rise · Cover the bowl with wrap and leave in a warm room for 1 hour until doubled. A finger dent should spring back slowly. On a cold day wait 15 minutes more at a time.'),
+  (11028, 'en', 3, 'Chop the vegetables · Chop the onion and pepper to 5 mm. Scoop out the tomato seeds with a spoon and dice the flesh 5 mm. The watery seeds would make the bread soggy.'),
+  (11028, 'en', 4, 'Cook the filling · Heat 1 tsp olive oil in a pan over medium heat and fry the onion and pepper 3 minutes. Add the beef and break it up for 5 minutes. Add the tomato, paste, ½ tsp salt and pepper and cook 5 minutes more. The pan should be dry and the meat without pink. Spread on a plate and cool 15 minutes.'),
+  (11028, 'en', 5, 'Preheat the oven · Put the tray in the oven and preheat to 230°C. Mix the yolk and milk. Check the heat limit of your baking paper.'),
+  (11028, 'en', 6, 'Roll the dough · Press out the gas gently and divide in two. On floured baking paper roll each into an oval 28 cm long and 14 cm wide. If it shrinks, cover and rest 10 minutes.'),
+  (11028, 'en', 7, 'Shape the boats · Spread half the filling on each, leaving a 2 cm rim. Fold the long sides inward, bring the ends together and twist and pinch them tightly. If an end opens, dab with water and press again. Brush the rim with yolk.'),
+  (11028, 'en', 8, 'Bake · Slide with the paper onto the hot tray and bake 13–16 minutes. The rim should be deep brown, the base golden, and it should sound hollow when tapped. If the top browns too fast, cover with foil.'),
+  (11028, 'en', 9, 'Cool and eat · Take out with gloves and cool on a rack for 5 minutes. Cut 3 cm wide, one pide per person, and squeeze lemon over. Refrigerate leftovers within 2 hours.'),
+  (11028, 'fr', 1, 'Faire la pâte · Mélangez farine, levure et sucre, puis incorporez les 120 ml d’eau. Quand la pâte se forme, ajoutez ½ c. à café de sel et 1 c. à soupe d’huile et pétrissez 8 min, jusqu’à une pâte lisse et souple. Trop collante, ajoutez de la farine par 1 c. à café.'),
+  (11028, 'fr', 2, 'Laisser lever · Filmez le saladier et laissez 1 h dans une pièce chaude, jusqu’à ce que la pâte double. La trace d’un doigt doit revenir lentement. S’il fait froid, prolongez par 15 min.'),
+  (11028, 'fr', 3, 'Hacher les légumes · Hachez oignon et poivron à 5 mm. Épépinez la tomate à la cuillère et coupez-la en dés de 5 mm. Les graines pleines d’eau détremperaient le pain.'),
+  (11028, 'fr', 4, 'Cuire la farce · Chauffez 1 c. à café d’huile à feu moyen et faites revenir oignon et poivron 3 min. Ajoutez le bœuf et émiettez-le 5 min. Ajoutez tomate, concentré, ½ c. à café de sel et poivre, encore 5 min. La poêle doit être sèche et la viande sans rose. Étalez sur une assiette et laissez refroidir 15 min.'),
+  (11028, 'fr', 5, 'Préchauffer · Mettez la plaque au four et préchauffez à 230 °C. Mélangez jaune et lait. Vérifiez la température maximale de votre papier cuisson.'),
+  (11028, 'fr', 6, 'Étaler la pâte · Chassez doucement le gaz et divisez en deux. Sur du papier fariné, étalez des ovales de 28 cm de long et 14 cm de large. Si la pâte se rétracte, couvrez et attendez 10 min.'),
+  (11028, 'fr', 7, 'Former les barques · Étalez la moitié de la farce sur chacune en laissant un bord de 2 cm. Rabattez les longs côtés, réunissez les bouts, tordez et pincez fort. S’ils s’ouvrent, humidifiez et recollez. Dorez les bords au jaune.'),
+  (11028, 'fr', 8, 'Cuire · Glissez avec le papier sur la plaque chaude, 13 à 16 min. Les bords sont brun foncé, le dessous doré, et le pain sonne creux. Si le dessus brunit trop vite, couvrez d’aluminium.'),
+  (11028, 'fr', 9, 'Laisser tiédir et manger · Sortez avec des gants et laissez 5 min sur une grille. Coupez sur 3 cm de large, une pide par personne, et arrosez de citron. Réfrigérez les restes avant 2 h.'),
+  (11029, 'en', 1, 'Make the dough · Mix the flour and yeast and stir in the 95 ml water. Add ½ tsp salt and 1 tsp olive oil and knead 6 minutes until smooth. Divide into 2 balls, cover with wrap and rest 40 minutes.'),
+  (11029, 'en', 2, 'Chop the topping vegetables · Seed the tomato. Chop the tomato, 40 g onion, pepper and 10 g parsley very finely, about 2 mm. Drain in a strainer for 5 minutes. Coarse or wet pieces cook unevenly and make the bread soggy.'),
+  (11029, 'en', 3, 'Mix the topping · Add the vegetables, paste, chili flakes, ½ tsp salt and 1 tsp olive oil to the lamb. Rub with a spoon until smooth like jam. Refrigerate and wash your hands and tools.'),
+  (11029, 'en', 4, 'Preheat the oven · Put the tray upside down near the top and preheat to 240°C for 25 minutes. If your baking paper has a lower limit, use that temperature and bake 2–3 minutes longer.'),
+  (11029, 'en', 5, 'Roll thin · Dust the paper and roll one ball to 24 cm wide and 2 mm thick. It must be thin enough to see through to roll up later. If it shrinks, rest 5 minutes.'),
+  (11029, 'en', 6, 'Spread the meat · Put on half the topping and press it out to the edge in a layer of 1–2 mm with your fingertips or a spoon. Thick heaps stay raw inside.'),
+  (11029, 'en', 7, 'Bake · Slide the paper onto the hot tray and bake 7–9 minutes. The edge should be brown and the middle of the meat without pink. Take it out before it turns brittle, or it will not roll.'),
+  (11029, 'en', 8, 'Bake the second · Cover the first with a clean cloth to keep it soft. Repeat with the remaining dough and topping.'),
+  (11029, 'en', 9, 'Roll and eat · Slice the serving onion 2 mm thin and wash the 5 g parsley. Put one bread on each plate, add onion and parsley and squeeze on lemon. Roll up and eat. If it has hardened, wrap in a cloth for 5 minutes.'),
+  (11029, 'fr', 1, 'Faire la pâte · Mélangez farine et levure et versez les 95 ml d’eau. Ajoutez ½ c. à café de sel et 1 c. à café d’huile et pétrissez 6 min. Divisez en 2 boules, filmez et laissez 40 min.'),
+  (11029, 'fr', 2, 'Hacher les légumes · Épépinez la tomate. Hachez très fin, à 2 mm, tomate, 40 g d’oignon, poivron et 10 g de persil. Égouttez 5 min. Trop gros ou humides, ils cuisent mal et détrempent la pâte.'),
+  (11029, 'fr', 3, 'Mélanger la garniture · Ajoutez à l’agneau les légumes, le concentré, le piment, ½ c. à café de sel et 1 c. à café d’huile. Travaillez à la cuillère jusqu’à une texture de confiture. Réfrigérez et lavez mains et ustensiles.'),
+  (11029, 'fr', 4, 'Préchauffer · Retournez la plaque en haut du four et préchauffez à 240 °C pendant 25 min. Si votre papier supporte moins, réglez-vous dessus et cuisez 2 à 3 min de plus.'),
+  (11029, 'fr', 5, 'Étaler finement · Farinez le papier et étalez une boule à 24 cm de diamètre et 2 mm d’épaisseur. Elle doit être presque transparente pour se rouler. Si elle se rétracte, attendez 5 min.'),
+  (11029, 'fr', 6, 'Étaler la viande · Posez la moitié de la garniture et étalez-la jusqu’au bord en couche de 1–2 mm, du bout des doigts ou à la cuillère. Trop épaisse, elle reste crue.'),
+  (11029, 'fr', 7, 'Cuire · Glissez le papier sur la plaque chaude, 7 à 9 min. Le bord est brun et la viande sans rose au centre. Sortez-la avant qu’elle ne devienne cassante, sinon elle ne se roulera pas.'),
+  (11029, 'fr', 8, 'Cuire la seconde · Couvrez la première d’un linge propre pour la garder souple. Recommencez avec le reste.'),
+  (11029, 'fr', 9, 'Rouler et manger · Émincez l’oignon de service sur 2 mm et lavez les 5 g de persil. Posez une galette par assiette, ajoutez oignon et persil et arrosez de citron. Roulez et mangez. Si elle a durci, enveloppez-la d’un linge 5 min.'),
+  (11030, 'en', 1, 'Peel the tomatoes · Cut a shallow cross in the base of each tomato, dip in boiling water for 30 seconds and move to cold water. Pull off the loosened skin and chop to 1 cm, keeping the juice. You can leave the skin on, but it is a little tough.'),
+  (11030, 'en', 2, 'Prepare the rest · Halve and seed the peppers and cut to 1 cm. Chop the onion to 5 mm. Do not touch your eyes after handling peppers. Wash and chop the parsley.'),
+  (11030, 'en', 3, 'Soften onion and peppers · Heat 2 tbsp olive oil in the pan over medium-low heat. Fry the onion 3 minutes, add the peppers and fry 3 minutes more. They should be soft and glossy, not brown.'),
+  (11030, 'en', 4, 'Cook down the tomatoes · Add the tomatoes with juice, paste, ½ tsp salt and chili flakes. Boil 7–8 minutes over medium heat, stirring. It is ready when a line drawn across the pan closes slowly. If still watery, cook 2 minutes more.'),
+  (11030, 'en', 5, 'Check the eggs · Crack the eggs one at a time into a small bowl to check for shell and freshness, then combine. Break the yolks with just two or three strokes of a fork. Fully beaten eggs lose their texture. Wash your hands.'),
+  (11030, 'en', 6, 'Add the eggs · Lower the heat to low and pour the eggs in evenly. Leave 30 seconds, then push in large strokes from the edge to the center. Stir only once every 20 seconds.'),
+  (11030, 'en', 7, 'Set the eggs · Cook 2–3 minutes until no runny white or yolk is left, then turn off the heat. It can look moist, but nothing should be clear. Stop before it turns firm, because the heat left in the pan finishes it.'),
+  (11030, 'en', 8, 'Serve · Sprinkle with pepper and parsley. Serve in the pan or on two plates and scoop up with bread right away. If it is sour, add 1 pinch sugar. If bland, add 1 pinch salt.'),
+  (11030, 'fr', 1, 'Peler les tomates · Incisez une croix sous chaque tomate, plongez-les 30 secondes dans l’eau bouillante puis dans l’eau froide. Retirez la peau et coupez en dés de 1 cm en gardant le jus. Vous pouvez laisser la peau, un peu plus ferme.'),
+  (11030, 'fr', 2, 'Préparer le reste · Fendez et épépinez les piments, puis coupez-les sur 1 cm. Hachez l’oignon à 5 mm. Ne touchez pas vos yeux après les piments. Lavez et hachez le persil.'),
+  (11030, 'fr', 3, 'Attendrir oignon et piments · Chauffez 2 c. à soupe d’huile à feu moyen-doux. Faites revenir l’oignon 3 min, ajoutez les piments, encore 3 min. Ils doivent être tendres et brillants, pas bruns.'),
+  (11030, 'fr', 4, 'Réduire les tomates · Ajoutez tomates et jus, concentré, ½ c. à café de sel et piment. Cuisez 7 à 8 min à feu moyen en remuant. C’est prêt quand un sillon tracé au fond se referme lentement. Trop liquide, prolongez de 2 min.'),
+  (11030, 'fr', 5, 'Vérifier les œufs · Cassez les œufs un à un dans un petit bol pour vérifier, puis réunissez-les. Percez les jaunes de deux ou trois coups de fourchette. Trop battus, ils perdent leur texture. Lavez vos mains.'),
+  (11030, 'fr', 6, 'Ajouter les œufs · Baissez à feu doux et versez les œufs partout. Attendez 30 secondes, puis poussez à grands gestes du bord vers le centre. Ne remuez qu’une fois toutes les 20 secondes.'),
+  (11030, 'fr', 7, 'Juger la cuisson · Cuisez 2 à 3 min, jusqu’à ce que blancs et jaunes ne coulent plus, puis éteignez. C’est moelleux, mais rien ne doit être transparent. Arrêtez avant que ce soit ferme, la chaleur restante finit la cuisson.'),
+  (11030, 'fr', 8, 'Servir · Poivrez et parsemez de persil. Servez dans la poêle ou dans deux assiettes, à saucer aussitôt avec le pain. Trop acide, ajoutez 1 pincée de sucre. Trop fade, 1 pincée de sel.');
+
+-- version 20
+-- Full beginner recipes in ko, en and fr for foods 31, 32, 33, 34, 35, 36, 37, 38, 39, 40.
+
+DELETE FROM recipe_step_translation WHERE recipe_id IN (11031,11032,11033,11034,11035,11036,11037,11038,11039,11040);
+
+DELETE FROM recipe_step WHERE recipe_id IN (11031,11032,11033,11034,11035,11036,11037,11038,11039,11040);
+
+WITH titles(id, title) AS (VALUES
+  (11031, '시미트 · 참깨 고리빵 2개'),
+  (11032, '시금치 뵈렉 · 돌돌 만 필로 파이'),
+  (11033, '메르지메크 초르바스 · 붉은 렌틸콩 수프'),
+  (11034, '쿰피르 · 속을 채운 구운 감자'),
+  (11035, '피스타치오 바클라바 · 작은 틀 1판'),
+  (11036, '퀴네페 · 치즈를 넣은 카다이프'),
+  (11037, '동태찌개 · 무와 두부를 넣은 얼큰한 찌개'),
+  (11038, '간장게장 · 익힌 꽃게 간장 절임'),
+  (11039, '불고기 · 간장과 배 양념'),
+  (11040, '떡볶이 · 밀떡과 어묵')
+)
+UPDATE recipe SET title = (SELECT title FROM titles WHERE titles.id = recipe.id)
+WHERE id IN (SELECT id FROM titles);
+
+INSERT INTO recipe_step(recipe_id, step_no, instruction) VALUES
+  (11031, 0, '전체 약 2시간 · 반죽 15분, 첫 발효 50분, 모양 잡기와 둘째 발효 30분, 굽기와 식히기 25분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 오븐 팬, 유산지, 큰 볼, 넓은 접시 2개, 마른 팬, 식힘망
+반죽 · 강력분 200g, 미지근한 물(35°C 안팎) 120ml, 인스턴트 드라이이스트 1작은술, 설탕 1작은술, 소금 ½작은술, 식용유 1큰술
+겉옷 · 포도당밀(페크메즈) 3큰술(없으면 조청), 물 3큰술, 밀가루 1작은술, 참깨 70g
+곁들임 · 크림치즈나 페타 치즈 40g, 오이 ½개'),
+  (11031, 1, '반죽 만들기 · 볼에 강력분, 이스트, 설탕을 섞고 물 120ml를 부어 저어요. 뭉치면 소금 ½작은술과 식용유 1큰술을 넣어 10분 치대요. 겉이 매끈하고 조금 단단한 반죽이 맞아요. 꼬았을 때 모양이 잘 남아요.'),
+  (11031, 2, '첫 발효 · 볼에 담아 랩을 씌우고 따뜻한 실내에 50분 둬요. 약 1.5~2배로 부풀면 돼요. 덜 부풀면 10분씩 더 기다려요.'),
+  (11031, 3, '참깨 볶기 · 기름 없는 팬에 참깨를 넣고 약불에서 4~5분 계속 저어요. 연한 갈색이 되고 고소한 냄새가 나면 바로 접시에 덜어요. 팬에 두면 남은 열로 타요. 이미 볶은 참깨면 이 단계를 건너뛰어요.'),
+  (11031, 4, '당밀물 섞기 · 넓은 접시에 당밀 3큰술, 물 3큰술, 밀가루 1작은술을 덩어리 없이 풀어요. 이 물이 참깨를 붙이고 굽는 동안 진한 갈색을 내요.'),
+  (11031, 5, '길게 꼬기 · 반죽을 눌러 가스를 빼고 4등분해요. 손바닥으로 굴려 길이 50cm 줄을 만들어요. 줄어들면 5분 쉬게 해요. 두 줄을 나란히 놓고 양 끝을 반대 방향으로 굴려 꼬아요.'),
+  (11031, 6, '고리 만들기 · 꼰 반죽의 양 끝을 3cm 겹쳐 손바닥으로 눌러 굴려 붙여요. 지름 16cm쯤의 고리 2개가 나와요. 제대로 안 붙으면 굽다가 벌어져요.'),
+  (11031, 7, '겉옷 입히고 둘째 발효 · 고리를 당밀물에 앞뒤로 담갔다가 물기를 떨어뜨리고 참깨에 눌러 빼곡히 묻혀요. 유산지를 깐 팬에 놓고 20분 둬요. 그동안 오븐을 210°C로 예열해요.'),
+  (11031, 8, '굽기 · 오븐 가운데 칸에서 16~20분 구워요. 겉이 진한 갈색이고 바닥을 두드렸을 때 속이 빈 소리가 나면 돼요. 10분 뒤에 이미 진하면 포일을 살짝 덮어요.'),
+  (11031, 9, '식혀 먹기 · 장갑을 끼고 꺼내 식힘망에서 10분 식혀요. 뜨거울 때 자르면 속이 떡처럼 뭉쳐요. 하나씩 나눠 치즈와 오이를 곁들여요. 남으면 얼렸다가 180°C에서 5분 데워요.'),
+  (11032, 0, '전체 약 1시간 20분 · 속 만들기 25분, 말기 20분, 굽기와 식히기 35분(필로는 전날 냉장 해동) · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 지름 24cm 둥근 오븐 팬, 큰 팬, 붓, 볼, 젖은 행주, 체
+반죽 · 냉동 필로 반죽 6장(약 30×40cm), 버터 40g, 우유 2큰술
+속 · 시금치 250g, 양파 80g(½개), 페타 치즈 100g, 달걀 1개, 올리브유 1큰술, 후추 ¼작은술
+겉 · 참깨 1작은술'),
+  (11032, 1, '필로 해동하기 · 필로를 전날 냉장고로 옮겨 포장째 녹여요. 쓰기 30분 전에 실온에 꺼내요. 포장을 일찍 열거나 언 채로 펴면 부서져요.'),
+  (11032, 2, '시금치 씻고 썰기 · 시금치 뿌리를 자르고 물에 흔들어 3번 씻어 흙을 없애요. 물기를 빼고 2cm로 썰어요. 양파는 5mm로 다져요.'),
+  (11032, 3, '속 볶기 · 큰 팬에 올리브유 1큰술을 두르고 중불에서 양파를 4분 볶아요. 시금치를 나눠 넣고 3분 볶아 숨을 죽여요. 체에 담아 10분 식힌 뒤 손으로 물을 꼭 짜요. 물이 남으면 바닥이 눅눅해져요.'),
+  (11032, 4, '치즈 섞기 · 볼에 시금치와 양파, 부순 페타, 달걀의 흰자, 후추를 섞어요. 노른자는 겉에 바르려고 따로 둬요. 페타가 짜서 소금은 넣지 않아요.'),
+  (11032, 5, '버터 바르기 준비하기 · 오븐을 190°C로 예열해요. 버터를 약불에서 녹여 우유 2큰술과 섞어요. 팬에 얇게 발라요. 필로는 쓸 때만 꺼내고 나머지는 살짝 젖은 행주로 덮어 마르지 않게 해요.'),
+  (11032, 6, '돌돌 말기 · 필로 1장에 버터를 얇게 바르고 한 장을 더 겹쳐 발라요. 긴 쪽 가장자리 3cm 안에 속의 ⅓을 길게 놓고 느슨하게 말아요. 같은 방법으로 3줄을 만들어요. 너무 꽉 말면 구울 때 터져요.'),
+  (11032, 7, '나선으로 놓기 · 첫 줄을 팬 가운데에서 달팽이처럼 감고 나머지를 이어 붙여요. 찢어진 곳은 필로 조각에 버터를 발라 덧대요. 노른자와 남은 버터를 섞어 겉에 바르고 참깨를 뿌려요.'),
+  (11032, 8, '굽기 · 가운데 칸에서 25~30분 구워요. 위와 바닥이 모두 진한 노란 갈색이고 눌렀을 때 바삭 소리가 나면 돼요. 속의 달걀이 익도록 가운데가 74°C 이상인지 온도계로 보면 확실해요. 위만 타면 포일을 덮어요.'),
+  (11032, 9, '식혀 자르기 · 꺼내 10분 식혀요. 바로 자르면 속이 흘러요. 빵칼로 톱질하듯 4조각으로 잘라 두 사람이 먹어요. 남으면 냉장해 다음 날까지 먹고 180°C에서 8분 데워요.'),
+  (11033, 0, '전체 약 45분 · 준비 10분, 끓이기 30분, 갈고 마무리 5분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 20cm 두꺼운 냄비와 뚜껑, 체, 핸드블렌더(없으면 감자 으깨개), 작은 팬
+수프 · 붉은 렌틸콩 150g, 양파 100g(½개), 당근 70g(½개), 감자 100g(작은 것 1개), 마늘 1쪽, 토마토 페이스트 1큰술
+국물 · 물 900ml, 채소스톡 가루 1작은술, 소금 ½작은술, 커민 가루 ½작은술, 올리브유 1큰술
+마무리 · 버터 15g, 고춧가루 ½작은술, 말린 민트 ½작은술, 레몬 ½개, 빵 2조각'),
+  (11033, 1, '렌틸콩 씻기 · 쟁반에 렌틸콩을 펴 작은 돌이나 검은 콩을 골라내요. 체에 담아 찬물에 3~4번 헹궈 물이 거의 맑아지게 해요. 붉은 렌틸콩은 불리지 않아도 돼요.'),
+  (11033, 2, '채소 썰기 · 양파, 당근, 감자는 껍질을 벗겨 1cm 크기로 썰어요. 나중에 갈아도 크기가 비슷해야 같이 익어요. 마늘은 얇게 썰어요.'),
+  (11033, 3, '채소 볶기 · 냄비에 올리브유 1큰술을 두르고 중불에서 양파와 당근을 5분 볶아요. 양파가 투명해지면 마늘과 토마토 페이스트를 넣고 1분 더 저어요. 페이스트를 볶으면 신맛이 줄어요.'),
+  (11033, 4, '끓이기 · 렌틸콩, 감자, 물 900ml, 스톡 가루, 커민을 넣고 센불에서 끓여요. 떠오르는 거품을 걷고 약불로 줄여요. 뚜껑을 비스듬히 덮고 20~25분 끓이며 5분마다 바닥을 저어요. 렌틸콩은 바닥에 잘 눌어붙어요.'),
+  (11033, 5, '익힘 보기 · 렌틸콩이 형태 없이 풀어지고 당근이 숟가락에 쉽게 으깨지면 불을 꺼요. 단단하면 뜨거운 물 50ml를 넣고 5분 더 끓여요.'),
+  (11033, 6, '곱게 갈기 · 냄비를 불에서 내려 3분 식혀요. 블렌더 날을 완전히 담근 뒤 켜서 1~2분 갈아요. 날이 물 위로 나오면 뜨거운 수프가 튀어요. 으깨개를 쓰면 조금 거친 수프가 돼요.'),
+  (11033, 7, '농도와 간 맞추기 · 약불에 다시 올려 2분 데워요. 숟가락에서 끊기지 않고 흐르면 알맞아요. 되면 뜨거운 물을 50ml씩, 묽으면 3분 더 끓여요. 소금은 맛을 보며 ½작은술 안에서 넣어요.'),
+  (11033, 8, '고추 버터 얹어 내기 · 작은 팬에 버터를 약불로 녹이고 불을 끈 뒤 고춧가루와 민트를 섞어요. 두 그릇에 수프를 담고 버터를 둘러요. 먹기 직전 레몬을 짜고 빵을 곁들여요.'),
+  (11034, 0, '전체 약 1시간 40분 · 준비 10분, 굽기 1시간 15분(그동안 토핑을 준비해요), 채우기 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 오븐 팬, 솔, 포크 2개, 작은 냄비, 오븐 장갑
+감자 · 분이 많은 큰 감자 2개(각 300~350g), 식용유 1작은술, 소금 ½작은술
+속살 · 버터 30g, 모차렐라 또는 카샤르 치즈 간 것 80g, 소금 ¼작은술
+토핑 · 소시지 60g(2개), 통조림 옥수수 4큰술, 씨 뺀 올리브 6개, 오이피클 40g, 적양배추 40g, 플레인 요거트 2큰술, 마요네즈 1큰술, 케첩 1큰술'),
+  (11034, 1, '감자 고르고 씻기 · 크기가 비슷하고 싹이나 초록색 부분이 없는 감자를 골라요. 껍질째 먹으니 솔로 문질러 씻고 물기를 완전히 닦아요. 오븐을 200°C로 예열해요.'),
+  (11034, 2, '구멍 내기 · 포크로 감자를 돌려가며 8번쯤 찔러요. 구멍이 없으면 김이 갇혀 터질 수 있어요. 식용유 1작은술과 소금 ½작은술을 겉에 발라요.'),
+  (11034, 3, '감자 굽기 · 오븐 팬에 놓고 가운데 칸에서 65~75분 구워요. 30분 뒤 한 번 뒤집어요. 꼬치가 가운데까지 힘없이 들어가고 겉을 장갑 낀 손으로 눌렀을 때 들어가면 돼요. 걸리면 10분씩 더 구워요.'),
+  (11034, 4, '시간 줄이기 · 급하면 구멍 낸 감자를 전자레인지에 8분 돌리고 200°C 오븐에서 25분 구워요. 껍질은 바삭하고 속은 같은 정도로 익어요.'),
+  (11034, 5, '토핑 준비하기 · 소시지는 끓는 물에 5분 삶아 속까지 뜨겁게 데우고 5mm로 썰어요. 옥수수와 올리브는 물기를 빼고, 올리브와 피클은 5mm로 썰어요. 적양배추는 씻어 2mm로 채 썰어요.'),
+  (11034, 6, '소스 섞기 · 요거트 2큰술과 마요네즈 1큰술을 섞어요. 케첩은 따로 둬요.'),
+  (11034, 7, '속살 으깨기 · 장갑을 끼고 감자 위를 길게 가르되 바닥 1cm는 남겨요. 양끝을 안으로 밀어 벌려요. 뜨거울 때 버터, 치즈, 소금 ¼작은술을 반씩 넣고 포크로 속살을 긁어 2분 섞어요. 치즈가 실처럼 늘어나면 돼요. 식으면 치즈가 안 녹아요.'),
+  (11034, 8, '토핑 올려 먹기 · 접시 두 개에 감자를 놓고 토핑을 색이 섞이게 올려요. 소스와 케첩을 뿌리고 뜨거울 때 속살과 함께 떠먹어요. 치즈가 덜 녹았으면 토핑 전에 오븐에 3분 더 넣어요.'),
+  (11035, 0, '전체 약 2시간 40분 · 시럽 15분, 쌓기 30분, 굽기 35분, 시럽 먹이기 1시간 20분(필로는 전날 냉장 해동) · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 15×20cm 금속 틀, 작은 냄비, 붓, 잘 드는 칼, 푸드 프로세서나 칼, 젖은 행주
+시럽 · 설탕 100g, 물 80ml, 레몬즙 1작은술
+층 · 냉동 필로 반죽 10장, 무염 피스타치오 100g, 무염 버터 80g'),
+  (11035, 1, '필로 해동하기 · 필로를 전날 냉장고에서 포장째 녹이고 쓰기 30분 전에 실온에 꺼내요. 만들기 직전까지 포장을 열지 마세요. 이 분량은 작은 조각 12개라 두 사람이 한 번에 2~3개씩 먹고 남겨요.'),
+  (11035, 2, '시럽 끓이기 · 냄비에 설탕과 물 80ml를 넣고 중불에서 저어 녹여요. 끓으면 젓지 말고 약불에서 6분 끓여요. 레몬즙을 넣고 1분 뒤 불을 꺼요. 완전히 식혀요. 차가운 시럽을 뜨거운 바클라바에 부어야 바삭해요.'),
+  (11035, 3, '피스타치오 다지기 · 피스타치오를 2~3mm로 다져요. 프로세서는 1초씩 끊어 돌려요. 오래 돌리면 기름이 나와 뭉쳐요. 1큰술은 장식용으로 덜어 둬요.'),
+  (11035, 4, '버터 맑게 만들기 · 버터를 약불에서 저어 말고 5분 녹여요. 위의 흰 거품을 걷고 바닥의 하얀 물이 안 들어가게 맑은 기름만 따라요. 하얀 부분은 구울 때 타기 쉬워요. 오븐을 175°C로 예열해요.'),
+  (11035, 5, '아래층 쌓기 · 필로를 틀 크기로 잘라 젖은 행주로 덮어요. 틀에 버터를 바르고 필로 한 장을 깔아 버터를 얇게 발라요. 이렇게 5장을 쌓아요. 잘린 조각은 이어 붙여 중간층에 써도 돼요.'),
+  (11035, 6, '속과 위층 쌓기 · 피스타치오를 고르게 펴고 살짝 눌러요. 나머지 필로 5장도 한 장씩 버터를 바르며 덮어요. 맨 위는 찢어지지 않은 장을 쓰고 버터를 넉넉히 발라요.'),
+  (11035, 7, '굽기 전에 자르기 · 잘 드는 칼로 바닥까지 12조각으로 잘라요. 구운 뒤 자르면 부서지고 시럽이 고르게 안 스며들어요. 필로가 밀리면 냉장고에 10분 넣어 굳혀요.'),
+  (11035, 8, '굽기 · 가운데 칸에서 30~35분 구워요. 위와 옆이 황금색이고 아래층까지 바삭하게 보여야 해요. 위가 먼저 진해지면 포일을 덮고 더 구워요.'),
+  (11035, 9, '시럽 먹이기 · 꺼내자마자 식은 시럽을 칼집을 따라 천천히 고루 부어요. 지글거리는 소리가 나면 맞아요. 덮지 말고 실온에 1시간 20분 둬요. 남긴 피스타치오를 뿌려요. 밀폐해 실온에서 3일 안에 먹어요.'),
+  (11036, 0, '전체 약 45분 · 시럽 10분, 준비 15분, 굽기 20분(카다이프는 전날 냉장 해동) · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 18~20cm 두꺼운 코팅 팬, 작은 냄비, 볼, 가위, 팬보다 큰 평평한 접시, 붓
+시럽 · 설탕 80g, 물 80ml, 레몬즙 ½작은술
+반죽과 치즈 · 카다이프(가는 실 모양 반죽) 150g, 무염 버터 50g, 저수분 모차렐라 120g(덩어리)
+마무리 · 다진 무염 피스타치오 1큰술'),
+  (11036, 1, '시럽 끓이기 · 냄비에 설탕과 물 80ml를 넣고 중불에서 녹여요. 끓으면 젓지 말고 약불에서 5분 끓여요. 레몬즙을 넣고 불을 꺼 완전히 식혀요. 너무 오래 끓이면 식으면서 굳어요.'),
+  (11036, 2, '치즈 준비하기 · 모차렐라를 굵게 갈거나 5mm로 썰어 키친타월로 물기를 닦아요. 수분이 많은 생모차렐라를 쓰면 반죽이 눅눅해져요. 써야 한다면 전날 썰어 냉장고에서 물기를 빼요.'),
+  (11036, 3, '카다이프 풀기 · 해동한 카다이프를 가위로 3cm 길이로 자르고 뭉친 실을 손으로 풀어요. 공기에 두면 금방 마르니 바로 다음 단계로 가요.'),
+  (11036, 4, '버터 버무리기 · 버터를 약불에서 녹여 5분 식혀요. 1큰술은 팬에 바를 몫으로 덜고 나머지를 카다이프에 부어요. 손가락으로 비벼 하얗게 마른 실이 없게 해요.'),
+  (11036, 5, '눌러 담기 · 팬 바닥과 옆에 버터를 발라요. 카다이프 절반을 깔고 컵 바닥으로 꾹 눌러요. 가장자리 1cm를 비우고 치즈를 펴요. 나머지로 덮어 가장자리까지 단단히 눌러요. 치즈가 새면 타서 붙어요.'),
+  (11036, 6, '첫 면 굽기 · 팬을 중약불에 올려 8~9분 구워요. 1분마다 팬을 조금씩 돌려 고르게 익혀요. 가장자리를 들어 봐서 바닥이 진한 황금색이면 돼요. 연한 색이면 1분씩 더 구워요.'),
+  (11036, 7, '뒤집기 · 불을 끄고 접시를 팬 위에 덮어요. 장갑을 낀 손으로 접시를 꼭 누르고 한 번에 뒤집어요. 팬으로 다시 밀어 넣고 흐트러진 곳을 눌러요. 뜨거운 버터가 흐를 수 있으니 싱크대 쪽에서 해요.'),
+  (11036, 8, '둘째 면 굽기 · 중약불에서 6~7분 더 구워 반대쪽도 황금색으로 만들어요. 가운데를 눌렀을 때 말랑하면 치즈가 녹은 거예요.'),
+  (11036, 9, '시럽 붓고 먹기 · 불을 끄고 식은 시럽의 ⅔를 고루 부어 1분 스며들게 해요. 맛을 보고 나머지를 더해요. 피스타치오를 뿌려 반으로 나눠요. 식으면 치즈가 굳으니 바로 먹고, 뜨거운 치즈에 데지 않게 조심해요.'),
+  (11037, 0, '전체 약 50분 · 준비 15분, 조리 35분(동태는 전날 냉장 해동) · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 24cm 냄비, 도마와 칼, 국자, 가위, 작은 그릇
+주재료 · 손질한 동태 토막 500g(약 4토막), 무 200g(4cm 토막), 두부 150g(½모), 콩나물 80g, 대파 40g(½대), 청양고추 1개(안 넣어도 돼요)
+국물 · 물 900ml, 다시마 5g(5×10cm 1장)
+양념장 · 고춧가루 2큰술, 국간장 1큰술, 맛술 1큰술, 다진 마늘 1큰술, 다진 생강 ½작은술, 된장 1작은술, 물 2큰술, 소금 ¼작은술
+곁들임 · 따뜻한 밥 2공기'),
+  (11037, 1, '동태 해동하기 · 동태를 그릇에 담아 전날 냉장고 아래 칸으로 옮겨 녹여요. 실온에 두면 겉에 세균이 늘어요. 급하면 새지 않는 봉지에 넣어 찬물에 1시간 담그고 물을 30분마다 갈아요.'),
+  (11037, 2, '동태 손질하기 · 가위로 지느러미를 자르고 배 안의 검은 막과 핏덩이를 숟가락으로 긁어내요. 아가미가 남아 있으면 떼요. 볼 안에서 물을 약하게 틀어 헹구고 키친타월로 닦아요. 싱크대와 손, 도구를 세제로 씻어요.'),
+  (11037, 3, '양념장 섞기 · 작은 그릇에 양념장 재료를 소금만 빼고 모두 섞어요. 10분 두면 고춧가루가 불어 국물이 텁텁하지 않아요. 된장은 비린내를 줄여요.'),
+  (11037, 4, '채소 썰기 · 무는 껍질을 벗겨 3×4cm, 5mm 두께로 나박하게 썰어요. 두부는 2cm 두께로, 대파와 고추는 5mm로 어슷하게 썰어요. 콩나물은 씻어 콩 껍질을 골라내요.'),
+  (11037, 5, '무 먼저 끓이기 · 냄비에 물 900ml, 다시마, 무를 넣고 중불에 올려요. 끓기 시작하면 다시마를 건지고 8분 더 끓여요. 무 가장자리가 투명해지면 돼요.'),
+  (11037, 6, '동태 넣기 · 국물이 팔팔 끓을 때 동태와 양념장을 넣어요. 찬 국물에 넣으면 비리고 살이 부서져요. 다시 끓으면 거품을 걷고 중불에서 뚜껑을 연 채 8분 끓여요. 젓지 말고 국물을 끼얹어요.'),
+  (11037, 7, '콩나물과 두부 넣기 · 콩나물, 두부를 넣고 뚜껑을 연 채 5분 더 끓여요. 콩나물이 투명해지고 두부 속이 뜨거워지면 돼요.'),
+  (11037, 8, '익힘 확인하기 · 가장 두꺼운 동태 토막을 젓가락으로 벌려요. 뼈 옆까지 하얗고 쉽게 갈라지면 익은 거예요. 온도계로는 63°C 이상이에요. 투명한 살이 보이면 2분씩 더 끓여요.'),
+  (11037, 9, '간 맞추고 담기 · 대파와 고추를 넣고 1분 끓여요. 싱거우면 소금을 ¼작은술 안에서, 짜면 뜨거운 물을 50ml씩 넣어요. 두 그릇에 담고 가시를 조심하며 밥과 먹어요.'),
+  (11038, 0, '전체 약 3시간 30분 · 준비 20분, 찌기와 간장 끓이기 30분, 식히기 40분, 절이기 2시간(냉동 꽃게는 전날 냉장 해동) · 1큰술은 15ml, 1작은술은 5ml
+도구 · 찜기, 냄비, 솔, 가위, 체, 뚜껑 있는 깊은 용기, 음식 온도계, 얼음
+꽃게 · 꽃게 2마리(각 250g 안팎)
+간장물 · 간장 150ml, 물 350ml, 설탕 2큰술, 맛술 3큰술, 양파 100g(½개), 마늘 4쪽, 생강 10g(3쪽), 대파 40g(½대), 마른 고추 1개
+곁들임 · 따뜻한 밥 2공기, 참기름 1작은술, 깨 1작은술'),
+  (11038, 1, '익힌 버전 알아보기 · 전통 간장게장은 생게를 간장에 숙성해요. 생게에는 기생충과 비브리오균이 있을 수 있고 간장이나 냉동만으로 안전해진다고 볼 수 없어요. 그래서 집에서는 완전히 찐 게를 절여요. 게 알레르기가 있으면 먹지 마세요.'),
+  (11038, 2, '꽃게 씻기 · 고무장갑을 끼고 흐르는 물에서 솔로 등, 배, 다리 사이를 문질러 씻어요. 살아 있는 게는 냉동실에 30분 넣어 움직임이 멈춘 뒤 손질해요. 집게는 가위로 끝을 잘라 다치지 않게 해요.'),
+  (11038, 3, '꽃게 찌기 · 김이 오른 찜기에 배가 위로 오게 놓고 중강불에서 15~18분 쪄요. 껍데기가 전부 주황색이고 살이 불투명해야 해요. 몸통의 두꺼운 살이 85°C 이상에서 1분 유지되는지 온도계로 봐요.'),
+  (11038, 4, '간장물 끓이기 · 찌는 동안 양파와 대파를 크게 썰어요. 냄비에 간장물 재료를 모두 넣고 중불에서 끓여요. 끓으면 약불로 줄여 10분 끓이고 체에 걸러요. 맛이 조금 짜고 달아야 해요.'),
+  (11038, 5, '빠르게 식히기 · 게는 넓은 접시에, 간장물은 그릇에 담아 얼음물 위에 놓아요. 20분 안에 미지근해지면 각각 냉장고에서 20분 더 식혀요. 뜨거울 때 섞으면 살이 물러지고 상하기 쉬워요.'),
+  (11038, 6, '게 자르기 · 손과 도구를 다시 씻어요. 배딱지를 떼고 등딱지를 벌려 회색 아가미와 입을 떼요. 몸통을 가위로 4등분하고 다리 마디에 칼집을 내요. 등딱지의 익은 내장은 남겨요.'),
+  (11038, 7, '절이기 · 깨끗한 용기에 게를 담고 찬 간장물을 부어요. 뜨지 않게 접시로 눌러 뚜껑을 닫고 4°C 이하 냉장고에 2시간 둬요. 중간에 한 번 뒤집어요.'),
+  (11038, 8, '꺼내 먹기 · 게를 두 접시에 나누고 간장물을 2큰술씩 끼얹어 깨를 뿌려요. 등딱지에 밥, 참기름 ½작은술, 간장물 1작은술을 넣어 비벼요. 싱거우면 간장물을 조금씩 더해요. 껍데기 조각을 조심해요.'),
+  (11038, 9, '보관하기 · 남은 게는 건져 냉장하고 다음 날까지만 먹어요. 간장물은 다시 쓰지 말고 버려요. 실온에 2시간 넘게 둔 것도 버려요.'),
+  (11039, 0, '전체 약 50분 · 준비 15분, 재우기 20분, 굽기 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 28cm 팬, 큰 볼, 강판, 집게, 생고기용 도마
+고기 · 불고기용 소고기 350g(등심이나 목심, 두께 2~3mm)
+양념 · 배 60g(간 것 약 4큰술), 양파 30g(간 것 2큰술), 간장 3큰술, 설탕 1큰술, 다진 마늘 1큰술, 참기름 1큰술, 후추 ¼작은술
+채소 · 양파 100g(½개), 당근 40g, 새송이버섯 60g(1개), 대파 40g(½대)
+굽기 · 식용유 1작은술, 깨 1작은술
+곁들임 · 따뜻한 밥 2공기, 상추 10장'),
+  (11039, 1, '채소 썰기 · 양파는 5mm 폭으로, 당근은 2mm 두께로 얇게 썰어요. 버섯은 길이로 3mm 두께로 썰고 대파는 5mm로 어슷하게 썰어요. 상추는 씻어 물기를 빼요.'),
+  (11039, 2, '양념 갈기 · 배와 양파 30g을 강판에 갈아요. 볼에 간장, 설탕, 마늘, 참기름, 후추와 함께 넣고 설탕이 녹을 때까지 저어요. 배가 없으면 사과를 같은 양 써요. 과일이 단맛을 내고 고기를 부드럽게 해요.'),
+  (11039, 3, '고기 준비하기 · 키친타월로 고기의 핏물을 눌러 닦아요. 핏물이 많으면 누린내가 나고 구울 때 물이 생겨요. 붙은 고기를 한 장씩 떼고 길면 7cm로 잘라요.'),
+  (11039, 4, '재우기 · 고기를 양념에 한 장씩 펴 넣고 가볍게 버무려요. 덮어 냉장고에 20분 둬요. 너무 오래 두면 배 때문에 물러지니 4시간은 넘기지 마세요. 손과 도구를 바로 씻어요.'),
+  (11039, 5, '팬 달구기 · 팬을 센불에서 2분 달구고 식용유 1작은술을 둘러요. 고기 한 점을 놓아 바로 지글거리면 구울 때예요. 약한 불이면 물이 생겨 삶은 고기가 돼요.'),
+  (11039, 6, '고기 나눠 굽기 · 고기를 절반만 넓게 펴서 1분 30초 굽고 뒤집어 1분 더 구워요. 붉은색이 없고 가장자리가 갈색이면 접시에 덜어요. 나머지도 같은 방법으로 구워요. 남은 양념은 버리지 말고 다음 단계에 써요.'),
+  (11039, 7, '채소 익히기 · 같은 팬에 당근, 양파, 버섯을 넣고 중불에서 3분 볶아요. 남은 양념을 붓고 팔팔 끓여 1분 이상 익혀요. 생고기가 닿은 양념이라 꼭 끓여야 해요.'),
+  (11039, 8, '합쳐 마무리하기 · 고기와 대파를 넣고 센불에서 1분 섞어 국물을 졸여요. 짜면 양파를 더 넣고, 싱거우면 간장을 ½작은술씩 넣어요. 깨를 뿌리고 두 접시에 나눠 밥이나 상추와 먹어요.'),
+  (11040, 0, '전체 약 40분 · 준비 10분, 육수 15분, 조리 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 24cm 팬, 냄비 2개, 체, 주걱, 작은 그릇
+주재료 · 떡볶이떡 300g, 사각 어묵 100g(2장), 대파 60g(1대), 양배추 80g(잎 2장), 달걀 2개
+육수 · 물 600ml, 국물용 마른 멸치 10g(큰 것 약 8마리), 다시마 5g(5×10cm 1장)
+양념 · 고추장 2큰술, 고춧가루 1큰술, 설탕 1큰술, 간장 1큰술, 물엿 1큰술, 다진 마늘 1작은술
+마무리 · 깨 1작은술'),
+  (11040, 1, '육수 내기 · 멸치는 머리와 검은 내장을 떼요. 물 600ml에 멸치와 다시마를 넣고 중불에서 끓여요. 끓기 시작하면 다시마를 건지고 중약불로 10분 더 끓여요. 체에 걸러 450ml로 맞추고 모자라면 물을 채워요.'),
+  (11040, 2, '달걀 삶기 · 다른 냄비의 끓는 물에 달걀을 살살 넣고 중불에서 10분 삶아요. 찬물에 5분 식혀 껍질을 벗겨요.'),
+  (11040, 3, '떡 풀기 · 떡을 하나씩 떼고 찬물에 헹궈요. 딱딱하면 미지근한 물에 10분 불려요. 냉동 떡은 20분 불려야 끓일 때 갈라지지 않아요.'),
+  (11040, 4, '재료 썰기 · 어묵은 3×5cm로, 대파는 4cm 길이로 썰어 굵으면 반 갈라요. 양배추는 3cm 네모로 썰어요.'),
+  (11040, 5, '양념 섞기 · 작은 그릇에 양념 재료를 모두 섞어요. 육수 3큰술을 넣어 풀면 팬에서 덩어리지지 않아요. 매운 것이 걱정되면 고춧가루를 1작은술로 줄여요.'),
+  (11040, 6, '떡 끓이기 · 팬에 육수와 양념을 넣고 중불에서 끓여요. 떡을 넣고 5분 끓이며 1분마다 바닥을 저어요. 떡은 바닥에 쉽게 눌어붙어요.'),
+  (11040, 7, '어묵과 채소 넣기 · 어묵, 양배추, 대파, 삶은 달걀을 넣고 중불에서 4~5분 더 끓여요. 떡을 눌러 속까지 말랑하고 소스가 숟가락에 천천히 흐르면 돼요. 떡이 딱딱하면 물 50ml를 넣고 3분 더 끓여요.'),
+  (11040, 8, '간 맞추고 담기 · 불을 끄고 2분 두면 소스가 더 걸쭉해져요. 되직하면 뜨거운 물을 2큰술씩, 싱거우면 간장을 ½작은술씩 넣어요. 두 그릇에 나눠 깨를 뿌려요. 떡은 잘게 씹어 천천히 먹어요.');
+
+INSERT INTO recipe_translation(recipe_id, locale, title, description, materials) VALUES
+  (11031, 'en', 'Simit · Two sesame bread rings', 'Crunchy twisted bread rings dipped in grape molasses and thickly coated with toasted sesame.', 'About 2 hours in all · 15 min dough, 50 min first rise, 30 min shaping and second rise, 25 min baking and cooling · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, baking tray, baking paper, large bowl, 2 wide plates, dry frying pan, cooling rack
+Dough · 200 g bread flour, 120 ml lukewarm water (around 35°C), 1 tsp instant dry yeast, 1 tsp sugar, ½ tsp salt, 1 tbsp cooking oil
+Coating · 3 tbsp grape molasses (pekmez) or dark syrup, 3 tbsp water, 1 tsp flour, 70 g sesame seeds
+To serve · 40 g cream cheese or feta, ½ cucumber'),
+  (11031, 'fr', 'Simit · Deux anneaux au sésame', 'Des anneaux de pain torsadés et croquants, trempés dans la mélasse de raisin et couverts de sésame grillé.', 'Environ 2 h au total · 15 min de pâte, 50 min de première levée, 30 min de façonnage et seconde levée, 25 min de cuisson et repos · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, plaque, papier cuisson, grand saladier, 2 grandes assiettes, poêle sèche, grille
+Pâte · 200 g de farine à pain, 120 ml d’eau tiède (environ 35 °C), 1 c. à café de levure sèche instantanée, 1 c. à café de sucre, ½ c. à café de sel, 1 c. à soupe d’huile
+Enrobage · 3 c. à soupe de mélasse de raisin (pekmez) ou sirop foncé, 3 c. à soupe d’eau, 1 c. à café de farine, 70 g de graines de sésame
+Pour servir · 40 g de fromage frais ou feta, ½ concombre'),
+  (11032, 'en', 'Spinach börek · Rolled filo pie', 'Crisp coils of buttery filo wrapped around spinach and feta.', 'About 1 hour 20 min in all · 25 min filling, 20 min rolling, 35 min baking and cooling (thaw the filo in the fridge the day before) · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, round 24 cm baking pan, large frying pan, brush, bowl, damp cloth, strainer
+Pastry · 6 sheets frozen filo (about 30 × 40 cm), 40 g butter, 2 tbsp milk
+Filling · 250 g spinach, 80 g onion (½), 100 g feta, 1 egg, 1 tbsp olive oil, ¼ tsp pepper
+Top · 1 tsp sesame seeds'),
+  (11032, 'fr', 'Börek aux épinards · Spirale de pâte filo', 'Des rouleaux croustillants de pâte filo beurrée, garnis d’épinards et de feta.', 'Environ 1 h 20 au total · 25 min de farce, 20 min de façonnage, 35 min de cuisson et repos (décongelez la filo la veille au réfrigérateur) · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, moule rond de 24 cm, grande poêle, pinceau, saladier, linge humide, passoire
+Pâte · 6 feuilles de pâte filo surgelées (environ 30 × 40 cm), 40 g de beurre, 2 c. à soupe de lait
+Farce · 250 g d’épinards, 80 g d’oignon (½), 100 g de feta, 1 œuf, 1 c. à soupe d’huile d’olive, ¼ de c. à café de poivre
+Dessus · 1 c. à café de graines de sésame'),
+  (11033, 'en', 'Mercimek çorbası · Red lentil soup', 'A smooth, comforting Turkish soup of red lentils finished with chili-mint butter and lemon.', 'About 45 min in all · 10 min prep, 30 min simmering, 5 min blending and finishing · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · heavy 20 cm pot with lid, strainer, stick blender (or potato masher), small frying pan
+Soup · 150 g red lentils, 100 g onion (½), 70 g carrot (½), 100 g potato (1 small), 1 garlic clove, 1 tbsp tomato paste
+Liquid · 900 ml water, 1 tsp vegetable stock powder, ½ tsp salt, ½ tsp ground cumin, 1 tbsp olive oil
+To finish · 15 g butter, ½ tsp chili flakes, ½ tsp dried mint, ½ lemon, 2 slices bread'),
+  (11033, 'fr', 'Mercimek çorbası · Soupe de lentilles corail', 'Une soupe turque veloutée et réconfortante aux lentilles corail, relevée de beurre au piment et à la menthe et de citron.', 'Environ 45 min au total · 10 min de préparation, 30 min de cuisson, 5 min pour mixer et finir · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · casserole épaisse de 20 cm avec couvercle, passoire fine, mixeur plongeant (ou presse-purée), petite poêle
+Soupe · 150 g de lentilles corail, 100 g d’oignon (½), 70 g de carotte (½), 100 g de pomme de terre (1 petite), 1 gousse d’ail, 1 c. à soupe de concentré de tomate
+Liquide · 900 ml d’eau, 1 c. à café de bouillon de légumes en poudre, ½ c. à café de sel, ½ c. à café de cumin moulu, 1 c. à soupe d’huile d’olive
+Finition · 15 g de beurre, ½ c. à café de piment en flocons, ½ c. à café de menthe séchée, ½ citron, 2 tranches de pain'),
+  (11034, 'en', 'Kumpir · Loaded baked potato', 'A giant baked potato whipped with butter and cheese in its skin and piled with colorful toppings, a street favorite in Istanbul.', 'About 1 hour 40 min in all · 10 min prep, 1 hour 15 min baking (prepare toppings meanwhile), 15 min filling · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, baking tray, scrubbing brush, 2 forks, small saucepan, oven gloves
+Potatoes · 2 large floury potatoes (300–350 g each), 1 tsp cooking oil, ½ tsp salt
+Mash · 30 g butter, 80 g grated mozzarella or kaşar cheese, ¼ tsp salt
+Toppings · 60 g sausages (2), 4 tbsp canned corn, 6 pitted olives, 40 g pickled cucumber, 40 g red cabbage, 2 tbsp plain yogurt, 1 tbsp mayonnaise, 1 tbsp ketchup'),
+  (11034, 'fr', 'Kumpir · Pomme de terre au four garnie', 'Une énorme pomme de terre au four, travaillée au beurre et au fromage dans sa peau puis couverte de garnitures, un classique des rues d’Istanbul.', 'Environ 1 h 40 au total · 10 min de préparation, 1 h 15 de cuisson (préparez les garnitures pendant ce temps), 15 min pour garnir · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, plaque, brosse, 2 fourchettes, petite casserole, gants de cuisine
+Pommes de terre · 2 grosses pommes de terre farineuses (300–350 g chacune), 1 c. à café d’huile, ½ c. à café de sel
+Chair · 30 g de beurre, 80 g de mozzarella ou kaşar râpé, ¼ de c. à café de sel
+Garnitures · 60 g de saucisses (2), 4 c. à soupe de maïs en conserve, 6 olives dénoyautées, 40 g de cornichons, 40 g de chou rouge, 2 c. à soupe de yaourt nature, 1 c. à soupe de mayonnaise, 1 c. à soupe de ketchup'),
+  (11035, 'en', 'Pistachio baklava · One small tray', 'Shatteringly crisp buttered filo layered with pistachios and soaked in light lemon syrup, the pride of Gaziantep.', 'About 2 hours 40 min in all · 15 min syrup, 30 min layering, 35 min baking, 1 hour 20 min soaking (thaw the filo in the fridge the day before) · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, 15 × 20 cm metal pan, small saucepan, brush, sharp knife, food processor or knife, damp cloth
+Syrup · 100 g sugar, 80 ml water, 1 tsp lemon juice
+Layers · 10 sheets frozen filo, 100 g unsalted pistachios, 80 g unsalted butter'),
+  (11035, 'fr', 'Baklava à la pistache · Un petit moule', 'Des couches croustillantes de filo beurrée et de pistaches, imbibées d’un léger sirop citronné, la fierté de Gaziantep.', 'Environ 2 h 40 au total · 15 min de sirop, 30 min de montage, 35 min de cuisson, 1 h 20 pour imbiber (décongelez la filo la veille au réfrigérateur) · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, moule en métal de 15 × 20 cm, petite casserole, pinceau, couteau bien aiguisé, robot ou couteau, linge humide
+Sirop · 100 g de sucre, 80 ml d’eau, 1 c. à café de jus de citron
+Couches · 10 feuilles de pâte filo surgelées, 100 g de pistaches non salées, 80 g de beurre doux'),
+  (11036, 'en', 'Künefe · Shredded pastry with cheese', 'Buttery shredded pastry fried around stretchy melted cheese, soaked in syrup and eaten hot, from Antakya.', 'About 45 min in all · 10 min syrup, 15 min prep, 20 min frying (thaw the kadayif in the fridge the day before) · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · heavy nonstick pan 18–20 cm wide, small saucepan, bowl, scissors, flat plate larger than the pan, brush
+Syrup · 80 g sugar, 80 ml water, ½ tsp lemon juice
+Pastry and cheese · 150 g kadayif (shredded filo), 50 g unsalted butter, 120 g low-moisture mozzarella (block)
+To finish · 1 tbsp chopped unsalted pistachios'),
+  (11036, 'fr', 'Künefe · Cheveux d’ange au fromage', 'Des cheveux d’ange beurrés et dorés autour d’un fromage filant, arrosés de sirop et mangés brûlants, spécialité d’Antakya.', 'Environ 45 min au total · 10 min de sirop, 15 min de préparation, 20 min de cuisson (décongelez le kadaïf la veille au réfrigérateur) · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle antiadhésive épaisse de 18–20 cm, petite casserole, saladier, ciseaux, assiette plate plus grande que la poêle, pinceau
+Sirop · 80 g de sucre, 80 ml d’eau, ½ c. à café de jus de citron
+Pâte et fromage · 150 g de kadaïf (cheveux d’ange), 50 g de beurre doux, 120 g de mozzarella peu humide (en bloc)
+Finition · 1 c. à soupe de pistaches non salées hachées'),
+  (11037, 'en', 'Dongtae-jjigae · Spicy pollock stew', 'A warming, spicy stew of frozen pollock with radish, tofu and bean sprouts.', 'About 50 min in all · 15 min prep, 35 min cooking (thaw the pollock in the fridge the day before) · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 24 cm pot, cutting board and knife, ladle, scissors, small bowl
+Main ingredients · 500 g cleaned frozen pollock steaks (about 4), 200 g white radish (4 cm piece), 150 g tofu (½ block), 80 g soybean sprouts, 40 g green onion (½ large), 1 hot green chili (optional)
+Broth · 900 ml water, 5 g dried kelp (one 5 × 10 cm piece)
+Seasoning paste · 2 tbsp Korean chili flakes, 1 tbsp Korean soup soy sauce, 1 tbsp mirin, 1 tbsp minced garlic, ½ tsp minced ginger, 1 tsp doenjang (soybean paste), 2 tbsp water, ¼ tsp salt
+To serve · 2 bowls of warm cooked rice'),
+  (11037, 'fr', 'Dongtae-jjigae · Ragoût pimenté de lieu d’Alaska', 'Un ragoût relevé et réconfortant de lieu d’Alaska surgelé avec radis blanc, tofu et germes de soja.', 'Environ 50 min au total · 15 min de préparation, 35 min de cuisson (décongelez le poisson la veille au réfrigérateur) · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · marmite de 24 cm, planche et couteau, louche, ciseaux, petit bol
+Ingrédients principaux · 500 g de darnes de lieu surgelées et vidées (environ 4), 200 g de radis blanc (tronçon de 4 cm), 150 g de tofu (½ bloc), 80 g de germes de soja, 40 g de cébette (½ grosse tige), 1 piment vert fort (facultatif)
+Bouillon · 900 ml d’eau, 5 g d’algue kombu (1 morceau de 5 × 10 cm)
+Pâte d’assaisonnement · 2 c. à soupe de piment coréen en flocons, 1 c. à soupe de sauce soja coréenne pour soupe, 1 c. à soupe de mirin, 1 c. à soupe d’ail haché, ½ c. à café de gingembre haché, 1 c. à café de doenjang (pâte de soja), 2 c. à soupe d’eau, ¼ de c. à café de sel
+Accompagnement · 2 bols de riz chaud'),
+  (11038, 'en', 'Ganjang-gejang · Cooked crab in soy brine', 'Fully steamed blue crab steeped in a sweet, savory soy brine, a safer home take on Korea’s beloved soy-marinated crab.', 'About 3 hours 30 min in all · 20 min prep, 30 min steaming and brine, 40 min cooling, 2 hours steeping (thaw frozen crab in the fridge the day before) · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · steamer, saucepan, brush, scissors, strainer, deep container with lid, food thermometer, ice
+Crab · 2 blue crabs (around 250 g each)
+Soy brine · 150 ml soy sauce, 350 ml water, 2 tbsp sugar, 3 tbsp mirin, 100 g onion (½), 4 garlic cloves, 10 g ginger (3 slices), 40 g green onion (½ large), 1 dried chili
+To serve · 2 bowls of warm cooked rice, 1 tsp sesame oil, 1 tsp sesame seeds'),
+  (11038, 'fr', 'Ganjang-gejang · Crabe cuit mariné au soja', 'Du crabe bleu entièrement cuit à la vapeur puis mariné dans une saumure de soja douce et salée, version maison plus sûre d’un plat coréen très aimé.', 'Environ 3 h 30 au total · 20 min de préparation, 30 min de cuisson et saumure, 40 min de refroidissement, 2 h de marinade (décongelez le crabe la veille au réfrigérateur) · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · cuit-vapeur, casserole, brosse, ciseaux, passoire, boîte profonde avec couvercle, thermomètre de cuisine, glaçons
+Crabe · 2 crabes bleus (environ 250 g chacun)
+Saumure · 150 ml de sauce soja, 350 ml d’eau, 2 c. à soupe de sucre, 3 c. à soupe de mirin, 100 g d’oignon (½), 4 gousses d’ail, 10 g de gingembre (3 tranches), 40 g de cébette (½ grosse tige), 1 piment séché
+Pour servir · 2 bols de riz chaud, 1 c. à café d’huile de sésame, 1 c. à café de graines de sésame'),
+  (11039, 'en', 'Bulgogi · Soy and pear marinade', 'Paper-thin beef marinated in soy sauce, pear and garlic, seared fast with vegetables.', 'About 50 min in all · 15 min prep, 20 min marinating, 15 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 28 cm frying pan, large bowl, grater, tongs, cutting board for raw meat
+Beef · 350 g beef for bulgogi (sirloin or chuck, sliced 2–3 mm thick)
+Marinade · 60 g pear (about 4 tbsp grated), 30 g onion (2 tbsp grated), 3 tbsp soy sauce, 1 tbsp sugar, 1 tbsp minced garlic, 1 tbsp sesame oil, ¼ tsp pepper
+Vegetables · 100 g onion (½), 40 g carrot, 60 g king oyster mushroom (1), 40 g green onion (½ large)
+For cooking · 1 tsp cooking oil, 1 tsp sesame seeds
+To serve · 2 bowls of warm cooked rice, 10 lettuce leaves'),
+  (11039, 'fr', 'Bulgogi · Marinade soja et poire', 'De très fines tranches de bœuf marinées au soja, à la poire et à l’ail, puis saisies vivement avec des légumes.', 'Environ 50 min au total · 15 min de préparation, 20 min de marinade, 15 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle de 28 cm, grand saladier, râpe, pince, planche réservée à la viande crue
+Bœuf · 350 g de bœuf à bulgogi (faux-filet ou paleron, tranches de 2–3 mm)
+Marinade · 60 g de poire (environ 4 c. à soupe râpée), 30 g d’oignon (2 c. à soupe râpé), 3 c. à soupe de sauce soja, 1 c. à soupe de sucre, 1 c. à soupe d’ail haché, 1 c. à soupe d’huile de sésame, ¼ de c. à café de poivre
+Légumes · 100 g d’oignon (½), 40 g de carotte, 60 g de pleurote du panicaut (1), 40 g de cébette (½ grosse tige)
+Cuisson · 1 c. à café d’huile, 1 c. à café de graines de sésame
+Accompagnement · 2 bols de riz chaud, 10 feuilles de laitue'),
+  (11040, 'en', 'Tteokbokki · Rice cakes and fish cake', 'Chewy rice cakes and fish cake bubbling in a glossy, sweet and spicy gochujang sauce.', 'About 40 min in all · 10 min prep, 15 min stock, 15 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 24 cm frying pan, 2 saucepans, strainer, spatula, small bowl
+Main ingredients · 300 g tteokbokki rice cakes, 100 g flat fish cake (2 sheets), 60 g green onion (1 large), 80 g cabbage (2 leaves), 2 eggs
+Stock · 600 ml water, 10 g large dried anchovies for stock (about 8), 5 g dried kelp (one 5 × 10 cm piece)
+Sauce · 2 tbsp gochujang, 1 tbsp Korean chili flakes, 1 tbsp sugar, 1 tbsp soy sauce, 1 tbsp corn syrup, 1 tsp minced garlic
+To finish · 1 tsp sesame seeds'),
+  (11040, 'fr', 'Tteokbokki · Gâteaux de riz et pâte de poisson', 'Des gâteaux de riz moelleux et de la pâte de poisson dans une sauce brillante, sucrée et pimentée, au gochujang.', 'Environ 40 min au total · 10 min de préparation, 15 min de bouillon, 15 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle de 24 cm, 2 casseroles, passoire, spatule, petit bol
+Ingrédients principaux · 300 g de gâteaux de riz à tteokbokki, 100 g de pâte de poisson plate (2 feuilles), 60 g de cébette (1 grosse tige), 80 g de chou blanc (2 feuilles), 2 œufs
+Bouillon · 600 ml d’eau, 10 g de gros anchois séchés à bouillon (environ 8), 5 g d’algue kombu (1 morceau de 5 × 10 cm)
+Sauce · 2 c. à soupe de gochujang, 1 c. à soupe de piment coréen en flocons, 1 c. à soupe de sucre, 1 c. à soupe de sauce soja, 1 c. à soupe de sirop de maïs, 1 c. à café d’ail haché
+Finition · 1 c. à café de graines de sésame')
+ON CONFLICT(recipe_id, locale) DO UPDATE SET title = excluded.title, description = excluded.description, materials = excluded.materials;
+
+INSERT INTO recipe_step_translation(recipe_id, locale, step_no, instruction) VALUES
+  (11031, 'en', 1, 'Make the dough · Mix the flour, yeast and sugar and stir in the 120 ml water. When it clumps, add ½ tsp salt and 1 tbsp oil and knead 10 minutes. It should be smooth and slightly firm, so the twist keeps its shape.'),
+  (11031, 'en', 2, 'First rise · Put in the bowl, cover with wrap and leave in a warm room for 50 minutes until 1.5–2 times the size. If it is slow, wait 10 minutes more at a time.'),
+  (11031, 'en', 3, 'Toast the sesame · Stir the seeds in a dry pan over low heat for 4–5 minutes. When light brown and fragrant, move to a plate at once, because the hot pan keeps burning them. Skip this if your seeds are already toasted.'),
+  (11031, 'en', 4, 'Mix the molasses water · On a wide plate stir 3 tbsp molasses, 3 tbsp water and 1 tsp flour until smooth. It glues on the sesame and bakes to a deep brown.'),
+  (11031, 'en', 5, 'Roll and twist · Press out the gas and divide into 4. Roll each under your palms into a 50 cm rope. If it shrinks, rest 5 minutes. Lay two ropes side by side and roll the ends in opposite directions to twist them.'),
+  (11031, 'en', 6, 'Make the rings · Overlap the ends by 3 cm and roll them together under your palm. You get 2 rings about 16 cm wide. Poorly joined ends open in the oven.'),
+  (11031, 'en', 7, 'Coat and rise again · Dip both sides of each ring in the molasses water, let it drip and press thickly into the sesame. Leave on a lined tray for 20 minutes. Meanwhile preheat the oven to 210°C.'),
+  (11031, 'en', 8, 'Bake · Bake on the middle shelf 16–20 minutes. They are done when deep brown and hollow-sounding when tapped underneath. If already dark after 10 minutes, lay foil loosely on top.'),
+  (11031, 'en', 9, 'Cool and eat · Take out with gloves and cool on a rack for 10 minutes. Cut hot, the inside turns gummy. Serve one each with cheese and cucumber. Freeze leftovers and warm at 180°C for 5 minutes.'),
+  (11031, 'fr', 1, 'Faire la pâte · Mélangez farine, levure et sucre et versez les 120 ml d’eau. Quand la pâte se forme, ajoutez ½ c. à café de sel et 1 c. à soupe d’huile et pétrissez 10 min. Elle doit être lisse et un peu ferme pour garder la torsade.'),
+  (11031, 'fr', 2, 'Première levée · Mettez dans le saladier, filmez et laissez 50 min dans une pièce chaude, jusqu’à 1,5–2 fois le volume. Sinon, prolongez par 10 min.'),
+  (11031, 'fr', 3, 'Griller le sésame · Remuez les graines dans une poêle sèche à feu doux 4 à 5 min. Quand elles blondissent et embaument, versez-les aussitôt sur une assiette, car la poêle chaude continue de les brûler. Inutile si elles sont déjà grillées.'),
+  (11031, 'fr', 4, 'Mélanger la mélasse · Sur une grande assiette, délayez 3 c. à soupe de mélasse, 3 c. à soupe d’eau et 1 c. à café de farine. Ce mélange colle le sésame et donne un brun profond.'),
+  (11031, 'fr', 5, 'Rouler et torsader · Chassez le gaz et divisez en 4. Roulez des cordons de 50 cm. S’ils se rétractent, attendez 5 min. Placez deux cordons côte à côte et roulez les bouts en sens opposés pour les torsader.'),
+  (11031, 'fr', 6, 'Former les anneaux · Superposez les bouts sur 3 cm et roulez-les sous la paume pour les souder. Vous obtenez 2 anneaux d’environ 16 cm. Mal soudés, ils s’ouvrent au four.'),
+  (11031, 'fr', 7, 'Enrober et laisser lever · Trempez les deux faces dans la mélasse, égouttez et pressez dans le sésame. Posez sur la plaque garnie de papier, 20 min. Pendant ce temps, préchauffez à 210 °C.'),
+  (11031, 'fr', 8, 'Cuire · Enfournez au milieu 16 à 20 min. Ils sont cuits quand ils sont brun foncé et sonnent creux dessous. S’ils sont déjà foncés après 10 min, posez une feuille d’aluminium.'),
+  (11031, 'fr', 9, 'Laisser refroidir et manger · Sortez avec des gants et laissez 10 min sur une grille. Coupé chaud, l’intérieur devient collant. Servez un anneau chacun avec fromage et concombre. Congelez les restes et réchauffez 5 min à 180 °C.'),
+  (11032, 'en', 1, 'Thaw the filo · Move the filo to the fridge the day before and thaw it in its packet. Take it out to room temperature 30 minutes before use. It breaks if opened too early or unrolled frozen.'),
+  (11032, 'en', 2, 'Wash and cut the spinach · Cut off the roots and swish the spinach in water 3 times to remove soil. Drain and cut into 2 cm pieces. Chop the onion to 5 mm.'),
+  (11032, 'en', 3, 'Cook the filling · Heat 1 tbsp olive oil in the large pan over medium heat and fry the onion 4 minutes. Add the spinach in batches and stir 3 minutes until wilted. Cool in a strainer for 10 minutes, then squeeze hard. Leftover water makes the base soggy.'),
+  (11032, 'en', 4, 'Add the cheese · Mix the spinach and onion with the crumbled feta, the egg white and pepper. Keep the yolk for the top. Feta is salty, so add no salt.'),
+  (11032, 'en', 5, 'Get ready to butter · Preheat the oven to 190°C. Melt the butter over low heat, mix with 2 tbsp milk and brush the pan thinly. Take out filo only as you use it and cover the rest with a lightly damp cloth so it does not dry.'),
+  (11032, 'en', 6, 'Roll · Brush 1 sheet thinly with butter, lay another on top and brush again. Place ⅓ of the filling in a line 3 cm from the long edge and roll up loosely. Make 3 rolls this way. Rolled tight, they burst in the oven.'),
+  (11032, 'en', 7, 'Coil in the pan · Curl the first roll like a snail in the center and continue with the others. Patch tears with buttered scraps. Mix the yolk with the remaining butter, brush the top and sprinkle with sesame.'),
+  (11032, 'en', 8, 'Bake · Bake on the middle shelf 25–30 minutes. Top and base should both be deep golden and crackle when pressed. To be sure the egg is cooked, check that the center is at least 74°C. If only the top browns, cover with foil.'),
+  (11032, 'en', 9, 'Cool and cut · Cool 10 minutes, or the filling runs out. Saw into 4 pieces with a bread knife and share between two. Keep leftovers in the fridge until the next day and reheat 8 minutes at 180°C.'),
+  (11032, 'fr', 1, 'Décongeler la filo · Mettez-la la veille au réfrigérateur dans son emballage. Sortez-la 30 min avant à température ambiante. Ouverte trop tôt ou dépliée gelée, elle se casse.'),
+  (11032, 'fr', 2, 'Laver et couper les épinards · Retirez les racines et lavez 3 fois en agitant dans l’eau. Égouttez et coupez sur 2 cm. Hachez l’oignon à 5 mm.'),
+  (11032, 'fr', 3, 'Cuire la farce · Chauffez 1 c. à soupe d’huile dans la grande poêle à feu moyen et faites revenir l’oignon 4 min. Ajoutez les épinards peu à peu et remuez 3 min. Laissez refroidir 10 min dans une passoire, puis pressez fort. L’eau restante détremperait le fond.'),
+  (11032, 'fr', 4, 'Ajouter le fromage · Mélangez épinards et oignon avec la feta émiettée, le blanc d’œuf et le poivre. Gardez le jaune pour dorer. La feta est salée, n’ajoutez pas de sel.'),
+  (11032, 'fr', 5, 'Préparer le beurre · Préchauffez à 190 °C. Faites fondre le beurre à feu doux, mélangez-le à 2 c. à soupe de lait et graissez le moule. Sortez les feuilles une à une et couvrez le reste d’un linge à peine humide pour qu’elles ne sèchent pas.'),
+  (11032, 'fr', 6, 'Rouler · Beurrez finement 1 feuille, posez-en une autre et beurrez. Déposez ⅓ de la farce en ligne à 3 cm du long bord et roulez sans serrer. Faites ainsi 3 rouleaux. Trop serrés, ils éclatent.'),
+  (11032, 'fr', 7, 'Former la spirale · Enroulez le premier au centre comme un escargot, puis continuez avec les autres. Réparez les déchirures avec des morceaux beurrés. Mélangez le jaune au reste de beurre, dorez et parsemez de sésame.'),
+  (11032, 'fr', 8, 'Cuire · Enfournez au milieu 25 à 30 min. Dessus et dessous doivent être bien dorés et craquer sous le doigt. Pour être sûr que l’œuf est cuit, vérifiez au moins 74 °C au centre. Si seul le dessus brunit, couvrez d’aluminium.'),
+  (11032, 'fr', 9, 'Laisser tiédir et couper · Attendez 10 min, sinon la farce coule. Coupez en 4 au couteau à pain, pour deux personnes. Gardez les restes au frais jusqu’au lendemain et réchauffez 8 min à 180 °C.'),
+  (11033, 'en', 1, 'Rinse the lentils · Spread the lentils on a tray and pick out small stones or black ones. Rinse in a strainer 3–4 times in cold water until almost clear. Red lentils need no soaking.'),
+  (11033, 'en', 2, 'Cut the vegetables · Peel the onion, carrot and potato and cut to 1 cm. Even though they will be blended, similar sizes cook together. Slice the garlic thinly.'),
+  (11033, 'en', 3, 'Fry the vegetables · Heat 1 tbsp olive oil in the pot over medium heat and fry the onion and carrot 5 minutes. When the onion is translucent, stir in the garlic and tomato paste for 1 minute. Frying the paste softens its sourness.'),
+  (11033, 'en', 4, 'Simmer · Add the lentils, potato, 900 ml water, stock powder and cumin and bring to a boil over high heat. Skim the foam and lower to low. Set the lid ajar and simmer 20–25 minutes, stirring the bottom every 5 minutes. Lentils catch easily.'),
+  (11033, 'en', 5, 'Check · Turn off the heat when the lentils have lost their shape and a spoon crushes the carrot easily. If firm, add 50 ml hot water and cook 5 minutes more.'),
+  (11033, 'en', 6, 'Blend · Take the pot off the heat and cool 3 minutes. Submerge the blender blade fully, then switch on for 1–2 minutes. A blade above the surface splashes hot soup. A masher gives a coarser soup.'),
+  (11033, 'en', 7, 'Adjust thickness and salt · Warm on low for 2 minutes. It is right when it runs off the spoon in a steady stream. If thick, add hot water 50 ml at a time. If thin, simmer 3 minutes more. Taste and add salt, up to ½ tsp.'),
+  (11033, 'en', 8, 'Top with chili butter · Melt the butter in the small pan on low, turn off the heat and stir in the chili flakes and mint. Ladle the soup into two bowls and drizzle over. Squeeze on lemon just before eating, with bread.'),
+  (11033, 'fr', 1, 'Rincer les lentilles · Étalez-les sur un plateau et retirez petits cailloux et grains noirs. Rincez 3 à 4 fois à l’eau froide, jusqu’à une eau presque claire. Pas besoin de trempage.'),
+  (11033, 'fr', 2, 'Couper les légumes · Pelez oignon, carotte et pomme de terre et coupez-les en dés de 1 cm. Même s’ils seront mixés, une taille égale les cuit ensemble. Émincez l’ail.'),
+  (11033, 'fr', 3, 'Faire revenir · Chauffez 1 c. à soupe d’huile à feu moyen et faites revenir oignon et carotte 5 min. Quand l’oignon est translucide, ajoutez ail et concentré, 1 min. Revenu, le concentré est moins acide.'),
+  (11033, 'fr', 4, 'Mijoter · Ajoutez lentilles, pomme de terre, 900 ml d’eau, bouillon et cumin et portez à ébullition à feu vif. Écumez et baissez à feu doux. Couvrez à moitié 20 à 25 min en remuant le fond toutes les 5 min, car les lentilles attachent.'),
+  (11033, 'fr', 5, 'Vérifier · Éteignez quand les lentilles se défont et que la carotte s’écrase à la cuillère. Sinon, ajoutez 50 ml d’eau chaude et cuisez 5 min de plus.'),
+  (11033, 'fr', 6, 'Mixer · Retirez du feu et attendez 3 min. Plongez entièrement la lame avant d’allumer, puis mixez 1 à 2 min. Si la lame dépasse, la soupe brûlante gicle. Un presse-purée donne une soupe plus rustique.'),
+  (11033, 'fr', 7, 'Ajuster · Réchauffez 2 min à feu doux. La soupe doit couler de la cuillère en filet continu. Trop épaisse, ajoutez de l’eau chaude par 50 ml. Trop liquide, cuisez 3 min de plus. Goûtez et salez, sans dépasser ½ c. à café.'),
+  (11033, 'fr', 8, 'Ajouter le beurre · Faites fondre le beurre à feu doux dans la petite poêle, éteignez et mélangez piment et menthe. Servez la soupe dans deux bols et arrosez de beurre. Pressez le citron juste avant de manger, avec le pain.'),
+  (11034, 'en', 1, 'Choose and wash · Pick potatoes of equal size with no sprouts or green parts. You eat the skin, so scrub it with a brush and dry completely. Preheat the oven to 200°C.'),
+  (11034, 'en', 2, 'Prick · Prick each potato about 8 times all around with a fork. Without holes, trapped steam can burst it. Rub with 1 tsp oil and ½ tsp salt.'),
+  (11034, 'en', 3, 'Bake · Bake on a tray on the middle shelf 65–75 minutes, turning once after 30 minutes. It is done when a skewer slides to the center with no resistance and it gives when you press with a gloved hand. If it catches, bake 10 minutes more at a time.'),
+  (11034, 'en', 4, 'Save time · In a hurry, microwave the pricked potatoes 8 minutes, then bake 25 minutes at 200°C. The skin turns crisp and the inside just as soft.'),
+  (11034, 'en', 5, 'Prepare the toppings · Boil the sausages 5 minutes until hot inside and slice 5 mm thick. Drain the corn and olives. Slice the olives and pickles 5 mm. Wash the cabbage and shred it 2 mm wide.'),
+  (11034, 'en', 6, 'Mix the sauce · Stir 2 tbsp yogurt with 1 tbsp mayonnaise. Keep the ketchup separate.'),
+  (11034, 'en', 7, 'Whip the inside · Wearing gloves, slit the top lengthwise, leaving 1 cm at the bottom, and push the ends inward to open. While hot, add half the butter, cheese and ¼ tsp salt to each and scrape and mix the flesh with a fork for 2 minutes until the cheese strings. Cheese will not melt in a cool potato.'),
+  (11034, 'en', 8, 'Top and eat · Put the potatoes on two plates and pile on the toppings in mixed colors. Drizzle with sauce and ketchup and eat hot with the mash. If the cheese has not melted, bake 3 minutes more before topping.'),
+  (11034, 'fr', 1, 'Choisir et laver · Prenez des pommes de terre de même taille, sans germes ni parties vertes. La peau se mange : brossez-la et séchez-la bien. Préchauffez à 200 °C.'),
+  (11034, 'fr', 2, 'Piquer · Piquez chaque pomme de terre environ 8 fois à la fourchette. Sans trous, la vapeur peut la faire éclater. Frottez avec 1 c. à café d’huile et ½ c. à café de sel.'),
+  (11034, 'fr', 3, 'Cuire · Enfournez sur la plaque au milieu 65 à 75 min, en retournant après 30 min. C’est cuit quand une brochette atteint le centre sans effort et que la chair cède sous la main gantée. Sinon, prolongez par 10 min.'),
+  (11034, 'fr', 4, 'Gagner du temps · Si vous êtes pressé, passez-les piquées 8 min au micro-ondes, puis 25 min au four à 200 °C. La peau croustille et la chair est aussi tendre.'),
+  (11034, 'fr', 5, 'Préparer les garnitures · Cuisez les saucisses 5 min à l’eau bouillante, jusqu’à ce qu’elles soient chaudes à cœur, et tranchez sur 5 mm. Égouttez maïs et olives. Tranchez olives et cornichons sur 5 mm. Lavez et émincez le chou sur 2 mm.'),
+  (11034, 'fr', 6, 'Mélanger la sauce · Mélangez 2 c. à soupe de yaourt et 1 c. à soupe de mayonnaise. Gardez le ketchup à part.'),
+  (11034, 'fr', 7, 'Travailler la chair · Avec des gants, fendez le dessus en long en laissant 1 cm au fond, puis poussez les bouts pour ouvrir. Tant que c’est chaud, mettez la moitié du beurre, du fromage et de ¼ de c. à café de sel dans chacune et mélangez à la fourchette 2 min, jusqu’à ce que le fromage file. Froid, il ne fond plus.'),
+  (11034, 'fr', 8, 'Garnir et manger · Posez-les sur deux assiettes et répartissez les garnitures en variant les couleurs. Ajoutez sauce et ketchup et mangez chaud avec la chair. Si le fromage n’a pas fondu, remettez 3 min au four avant de garnir.'),
+  (11035, 'en', 1, 'Thaw the filo · Thaw the filo in its packet in the fridge the day before and take it out 30 minutes before use. Do not open it until you start. This makes 12 small pieces, so two people eat 2–3 each and keep the rest.'),
+  (11035, 'en', 2, 'Boil the syrup · Stir the sugar and 80 ml water over medium heat until dissolved. When it boils, stop stirring and simmer 6 minutes on low. Add the lemon juice and turn off after 1 minute. Cool completely. Cold syrup on hot baklava keeps it crisp.'),
+  (11035, 'en', 3, 'Chop the pistachios · Chop to 2–3 mm. In a processor use pulses of 1 second, because long blending draws out oil and makes clumps. Keep 1 tbsp for decoration.'),
+  (11035, 'en', 4, 'Clarify the butter · Melt the butter on low for 5 minutes without stirring. Skim the white foam and pour off only the clear fat, leaving the milky water behind. The white part burns easily. Preheat the oven to 175°C.'),
+  (11035, 'en', 5, 'Build the bottom · Cut the filo to fit the pan and cover with a damp cloth. Butter the pan, lay in a sheet and brush thinly with butter. Stack 5 sheets this way. Offcuts can be pieced together in the middle.'),
+  (11035, 'en', 6, 'Add nuts and top · Spread the pistachios evenly and press lightly. Cover with the other 5 sheets, buttering each. Use an untorn sheet on top and butter it generously.'),
+  (11035, 'en', 7, 'Cut before baking · Cut to the bottom into 12 pieces with a sharp knife. Cut after baking, it shatters and the syrup soaks in unevenly. If the filo slides, chill 10 minutes.'),
+  (11035, 'en', 8, 'Bake · Bake on the middle shelf 30–35 minutes. The top and sides should be golden and even the lower layers look crisp. If the top darkens first, cover with foil and carry on.'),
+  (11035, 'en', 9, 'Soak · As soon as it comes out, pour the cold syrup slowly along the cuts. A sizzle is a good sign. Leave uncovered at room temperature for 1 hour 20 minutes. Sprinkle with the saved pistachios. Keep airtight at room temperature and eat within 3 days.'),
+  (11035, 'fr', 1, 'Décongeler la filo · Décongelez-la la veille au réfrigérateur dans son emballage et sortez-la 30 min avant. Ne l’ouvrez qu’au dernier moment. La recette donne 12 petites pièces : à deux, mangez-en 2 à 3 chacun et gardez le reste.'),
+  (11035, 'fr', 2, 'Cuire le sirop · Remuez le sucre et 80 ml d’eau à feu moyen jusqu’à dissolution. À l’ébullition, ne remuez plus et laissez 6 min à feu doux. Ajoutez le citron et éteignez après 1 min. Laissez refroidir complètement. Sirop froid sur baklava chaud : c’est le secret du croustillant.'),
+  (11035, 'fr', 3, 'Hacher les pistaches · Hachez-les à 2–3 mm. Au robot, procédez par impulsions de 1 seconde, sinon l’huile sort et forme des paquets. Gardez 1 c. à soupe pour décorer.'),
+  (11035, 'fr', 4, 'Clarifier le beurre · Faites fondre le beurre 5 min à feu doux sans remuer. Retirez la mousse blanche et versez seulement la graisse claire, sans l’eau laiteuse du fond, qui brûle vite. Préchauffez à 175 °C.'),
+  (11035, 'fr', 5, 'Monter le dessous · Coupez la filo à la taille du moule et couvrez d’un linge humide. Beurrez le moule, posez une feuille et beurrez finement. Empilez ainsi 5 feuilles. Les chutes peuvent servir dans les couches du milieu.'),
+  (11035, 'fr', 6, 'Ajouter pistaches et dessus · Étalez les pistaches et pressez légèrement. Couvrez des 5 autres feuilles, beurrées une à une. Gardez une feuille intacte pour le dessus et beurrez-la généreusement.'),
+  (11035, 'fr', 7, 'Couper avant de cuire · Coupez jusqu’au fond en 12 pièces avec un couteau aiguisé. Après cuisson, la pâte se brise et le sirop pénètre mal. Si elle glisse, réfrigérez 10 min.'),
+  (11035, 'fr', 8, 'Cuire · Enfournez au milieu 30 à 35 min. Le dessus et les côtés sont dorés, et même les couches du bas paraissent croustillantes. Si le dessus fonce trop tôt, couvrez d’aluminium et poursuivez.'),
+  (11035, 'fr', 9, 'Imbiber · Dès la sortie, versez lentement le sirop froid le long des coupes. Il doit grésiller. Laissez à découvert 1 h 20 à température ambiante. Parsemez des pistaches gardées. Conservez en boîte fermée et mangez sous 3 jours.'),
+  (11036, 'en', 1, 'Boil the syrup · Dissolve the sugar in the 80 ml water over medium heat. When it boils, stop stirring and simmer 5 minutes on low. Add the lemon juice, turn off and cool completely. Boiled too long, it hardens as it cools.'),
+  (11036, 'en', 2, 'Prepare the cheese · Grate the mozzarella coarsely or cut 5 mm thick and pat dry. Wet fresh mozzarella makes the pastry soggy. If it is all you have, slice it the day before and drain it in the fridge.'),
+  (11036, 'en', 3, 'Loosen the pastry · Cut the thawed kadayif into 3 cm lengths with scissors and pull apart the tangles. It dries quickly in air, so go straight to the next step.'),
+  (11036, 'en', 4, 'Coat with butter · Melt the butter on low and cool 5 minutes. Set aside 1 tbsp for the pan and pour the rest over the kadayif. Rub with your fingers until no dry white strands remain.'),
+  (11036, 'en', 5, 'Press in layers · Butter the base and sides of the pan. Add half the kadayif and press hard with the bottom of a cup. Spread the cheese, leaving a 1 cm rim. Cover with the rest and press firmly to the edge. Leaking cheese burns and sticks.'),
+  (11036, 'en', 6, 'Fry the first side · Cook over medium-low heat 8–9 minutes, turning the pan a little every 1 minute for even color. Lift the edge. The base should be deep golden. If pale, cook 1 minute more at a time.'),
+  (11036, 'en', 7, 'Flip · Turn off the heat and cover the pan with the plate. With gloved hands press the plate tight and flip in one move. Slide it back into the pan and press loose bits in. Do this over the sink, as hot butter may run.'),
+  (11036, 'en', 8, 'Fry the second side · Cook 6–7 minutes more over medium-low heat until that side is golden too. If the center feels soft when pressed, the cheese has melted.'),
+  (11036, 'en', 9, 'Add syrup and eat · Turn off the heat, pour over ⅔ of the cold syrup and let it soak 1 minute. Taste and add more. Sprinkle with pistachios and halve. Eat at once, because the cheese firms up as it cools. Take care, the cheese is very hot.'),
+  (11036, 'fr', 1, 'Cuire le sirop · Dissolvez le sucre dans 80 ml d’eau à feu moyen. À l’ébullition, ne remuez plus et laissez 5 min à feu doux. Ajoutez le citron, éteignez et laissez refroidir complètement. Trop cuit, il durcit en refroidissant.'),
+  (11036, 'fr', 2, 'Préparer le fromage · Râpez grossièrement la mozzarella ou coupez-la sur 5 mm, puis séchez-la. La mozzarella fraîche détrempe la pâte. À défaut, tranchez-la la veille et égouttez-la au réfrigérateur.'),
+  (11036, 'fr', 3, 'Démêler le kadaïf · Coupez-le aux ciseaux en brins de 3 cm et séparez les paquets. Il sèche vite à l’air : passez aussitôt à la suite.'),
+  (11036, 'fr', 4, 'Enrober de beurre · Faites fondre le beurre à feu doux et laissez tiédir 5 min. Réservez 1 c. à soupe pour la poêle et versez le reste sur le kadaïf. Frottez du bout des doigts jusqu’à ce qu’il n’y ait plus de brins blancs et secs.'),
+  (11036, 'fr', 5, 'Tasser en couches · Beurrez le fond et les bords de la poêle. Tassez la moitié du kadaïf avec le fond d’un verre. Étalez le fromage en laissant 1 cm libre au bord. Couvrez du reste et tassez jusqu’au bord. Le fromage qui fuit brûle et colle.'),
+  (11036, 'fr', 6, 'Dorer la première face · Cuisez à feu moyen-doux 8 à 9 min, en tournant un peu la poêle toutes les 1 min. Soulevez le bord : le dessous doit être bien doré. Trop pâle, prolongez par 1 min.'),
+  (11036, 'fr', 7, 'Retourner · Éteignez et couvrez la poêle de l’assiette. Avec des gants, tenez-la fermement et retournez d’un coup. Faites glisser dans la poêle et repressez les bords. Faites-le au-dessus de l’évier, du beurre chaud peut couler.'),
+  (11036, 'fr', 8, 'Dorer la seconde face · Cuisez encore 6 à 7 min à feu moyen-doux. Si le centre est souple sous le doigt, le fromage a fondu.'),
+  (11036, 'fr', 9, 'Arroser et manger · Éteignez, versez les ⅔ du sirop froid et laissez absorber 1 min. Goûtez et ajoutez-en. Parsemez de pistaches et partagez en deux. Mangez aussitôt, car le fromage fige en refroidissant. Attention, il est brûlant.'),
+  (11037, 'en', 1, 'Thaw the fish · Put the pollock in a bowl on a low fridge shelf the day before. At room temperature bacteria grow on the outside. In a hurry, seal it in a leakproof bag and soak in cold water for 1 hour, changing the water every 30 minutes.'),
+  (11037, 'en', 2, 'Clean the fish · Snip off the fins and scrape out the black lining and blood inside with a spoon. Remove any gills. Rinse in a bowl under a gentle stream and pat dry. Wash the sink, your hands and tools with detergent.'),
+  (11037, 'en', 3, 'Mix the paste · Mix all the seasoning paste ingredients except the salt in a small bowl. After 10 minutes the chili flakes swell and the soup tastes less gritty. The soybean paste reduces the fishy smell.'),
+  (11037, 'en', 4, 'Cut the vegetables · Peel the radish and cut into 3 × 4 cm slices 5 mm thick. Cut the tofu 2 cm thick and slice the green onion and chili diagonally 5 mm thick. Rinse the sprouts and pick out loose skins.'),
+  (11037, 'en', 5, 'Start the radish · Put 900 ml water, the kelp and radish in the pot over medium heat. When it starts to boil, lift out the kelp and cook 8 minutes more until the radish edges turn translucent.'),
+  (11037, 'en', 6, 'Add the fish · Add the pollock and paste while the broth is boiling hard. In cool broth it turns fishy and falls apart. When it boils again, skim and cook uncovered 8 minutes over medium heat. Do not stir, just spoon broth over.'),
+  (11037, 'en', 7, 'Add sprouts and tofu · Add the sprouts and tofu and cook uncovered 5 minutes more, until the sprouts are translucent and the tofu is hot inside.'),
+  (11037, 'en', 8, 'Check the fish · Open the thickest piece with chopsticks. It is cooked when white to the bone and it flakes easily. A thermometer reads 63°C or above. If you see clear flesh, cook 2 minutes more at a time.'),
+  (11037, 'en', 9, 'Season and serve · Add the green onion and chili and boil 1 minute. If it is bland, add salt, up to ¼ tsp. If salty, add hot water 50 ml at a time. Serve in two bowls with rice and watch out for bones.'),
+  (11037, 'fr', 1, 'Décongeler le poisson · Mettez-le la veille dans un plat en bas du réfrigérateur. À température ambiante, les bactéries se multiplient. Si vous êtes pressé, plongez-le en sachet étanche dans l’eau froide 1 h, en changeant l’eau toutes les 30 min.'),
+  (11037, 'fr', 2, 'Nettoyer le poisson · Coupez les nageoires aux ciseaux et grattez à la cuillère la membrane noire et le sang. Retirez les ouïes restantes. Rincez dans un saladier sous un filet d’eau et séchez. Lavez évier, mains et ustensiles au détergent.'),
+  (11037, 'fr', 3, 'Mélanger la pâte · Mélangez tous les ingrédients de l’assaisonnement sauf le sel. En 10 min, le piment gonfle et le bouillon devient plus lisse. Le doenjang atténue l’odeur de poisson.'),
+  (11037, 'fr', 4, 'Couper les légumes · Pelez le radis et coupez des morceaux de 3 × 4 cm, épais de 5 mm. Coupez le tofu sur 2 cm, cébette et piment en biais sur 5 mm. Rincez les germes et ôtez les peaux.'),
+  (11037, 'fr', 5, 'Commencer par le radis · Mettez 900 ml d’eau, l’algue et le radis à feu moyen. Dès l’ébullition, retirez l’algue et cuisez encore 8 min, jusqu’à ce que les bords du radis soient translucides.'),
+  (11037, 'fr', 6, 'Ajouter le poisson · Ajoutez poisson et pâte quand le bouillon bout fort. Dans un bouillon tiède, il sent fort et se défait. À la reprise, écumez et cuisez 8 min sans couvercle à feu moyen. Ne remuez pas, arrosez.'),
+  (11037, 'fr', 7, 'Ajouter germes et tofu · Ajoutez germes et tofu et cuisez encore 5 min sans couvercle, jusqu’à ce que les germes soient translucides et le tofu chaud à cœur.'),
+  (11037, 'fr', 8, 'Vérifier le poisson · Ouvrez le morceau le plus épais : il est cuit s’il est blanc jusqu’à l’arête et s’effeuille. Au thermomètre, 63 °C ou plus. Si la chair est translucide, prolongez par 2 min.'),
+  (11037, 'fr', 9, 'Assaisonner et servir · Ajoutez cébette et piment et laissez bouillir 1 min. Trop fade, salez sans dépasser ¼ de c. à café. Trop salé, ajoutez de l’eau chaude par 50 ml. Servez dans deux bols avec du riz, en faisant attention aux arêtes.'),
+  (11038, 'en', 1, 'About this cooked version · The traditional dish ages raw crab in soy sauce. Raw crab can carry parasites and Vibrio bacteria, and neither soy sauce nor freezing can be counted on to make it safe. So this recipe steeps fully steamed crab. Do not eat it if you are allergic to crab.'),
+  (11038, 'en', 2, 'Scrub the crabs · Wear rubber gloves and scrub the back, belly and between the legs under running water. Put live crabs in the freezer for 30 minutes until they stop moving. Snip off the claw tips to avoid injury.'),
+  (11038, 'en', 3, 'Steam the crabs · Place belly up in a steaming steamer and steam 15–18 minutes over medium-high heat. The shell should be orange all over and the meat opaque. Check that the thick body meat holds 85°C or above for 1 minute.'),
+  (11038, 'en', 4, 'Boil the brine · Meanwhile cut the onion and green onion in large pieces. Bring all the brine ingredients to a boil over medium heat, simmer 10 minutes on low and strain. It should taste a little salty and sweet.'),
+  (11038, 'en', 5, 'Cool fast · Put the crab on a wide plate and the brine in a bowl, each set over ice water. Once lukewarm, within 20 minutes, chill both in the fridge 20 minutes more. Combined hot, the meat softens and spoils easily.'),
+  (11038, 'en', 6, 'Cut the crab · Wash your hands and tools again. Remove the belly flap, open the top shell and take off the gray gills and mouth. Cut the body into 4 with scissors and nick the leg joints. Keep the cooked roe and tomalley in the shell.'),
+  (11038, 'en', 7, 'Steep · Put the crab in a clean container and pour over the cold brine. Weigh it down with a plate, cover and keep in the fridge at 4°C or below for 2 hours, turning once.'),
+  (11038, 'en', 8, 'Serve · Divide between two plates, spoon 2 tbsp brine over each and sprinkle with sesame. Mix rice, ½ tsp sesame oil and 1 tsp brine in each top shell. If it is bland, add brine little by little. Watch for shell fragments.'),
+  (11038, 'en', 9, 'Store · Lift out leftover crab, refrigerate and eat by the next day only. Throw the used brine away, along with anything left at room temperature over 2 hours.'),
+  (11038, 'fr', 1, 'Comprendre cette version cuite · Le plat traditionnel fait mûrir du crabe cru dans la sauce soja. Le crabe cru peut contenir des parasites et des bactéries Vibrio, et ni le soja ni la congélation ne garantissent la sécurité. On marine donc ici un crabe bien cuit. À éviter en cas d’allergie au crabe.'),
+  (11038, 'fr', 2, 'Brosser les crabes · Avec des gants, brossez dos, ventre et pattes sous l’eau courante. Mettez les crabes vivants 30 min au congélateur jusqu’à ce qu’ils ne bougent plus. Coupez le bout des pinces pour ne pas vous blesser.'),
+  (11038, 'fr', 3, 'Cuire à la vapeur · Posez-les ventre en haut dans le cuit-vapeur fumant, 15 à 18 min à feu moyen-vif. La carapace doit être tout orange et la chair opaque. Vérifiez que la chair épaisse du corps reste à 85 °C ou plus pendant 1 min.'),
+  (11038, 'fr', 4, 'Faire la saumure · Pendant ce temps, coupez oignon et cébette en gros morceaux. Portez tous les ingrédients à ébullition à feu moyen, laissez 10 min à feu doux et filtrez. Le goût doit être un peu salé et sucré.'),
+  (11038, 'fr', 5, 'Refroidir vite · Mettez le crabe sur un grand plat et la saumure dans un bol, chacun sur de l’eau glacée. Une fois tièdes, en moins de 20 min, réfrigérez-les séparément 20 min de plus. Mélangés chauds, ils ramollissent et s’abîment vite.'),
+  (11038, 'fr', 6, 'Couper le crabe · Relavez mains et ustensiles. Ôtez le rabat du ventre, ouvrez la carapace et retirez les branchies grises et la bouche. Coupez le corps en 4 aux ciseaux et entaillez les articulations. Gardez le corail cuit dans la carapace.'),
+  (11038, 'fr', 7, 'Mariner · Mettez le crabe dans une boîte propre et versez la saumure froide. Maintenez-le immergé avec une assiette, couvrez et laissez 2 h au réfrigérateur à 4 °C ou moins, en retournant une fois.'),
+  (11038, 'fr', 8, 'Servir · Répartissez sur deux assiettes, versez 2 c. à soupe de saumure sur chacune et ajoutez le sésame. Mélangez du riz, ½ c. à café d’huile de sésame et 1 c. à café de saumure dans chaque carapace. Trop fade, ajoutez un peu de saumure. Attention aux éclats.'),
+  (11038, 'fr', 9, 'Conserver · Sortez le crabe restant, réfrigérez-le et mangez-le au plus tard le lendemain. Jetez la saumure utilisée, ainsi que tout ce qui est resté plus de 2 h à température ambiante.'),
+  (11039, 'en', 1, 'Cut the vegetables · Slice the onion 5 mm wide and the carrot 2 mm thin. Slice the mushroom lengthwise 3 mm thick and the green onion diagonally 5 mm. Wash and dry the lettuce.'),
+  (11039, 'en', 2, 'Grate the marinade · Grate the pear and 30 g onion. Stir with the soy sauce, sugar, garlic, sesame oil and pepper until the sugar dissolves. Without pear, use the same amount of apple. The fruit sweetens and tenderizes.'),
+  (11039, 'en', 3, 'Prepare the beef · Press the beef with paper towel to absorb blood. Too much blood smells strong and waters down the pan. Separate the slices one by one and cut long ones to 7 cm.'),
+  (11039, 'en', 4, 'Marinate · Lay the slices in the marinade and toss lightly. Cover and refrigerate 20 minutes. Pear makes the meat mushy if left too long, so do not exceed 4 hours. Wash your hands and tools at once.'),
+  (11039, 'en', 5, 'Heat the pan · Heat the pan over high heat for 2 minutes and add 1 tsp oil. It is ready when a slice sizzles at once. Over low heat the meat releases water and boils.'),
+  (11039, 'en', 6, 'Cook the beef in batches · Spread out half the beef, cook 1 minute 30 seconds, flip and cook 1 minute more. When no red remains and the edges are brown, move to a plate. Repeat. Keep the leftover marinade for the next step.'),
+  (11039, 'en', 7, 'Cook the vegetables · In the same pan stir the carrot, onion and mushroom 3 minutes over medium heat. Pour in the leftover marinade and boil hard for at least 1 minute. It touched raw meat, so it must boil.'),
+  (11039, 'en', 8, 'Combine · Return the beef with the green onion and toss 1 minute over high heat to reduce the juices. If it is salty, add more onion. If bland, add soy sauce ½ tsp at a time. Sprinkle with sesame, divide between two plates and eat with rice or lettuce.'),
+  (11039, 'fr', 1, 'Couper les légumes · Émincez l’oignon sur 5 mm et la carotte sur 2 mm. Tranchez le champignon en long sur 3 mm et la cébette en biais sur 5 mm. Lavez et séchez la laitue.'),
+  (11039, 'fr', 2, 'Râper la marinade · Râpez la poire et 30 g d’oignon. Mélangez avec sauce soja, sucre, ail, huile de sésame et poivre jusqu’à dissolution du sucre. Sans poire, prenez autant de pomme. Le fruit adoucit et attendrit.'),
+  (11039, 'fr', 3, 'Préparer le bœuf · Pressez la viande avec du papier absorbant pour ôter le sang, qui sent fort et rend de l’eau. Séparez les tranches et coupez les longues sur 7 cm.'),
+  (11039, 'fr', 4, 'Mariner · Posez les tranches une à une dans la marinade et mélangez délicatement. Couvrez et réfrigérez 20 min. La poire rend la viande molle si on attend trop : ne dépassez pas 4 h. Lavez aussitôt mains et ustensiles.'),
+  (11039, 'fr', 5, 'Chauffer la poêle · Chauffez-la 2 min à feu vif et versez 1 c. à café d’huile. Elle est prête quand une tranche grésille aussitôt. À feu doux, la viande rend de l’eau et bout.'),
+  (11039, 'fr', 6, 'Cuire en deux fois · Étalez la moitié du bœuf, 1 min 30 secondes, retournez, 1 min de plus. Quand il n’y a plus de rouge et que les bords brunissent, réservez. Recommencez. Gardez le reste de marinade pour la suite.'),
+  (11039, 'fr', 7, 'Cuire les légumes · Dans la même poêle, remuez carotte, oignon et champignon 3 min à feu moyen. Versez la marinade restante et faites bouillir fort au moins 1 min. Elle a touché la viande crue, il faut la faire bouillir.'),
+  (11039, 'fr', 8, 'Assembler · Remettez le bœuf avec la cébette et remuez 1 min à feu vif pour réduire le jus. Trop salé, ajoutez de l’oignon. Trop fade, de la sauce soja par ½ c. à café. Parsemez de sésame et répartissez dans deux assiettes avec riz ou laitue.'),
+  (11040, 'en', 1, 'Make the stock · Remove the anchovy heads and black guts. Heat the 600 ml water with the anchovies and kelp over medium heat. When it starts to boil, lift out the kelp and simmer 10 minutes more on medium-low. Strain and measure 450 ml, topping up with water if short.'),
+  (11040, 'en', 2, 'Boil the eggs · Lower the eggs gently into another pan of boiling water and cook 10 minutes over medium heat. Cool in cold water for 5 minutes and peel.'),
+  (11040, 'en', 3, 'Loosen the rice cakes · Separate the rice cakes and rinse in cold water. If hard, soak 10 minutes in lukewarm water. Soak frozen ones 20 minutes so they do not crack as they cook.'),
+  (11040, 'en', 4, 'Cut the rest · Cut the fish cake into 3 × 5 cm pieces and the green onion into 4 cm lengths, halved if thick. Cut the cabbage into 3 cm squares.'),
+  (11040, 'en', 5, 'Mix the sauce · Mix all the sauce ingredients in a small bowl. Loosen with 3 tbsp stock so it does not clump in the pan. If you worry about the heat, cut the chili flakes to 1 tsp.'),
+  (11040, 'en', 6, 'Boil the rice cakes · Bring the stock and sauce to a boil in the pan over medium heat. Add the rice cakes and cook 5 minutes, stirring the bottom every 1 minute, because they stick easily.'),
+  (11040, 'en', 7, 'Add fish cake and vegetables · Add the fish cake, cabbage, green onion and boiled eggs and cook 4–5 minutes more over medium heat. They are ready when soft right through and the sauce runs slowly off a spoon. If still hard, add 50 ml water and cook 3 minutes more.'),
+  (11040, 'en', 8, 'Adjust and serve · Turn off the heat and wait 2 minutes, as the sauce thickens. If too thick, add hot water 2 tbsp at a time. If bland, add soy sauce ½ tsp at a time. Divide between two bowls and sprinkle with sesame. Chew the sticky cakes well and eat slowly.'),
+  (11040, 'fr', 1, 'Faire le bouillon · Retirez la tête et les viscères noirs des anchois. Chauffez 600 ml d’eau avec anchois et algue à feu moyen. Dès l’ébullition, retirez l’algue et laissez 10 min de plus à feu moyen-doux. Filtrez et mesurez 450 ml, en complétant avec de l’eau.'),
+  (11040, 'fr', 2, 'Cuire les œufs · Plongez doucement les œufs dans une autre casserole d’eau bouillante, 10 min à feu moyen. Refroidissez 5 min à l’eau froide et écalez.'),
+  (11040, 'fr', 3, 'Assouplir les gâteaux de riz · Séparez-les et rincez-les à l’eau froide. S’ils sont durs, trempez-les 10 min à l’eau tiède. Surgelés, trempez-les 20 min pour qu’ils ne se fendent pas.'),
+  (11040, 'fr', 4, 'Couper le reste · Coupez la pâte de poisson en morceaux de 3 × 5 cm et la cébette sur 4 cm, fendue si elle est grosse. Coupez le chou en carrés de 3 cm.'),
+  (11040, 'fr', 5, 'Mélanger la sauce · Mélangez tous les ingrédients de la sauce dans un petit bol. Délayez avec 3 c. à soupe de bouillon pour éviter les grumeaux. Si vous craignez le piquant, réduisez les flocons à 1 c. à café.'),
+  (11040, 'fr', 6, 'Cuire les gâteaux de riz · Portez bouillon et sauce à ébullition à feu moyen. Ajoutez les gâteaux de riz et cuisez 5 min en raclant le fond toutes les 1 min, car ils attachent vite.'),
+  (11040, 'fr', 7, 'Ajouter poisson et légumes · Ajoutez pâte de poisson, chou, cébette et œufs durs et cuisez encore 4 à 5 min à feu moyen. C’est prêt quand tout est tendre à cœur et que la sauce coule lentement. Trop durs, ajoutez 50 ml d’eau et cuisez 3 min de plus.'),
+  (11040, 'fr', 8, 'Ajuster et servir · Éteignez et attendez 2 min, la sauce épaissit. Trop épaisse, ajoutez de l’eau chaude par 2 c. à soupe. Trop fade, de la sauce soja par ½ c. à café. Répartissez dans deux bols avec le sésame. Mâchez bien, ces gâteaux sont collants.');
+
+-- version 21
+-- Full beginner recipes in ko, en and fr for foods 41, 42, 43, 44, 45, 46, 47, 48, 49, 50.
+
+DELETE FROM recipe_step_translation WHERE recipe_id IN (11041,11042,11043,11044,11045,11046,11047,11048,11049,11050);
+
+DELETE FROM recipe_step WHERE recipe_id IN (11041,11042,11043,11044,11045,11046,11047,11048,11049,11050);
+
+WITH titles(id, title) AS (VALUES
+  (11041, '잡채 · 소고기와 다섯 가지 채소'),
+  (11042, '삼계탕 · 찹쌀을 채운 닭'),
+  (11043, '돼지국밥 · 사골육수와 수육'),
+  (11044, '순두부찌개 · 바지락과 달걀'),
+  (11045, '샤오룽바오 · 육즙이 든 찐만두'),
+  (11046, '궁바오지딩 · 땅콩을 넣은 매콤한 닭볶음'),
+  (11047, '훙사오러우 · 간장에 졸인 삼겹살'),
+  (11048, '탄탄면 · 돼지고기와 참깨 소스'),
+  (11049, '차슈 · 오븐에 구운 광둥식 돼지고기'),
+  (11050, '하가우 · 투명한 새우 딤섬')
+)
+UPDATE recipe SET title = (SELECT title FROM titles WHERE titles.id = recipe.id)
+WHERE id IN (SELECT id FROM titles);
+
+INSERT INTO recipe_step(recipe_id, step_no, instruction) VALUES
+  (11041, 0, '전체 약 1시간 10분 · 당면 불리기 30분(그동안 재료를 썰어요), 채소와 고기 볶기 25분, 면 익히기와 버무리기 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 28cm 팬, 큰 냄비, 큰 볼 2개, 체, 가위, 집게
+면 · 당면 150g
+고기 · 잡채용 소고기 100g(5mm 굵기로 썬 것), 간장 2작은술, 설탕 1작은술, 다진 마늘 ½작은술
+채소 · 시금치 100g, 당근 70g(½개), 양파 100g(½개), 빨간 파프리카 60g(½개), 생표고버섯 3개, 소금 ¼작은술, 식용유 4작은술
+양념 · 간장 3큰술, 설탕 1큰술, 참기름 1큰술, 다진 마늘 ½작은술, 후추 1꼬집, 깨 1작은술'),
+  (11041, 1, '당면 불리기 · 당면을 찬물에 푹 잠기게 담가 30분 둬요. 휘어질 만큼 불리면 짧게 삶아도 속까지 익어요. 시간이 없으면 건너뛰고 봉지 시간대로 삶아요.'),
+  (11041, 2, '채소 썰기 · 시금치는 뿌리를 자르고 3번 씻어요. 당근, 양파, 파프리카는 5cm 길이, 3mm 폭으로 채 썰어요. 표고버섯은 밑동을 떼고 3mm로 썰어요.'),
+  (11041, 3, '고기 재우기 · 소고기의 핏물을 닦고 간장 2작은술, 설탕 1작은술, 마늘 ½작은술에 버무려 냉장고에 둬요. 손과 도구를 씻어요.'),
+  (11041, 4, '시금치 데치기 · 끓는 물에 시금치를 줄기부터 넣어 30초 데쳐요. 바로 찬물에 헹궈 물기를 짜고 5cm로 잘라요. 소금 ¼작은술에서 1꼬집만 덜어 무쳐요. 데치는 것은 끓는 물에 잠깐 담가 익히는 일이에요.'),
+  (11041, 5, '채소 볶기 · 팬을 중불로 달궈 식용유 1작은술씩 두르며 양파 2분, 당근 2분, 파프리카 1분을 따로 볶아요. 남은 소금을 조금씩 뿌려요. 따로 볶아야 색이 섞이지 않고 물이 안 생겨요. 쟁반에 펴 식혀요.'),
+  (11041, 6, '버섯과 고기 볶기 · 식용유 1작은술을 두르고 표고버섯을 2분 볶아 덜어요. 같은 팬에 고기를 3~4분 볶아 붉은색이 없고 국물이 거의 없어지면 불을 꺼요.'),
+  (11041, 7, '당면 삶기 · 큰 냄비에 물 2L를 끓여 불린 당면을 5~6분 삶아요. 한 가닥을 끊어 가운데가 투명하고 쫄깃하면 체에 건져요. 불리지 않은 면은 보통 8분쯤 걸려요. 가위로 두 번 잘라 먹기 좋게 해요.'),
+  (11041, 8, '당면 볶기 · 팬에 당면, 간장 3큰술, 설탕 1큰술, 마늘 ½작은술을 넣고 중불에서 2~3분 볶아요. 면이 갈색으로 물들고 국물이 사라지면 돼요. 뻑뻑하게 붙으면 물 2큰술을 넣어요.'),
+  (11041, 9, '버무려 담기 · 불을 끄고 채소와 고기를 넣어 섞어요. 뜨거울 때 참기름 1큰술, 후추, 깨를 넣어요. 싱거우면 간장을 ½작은술씩 더해요. 두 접시에 담아요. 남으면 냉장하고 팬에 물 1큰술을 넣어 데워요.'),
+  (11042, 0, '전체 약 2시간 40분 · 찹쌀 불리기 1시간(그동안 닭을 손질해요), 끓이기 1시간 20분, 확인과 담기 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 26cm 이상 깊은 냄비와 뚜껑, 조리용 실이나 이쑤시개, 가위, 집게, 국자, 음식 온도계
+닭 · 삼계탕용 작은 닭 2마리(각 500g 안팎)
+속 · 찹쌀 80g, 마늘 8쪽, 대추 4개, 수삼 2뿌리(각 20g 안팎)
+국물 · 물 2.2L, 대파 40g(½대), 생강 10g(3쪽), 소금 ½작은술
+곁들임 · 대파 20g, 소금 1작은술, 후추 ¼작은술'),
+  (11042, 1, '찹쌀 불리기 · 찹쌀을 3번 헹궈 찬물에 1시간 불리고 체에 10분 밭쳐요. 덜 불리면 닭이 다 익어도 속의 밥이 딱딱해요.'),
+  (11042, 2, '재료 준비하기 · 수삼은 솔로 흙을 씻고 윗부분의 딱딱한 뇌두를 잘라요. 대추는 물에 헹궈요. 대파 40g은 크게, 곁들일 20g은 3mm로 썰어요.'),
+  (11042, 3, '닭 손질하기 · 냉장 해동한 닭을 꺼내 가위로 꽁지와 날개 끝, 배 입구의 노란 기름을 잘라요. 뱃속에 핏덩이가 있으면 키친타월로 닦아요. 생닭을 물에 씻으면 세균이 튀니 씻지 말아요. 손과 도구, 싱크대를 세제로 씻어요.'),
+  (11042, 4, '속 채우기 · 뱃속에 찹쌀을 ⅔만 채우고 마늘 2쪽씩을 넣어요. 쌀이 불어나니 꽉 채우면 터지고 속이 안 익어요. 배 입구를 이쑤시개로 막거나 다리를 꼬아 실로 묶어요.'),
+  (11042, 5, '끓이기 시작하기 · 냄비에 닭을 나란히 넣고 물 2.2L, 수삼, 대추, 남은 마늘, 생강, 대파를 넣어요. 센불에서 끓이고 떠오르는 거품을 5분 동안 걷어요.'),
+  (11042, 6, '푹 익히기 · 중약불로 줄이고 뚜껑을 비스듬히 덮어 60분 끓여요. 30분에 닭을 한 번 뒤집어요. 물이 닭의 반보다 낮아지면 뜨거운 물을 200ml씩 넣어요.'),
+  (11042, 7, '익힘 확인하기 · 온도계를 뼈에 닿지 않게 허벅지 안쪽 두꺼운 살과 찹쌀 가운데에 각각 넣어요. 둘 다 75°C 이상이 1분 유지되어야 해요. 다리를 살짝 비틀어 쉽게 움직이고 찹쌀이 투명해야 해요. 모자라면 10분씩 더 끓여요.'),
+  (11042, 8, '국물 간하기 · 대파와 생강을 건지고 떠오른 기름을 숟가락으로 걷어요. 소금 ½작은술을 넣어요. 나머지 간은 먹으면서 해요.'),
+  (11042, 9, '담아 먹기 · 그릇 두 개에 닭을 한 마리씩 담고 실이나 이쑤시개를 빼요. 뜨거운 국물과 곁들일 대파를 올려요. 소금과 후추를 작은 접시에 섞어 고기를 찍어 먹어요. 뼈를 조심하고, 남으면 살과 밥을 꺼내 2시간 안에 냉장해요.'),
+  (11043, 0, '전체 약 1시간 50분 · 준비 15분, 고기 삶기 1시간 10분(그동안 밥을 지어요), 마무리 25분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 22cm 깊은 냄비, 밥 지을 냄비나 밥솥, 체, 집게, 국자, 음식 온도계
+고기 · 돼지 앞다리살 덩어리 350g(두께 5cm 안팎)
+국물 · 무염 시판 돼지 사골육수 800ml, 물 500ml, 양파 100g(½개), 마늘 4쪽, 생강 10g(3쪽), 된장 1작은술
+밥 · 쌀 180g, 물 230ml(완성된 밥 약 400g)
+양념장 · 고춧가루 1큰술, 국간장 1작은술, 다진 마늘 1작은술, 국물 1큰술
+곁들임 · 부추 50g, 대파 40g(½대), 새우젓 2작은술, 소금 ¼작은술, 후추 1꼬집'),
+  (11043, 1, '쌀 불리기 · 쌀을 2~3번 헹궈 찬물에 30분 불리고 물기를 빼요. 돼지고기는 씻지 말고 키친타월로 닦아요. 양파는 크게 썰고 마늘은 눌러 으깨요.'),
+  (11043, 2, '집 버전 알아보기 · 식당은 돼지 뼈를 하루 가까이 끓여 뽀얀 국물을 내요. 여기서는 시판 사골육수에 고기를 삶아 맛을 더해요. 육수에 소금이 들어 있으면 마지막 간을 줄여요.'),
+  (11043, 3, '고기 삶기 · 냄비에 육수, 물 500ml, 고기, 양파, 마늘, 생강을 넣고 된장을 풀어요. 중불에서 끓으면 거품을 걷고 약불로 줄여요. 뚜껑을 비스듬히 덮고 60분 삶아요. 30분에 한 번 뒤집어요.'),
+  (11043, 4, '밥 짓기 · 고기를 삶는 동안 쌀과 물 230ml를 냄비에 넣고 뚜껑을 덮어 중불에서 끓여요. 끓으면 약불 12분, 불을 끄고 10분 뜸 들여요.'),
+  (11043, 5, '채소와 양념장 준비하기 · 부추는 씻어 4cm로, 대파는 3mm로 썰어요. 양념장 재료를 섞되 뜨거운 국물 1큰술을 넣어 고춧가루를 불려요.'),
+  (11043, 6, '고기 익힘 확인하기 · 가장 두꺼운 가운데가 75°C 이상에서 1분 유지되고 젓가락이 쉽게 들어가면 건져요. 뻣뻣하면 10분씩 더 삶아요. 랩을 덮어 10분 쉬게 한 뒤 결 반대로 3mm 두께로 썰어요.'),
+  (11043, 7, '국물 거르기 · 국물을 체에 걸러 900ml로 맞춰요. 모자라면 물을 넣어요. 떠오른 기름을 걷고 다시 팔팔 끓여요.'),
+  (11043, 8, '토렴하듯 담기 · 그릇 두 개에 밥을 200g씩 담고 고기를 올려요. 끓는 국물을 부어 밥을 데운 뒤 국물만 조심히 냄비에 따라 다시 끓여요. 이렇게 하면 밥과 고기가 속까지 뜨거워져요. 어려우면 밥과 국을 따로 내도 돼요.'),
+  (11043, 9, '국물 붓고 간하기 · 끓는 국물을 450ml씩 붓고 대파와 후추를 올려요. 부추를 곁들이고 새우젓은 ½작은술씩 넣어 맛을 봐요. 모자라면 소금을, 맵게 먹으려면 양념장을 조금씩 넣어요.'),
+  (11044, 0, '전체 약 1시간 · 바지락 해감 30분(그동안 육수를 내요), 준비 10분, 조리 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 18cm 두꺼운 냄비나 뚝배기, 작은 냄비, 체, 볼, 숟가락
+주재료 · 순두부 350g(1봉), 바지락 200g(껍데기째), 달걀 2개, 양파 50g(¼개), 애호박 50g, 대파 40g(½대)
+해감 · 물 500ml, 소금 1큰술
+육수 · 물 500ml, 국물용 마른 멸치 8g(큰 것 약 6마리), 다시마 3g(5×5cm 1장)
+양념 · 식용유 1큰술, 고춧가루 1큰술, 국간장 1큰술, 다진 마늘 1작은술, 소금 ¼작은술
+곁들임 · 따뜻한 밥 2공기'),
+  (11044, 1, '바지락 해감하기 · 껍데기를 문질러 씻고 깨진 것, 두드려도 안 닫히는 것은 버려요. 물 500ml에 소금 1큰술을 풀어 바지락을 담그고 어둡게 덮어 냉장고에 30분 둬요. 모래를 뱉게 하는 과정이에요. 꺼내어 3번 헹궈요.'),
+  (11044, 2, '육수 내기 · 멸치는 머리와 검은 내장을 떼요. 물 500ml에 멸치와 다시마를 넣고 중불에서 끓여요. 끓기 시작하면 다시마를 건지고 10분 더 끓여 걸러요. 350ml로 맞추고 모자라면 물을 넣어요.'),
+  (11044, 3, '재료 썰기 · 양파와 애호박은 1cm 크기로, 대파는 3mm로 썰어요. 순두부는 봉지 가운데를 잘라 체에 5분 두고 물을 빼요. 물이 많으면 싱거워져요.'),
+  (11044, 4, '고추기름 내기 · 찬 냄비에 식용유, 대파 절반, 마늘을 넣고 약불에서 2분 볶아요. 불을 끄고 고춧가루를 넣어 30초 저어요. 고춧가루는 금방 타서 쓰니 꼭 불을 끄고 넣어요. 까맣게 탔으면 다시 만들어요.'),
+  (11044, 5, '국물 끓이기 · 육수, 국간장, 양파, 애호박을 넣고 중불에서 4분 끓여요. 냄비 바닥의 양념을 긁어 풀어요.'),
+  (11044, 6, '바지락 익히기 · 바지락을 넣고 뚜껑을 덮어 센불에서 3~4분 끓여요. 껍데기가 열리면 1분 더 익혀요. 끝까지 안 열린 것은 상했을 수 있으니 버려요.'),
+  (11044, 7, '순두부 넣기 · 순두부를 숟가락으로 크게 떠 넣고 중불에서 4분 끓여요. 젓지 말고 국물을 끼얹어요. 가운데까지 뜨거워야 해요.'),
+  (11044, 8, '달걀 넣기 · 달걀 2개를 간격을 두고 깨 넣어요. 뚜껑을 덮고 중약불에서 3~4분 익혀 흰자와 노른자를 단단하게 해요. 덜 익은 달걀이 싫거나 어린이, 임신부가 먹을 때는 특히 완전히 익혀요.'),
+  (11044, 9, '간 맞추고 먹기 · 국물을 맛보고 싱거우면 소금을 ¼작은술 안에서 넣어요. 짜면 뜨거운 물을 2큰술씩 넣어요. 남은 대파를 올려 밥과 먹어요. 뚝배기는 오래 뜨거우니 받침을 써요.'),
+  (11045, 0, '전체 약 4시간 · 육수 굳히기 3시간, 소와 빚기 40분, 찌기 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 뚜껑 있는 찜기, 종이 포일, 작은 냄비, 납작한 그릇, 볼, 밀대, 음식 온도계
+만두피 · 시판 둥근 만두피 16장(지름 9~10cm)
+육즙 젤리 · 무염 닭육수 120ml, 가루 젤라틴 4g
+소 · 다진 돼지고기 180g, 대파 20g, 다진 생강 1작은술, 간장 1큰술, 청주 1작은술, 설탕 ½작은술, 소금 ¼작은술, 참기름 1작은술
+곁들임 · 흑초 2큰술, 생강채 5g'),
+  (11045, 1, '육즙 젤리 만들기 · 차가운 닭육수 120ml에 젤라틴을 뿌려 5분 불려요. 작은 냄비에 담아 약불에서 저으며 녹이고, 끓기 전에 불을 꺼요. 납작한 그릇에 부어 냉장고에서 3시간 굳혀요. 이 젤리가 찔 때 녹아 육즙이 돼요.'),
+  (11045, 2, '집 버전 알아보기 · 전통 방식은 돼지 껍질을 고아 젤리를 만들고 피도 직접 밀어요. 여기서는 젤라틴과 시판 피로 간단히 만들어요. 피가 전통 방식보다 조금 두꺼워요.'),
+  (11045, 3, '소 만들기 · 대파는 2mm로 잘게 썰어요. 돼지고기에 간장, 청주, 설탕, 소금을 넣고 한 방향으로 2분 저어 끈기를 내요. 대파, 생강, 참기름을 섞어요. 생고기 소는 맛보지 말아요.'),
+  (11045, 4, '젤리 섞기 · 굳은 젤리를 5mm로 다져 소에 살살 섞고 냉장고에 20분 둬요. 젤리가 녹으면 빚기 어려우니 차갑게 써요. 손을 비누로 씻어요.'),
+  (11045, 5, '피 준비하기 · 냉동 피는 냉장고에서 미리 해동해요. 가장자리 1cm만 밀대로 얇게 밀고 가운데는 두껍게 둬요. 가운데가 얇으면 육즙이 새요. 쓰지 않는 피는 젖은 천으로 덮어요.'),
+  (11045, 6, '빚기 · 피 가운데에 소를 1큰술 올려요. 가장자리에 물을 바르고 한쪽부터 5mm 간격으로 주름을 잡아 모아요. 끝을 비틀어 완전히 막아요. 주름 수보다 구멍이 없는 것이 중요해요.'),
+  (11045, 7, '찜기 준비하기 · 찜기 아래 냄비에 물을 5cm 붓고 센불에서 끓여요. 찜판에 구멍 뚫은 종이 포일을 깔고 만두를 3cm씩 띄워 놓아요. 붙어 있으면 꺼낼 때 찢어져요. 남은 만두는 냉장고에 둬요.'),
+  (11045, 8, '찌기 · 김이 세게 오르면 뚜껑을 덮고 센불에서 8분 쪄요. 피가 투명하고, 만두 하나의 가운데 온도가 75°C 이상으로 1분 유지되면 돼요. 모자라면 2분씩 더 쪄요. 나머지도 물을 채워 같은 방법으로 쪄요.'),
+  (11045, 9, '데지 않게 먹기 · 숟가락에 올려 옆을 작게 찢고 육즙을 식혀 먼저 마셔요. 속이 매우 뜨거우니 한입에 넣지 말아요. 흑초에 생강채를 넣어 곁들여요. 한 사람에 8개씩이에요. 바로 먹지 않을 것은 찌기 전에 얼려요.'),
+  (11046, 0, '전체 약 45분 · 재료 손질과 재우기 25분, 밥 준비는 미리, 볶기 12분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 28cm 팬이나 웍, 볼 2개, 칼, 도마, 집게나 뒤집개, 음식 온도계
+닭과 밑간 · 뼈 없는 닭다리살 300g, 간장 2작은술, 청주 1큰술, 감자전분 2작은술
+채소와 향신료 · 오이 100g(½개), 대파 80g(1대), 마늘 3쪽, 생강 5g, 마른 고추 4개, 통 쓰촨후추(화자오) ½작은술, 볶은 무염 땅콩 40g, 식용유 2큰술
+소스 · 간장 1큰술, 흑초 1큰술, 설탕 1큰술, 물 2큰술, 감자전분 1작은술, 참기름 1작은술
+곁들임 · 따뜻한 밥 2공기'),
+  (11046, 1, '닭 썰기 · 닭은 씻지 말고 물기를 닦아요. 2cm 크기로 고르게 썰어요. 크기가 같아야 함께 익어요. 생닭을 만진 칼과 도마, 손은 세제로 씻어요.'),
+  (11046, 2, '밑간하기 · 닭에 간장 2작은술과 청주 1큰술을 넣고 섞어요. 감자전분 2작은술을 넣어 버무리고 냉장고에서 15분 재워요. 전분이 겉을 감싸 고기가 촉촉해요.'),
+  (11046, 3, '채소 썰기 · 새 도마에서 오이와 대파를 1.5cm로 썰어요. 마늘과 생강은 2mm로 얇게 썰어요. 마른 고추는 2cm로 잘라 씨를 털어요. 만진 손으로 눈을 비비지 말아요.'),
+  (11046, 4, '소스 섞기 · 작은 볼에 소스 재료를 모두 넣어 전분이 풀릴 때까지 저어요. 볶기 시작하면 바쁘니 먼저 만들어요. 모든 재료를 팬 옆에 둬요.'),
+  (11046, 5, '닭 볶기 · 팬을 중강불로 1분 달궈 식용유 1큰술을 둘러요. 닭을 한 겹으로 펴 1분 30초 그대로 두고, 뒤집으며 3~4분 볶아요. 가장 큰 조각이 75°C 이상에서 1분 유지되면 깨끗한 접시에 덜어요.'),
+  (11046, 6, '향 내기 · 불을 약하게 줄이고 식용유 1큰술, 고추, 화자오를 30초 볶아요. 고추가 검붉어지면 바로 다음으로 넘어가요. 까맣게 타면 쓰니 버리고 다시 해요. 매운 연기가 나니 환풍기를 켜요.'),
+  (11046, 7, '채소 볶기 · 마늘, 생강, 대파를 넣어 30초 볶아요. 중강불로 올려 오이를 넣고 1분 볶아요. 오이는 아삭하게 남겨요.'),
+  (11046, 8, '소스 넣기 · 닭을 다시 넣어요. 가라앉은 소스를 한 번 저어 붓고 40초~1분 볶아요. 소스가 보글보글 끓고 윤기 있게 닭에 붙으면 돼요. 너무 되면 물을 1큰술 넣어요.'),
+  (11046, 9, '땅콩 넣고 담기 · 불을 끄고 땅콩을 섞어요. 일찍 넣으면 눅눅해져요. 싱거우면 간장, 새콤함이 모자라면 흑초를 ½작은술씩 넣어요. 밥과 함께 담아요. 마른 고추와 화자오는 향을 내는 재료라 골라내고 먹어요.'),
+  (11047, 0, '전체 약 1시간 50분 · 손질과 데치기 20분, 설탕 녹이기와 굽기 10분, 조리기 1시간 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 22cm 두꺼운 냄비와 뚜껑, 체, 집게, 나무 주걱, 숟가락, 음식 온도계
+주재료 · 껍질 있는 통삼겹살 400g, 대파 60g(¾대), 생강 15g(5쪽)
+데치기 · 물 1L, 청주 1큰술
+조림 · 식용유 1작은술, 설탕 2큰술, 소흥주나 청주 80ml, 간장 2큰술, 노두유 1작은술, 팔각 1개, 뜨거운 물 500ml
+곁들임 · 청경채 100g, 따뜻한 밥 2공기'),
+  (11047, 1, '고기 썰기 · 삼겹살은 씻지 말고 물기를 닦아 3cm 크기로 썰어요. 너무 작으면 조리면서 부서져요. 대파는 5cm로, 생강은 3mm로 썰어요. 손과 도구를 세제로 씻어요.'),
+  (11047, 2, '고기 데치기 · 냄비에 물 1L, 청주 1큰술, 고기를 함께 넣고 중불에서 끓여요. 끓으면 거품을 걷으며 3분 데쳐요. 불순물이 빠져 국물이 맑아져요. 건져서 물기를 완전히 닦아요. 젖어 있으면 기름이 튀어요.'),
+  (11047, 3, '설탕 녹이기 · 냄비를 씻어 말리고 식용유와 설탕을 넣어 약불에서 3~4분 저어요. 설탕이 녹아 연한 갈색이 되면 바로 다음으로 가요. 진한 갈색으로 타면 쓰니 버리고 다시 해요. 매우 뜨거우니 만지지 말아요.'),
+  (11047, 4, '고기에 색 입히기 · 고기를 조심히 넣고 중불에서 3분 뒤집으며 볶아요. 겉이 황금빛이 돼요. 기름이 많이 나오면 1큰술만 남기고 키친타월로 닦아요.'),
+  (11047, 5, '양념 넣기 · 소흥주를 붓고 1분 끓여요. 간장, 노두유, 팔각, 대파, 생강을 넣고 1분 섞어요. 노두유는 색을 내는 진한 간장이에요. 없으면 빼도 되고 색만 연해요.'),
+  (11047, 6, '약불로 조리기 · 뜨거운 물 500ml를 부어 고기가 거의 잠기게 해요. 끓으면 약불로 줄이고 뚜껑을 덮어 60분 조려요. 20분마다 뒤집고 바닥이 마르면 뜨거운 물을 100ml씩 넣어요.'),
+  (11047, 7, '익힘 확인하기 · 젓가락이 껍질까지 힘없이 들어가고 가운데가 75°C 이상으로 1분 유지되면 돼요. 단단하면 10분씩 더 조려요. 청경채는 다른 냄비의 끓는 물에 1분 데쳐요.'),
+  (11047, 8, '윤기 내기 · 팔각, 대파, 생강을 건져요. 뚜껑을 열고 중불에서 6~8분 끓이며 국물을 고기에 끼얹어요. 국물이 시럽처럼 숟가락에 묻으면 불을 꺼요. 마지막엔 금방 타니 옆을 지켜요.'),
+  (11047, 9, '간 맞추고 담기 · 맛을 보고 싱거우면 간장을 ½작은술씩, 짜면 뜨거운 물을 1큰술씩 넣어요. 청경채와 고기를 담고 소스를 뿌려 밥과 먹어요. 남으면 냉장하고 위에 굳은 기름을 걷어 데워요.'),
+  (11048, 0, '전체 약 40분 · 재료와 소스 준비 15분, 고기 볶기 10분, 면 삶기와 담기 10분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 큰 냄비, 지름 24cm 팬, 체, 볼, 면기 2개, 음식 온도계
+면과 채소 · 생중화면 300g(2인분), 청경채 100g, 대파 30g
+고기 · 다진 돼지고기 120g, 쓰촨식 갓절임(야차이) 30g, 다진 마늘 1작은술, 다진 생강 1작은술, 식용유 1큰술, 청주 1큰술, 간장 1작은술
+소스 · 참깨 페이스트 3큰술, 간장 2큰술, 흑초 2작은술, 설탕 2작은술, 고추기름 2큰술, 쓰촨후춧가루 ½작은술, 뜨거운 면수 120ml
+고명 · 볶은 땅콩 1큰술'),
+  (11048, 1, '재료 썰기 · 청경채는 씻어 길게 네 조각으로 갈라요. 대파는 3mm로 썰어요. 갓절임은 물에 한 번 헹궈 꼭 짜고 잘게 다져요. 구하기 어려우면 짜사이로 바꿔요. 땅콩은 굵게 부숴요.'),
+  (11048, 2, '소스 만들기 · 볼에 참깨 페이스트를 넣고 간장을 조금씩 부으며 풀어요. 흑초, 설탕, 고추기름, 쓰촨후춧가루를 섞어요. 처음에 뭉쳐도 면수를 넣으면 풀려요. 처음이면 고추기름을 1큰술만 넣고 나중에 더해요.'),
+  (11048, 3, '물 끓이기 · 큰 냄비에 물 2L를 넣고 센불에서 끓여요. 끓는 동안 고기를 볶아요.'),
+  (11048, 4, '고기 볶기 · 팬을 중불로 1분 달궈 식용유 1큰술을 두르고 고기를 넣어요. 주걱으로 잘게 부수며 4분 볶아요. 붉은색이 없고 75°C 이상으로 1분 유지되면 돼요. 생고기를 만진 손과 도구를 씻어요.'),
+  (11048, 5, '고기 양념하기 · 마늘과 생강을 넣어 30초 볶고 갓절임, 청주, 간장 1작은술을 넣어요. 물기가 사라지고 고기가 보슬보슬해질 때까지 2~3분 볶고 불을 꺼요.'),
+  (11048, 6, '청경채 데치기 · 끓는 물에 청경채를 1분 데쳐 집게로 건져요. 그 물은 버리지 말고 면을 삶아요.'),
+  (11048, 7, '면 삶기 · 면의 가루를 털어 풀어 넣고 바로 저어요. 봉지 시간대로 삶되 끝나기 30초 전에 한 가닥을 먹어 봐요. 가운데 흰 심이 없고 쫄깃하면 돼요. 넘치려 하면 불을 줄여요.'),
+  (11048, 8, '소스 풀기 · 체에 거르기 전에 면수 120ml를 떠서 소스에 나눠 넣고 매끈하게 저어요. 요구르트처럼 흐르는 농도가 좋아요. 면은 헹구지 말고 물기를 털어요.'),
+  (11048, 9, '담고 비비기 · 그릇 두 개에 소스를 나누고 면, 고기, 청경채, 대파, 땅콩을 올려요. 바닥까지 비벼 바로 먹어요. 뻑뻑하면 면수를 1큰술씩, 싱거우면 간장을 ½작은술씩 넣어요. 참깨와 땅콩 알레르기를 확인해요.'),
+  (11049, 0, '전체 약 5시간 10분 · 준비 15분, 냉장고에서 재우기 4시간(하룻밤도 좋아요), 굽기 40분, 쉬기 10분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 오븐팬과 석쇠, 알루미늄 포일, 지퍼백, 작은 냄비, 요리용 솔, 집게, 음식 온도계
+고기 · 돼지 목살 덩어리 400g(두께 4cm 안팎)
+양념 · 해선장 2큰술, 굴소스 1큰술, 간장 1큰술, 소흥주나 청주 1큰술, 설탕 1큰술, 다진 마늘 1작은술, 오향가루 ¼작은술
+윤기 · 꿀 2큰술, 물 1큰술
+곁들임 · 청경채 200g, 따뜻한 밥 2공기'),
+  (11049, 1, '고기 자르기 · 고기는 씻지 말고 물기를 닦아 결을 따라 폭 5cm의 긴 덩어리로 잘라요. 너무 얇으면 굽는 동안 말라요. 포크로 앞뒤를 찔러 양념이 들어가게 해요.'),
+  (11049, 2, '양념에 재우기 · 양념 재료를 섞어 고기와 함께 지퍼백에 넣고 공기를 빼요. 냉장고에서 4시간 재우고 중간에 한 번 뒤집어요. 실온에 두지 말아요. 생고기를 만진 손과 도구는 세제로 씻어요.'),
+  (11049, 3, '오븐 준비하기 · 오븐을 200°C로 15분 예열해요. 팬에 포일을 깔고 물 200ml를 부은 뒤 석쇠를 얹어요. 물은 떨어진 양념이 타서 연기 나는 것을 막아요.'),
+  (11049, 4, '첫 번째로 굽기 · 고기에 묻은 양념을 털고 석쇠에 간격을 두고 올려요. 200°C에서 20분 구워요. 남은 양념은 버리지 말고 작은 냄비에 담아요.'),
+  (11049, 5, '소스 끓이기 · 남은 양념에 물 1큰술과 꿀 2큰술을 넣어 중약불에서 끓여요. 전체가 보글보글 끓은 뒤 3분 더 저어요. 생고기가 닿은 양념이라 꼭 끓여야 안전해요. 절반은 바르는 용, 절반은 뿌리는 용으로 나눠요.'),
+  (11049, 6, '뒤집어 굽기 · 고기를 뒤집고 바르는 소스를 솔로 발라 12분 구워요. 다시 발라 5~8분 더 구워요. 팬의 물이 마르면 뜨거운 물을 100ml 넣어요.'),
+  (11049, 7, '익힘 확인하기 · 가장 두꺼운 가운데가 75°C 이상으로 1분 유지되어야 해요. 가장자리가 조금 검붉게 그을리면 좋아요. 속이 덜 익었는데 겉이 타면 포일을 덮고 5분씩 더 구워요.'),
+  (11049, 8, '쉬게 하고 채소 데치기 · 고기를 깨끗한 도마에 옮겨 포일을 느슨히 덮고 10분 쉬게 해요. 바로 자르면 육즙이 흘러요. 그동안 청경채를 끓는 물에 1분 데쳐요.'),
+  (11049, 9, '썰어 담기 · 고기를 결 반대로 5mm 두께로 썰어요. 밥 위에 고기와 청경채를 올리고 뿌리는 소스를 1큰술씩 얹어요. 짜면 소스를 줄여요. 식당의 붉은색은 색소나 붉은 두부 때문이니 갈색이어도 괜찮아요. 남으면 2시간 안에 냉장해요.'),
+  (11050, 0, '전체 약 1시간 20분 · 새우 소 20분, 반죽 20분, 빚기 25분, 찌기 12분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 뚜껑 있는 찜기, 종이 포일, 내열 볼, 밀대, 비닐 랩, 숟가락, 음식 온도계
+새우 소 · 껍질 벗긴 새우 200g, 죽순 통조림 40g, 감자전분 2작은술, 소금 ¼작은술, 설탕 ½작은술, 참기름 1작은술, 흰 후추 1꼬집
+피 · 밀전분 100g(징펀, 밀가루와 달라요), 타피오카전분 30g, 소금 1꼬집, 끓는 물 140ml, 식용유 2작은술
+곁들임 · 간장 1큰술, 식초 1작은술'),
+  (11050, 1, '새우 손질하기 · 냉동 새우는 냉장 해동해요. 등을 살짝 갈라 검은 내장을 빼고 물기를 완전히 닦아요. 절반은 1cm로 썰고 절반은 칼로 곱게 다져요. 물기가 많으면 피가 찢어져요.'),
+  (11050, 2, '소 만들기 · 죽순은 헹궈 물기를 짜고 3mm로 다져요. 새우에 소금을 넣고 한 방향으로 2분 저어 끈기를 내요. 죽순과 나머지 소 재료를 섞어 냉장고에 둬요. 손과 도구를 씻어요.'),
+  (11050, 3, '반죽 익히기 · 내열 볼에 밀전분, 타피오카전분, 소금을 섞어요. 방금 팔팔 끓은 물 140ml를 한 번에 붓고 젓가락으로 빨리 저어요. 뚜껑을 덮어 5분 둬요. 물이 식으면 반죽이 뭉치지 않아요.'),
+  (11050, 4, '반죽 치대기 · 식용유를 넣고 따뜻할 때 3~5분 치대 매끈하게 만들어요. 갈라지면 뜨거운 물을 1작은술씩, 질면 타피오카전분을 1작은술씩 넣어요. 뜨거우니 처음엔 숟가락을 써요.'),
+  (11050, 5, '피 밀기 · 반죽을 12개로 나눠 랩으로 덮어요. 하나씩 랩 사이에 놓고 지름 8cm로 얇게 밀어요. 이 반죽은 빨리 마르니 하나를 밀고 바로 빚어요.'),
+  (11050, 6, '빚기 · 가운데에 소를 1큰술 못 되게 놓고 반으로 접어요. 한쪽만 주름을 6~7개 잡으며 눌러 붙여요. 어려우면 주름 없이 반달로 붙여도 맛은 같아요. 구멍이 없는지 확인해요.'),
+  (11050, 7, '찜기 준비하기 · 아래 냄비에 물을 5cm 넣고 센불에서 끓여요. 찜판에 구멍 낸 종이 포일을 깔고 만두를 2cm씩 띄워 놓아요.'),
+  (11050, 8, '찌기 · 김이 세게 오르면 뚜껑을 덮고 센불에서 6분 쪄요. 피가 투명하고 새우가 분홍색이며 가운데가 75°C 이상으로 1분 유지되면 돼요. 모자라면 1분씩 더 쪄요. 너무 오래 찌면 피가 터져요.'),
+  (11050, 9, '쉬게 하고 먹기 · 뚜껑을 열고 2분 식혀요. 막 쪘을 때는 끈적여 찢어지지만 식으면 단단하고 쫄깃해져요. 간장과 식초를 섞어 찍어 먹어요. 한 사람에 6개씩이에요. 새우 알레르기를 확인해요.');
+
+INSERT INTO recipe_translation(recipe_id, locale, title, description, materials) VALUES
+  (11041, 'en', 'Japchae · Beef and five vegetables', 'Springy sweet-potato noodles tossed with beef and separately cooked vegetables in soy and sesame oil.', 'About 1 hour 10 min in all · 30 min soaking (cut everything meanwhile), 25 min frying, 15 min noodles and mixing · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 28 cm frying pan, large pot, 2 large bowls, strainer, scissors, tongs
+Noodles · 150 g dried sweet-potato glass noodles (dangmyeon)
+Beef · 100 g beef cut into 5 mm strips, 2 tsp soy sauce, 1 tsp sugar, ½ tsp minced garlic
+Vegetables · 100 g spinach, 70 g carrot (½), 100 g onion (½), 60 g red bell pepper (½), 3 fresh shiitakes, ¼ tsp salt, 4 tsp cooking oil
+Seasoning · 3 tbsp soy sauce, 1 tbsp sugar, 1 tbsp sesame oil, ½ tsp minced garlic, 1 pinch pepper, 1 tsp sesame seeds'),
+  (11041, 'fr', 'Japchae · Bœuf et cinq légumes', 'Des vermicelles élastiques de patate douce, mêlés à du bœuf et à des légumes cuits séparément, au soja et au sésame.', 'Environ 1 h 10 au total · 30 min de trempage (coupez tout pendant ce temps), 25 min pour sauter, 15 min pour les nouilles et le mélange · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle de 28 cm, grand faitout, 2 grands saladiers, passoire, ciseaux, pince
+Nouilles · 150 g de vermicelles de patate douce secs (dangmyeon)
+Bœuf · 100 g de bœuf en lanières de 5 mm, 2 c. à café de sauce soja, 1 c. à café de sucre, ½ c. à café d’ail haché
+Légumes · 100 g d’épinards, 70 g de carotte (½), 100 g d’oignon (½), 60 g de poivron rouge (½), 3 shiitakés frais, ¼ de c. à café de sel, 4 c. à café d’huile
+Assaisonnement · 3 c. à soupe de sauce soja, 1 c. à soupe de sucre, 1 c. à soupe d’huile de sésame, ½ c. à café d’ail haché, 1 pincée de poivre, 1 c. à café de graines de sésame'),
+  (11042, 'en', 'Samgyetang · Chicken stuffed with sticky rice', 'Small whole chickens stuffed with sticky rice and simmered with ginseng, jujubes and garlic into a nourishing soup.', 'About 2 hours 40 min in all · 1 hour soaking (prepare the chicken meanwhile), 1 hour 20 min simmering, 20 min checking and serving · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · deep lidded pot at least 26 cm, kitchen string or toothpicks, scissors, tongs, ladle, food thermometer
+Chicken · 2 small whole chickens (around 500 g each)
+Stuffing · 80 g sticky (glutinous) rice, 8 garlic cloves, 4 dried jujubes, 2 fresh ginseng roots (around 20 g each)
+Broth · 2.2 L water, 40 g green onion (½ large), 10 g ginger (3 slices), ½ tsp salt
+To serve · 20 g green onion, 1 tsp salt, ¼ tsp pepper'),
+  (11042, 'fr', 'Samgyetang · Poulet farci au riz gluant', 'De petits poulets entiers farcis de riz gluant et mijotés avec ginseng, jujubes et ail dans un bouillon réconfortant.', 'Environ 2 h 40 au total · 1 h de trempage (préparez le poulet pendant ce temps), 1 h 20 de cuisson, 20 min pour vérifier et servir · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · marmite profonde d’au moins 26 cm avec couvercle, ficelle de cuisine ou cure-dents, ciseaux, pince, louche, thermomètre de cuisine
+Poulet · 2 petits poulets entiers (environ 500 g chacun)
+Farce · 80 g de riz gluant, 8 gousses d’ail, 4 jujubes séchés, 2 racines de ginseng frais (environ 20 g chacune)
+Bouillon · 2,2 l d’eau, 40 g de cébette (½ grosse tige), 10 g de gingembre (3 tranches), ½ c. à café de sel
+Pour servir · 20 g de cébette, 1 c. à café de sel, ¼ de c. à café de poivre'),
+  (11043, 'en', 'Dwaeji-gukbap · Pork and rice soup', 'Busan’s hearty bowl of rice in milky pork-bone broth, topped with tender sliced pork and garlic chives.', 'About 1 hour 50 min in all · 15 min prep, 1 hour 10 min simmering (cook the rice meanwhile), 25 min finishing · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · deep 22 cm pot, lidded pan or rice cooker, strainer, tongs, ladle, food thermometer
+Pork · 350 g pork shoulder in one piece (around 5 cm thick)
+Broth · 800 ml unsalted store-bought pork-bone stock, 500 ml water, 100 g onion (½), 4 garlic cloves, 10 g ginger (3 slices), 1 tsp doenjang (soybean paste)
+Rice · 180 g short-grain rice, 230 ml water (makes about 400 g cooked rice)
+Chili paste · 1 tbsp Korean chili flakes, 1 tsp soup soy sauce, 1 tsp minced garlic, 1 tbsp broth
+To serve · 50 g garlic chives, 40 g green onion (½ large), 2 tsp salted shrimp (saeujeot), ¼ tsp salt, 1 pinch pepper'),
+  (11043, 'fr', 'Dwaeji-gukbap · Soupe de porc au riz', 'Un bol généreux de Busan : du riz dans un bouillon laiteux d’os de porc, avec de tendres tranches de porc et de la ciboule chinoise.', 'Environ 1 h 50 au total · 15 min de préparation, 1 h 10 de cuisson du porc (cuisez le riz pendant ce temps), 25 min de finition · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · faitout profond de 22 cm, casserole avec couvercle ou cuiseur à riz, passoire, pince, louche, thermomètre de cuisine
+Porc · 350 g d’épaule de porc en un morceau (environ 5 cm d’épaisseur)
+Bouillon · 800 ml de bouillon d’os de porc non salé du commerce, 500 ml d’eau, 100 g d’oignon (½), 4 gousses d’ail, 10 g de gingembre (3 tranches), 1 c. à café de doenjang (pâte de soja)
+Riz · 180 g de riz à grain court, 230 ml d’eau (soit environ 400 g de riz cuit)
+Pâte pimentée · 1 c. à soupe de piment coréen en flocons, 1 c. à café de sauce soja pour soupe, 1 c. à café d’ail haché, 1 c. à soupe de bouillon
+Pour servir · 50 g de ciboule chinoise, 40 g de cébette (½ grosse tige), 2 c. à café de crevettes salées (saeujeot), ¼ de c. à café de sel, 1 pincée de poivre'),
+  (11044, 'en', 'Sundubu-jjigae · Soft tofu stew with clams and egg', 'Cloud-soft tofu, clams and egg in a red chili-oil broth.', 'About 1 hour in all · 30 min purging clams (make the stock meanwhile), 10 min prep, 20 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · heavy 18 cm pot or Korean clay pot, small saucepan, strainer, bowl, spoon
+Main ingredients · 350 g extra-soft tofu (1 tube), 200 g small clams in the shell, 2 eggs, 50 g onion (¼), 50 g zucchini, 40 g green onion (½ large)
+For purging · 500 ml water, 1 tbsp salt
+Stock · 500 ml water, 8 g large dried anchovies for stock (about 6), 3 g dried kelp (one 5 × 5 cm piece)
+Seasoning · 1 tbsp cooking oil, 1 tbsp Korean chili flakes, 1 tbsp Korean soup soy sauce, 1 tsp minced garlic, ¼ tsp salt
+To serve · 2 bowls of warm cooked rice'),
+  (11044, 'fr', 'Sundubu-jjigae · Ragoût de tofu soyeux, palourdes et œuf', 'Du tofu ultra tendre, des palourdes et des œufs dans un bouillon rouge à l’huile pimentée.', 'Environ 1 h au total · 30 min pour dessabler (faites le bouillon pendant ce temps), 10 min de préparation, 20 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · casserole épaisse de 18 cm ou cocotte coréenne en terre, petite casserole, passoire, saladier, cuillère
+Ingrédients principaux · 350 g de tofu très soyeux (1 tube), 200 g de petites palourdes en coquille, 2 œufs, 50 g d’oignon (¼), 50 g de courgette, 40 g de cébette (½ grosse tige)
+Pour dessabler · 500 ml d’eau, 1 c. à soupe de sel
+Bouillon · 500 ml d’eau, 8 g de gros anchois séchés à bouillon (environ 6), 3 g d’algue kombu (1 morceau de 5 × 5 cm)
+Assaisonnement · 1 c. à soupe d’huile, 1 c. à soupe de piment coréen en flocons, 1 c. à soupe de sauce soja coréenne pour soupe, 1 c. à café d’ail haché, ¼ de c. à café de sel
+Accompagnement · 2 bols de riz chaud'),
+  (11045, 'en', 'Xiaolongbao · Steamed dumplings with soup inside', 'Shanghai-style steamed dumplings filled with pork and hot soup that starts as a savory jelly.', 'About 4 hours in all · 3 hours setting the stock, 40 min filling and folding, 20 min steaming · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · lidded steamer, baking parchment, small saucepan, shallow dish, bowl, rolling pin, food thermometer
+Wrappers · 16 round store-bought dumpling wrappers (9–10 cm wide)
+Soup jelly · 120 ml unsalted chicken stock, 4 g powdered gelatin
+Filling · 180 g minced pork, 20 g green onion, 1 tsp minced ginger, 1 tbsp soy sauce, 1 tsp Chinese rice wine or sake, ½ tsp sugar, ¼ tsp salt, 1 tsp sesame oil
+To serve · 2 tbsp black vinegar, 5 g ginger cut in fine strips'),
+  (11045, 'fr', 'Xiaolongbao · Raviolis vapeur au bouillon', 'Des raviolis vapeur de Shanghai garnis de porc et d’un bouillon brûlant, qui est d’abord une gelée.', 'Environ 4 h au total · 3 h de prise au froid, 40 min pour farcir et plier, 20 min de vapeur · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · cuit-vapeur avec couvercle, papier cuisson, petite casserole, plat creux peu profond, saladier, rouleau, thermomètre de cuisine
+Pâte · 16 disques de pâte à raviolis du commerce (9 à 10 cm de diamètre)
+Gelée de bouillon · 120 ml de bouillon de poulet non salé, 4 g de gélatine en poudre
+Farce · 180 g de porc haché, 20 g de cébette, 1 c. à café de gingembre haché, 1 c. à soupe de sauce soja, 1 c. à café de vin de riz chinois ou de saké, ½ c. à café de sucre, ¼ de c. à café de sel, 1 c. à café d’huile de sésame
+Pour servir · 2 c. à soupe de vinaigre noir, 5 g de gingembre en fins bâtonnets'),
+  (11046, 'en', 'Kung Pao Chicken · Spicy stir-fry with peanuts', 'Tender chicken, dried chilies and crunchy peanuts in a glossy sweet, sour and salty sauce.', 'About 45 min in all · 25 min cutting and marinating, rice made ahead, 12 min stir-frying · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 28 cm frying pan or wok, 2 bowls, knife, cutting board, tongs or spatula, food thermometer
+Chicken and marinade · 300 g boneless chicken thigh, 2 tsp soy sauce, 1 tbsp Chinese rice wine or sake, 2 tsp potato starch
+Vegetables and spices · 100 g cucumber (½), 80 g green onion (1 large), 3 garlic cloves, 5 g ginger, 4 dried chilies, ½ tsp whole Sichuan peppercorns, 40 g roasted unsalted peanuts, 2 tbsp cooking oil
+Sauce · 1 tbsp soy sauce, 1 tbsp black vinegar, 1 tbsp sugar, 2 tbsp water, 1 tsp potato starch, 1 tsp sesame oil
+To serve · 2 bowls of warm cooked rice'),
+  (11046, 'fr', 'Poulet kung pao · Sauté piquant aux cacahuètes', 'Du poulet tendre, des piments secs et des cacahuètes croquantes dans une sauce brillante, sucrée, acidulée et salée.', 'Environ 45 min au total · 25 min pour couper et mariner, riz préparé d’avance, 12 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle de 28 cm ou wok, 2 saladiers, couteau, planche, pince ou spatule, thermomètre de cuisine
+Poulet et marinade · 300 g de haut de cuisse de poulet désossé, 2 c. à café de sauce soja, 1 c. à soupe de vin de riz chinois ou de saké, 2 c. à café de fécule de pomme de terre
+Légumes et épices · 100 g de concombre (½), 80 g de cébette (1 grosse tige), 3 gousses d’ail, 5 g de gingembre, 4 piments secs, ½ c. à café de poivre du Sichuan en grains, 40 g de cacahuètes grillées non salées, 2 c. à soupe d’huile
+Sauce · 1 c. à soupe de sauce soja, 1 c. à soupe de vinaigre noir, 1 c. à soupe de sucre, 2 c. à soupe d’eau, 1 c. à café de fécule de pomme de terre, 1 c. à café d’huile de sésame
+Accompagnement · 2 bols de riz chaud'),
+  (11047, 'en', 'Red-braised Pork · Pork belly braised in soy sauce', 'Chunks of pork belly slowly braised in caramelized sugar, soy sauce and star anise until meltingly soft.', 'About 1 hour 50 min in all · 20 min prep and blanching, 10 min caramelizing and browning, 1 hour 15 min braising · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · heavy lidded 22 cm pot, strainer, tongs, wooden spatula, spoon, food thermometer
+Main ingredients · 400 g skin-on pork belly in one piece, 60 g green onion (¾ large), 15 g ginger (5 slices)
+For blanching · 1 L water, 1 tbsp Chinese rice wine or sake
+For braising · 1 tsp cooking oil, 2 tbsp sugar, 80 ml Shaoxing wine or sake, 2 tbsp soy sauce, 1 tsp dark soy sauce, 1 star anise, 500 ml hot water
+To serve · 100 g bok choy, 2 bowls of warm cooked rice'),
+  (11047, 'fr', 'Porc braisé à la chinoise · Poitrine de porc au soja', 'Des cubes de poitrine de porc longuement braisés au caramel, à la sauce soja et à l’anis étoilé, jusqu’à devenir fondants.', 'Environ 1 h 50 au total · 20 min pour couper et blanchir, 10 min pour caraméliser et dorer, 1 h 15 de braisage · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · cocotte épaisse de 22 cm avec couvercle, passoire, pince, spatule en bois, cuillère, thermomètre de cuisine
+Ingrédients principaux · 400 g de poitrine de porc avec la peau en un morceau, 60 g de cébette (¾ de grosse tige), 15 g de gingembre (5 tranches)
+Pour blanchir · 1 l d’eau, 1 c. à soupe de vin de riz chinois ou de saké
+Pour braiser · 1 c. à café d’huile, 2 c. à soupe de sucre, 80 ml de vin de Shaoxing ou de saké, 2 c. à soupe de sauce soja, 1 c. à café de sauce soja foncée, 1 étoile de badiane, 500 ml d’eau chaude
+Accompagnement · 100 g de bok choy, 2 bols de riz chaud'),
+  (11048, 'en', 'Dan Dan Noodles · Pork and sesame sauce', 'Sichuan noodles with crisp-fried pork in a nutty, spicy and gently tingling sauce.', 'About 40 min in all · 15 min preparing ingredients and sauce, 10 min frying the pork, 10 min noodles and serving · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · large pot, 24 cm frying pan, strainer, bowl, 2 noodle bowls, food thermometer
+Noodles and vegetables · 300 g fresh Chinese wheat noodles (2 servings), 100 g bok choy, 30 g green onion
+Pork · 120 g minced pork, 30 g Sichuan preserved mustard greens (ya cai), 1 tsp minced garlic, 1 tsp minced ginger, 1 tbsp cooking oil, 1 tbsp Chinese rice wine or sake, 1 tsp soy sauce
+Sauce · 3 tbsp sesame paste, 2 tbsp soy sauce, 2 tsp black vinegar, 2 tsp sugar, 2 tbsp chili oil, ½ tsp ground Sichuan pepper, 120 ml hot noodle water
+Topping · 1 tbsp roasted peanuts'),
+  (11048, 'fr', 'Nouilles dan dan · Porc et sauce au sésame', 'Des nouilles du Sichuan au porc bien rissolé, dans une sauce au sésame relevée et légèrement picotante.', 'Environ 40 min au total · 15 min pour les ingrédients et la sauce, 10 min pour le porc, 10 min pour les nouilles et le service · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · grand faitout, poêle de 24 cm, passoire, saladier, 2 grands bols, thermomètre de cuisine
+Nouilles et légumes · 300 g de nouilles de blé chinoises fraîches (2 portions), 100 g de bok choy, 30 g de cébette
+Porc · 120 g de porc haché, 30 g de moutarde saumurée du Sichuan (ya cai), 1 c. à café d’ail haché, 1 c. à café de gingembre haché, 1 c. à soupe d’huile, 1 c. à soupe de vin de riz chinois ou de saké, 1 c. à café de sauce soja
+Sauce · 3 c. à soupe de pâte de sésame, 2 c. à soupe de sauce soja, 2 c. à café de vinaigre noir, 2 c. à café de sucre, 2 c. à soupe d’huile pimentée, ½ c. à café de poivre du Sichuan moulu, 120 ml d’eau de cuisson chaude
+Garniture · 1 c. à soupe de cacahuètes grillées'),
+  (11049, 'en', 'Char Siu · Oven-roasted Cantonese pork', 'Sweet-savory Cantonese roast pork with a sticky honey glaze and lightly charred edges.', 'About 5 hours 10 min in all · 15 min prep, 4 hours marinating in the fridge (overnight is fine), 40 min roasting, 10 min resting · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, roasting tray and rack, aluminum foil, zip bag, small saucepan, brush, tongs, food thermometer
+Pork · 400 g pork neck or shoulder in one piece (around 4 cm thick)
+Marinade · 2 tbsp hoisin sauce, 1 tbsp oyster sauce, 1 tbsp soy sauce, 1 tbsp Shaoxing wine or sake, 1 tbsp sugar, 1 tsp minced garlic, ¼ tsp five-spice powder
+Glaze · 2 tbsp honey, 1 tbsp water
+To serve · 200 g bok choy, 2 bowls of warm cooked rice'),
+  (11049, 'fr', 'Char siu · Porc cantonais rôti au four', 'Un porc rôti cantonais sucré-salé, laqué au miel et légèrement grillé sur les bords.', 'Environ 5 h 10 au total · 15 min de préparation, 4 h de marinade au frais (une nuit convient aussi), 40 min de cuisson, 10 min de repos · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, plaque et grille, papier aluminium, sachet zippé, petite casserole, pinceau, pince, thermomètre de cuisine
+Porc · 400 g d’échine de porc en un morceau (environ 4 cm d’épaisseur)
+Marinade · 2 c. à soupe de sauce hoisin, 1 c. à soupe de sauce d’huître, 1 c. à soupe de sauce soja, 1 c. à soupe de vin de Shaoxing ou de saké, 1 c. à soupe de sucre, 1 c. à café d’ail haché, ¼ de c. à café de cinq-épices
+Laquage · 2 c. à soupe de miel, 1 c. à soupe d’eau
+Accompagnement · 200 g de bok choy, 2 bols de riz chaud'),
+  (11050, 'en', 'Har Gow · Translucent shrimp dumplings', 'Cantonese dim sum with bouncy shrimp inside a thin, see-through skin.', 'About 1 hour 20 min in all · 20 min shrimp filling, 20 min dough, 25 min folding, 12 min steaming · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · lidded steamer, baking parchment, heatproof bowl, rolling pin, plastic wrap, spoon, food thermometer
+Shrimp filling · 200 g peeled shrimp, 40 g canned bamboo shoots, 2 tsp potato starch, ¼ tsp salt, ½ tsp sugar, 1 tsp sesame oil, 1 pinch white pepper
+Skins · 100 g wheat starch (not ordinary flour), 30 g tapioca starch, 1 pinch salt, 140 ml boiling water, 2 tsp cooking oil
+To serve · 1 tbsp soy sauce, 1 tsp vinegar'),
+  (11050, 'fr', 'Har gow · Raviolis translucides aux crevettes', 'Des dim sum cantonais aux crevettes fermes, dans une fine pâte translucide.', 'Environ 1 h 20 au total · 20 min pour la farce, 20 min pour la pâte, 25 min de pliage, 12 min de vapeur · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · cuit-vapeur avec couvercle, papier cuisson, saladier résistant à la chaleur, rouleau, film alimentaire, cuillère, thermomètre de cuisine
+Farce · 200 g de crevettes décortiquées, 40 g de pousses de bambou en conserve, 2 c. à café de fécule de pomme de terre, ¼ de c. à café de sel, ½ c. à café de sucre, 1 c. à café d’huile de sésame, 1 pincée de poivre blanc
+Pâte · 100 g d’amidon de blé (différent de la farine), 30 g de fécule de tapioca, 1 pincée de sel, 140 ml d’eau bouillante, 2 c. à café d’huile
+Pour servir · 1 c. à soupe de sauce soja, 1 c. à café de vinaigre')
+ON CONFLICT(recipe_id, locale) DO UPDATE SET title = excluded.title, description = excluded.description, materials = excluded.materials;
+
+INSERT INTO recipe_step_translation(recipe_id, locale, step_no, instruction) VALUES
+  (11041, 'en', 1, 'Soak the noodles · Cover the noodles with cold water for 30 minutes. Once they bend, a short boil cooks them through. If you have no time, skip this and boil as the packet says.'),
+  (11041, 'en', 2, 'Cut the vegetables · Trim the spinach roots and wash 3 times. Cut the carrot, onion and bell pepper into strips 5 cm long and 3 mm wide. Stem the shiitakes and slice 3 mm.'),
+  (11041, 'en', 3, 'Marinate the beef · Pat off the blood, mix the beef with 2 tsp soy sauce, 1 tsp sugar and ½ tsp garlic and refrigerate. Wash your hands and tools.'),
+  (11041, 'en', 4, 'Blanch the spinach · Dip the spinach into boiling water, stems first, for 30 seconds. Rinse in cold water at once, squeeze, cut to 5 cm and season with 1 pinch taken from the ¼ tsp salt. Blanching means cooking briefly in boiling water.'),
+  (11041, 'en', 5, 'Fry the vegetables · Over medium heat, using 1 tsp oil each time, fry the onion 2 minutes, carrot 2 minutes and bell pepper 1 minute separately, with a little of the remaining salt. Cooked apart, the colors stay clean and no water collects. Spread on a tray to cool.'),
+  (11041, 'en', 6, 'Fry mushrooms and beef · Fry the shiitakes in 1 tsp oil for 2 minutes and set aside. In the same pan stir the beef 3–4 minutes until no red remains and the liquid is almost gone.'),
+  (11041, 'en', 7, 'Boil the noodles · Bring 2 L water to a boil in the large pot and cook the soaked noodles 5–6 minutes. Break one. When the center is clear and springy, drain. Unsoaked noodles usually take about 8 minutes. Cut twice with scissors.'),
+  (11041, 'en', 8, 'Fry the noodles · Put the noodles, 3 tbsp soy sauce, 1 tbsp sugar and ½ tsp garlic in the pan and stir 2–3 minutes over medium heat. They are ready when evenly brown and the liquid is gone. If they stick together, add 2 tbsp water.'),
+  (11041, 'en', 9, 'Toss and serve · Turn off the heat and mix in the vegetables and beef. While hot, add 1 tbsp sesame oil, the pepper and sesame seeds. If bland, add soy sauce ½ tsp at a time. Divide between two plates. Refrigerate leftovers and reheat in a pan with 1 tbsp water.'),
+  (11041, 'fr', 1, 'Tremper les nouilles · Couvrez-les d’eau froide 30 min. Dès qu’elles plient, une courte cuisson suffit. Sans temps, sautez cette étape et suivez le paquet.'),
+  (11041, 'fr', 2, 'Couper les légumes · Retirez les racines des épinards et lavez-les 3 fois. Taillez carotte, oignon et poivron en bâtonnets de 5 cm sur 3 mm. Ôtez les pieds des shiitakés et émincez sur 3 mm.'),
+  (11041, 'fr', 3, 'Mariner le bœuf · Essuyez le sang, mélangez le bœuf avec 2 c. à café de soja, 1 c. à café de sucre et ½ c. à café d’ail, puis réfrigérez. Lavez mains et ustensiles.'),
+  (11041, 'fr', 4, 'Blanchir les épinards · Plongez-les 30 secondes dans l’eau bouillante, tiges d’abord. Rincez aussitôt à l’eau froide, pressez, coupez sur 5 cm et salez avec 1 pincée prise sur le ¼ de c. à café. Blanchir, c’est cuire très brièvement dans l’eau bouillante.'),
+  (11041, 'fr', 5, 'Sauter les légumes · À feu moyen, avec 1 c. à café d’huile à chaque fois, faites sauter séparément l’oignon 2 min, la carotte 2 min et le poivron 1 min avec un peu du sel restant. Séparés, ils gardent leur couleur et ne rendent pas d’eau. Étalez sur un plateau.'),
+  (11041, 'fr', 6, 'Sauter champignons et bœuf · Cuisez les shiitakés 2 min dans 1 c. à café d’huile et réservez. Dans la même poêle, remuez le bœuf 3 à 4 min, jusqu’à ce qu’il n’y ait plus de rouge et presque plus de jus.'),
+  (11041, 'fr', 7, 'Cuire les nouilles · Portez 2 l d’eau à ébullition et cuisez les nouilles trempées 5 à 6 min. Coupez-en une : translucide au centre et élastique, elle est cuite. Non trempées, comptez environ 8 min. Égouttez et coupez deux fois aux ciseaux.'),
+  (11041, 'fr', 8, 'Sauter les nouilles · Remuez dans la poêle nouilles, 3 c. à soupe de soja, 1 c. à soupe de sucre et ½ c. à café d’ail 2 à 3 min à feu moyen. Elles sont prêtes quand elles sont brunes et sans jus. Si elles collent, ajoutez 2 c. à soupe d’eau.'),
+  (11041, 'fr', 9, 'Mélanger et servir · Éteignez et mélangez légumes et bœuf. Tant que c’est chaud, ajoutez 1 c. à soupe d’huile de sésame, poivre et sésame. Trop fade, ajoutez du soja par ½ c. à café. Répartissez dans deux assiettes. Réfrigérez les restes et réchauffez à la poêle avec 1 c. à soupe d’eau.'),
+  (11042, 'en', 1, 'Soak the rice · Rinse the rice 3 times, soak in cold water for 1 hour and drain 10 minutes. If undersoaked, it stays hard even when the chicken is done.'),
+  (11042, 'en', 2, 'Prepare the rest · Brush soil off the ginseng and cut away the hard knob at the top. Rinse the jujubes. Cut the 40 g green onion in large pieces and slice the 20 g for serving 3 mm wide.'),
+  (11042, 'en', 3, 'Prepare the chicken · Take the fridge-thawed chickens and snip off the tail, wing tips and yellow fat at the opening. Wipe out any blood inside with paper towel. Do not wash raw chicken, because it splashes bacteria. Wash your hands, tools and sink with detergent.'),
+  (11042, 'en', 4, 'Stuff · Fill each cavity only ⅔ full with rice and add 2 garlic cloves each. The rice swells, so an overfilled chicken bursts and stays raw inside. Close with toothpicks or cross the legs and tie with string.'),
+  (11042, 'en', 5, 'Start the soup · Place the chickens side by side in the pot with 2.2 L water, ginseng, jujubes, remaining garlic, ginger and green onion. Bring to a boil over high heat and skim foam for 5 minutes.'),
+  (11042, 'en', 6, 'Simmer until tender · Lower to medium-low, set the lid ajar and simmer 60 minutes. Turn the chickens once at 30 minutes. If the water drops below half their height, add hot water 200 ml at a time.'),
+  (11042, 'en', 7, 'Check it is cooked · Insert the thermometer into the thick inner thigh, away from bone, and into the center of the rice. Both must hold 75°C or above for 1 minute. The leg should twist easily and the rice look translucent. If not, simmer 10 minutes more at a time.'),
+  (11042, 'en', 8, 'Season the broth · Remove the green onion and ginger and skim the fat. Add ½ tsp salt. Do the rest of the seasoning at the table.'),
+  (11042, 'en', 9, 'Serve · Put one chicken in each of two bowls and remove string or toothpicks. Add hot broth and the sliced green onion. Mix the salt and pepper in a small dish for dipping. Watch for bones. Take leftover meat and rice off the bone and refrigerate within 2 hours.'),
+  (11042, 'fr', 1, 'Tremper le riz · Rincez le riz 3 fois, trempez-le 1 h à l’eau froide et égouttez 10 min. Mal trempé, il reste dur même quand le poulet est cuit.'),
+  (11042, 'fr', 2, 'Préparer le reste · Brossez le ginseng et coupez la partie dure du haut. Rincez les jujubes. Coupez les 40 g de cébette en gros morceaux et émincez les 20 g de service sur 3 mm.'),
+  (11042, 'fr', 3, 'Préparer le poulet · Coupez aux ciseaux le croupion, les bouts d’ailes et le gras jaune de l’ouverture des poulets décongelés au frais. Essuyez le sang à l’intérieur. Ne lavez pas le poulet cru, cela projette des bactéries. Lavez mains, ustensiles et évier au détergent.'),
+  (11042, 'fr', 4, 'Farcir · Remplissez l’intérieur de riz aux ⅔ seulement et ajoutez 2 gousses d’ail par poulet. Le riz gonfle : trop plein, le poulet éclate et reste cru au centre. Fermez avec des cure-dents ou croisez et ficelez les pattes.'),
+  (11042, 'fr', 5, 'Lancer la cuisson · Placez les poulets côte à côte avec 2,2 l d’eau, ginseng, jujubes, reste d’ail, gingembre et cébette. Portez à ébullition à feu vif et écumez pendant 5 min.'),
+  (11042, 'fr', 6, 'Mijoter · Baissez à feu moyen-doux, couvrez à moitié et laissez 60 min. Retournez les poulets une fois à 30 min. Si l’eau descend sous leur moitié, ajoutez de l’eau chaude par 200 ml.'),
+  (11042, 'fr', 7, 'Vérifier la cuisson · Piquez le thermomètre dans l’intérieur épais de la cuisse, sans toucher l’os, puis au centre du riz. Les deux doivent rester à 75 °C ou plus pendant 1 min. La patte pivote facilement et le riz est translucide. Sinon, prolongez par 10 min.'),
+  (11042, 'fr', 8, 'Assaisonner le bouillon · Retirez cébette et gingembre et dégraissez. Ajoutez ½ c. à café de sel. Le reste se fait à table.'),
+  (11042, 'fr', 9, 'Servir · Mettez un poulet dans chacun des deux bols et retirez ficelle ou cure-dents. Ajoutez bouillon chaud et cébette émincée. Mélangez sel et poivre dans une coupelle pour y tremper la viande. Attention aux os. Désossez les restes avec le riz et réfrigérez-les avant 2 h.'),
+  (11043, 'en', 1, 'Soak the rice · Rinse the rice 2–3 times, soak in cold water for 30 minutes and drain. Do not wash the pork, just pat it dry. Cut the onion in large pieces and crush the garlic.'),
+  (11043, 'en', 2, 'About this version · Restaurants boil pork bones for close to a day until milky. Here you simmer the pork in ready-made bone stock to add flavor. If the stock contains salt, season less at the end.'),
+  (11043, 'en', 3, 'Simmer the pork · Put the stock, 500 ml water, pork, onion, garlic and ginger in the pot and dissolve in the soybean paste. When it boils over medium heat, skim and lower to low. Set the lid ajar and simmer 60 minutes, turning once at 30 minutes.'),
+  (11043, 'en', 4, 'Cook the rice · Meanwhile put the rice and 230 ml water in a pan, cover and bring to a boil over medium heat. Cook 12 minutes on low, turn off and rest 10 minutes.'),
+  (11043, 'en', 5, 'Prepare greens and paste · Wash the chives and cut to 4 cm. Slice the green onion 3 mm. Mix the chili paste with 1 tbsp hot broth so the flakes swell.'),
+  (11043, 'en', 6, 'Check the pork · Lift it out when the thick center holds 75°C or above for 1 minute and a chopstick goes in easily. If stiff, simmer 10 minutes more at a time. Cover, rest 10 minutes and slice 3 mm thick across the grain.'),
+  (11043, 'en', 7, 'Strain the broth · Strain and measure 900 ml, adding water if short. Skim the fat and bring back to a full boil.'),
+  (11043, 'en', 8, 'Warm the bowls · Put 200 g rice in each of two bowls and top with pork. Pour in boiling broth to warm the rice, then carefully tip only the broth back into the pot and boil again. This heats rice and meat right through. If it seems hard, serve the rice separately.'),
+  (11043, 'en', 9, 'Pour and season · Pour 450 ml boiling broth into each and add green onion and pepper. Serve with chives. Stir in salted shrimp ½ tsp at a time and taste. Add salt if needed, and chili paste little by little if you like it hot.'),
+  (11043, 'fr', 1, 'Tremper le riz · Rincez le riz 2 à 3 fois, trempez-le 30 min à l’eau froide et égouttez. Ne lavez pas le porc, essuyez-le. Coupez l’oignon en gros morceaux et écrasez l’ail.'),
+  (11043, 'fr', 2, 'Comprendre cette version · Les restaurants font bouillir les os presque une journée. Ici, on cuit le porc dans un bouillon d’os tout prêt pour l’enrichir. S’il est déjà salé, assaisonnez moins à la fin.'),
+  (11043, 'fr', 3, 'Cuire le porc · Mettez bouillon, 500 ml d’eau, porc, oignon, ail et gingembre dans le faitout et délayez la pâte de soja. À l’ébullition à feu moyen, écumez et baissez à feu doux. Couvrez à moitié 60 min, en retournant une fois à 30 min.'),
+  (11043, 'fr', 4, 'Cuire le riz · Pendant ce temps, mettez le riz et 230 ml d’eau dans une casserole, couvrez et portez à ébullition à feu moyen. Cuisez 12 min à feu doux, éteignez et laissez 10 min.'),
+  (11043, 'fr', 5, 'Préparer herbes et pâte · Lavez la ciboule chinoise et coupez-la sur 4 cm. Émincez la cébette sur 3 mm. Mélangez la pâte pimentée avec 1 c. à soupe de bouillon chaud pour faire gonfler le piment.'),
+  (11043, 'fr', 6, 'Vérifier le porc · Sortez-le quand le centre reste à 75 °C ou plus pendant 1 min et qu’une baguette y entre facilement. S’il est raide, prolongez par 10 min. Couvrez, laissez reposer 10 min et tranchez sur 3 mm contre le grain.'),
+  (11043, 'fr', 7, 'Filtrer le bouillon · Filtrez et mesurez 900 ml, en ajoutant de l’eau si besoin. Dégraissez et refaites bouillir fort.'),
+  (11043, 'fr', 8, 'Réchauffer les bols · Mettez 200 g de riz dans chacun des deux bols avec le porc. Versez du bouillon bouillant, puis reversez prudemment le liquide seul dans le faitout et refaites bouillir. Riz et viande sont ainsi chauds à cœur. Si c’est difficile, servez le riz à part.'),
+  (11043, 'fr', 9, 'Verser et assaisonner · Versez 450 ml de bouillon bouillant par bol, ajoutez cébette et poivre. Servez avec la ciboule. Ajoutez les crevettes salées par ½ c. à café en goûtant. Au besoin, salez, et relevez peu à peu de pâte pimentée.'),
+  (11044, 'en', 1, 'Purge the clams · Scrub the shells and throw out broken ones or any that stay open when tapped. Dissolve 1 tbsp salt in 500 ml water, add the clams, cover to keep dark and refrigerate 30 minutes. They spit out sand. Lift out and rinse 3 times.'),
+  (11044, 'en', 2, 'Make the stock · Remove the anchovy heads and black guts. Heat 500 ml water with the anchovies and kelp over medium heat. When it starts to boil, lift out the kelp, boil 10 minutes more and strain. Measure 350 ml, adding water if short.'),
+  (11044, 'en', 3, 'Cut the ingredients · Cut the onion and zucchini to 1 cm and slice the green onion 3 mm. Cut the tofu tube in half and drain in a strainer for 5 minutes. Extra water makes it bland.'),
+  (11044, 'en', 4, 'Make the chili oil · Put the oil, half the green onion and the garlic in a cold pot and fry 2 minutes on low. Turn off the heat, add the chili flakes and stir 30 seconds. Chili burns fast and turns bitter, so always turn off the heat first. If it blackens, start again.'),
+  (11044, 'en', 5, 'Boil the broth · Add the stock, soy sauce, onion and zucchini and cook 4 minutes over medium heat. Scrape up the seasoning from the bottom.'),
+  (11044, 'en', 6, 'Cook the clams · Add the clams, cover and boil 3–4 minutes over high heat. Once the shells open, cook 1 minute more. Throw away any that never open, as they may be spoiled.'),
+  (11044, 'en', 7, 'Add the tofu · Scoop in the tofu in large spoonfuls and cook 4 minutes over medium heat. Do not stir, just spoon broth over. It should be hot to the center.'),
+  (11044, 'en', 8, 'Add the eggs · Crack in the 2 eggs apart from each other. Cover and cook 3–4 minutes on medium-low until whites and yolks are firm. Be sure to cook them fully for children or pregnant people.'),
+  (11044, 'en', 9, 'Season and eat · Taste. If bland, add salt, up to ¼ tsp. If salty, add hot water 2 tbsp at a time. Top with the remaining green onion and eat with rice. A clay pot stays hot for long, so use a trivet.'),
+  (11044, 'fr', 1, 'Dessabler les palourdes · Brossez les coquilles et jetez les cassées ou celles qui restent ouvertes quand on les tape. Dissolvez 1 c. à soupe de sel dans 500 ml d’eau, plongez-y les palourdes, couvrez pour faire l’obscurité et réfrigérez 30 min. Elles rejettent le sable. Rincez 3 fois.'),
+  (11044, 'fr', 2, 'Faire le bouillon · Retirez la tête et les viscères noirs des anchois. Chauffez 500 ml d’eau avec anchois et algue à feu moyen. Dès l’ébullition, retirez l’algue, laissez 10 min de plus et filtrez. Mesurez 350 ml, en ajoutant de l’eau si besoin.'),
+  (11044, 'fr', 3, 'Couper les ingrédients · Coupez oignon et courgette en dés de 1 cm et la cébette sur 3 mm. Coupez le tube de tofu en deux et égouttez 5 min. Trop d’eau affadit le ragoût.'),
+  (11044, 'fr', 4, 'Faire l’huile pimentée · Dans la casserole froide, mettez huile, moitié de la cébette et ail, 2 min à feu doux. Éteignez, ajoutez le piment et remuez 30 secondes. Il brûle vite et devient amer : éteignez toujours avant. S’il noircit, recommencez.'),
+  (11044, 'fr', 5, 'Lancer le bouillon · Ajoutez bouillon, sauce soja, oignon et courgette et cuisez 4 min à feu moyen, en grattant le fond.'),
+  (11044, 'fr', 6, 'Cuire les palourdes · Ajoutez-les, couvrez et cuisez 3 à 4 min à feu vif. Une fois ouvertes, comptez 1 min de plus. Jetez celles qui restent fermées, elles peuvent être avariées.'),
+  (11044, 'fr', 7, 'Ajouter le tofu · Déposez le tofu à grosses cuillerées et cuisez 4 min à feu moyen. Ne remuez pas, arrosez. Il doit être chaud à cœur.'),
+  (11044, 'fr', 8, 'Ajouter les œufs · Cassez les 2 œufs en les espaçant. Couvrez et cuisez 3 à 4 min à feu moyen-doux, jusqu’à ce que blancs et jaunes soient fermes. C’est important pour les enfants et les personnes enceintes.'),
+  (11044, 'fr', 9, 'Assaisonner et manger · Goûtez. Trop fade, salez sans dépasser ¼ de c. à café. Trop salé, ajoutez de l’eau chaude par 2 c. à soupe. Ajoutez le reste de cébette et servez avec du riz. La terre reste longtemps brûlante : utilisez un dessous-de-plat.'),
+  (11045, 'en', 1, 'Make the soup jelly · Sprinkle the gelatin over 120 ml cold stock and wait 5 minutes. Warm in a small saucepan over low heat, stirring until dissolved, and turn off before it boils. Pour into a shallow dish and chill 3 hours. This jelly melts into soup when steamed.'),
+  (11045, 'en', 2, 'About this version · Traditional cooks simmer pork skin for the jelly and roll their own dough. This simple version uses gelatin and ready-made wrappers, so the skin is a little thicker.'),
+  (11045, 'en', 3, 'Make the filling · Chop the green onion to 2 mm. Stir the pork with the soy sauce, wine, sugar and salt in one direction for 2 minutes until sticky. Mix in the green onion, ginger and sesame oil. Never taste raw pork filling.'),
+  (11045, 'en', 4, 'Add the jelly · Chop the set jelly to 5 mm, fold it in gently and chill 20 minutes. Keep it cold, because melted jelly is hard to wrap. Wash your hands with soap.'),
+  (11045, 'en', 5, 'Prepare the wrappers · Thaw frozen wrappers in the fridge beforehand. Roll only the outer 1 cm thinner and leave the center thick. A thin center leaks. Cover unused wrappers with a damp cloth.'),
+  (11045, 'en', 6, 'Fold · Place 1 tbsp filling in the center. Wet the edge and gather it in pleats 5 mm apart. Twist the top fully shut. Having no holes matters more than the number of pleats.'),
+  (11045, 'en', 7, 'Set up the steamer · Put 5 cm water in the pot below and boil over high heat. Line the rack with parchment pricked with holes and place the dumplings 3 cm apart. If they touch, they tear. Keep the rest in the fridge.'),
+  (11045, 'en', 8, 'Steam · When steam rises strongly, cover and steam 8 minutes over high heat. The skin should be translucent and the center of one dumpling should hold 75°C or above for 1 minute. If not, steam 2 minutes more at a time. Top up the water and steam the rest the same way.'),
+  (11045, 'en', 9, 'Eat without burning yourself · Set a dumpling on a spoon, tear a small hole in the side, let the soup cool and sip it first. The inside is very hot, so never eat one whole. Serve with the vinegar and ginger strips, 8 per person. Freeze any extras before steaming.'),
+  (11045, 'fr', 1, 'Faire la gelée · Saupoudrez la gélatine sur 120 ml de bouillon froid et attendez 5 min. Faites fondre à feu doux en remuant et éteignez avant l’ébullition. Versez dans un plat et réfrigérez 3 h. Cette gelée redevient bouillon à la vapeur.'),
+  (11045, 'fr', 2, 'Comprendre cette version · La tradition fait mijoter de la couenne et étale la pâte à la main. Ici, gélatine et disques tout prêts simplifient ; la pâte est un peu plus épaisse.'),
+  (11045, 'fr', 3, 'Préparer la farce · Hachez la cébette à 2 mm. Mélangez le porc avec soja, vin, sucre et sel, toujours dans le même sens, 2 min, jusqu’à ce qu’il colle. Ajoutez cébette, gingembre et huile de sésame. Ne goûtez jamais la farce crue.'),
+  (11045, 'fr', 4, 'Ajouter la gelée · Hachez la gelée prise à 5 mm, incorporez-la doucement et réfrigérez 20 min. Gardez-la froide : fondue, elle est difficile à envelopper. Lavez-vous les mains au savon.'),
+  (11045, 'fr', 5, 'Préparer les disques · Décongelez-les d’avance au réfrigérateur. Affinez seulement le bord sur 1 cm et gardez le centre épais, sinon le bouillon fuit. Couvrez les disques en attente d’un linge humide.'),
+  (11045, 'fr', 6, 'Plier · Posez 1 c. à soupe de farce au centre. Mouillez le bord et rassemblez-le en plis espacés de 5 mm. Tournez le sommet pour bien fermer. L’absence de trou compte plus que le nombre de plis.'),
+  (11045, 'fr', 7, 'Préparer le cuit-vapeur · Versez 5 cm d’eau dans le bas et portez à ébullition à feu vif. Tapissez le panier de papier percé et espacez les raviolis de 3 cm. Collés, ils se déchirent. Gardez le reste au frais.'),
+  (11045, 'fr', 8, 'Cuire à la vapeur · Quand la vapeur est forte, couvrez et cuisez 8 min à feu vif. La pâte est translucide et le centre d’un ravioli reste à 75 °C ou plus pendant 1 min. Sinon, prolongez par 2 min. Remettez de l’eau et cuisez le reste de même.'),
+  (11045, 'fr', 9, 'Manger sans se brûler · Posez un ravioli sur une cuillère, percez le côté, laissez tiédir et buvez d’abord le bouillon. L’intérieur est brûlant : jamais en une bouchée. Servez avec vinaigre et gingembre, 8 par personne. Congelez le surplus avant cuisson.'),
+  (11046, 'en', 1, 'Cut the chicken · Do not wash the chicken, just pat it dry. Cut into even 2 cm pieces so they cook together. Wash the knife, board and your hands with detergent.'),
+  (11046, 'en', 2, 'Marinate · Mix the chicken with 2 tsp soy sauce and 1 tbsp rice wine. Coat with 2 tsp potato starch and chill 15 minutes. The starch keeps the meat juicy.'),
+  (11046, 'en', 3, 'Cut the vegetables · On a clean board cut the cucumber and green onion to 1.5 cm. Slice the garlic and ginger 2 mm thin. Snip the chilies to 2 cm and shake out the seeds. Do not rub your eyes afterwards.'),
+  (11046, 'en', 4, 'Mix the sauce · Stir all the sauce ingredients in a small bowl until the starch dissolves. Do it now, because frying goes fast. Put everything beside the stove.'),
+  (11046, 'en', 5, 'Fry the chicken · Heat the pan 1 minute over medium-high and add 1 tbsp oil. Spread the chicken in one layer, leave it 1 minute 30 seconds, then turn and fry 3–4 minutes. When the largest piece holds 75°C or above for 1 minute, move to a clean plate.'),
+  (11046, 'en', 6, 'Bring out the aroma · Lower the heat and fry the chilies and peppercorns in 1 tbsp oil for 30 seconds. Move on as soon as the chilies turn dark red. Black ones are bitter, so throw them out and start again. The fumes sting, so turn on the fan.'),
+  (11046, 'en', 7, 'Fry the vegetables · Add the garlic, ginger and green onion and fry 30 seconds. Raise to medium-high, add the cucumber and fry 1 minute. It should stay crisp.'),
+  (11046, 'en', 8, 'Add the sauce · Return the chicken. Stir the settled sauce again, pour it in and toss 40 seconds to 1 minute. It is ready when it bubbles and clings in a glossy coat. If too thick, add 1 tbsp water.'),
+  (11046, 'en', 9, 'Add peanuts and serve · Turn off the heat and mix in the peanuts. Added early, they turn soft. If bland add soy sauce, if not sour enough add vinegar, ½ tsp at a time. Serve with rice. The chilies and peppercorns are for aroma, so leave them on the plate.'),
+  (11046, 'fr', 1, 'Couper le poulet · Ne le lavez pas, essuyez-le. Coupez des morceaux égaux de 2 cm pour une cuisson régulière. Lavez couteau, planche et mains au détergent.'),
+  (11046, 'fr', 2, 'Mariner · Mélangez le poulet avec 2 c. à café de soja et 1 c. à soupe de vin de riz. Enrobez de 2 c. à café de fécule et réfrigérez 15 min. La fécule garde la viande juteuse.'),
+  (11046, 'fr', 3, 'Couper les légumes · Sur une planche propre, coupez concombre et cébette sur 1,5 cm. Émincez ail et gingembre à 2 mm. Coupez les piments sur 2 cm et secouez les graines. Ne vous frottez pas les yeux.'),
+  (11046, 'fr', 4, 'Mélanger la sauce · Remuez tous les ingrédients de la sauce dans un petit bol jusqu’à dissoudre la fécule. Faites-le maintenant, car la cuisson va vite. Posez tout près du feu.'),
+  (11046, 'fr', 5, 'Sauter le poulet · Chauffez la poêle 1 min à feu moyen-vif avec 1 c. à soupe d’huile. Étalez le poulet, laissez 1 min 30, puis retournez et cuisez 3 à 4 min. Quand le plus gros morceau reste à 75 °C ou plus pendant 1 min, mettez-le sur une assiette propre.'),
+  (11046, 'fr', 6, 'Libérer les arômes · Baissez le feu et chauffez piments et poivre dans 1 c. à soupe d’huile 30 secondes. Continuez dès que les piments sont rouge foncé. Noirs, ils sont amers : jetez et recommencez. La vapeur pique, allumez la hotte.'),
+  (11046, 'fr', 7, 'Sauter les légumes · Ajoutez ail, gingembre et cébette 30 secondes. Montez à feu moyen-vif, ajoutez le concombre et cuisez 1 min. Il doit rester croquant.'),
+  (11046, 'fr', 8, 'Ajouter la sauce · Remettez le poulet. Remuez de nouveau la sauce, versez-la et mélangez 40 secondes à 1 min. Elle est prête quand elle bout et enrobe d’une couche brillante. Trop épaisse, ajoutez 1 c. à soupe d’eau.'),
+  (11046, 'fr', 9, 'Ajouter les cacahuètes et servir · Éteignez et ajoutez les cacahuètes. Trop tôt, elles ramollissent. Trop fade, ajoutez du soja ; pas assez acide, du vinaigre, par ½ c. à café. Servez avec le riz. Piments et poivre parfument seulement : laissez-les dans l’assiette.'),
+  (11047, 'en', 1, 'Cut the pork · Do not wash the pork, just pat it dry and cut into 3 cm cubes. Smaller ones fall apart. Cut the green onion to 5 cm and the ginger 3 mm thick. Wash your hands and tools with detergent.'),
+  (11047, 'en', 2, 'Blanch the pork · Put 1 L water, 1 tbsp wine and the pork in the pot together and bring to a boil over medium heat. Skim and boil 3 minutes. This gives a clean sauce. Drain and dry completely, because wet pork makes oil spit.'),
+  (11047, 'en', 3, 'Melt the sugar · Wash and dry the pot, then stir the oil and sugar over low heat 3–4 minutes. When it melts and turns light brown, go on at once. Dark brown is burnt and bitter, so start again. It is extremely hot, so never touch it.'),
+  (11047, 'en', 4, 'Color the pork · Carefully add the pork and turn it 3 minutes over medium heat until golden. If a lot of fat comes out, wipe away all but 1 tbsp with paper towel.'),
+  (11047, 'en', 5, 'Add the seasoning · Pour in the Shaoxing wine and boil 1 minute. Add both soy sauces, star anise, green onion and ginger and stir 1 minute. Dark soy sauce is mainly for color, so without it the dish is just paler.'),
+  (11047, 'en', 6, 'Braise gently · Pour in 500 ml hot water to almost cover. Once boiling, lower the heat, cover and braise 60 minutes. Turn every 20 minutes, and if the bottom looks dry add hot water 100 ml at a time.'),
+  (11047, 'en', 7, 'Check it is tender · It is done when a chopstick slides easily through the skin and the center holds 75°C or above for 1 minute. If firm, braise 10 minutes more at a time. Boil the bok choy 1 minute in another pan.'),
+  (11047, 'en', 8, 'Glaze · Take out the star anise, green onion and ginger. Uncover and boil 6–8 minutes over medium heat, spooning sauce over the pork. Turn off when it coats the spoon like syrup. It burns quickly at the end, so stay beside it.'),
+  (11047, 'en', 9, 'Season and serve · Taste. If bland add soy sauce ½ tsp at a time, if salty add hot water 1 tbsp at a time. Plate the bok choy and pork, pour over the sauce and eat with rice. Chill leftovers and lift off the hard fat before reheating.'),
+  (11047, 'fr', 1, 'Couper le porc · Ne le lavez pas, essuyez-le et coupez des cubes de 3 cm. Plus petits, ils se défont. Coupez la cébette sur 5 cm et le gingembre sur 3 mm. Lavez mains et ustensiles au détergent.'),
+  (11047, 'fr', 2, 'Blanchir le porc · Mettez ensemble 1 l d’eau, 1 c. à soupe de vin et le porc, puis portez à ébullition à feu moyen. Écumez et laissez 3 min. La sauce sera plus nette. Égouttez et séchez bien : mouillé, il fait gicler l’huile.'),
+  (11047, 'fr', 3, 'Fondre le sucre · Lavez et séchez la cocotte, puis remuez huile et sucre 3 à 4 min à feu doux. Dès que c’est fondu et brun clair, continuez. Brun foncé, il est brûlé et amer : recommencez. C’est extrêmement chaud, n’y touchez pas.'),
+  (11047, 'fr', 4, 'Colorer le porc · Ajoutez le porc avec précaution et retournez-le 3 min à feu moyen, jusqu’à ce qu’il soit doré. S’il rend beaucoup de gras, n’en gardez que 1 c. à soupe.'),
+  (11047, 'fr', 5, 'Ajouter l’assaisonnement · Versez le vin de Shaoxing et laissez bouillir 1 min. Ajoutez les sauces soja, badiane, cébette et gingembre et remuez 1 min. Le soja foncé sert surtout à colorer ; sans lui, le plat est plus pâle.'),
+  (11047, 'fr', 6, 'Braiser doucement · Versez 500 ml d’eau chaude, presque à hauteur. À l’ébullition, baissez à feu doux, couvrez et comptez 60 min. Retournez toutes les 20 min et, si le fond sèche, ajoutez de l’eau chaude par 100 ml.'),
+  (11047, 'fr', 7, 'Vérifier la cuisson · C’est prêt quand une baguette traverse la peau sans effort et que le centre reste à 75 °C ou plus pendant 1 min. Si c’est ferme, prolongez par 10 min. Cuisez le bok choy 1 min à l’eau bouillante à part.'),
+  (11047, 'fr', 8, 'Glacer · Retirez badiane, cébette et gingembre. À découvert, faites bouillir 6 à 8 min à feu moyen en arrosant. Éteignez quand la sauce nappe la cuillère comme un sirop. Elle brûle vite à la fin : restez à côté.'),
+  (11047, 'fr', 9, 'Assaisonner et servir · Goûtez. Trop fade, ajoutez du soja par ½ c. à café ; trop salé, de l’eau chaude par 1 c. à soupe. Dressez bok choy et porc, nappez et servez avec le riz. Réfrigérez les restes et ôtez le gras figé avant de réchauffer.'),
+  (11048, 'en', 1, 'Cut the ingredients · Wash the bok choy and cut lengthwise into four pieces. Slice the green onion 3 mm. Rinse the mustard greens once, squeeze and chop finely. If you cannot find them, use zha cai. Crush the peanuts coarsely.'),
+  (11048, 'en', 2, 'Make the sauce · Put the sesame paste in a bowl and loosen it with the soy sauce, a little at a time. Mix in the vinegar, sugar, chili oil and Sichuan pepper. Lumps disappear when the noodle water goes in. If this is your first time, use only 1 tbsp chili oil and add more later.'),
+  (11048, 'en', 3, 'Boil the water · Bring 2 L water to a boil in the large pot over high heat. Fry the pork meanwhile.'),
+  (11048, 'en', 4, 'Fry the pork · Heat the pan 1 minute over medium, add 1 tbsp oil and the pork. Break it up finely as you fry 4 minutes. It is done when no red remains and it holds 75°C or above for 1 minute. Wash hands and tools that touched raw meat.'),
+  (11048, 'en', 5, 'Season the pork · Fry the garlic and ginger 30 seconds, then add the mustard greens, rice wine and 1 tsp soy sauce. Fry 2–3 minutes until dry and crumbly, then turn off.'),
+  (11048, 'en', 6, 'Blanch the bok choy · Boil the bok choy 1 minute and lift out with tongs. Keep the water for the noodles.'),
+  (11048, 'en', 7, 'Cook the noodles · Shake off loose flour, drop the noodles in and stir at once. Follow the packet time, but taste one strand 30 seconds before the end. It should be springy with no white core. Lower the heat if it threatens to boil over.'),
+  (11048, 'en', 8, 'Loosen the sauce · Before draining, scoop out 120 ml noodle water and stir it into the sauce in portions until smooth. It should flow like yogurt. Do not rinse the noodles, just shake off the water.'),
+  (11048, 'en', 9, 'Serve and mix · Divide the sauce between two bowls and top with noodles, pork, bok choy, green onion and peanuts. Mix from the bottom and eat at once. If stiff add noodle water 1 tbsp at a time, if bland soy sauce ½ tsp at a time. Check for sesame and peanut allergies.'),
+  (11048, 'fr', 1, 'Couper les ingrédients · Lavez le bok choy et coupez-le en quatre dans la longueur. Émincez la cébette sur 3 mm. Rincez une fois la moutarde saumurée, pressez et hachez-la fin. À défaut, prenez du zha cai. Concassez les cacahuètes.'),
+  (11048, 'fr', 2, 'Préparer la sauce · Détendez la pâte de sésame avec le soja, ajouté peu à peu. Mélangez vinaigre, sucre, huile pimentée et poivre. Les grumeaux partiront avec l’eau de cuisson. La première fois, ne mettez que 1 c. à soupe d’huile pimentée, quitte à en rajouter.'),
+  (11048, 'fr', 3, 'Faire bouillir l’eau · Portez 2 l d’eau à ébullition à feu vif dans le faitout. Pendant ce temps, cuisez le porc.'),
+  (11048, 'fr', 4, 'Sauter le porc · Chauffez la poêle 1 min à feu moyen, ajoutez 1 c. à soupe d’huile et le porc. Émiettez-le finement 4 min. Il est cuit quand il n’est plus rouge et reste à 75 °C ou plus pendant 1 min. Lavez mains et ustensiles.'),
+  (11048, 'fr', 5, 'Assaisonner le porc · Faites revenir ail et gingembre 30 secondes, puis ajoutez moutarde, vin de riz et 1 c. à café de soja. Cuisez 2 à 3 min, jusqu’à ce que tout soit sec et friable, puis éteignez.'),
+  (11048, 'fr', 6, 'Blanchir le bok choy · Cuisez-le 1 min dans l’eau bouillante et sortez-le à la pince. Gardez l’eau pour les nouilles.'),
+  (11048, 'fr', 7, 'Cuire les nouilles · Secouez la farine, plongez les nouilles et remuez aussitôt. Suivez le paquet, mais goûtez-en une 30 secondes avant la fin : élastique, sans cœur blanc. Baissez le feu si ça déborde.'),
+  (11048, 'fr', 8, 'Détendre la sauce · Avant d’égoutter, prélevez 120 ml d’eau de cuisson et incorporez-la peu à peu à la sauce, jusqu’à ce qu’elle soit lisse et coule comme un yaourt. Ne rincez pas les nouilles, secouez-les.'),
+  (11048, 'fr', 9, 'Servir et mélanger · Répartissez la sauce dans deux bols, puis nouilles, porc, bok choy, cébette et cacahuètes. Mélangez depuis le fond et mangez aussitôt. Trop épais, ajoutez de l’eau de cuisson par 1 c. à soupe ; trop fade, du soja par ½ c. à café. Vérifiez les allergies au sésame et à l’arachide.'),
+  (11049, 'en', 1, 'Cut the pork · Do not wash the pork, just pat it dry and cut along the grain into long pieces 5 cm wide. Thin ones dry out. Prick all over with a fork so the marinade gets in.'),
+  (11049, 'en', 2, 'Marinate · Mix the marinade, put it in a zip bag with the pork and press out the air. Refrigerate 4 hours, turning once. Never leave it at room temperature. Wash hands and tools that touched raw meat with detergent.'),
+  (11049, 'en', 3, 'Prepare the oven · Preheat the oven to 200°C for 15 minutes. Line the tray with foil, pour in 200 ml water and set the rack on top. The water keeps drips from burning and smoking.'),
+  (11049, 'en', 4, 'Roast the first side · Shake off extra marinade and space the pork on the rack. Roast 20 minutes at 200°C. Do not throw away the remaining marinade; put it in the small saucepan.'),
+  (11049, 'en', 5, 'Boil the sauce · Add 1 tbsp water and 2 tbsp honey to the marinade and heat over medium-low. Once it bubbles all over, stir 3 minutes more. It touched raw meat, so boiling is essential. Set aside half for brushing and half for pouring.'),
+  (11049, 'en', 6, 'Turn and glaze · Turn the pork, brush on the brushing sauce and roast 12 minutes. Brush again and roast 5–8 minutes more. If the tray dries out, add 100 ml hot water.'),
+  (11049, 'en', 7, 'Check it is cooked · The thickest center must hold 75°C or above for 1 minute. Slightly charred edges are good. If the outside burns before the inside is done, cover with foil and roast 5 minutes more at a time.'),
+  (11049, 'en', 8, 'Rest and cook the greens · Move the pork to a clean board, cover loosely with foil and rest 10 minutes. Cut at once, it loses its juice. Meanwhile boil the bok choy 1 minute.'),
+  (11049, 'en', 9, 'Slice and serve · Slice 5 mm thick across the grain. Put pork and bok choy on the rice and add 1 tbsp of the pouring sauce to each. Use less if salty. The red of restaurants comes from coloring or red fermented tofu, so brown is fine. Refrigerate leftovers within 2 hours.'),
+  (11049, 'fr', 1, 'Couper le porc · Ne le lavez pas, essuyez-le et coupez-le dans le sens des fibres en longs morceaux de 5 cm de large. Trop fins, ils sèchent. Piquez-les à la fourchette pour faire entrer la marinade.'),
+  (11049, 'fr', 2, 'Mariner · Mélangez la marinade, mettez-la avec le porc dans un sachet et chassez l’air. Réfrigérez 4 h en retournant une fois. Jamais à température ambiante. Lavez au détergent mains et ustensiles.'),
+  (11049, 'fr', 3, 'Préparer le four · Préchauffez à 200 °C pendant 15 min. Tapissez la plaque d’aluminium, versez 200 ml d’eau et posez la grille. L’eau empêche le jus de brûler et de fumer.'),
+  (11049, 'fr', 4, 'Rôtir la première face · Secouez l’excédent de marinade et espacez le porc sur la grille. Rôtissez 20 min à 200 °C. Gardez le reste de marinade dans la petite casserole.'),
+  (11049, 'fr', 5, 'Bouillir la sauce · Ajoutez-y 1 c. à soupe d’eau et 2 c. à soupe de miel, à feu moyen-doux. Une fois l’ébullition générale, remuez encore 3 min. Elle a touché la viande crue : c’est indispensable. Séparez une moitié à badigeonner, une moitié à verser.'),
+  (11049, 'fr', 6, 'Retourner et laquer · Retournez le porc, badigeonnez et rôtissez 12 min. Badigeonnez encore et rôtissez 5 à 8 min. Si la plaque sèche, ajoutez 100 ml d’eau chaude.'),
+  (11049, 'fr', 7, 'Vérifier la cuisson · Le centre le plus épais doit rester à 75 °C ou plus pendant 1 min. Des bords un peu grillés sont parfaits. Si l’extérieur brûle avant, couvrez d’aluminium et prolongez par 5 min.'),
+  (11049, 'fr', 8, 'Laisser reposer et cuire les légumes · Mettez le porc sur une planche propre, couvrez sans serrer et attendez 10 min. Coupé aussitôt, il perd son jus. Pendant ce temps, cuisez le bok choy 1 min à l’eau bouillante.'),
+  (11049, 'fr', 9, 'Trancher et servir · Tranchez sur 5 mm contre le grain. Posez porc et bok choy sur le riz, avec 1 c. à soupe de sauce à verser chacun, moins si c’est salé. Le rouge des restaurants vient d’un colorant ou de tofu rouge fermenté : le brun est normal. Réfrigérez les restes avant 2 h.'),
+  (11050, 'en', 1, 'Prepare the shrimp · Thaw frozen shrimp in the fridge. Slit the back lightly, pull out the dark vein and dry completely. Cut half into 1 cm pieces and finely chop the other half. Wet shrimp tears the skin.'),
+  (11050, 'en', 2, 'Make the filling · Rinse the bamboo shoots, squeeze and chop to 3 mm. Stir the shrimp with the salt in one direction for 2 minutes until sticky. Mix in the bamboo and other filling ingredients and chill. Wash your hands and tools.'),
+  (11050, 'en', 3, 'Scald the dough · Mix the wheat starch, tapioca starch and salt in the heatproof bowl. Pour in 140 ml water at a full rolling boil all at once and stir quickly with chopsticks. Cover 5 minutes. If the water has cooled, the dough will not come together.'),
+  (11050, 'en', 4, 'Knead · Add the oil and knead 3–5 minutes while warm until smooth. If it cracks add hot water 1 tsp at a time, if sticky add tapioca starch 1 tsp at a time. It is hot, so start with a spoon.'),
+  (11050, 'en', 5, 'Roll the skins · Divide the dough into 12 and cover with plastic wrap. Roll one at a time between wrap to a thin 8 cm round. The dough dries fast, so fill each as soon as it is rolled.'),
+  (11050, 'en', 6, 'Fold · Put a little less than 1 tbsp filling in the center and fold in half. Make 6–7 pleats on one side only, pressing to seal. If that is hard, a plain half-moon tastes the same. Check for holes.'),
+  (11050, 'en', 7, 'Set up the steamer · Put 5 cm water in the pot below and boil over high heat. Line the rack with pricked parchment and space the dumplings 2 cm apart.'),
+  (11050, 'en', 8, 'Steam · When steam rises strongly, cover and steam 6 minutes over high heat. The skin should be translucent, the shrimp pink and the center should hold 75°C or above for 1 minute. If not, steam 1 minute more at a time. Oversteaming bursts the skin.'),
+  (11050, 'en', 9, 'Rest and eat · Uncover and cool 2 minutes. Straight from the steam they are sticky and tear, but they firm up and turn chewy. Mix the soy sauce and vinegar for dipping. Serve 6 per person. Check for shrimp allergy.'),
+  (11050, 'fr', 1, 'Préparer les crevettes · Décongelez-les au réfrigérateur. Fendez légèrement le dos, retirez le boyau noir et séchez bien. Coupez la moitié en morceaux de 1 cm et hachez finement le reste. Humides, elles déchirent la pâte.'),
+  (11050, 'fr', 2, 'Faire la farce · Rincez le bambou, pressez et hachez-le à 3 mm. Remuez les crevettes avec le sel dans le même sens 2 min, jusqu’à ce qu’elles collent. Ajoutez bambou et reste de la farce, puis réfrigérez. Lavez mains et ustensiles.'),
+  (11050, 'fr', 3, 'Ébouillanter la pâte · Mélangez amidon de blé, tapioca et sel dans le saladier. Versez d’un coup 140 ml d’eau à pleine ébullition et remuez vite avec des baguettes. Couvrez 5 min. Si l’eau a refroidi, la pâte ne prend pas.'),
+  (11050, 'fr', 4, 'Pétrir · Ajoutez l’huile et pétrissez 3 à 5 min tant que c’est tiède, jusqu’à une pâte lisse. Si elle craque, ajoutez de l’eau chaude par 1 c. à café ; si elle colle, du tapioca par 1 c. à café. C’est brûlant : commencez à la cuillère.'),
+  (11050, 'fr', 5, 'Étaler · Divisez en 12 et couvrez de film. Étalez une boule à la fois entre deux films en un disque fin de 8 cm. La pâte sèche vite : garnissez chaque disque aussitôt.'),
+  (11050, 'fr', 6, 'Plier · Mettez un peu moins de 1 c. à soupe de farce au centre et pliez. Formez 6 à 7 plis d’un seul côté en pressant. Si c’est difficile, une demi-lune sans plis a le même goût. Vérifiez qu’il n’y a pas de trou.'),
+  (11050, 'fr', 7, 'Préparer le cuit-vapeur · Versez 5 cm d’eau dans le bas et portez à ébullition à feu vif. Tapissez le panier de papier percé et espacez les raviolis de 2 cm.'),
+  (11050, 'fr', 8, 'Cuire à la vapeur · Quand la vapeur est forte, couvrez et cuisez 6 min à feu vif. La pâte est translucide, la crevette rose et le centre reste à 75 °C ou plus pendant 1 min. Sinon, prolongez par 1 min. Trop cuite, la pâte éclate.'),
+  (11050, 'fr', 9, 'Laisser reposer et manger · Découvrez et attendez 2 min. Juste cuits, ils collent et se déchirent, puis deviennent fermes et élastiques. Mélangez soja et vinaigre pour tremper. Servez-en 6 par personne. Vérifiez l’allergie aux crevettes.');
+
+-- version 22
+-- Full beginner recipes in ko, en and fr for foods 51, 52, 53, 54, 55, 56, 57, 58, 59, 60.
+
+DELETE FROM recipe_step_translation WHERE recipe_id IN (11051,11052,11053,11054,11055,11056,11057,11058,11059,11060);
+
+DELETE FROM recipe_step WHERE recipe_id IN (11051,11052,11053,11054,11055,11056,11057,11058,11059,11060);
+
+WITH titles(id, title) AS (VALUES
+  (11051, '충칭 훠궈 · 매운 홍탕과 소고기'),
+  (11052, '토마토 달걀볶음 · 부드러운 달걀과 소스'),
+  (11053, '타코야키 · 문어를 넣은 동그란 구이'),
+  (11054, '새우 덴푸라 · 바삭한 튀김옷'),
+  (11055, '가츠동 · 달걀을 얹은 돈가스 덮밥'),
+  (11056, '일본식 카레라이스 · 소고기와 큼직한 채소'),
+  (11057, '사누키 우동 · 다시마와 가쓰오 국물'),
+  (11058, '야키토리 · 간장 소스 닭꼬치'),
+  (11059, '굴튀김 · 바삭한 빵가루와 타르타르'),
+  (11060, '장어덮밥 · 달콤 짭짤한 가바야키')
+)
+UPDATE recipe SET title = (SELECT title FROM titles WHERE titles.id = recipe.id)
+WHERE id IN (SELECT id FROM titles);
+
+INSERT INTO recipe_step(recipe_id, step_no, instruction) VALUES
+  (11051, 0, '전체 약 50분 · 재료 손질 30분, 국물 끓이기 10분, 식탁에서 익혀 먹기 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 24cm 넓은 냄비, 식탁용 버너, 국자, 체, 날것용 집게와 먹는 젓가락, 큰 접시 2개
+홍탕 · 시판 훠궈 홍탕 베이스 80g, 물 1L, 대파 40g(½대), 마늘 4쪽, 생강 10g(3쪽)
+고기와 두부 · 샤부샤부용 얇은 소고기 200g, 단단한 두부 150g
+채소와 면 · 배추 200g, 팽이버섯 100g, 연근 100g, 감자 100g(½개), 납작당면 80g
+찍는 소스 · 참기름 2큰술, 다진 마늘 1큰술, 굴소스 1작은술, 다진 고수 1큰술'),
+  (11051, 1, '당면 불리기 · 납작당면을 미지근한 물에 30분 불려요. 봉지에 더 긴 시간이 적혀 있으면 그 시간을 따라요. 불리지 않으면 냄비에서 오래 걸리고 국물을 많이 빨아들여요.'),
+  (11051, 2, '채소 썰기 · 배추는 4cm로 썰어요. 팽이버섯은 밑동을 자르고 찢어요. 연근과 감자는 껍질을 벗겨 3mm로 얇게 썰고 물에 5분 담갔다 건져요. 두부는 2cm로 썰어요. 물기를 닦아 접시에 담아요.'),
+  (11051, 3, '고기 준비하기 · 소고기는 먹기 직전까지 냉장고에 두고 채소와 다른 접시에 담아요. 날고기를 집는 집게와 먹는 젓가락을 꼭 나눠요. 섞어 쓰면 세균이 입에 들어갈 수 있어요.'),
+  (11051, 4, '소스 만들기 · 찍는 소스 재료를 섞어 그릇 두 개에 나눠요. 참기름은 매운맛과 뜨거움을 줄여요. 국물이 짜니 소스에 소금은 넣지 말아요.'),
+  (11051, 5, '홍탕 끓이기 · 마늘과 생강은 얇게, 대파는 5cm로 썰어요. 냄비에 베이스 60g과 물 1L, 대파, 마늘, 생강을 넣고 중불에서 녹여 10분 끓여요. 맛보고 약하면 남은 20g을 넣어요. 매우면 물을 100ml씩 넣어요.'),
+  (11051, 6, '식탁 차리기 · 버너를 평평한 곳에 놓고 창문을 열어요. 냄비는 ⅔까지만 채워야 넘치지 않아요. 냄비가 버너보다 지나치게 크면 가스통이 뜨거워져 위험해요. 중불로 계속 끓게 해요.'),
+  (11051, 7, '오래 걸리는 재료 익히기 · 연근과 감자를 먼저 넣어 5~7분, 두부는 3분 익혀요. 감자는 젓가락이 쉽게 들어가면 먹어요. 한 번에 많이 넣으면 국물이 식으니 조금씩 넣어요.'),
+  (11051, 8, '고기 익히기 · 끓는 국물에 소고기를 한 장씩 넣어 30초~1분 익혀요. 붉은색이 완전히 없어지면 깨끗한 젓가락으로 건져요. 두꺼우면 더 오래 익혀요. 팽이버섯과 배추는 2~3분 익혀요.'),
+  (11051, 9, '마무리하기 · 불린 당면을 넣어 3~5분, 투명하고 쫄깃해질 때까지 익혀요. 국물이 줄면 뜨거운 물을 200ml씩 넣어 짠맛을 맞춰요. 홍탕은 기름과 소금이 많으니 마시지 말고 재료만 건져 먹어요. 불을 끄고 식은 뒤 치워요.'),
+  (11052, 0, '전체 약 25분 · 재료 손질 10분, 볶기 12분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 26cm 코팅 팬, 볼, 칼, 도마, 실리콘 주걱, 접시
+주재료 · 잘 익은 토마토 450g(중간 크기 3개), 달걀 4개, 대파 30g
+달걀 밑간 · 소금 ¼작은술, 물 1큰술
+볶기 · 식용유 3큰술, 다진 마늘 1작은술, 설탕 1작은술, 소금 ¼작은술, 간장 1작은술
+전분물 · 감자전분 1작은술, 물 1큰술
+곁들임 · 따뜻한 밥 2공기'),
+  (11052, 1, '토마토 썰기 · 토마토를 씻어 꼭지를 도려내고 여덟 조각으로 썰어요. 껍질이 싫으면 바닥에 십자로 칼집을 내고 끓는 물에 20초 담갔다가 찬물에서 벗겨요. 벗기지 않아도 돼요.'),
+  (11052, 2, '대파와 전분물 준비하기 · 대파는 3mm로 썰어 흰 부분과 초록 부분을 나눠요. 전분과 물 1큰술을 섞어 둬요. 전분물은 토마토 즙을 걸쭉하게 해 달걀에 잘 묻게 해요.'),
+  (11052, 3, '달걀 풀기 · 달걀을 볼에 깨고 소금 ¼작은술과 물 1큰술을 넣어요. 흰자가 안 보일 때까지 30초 저어요. 물을 조금 넣으면 부드러워져요. 껍데기를 만진 손을 씻어요.'),
+  (11052, 4, '달걀 익히기 · 팬을 중강불로 1분 달궈 식용유 2큰술을 둘러요. 달걀 한 방울이 바로 부풀면 모두 부어요. 가장자리가 굳으면 주걱으로 가운데로 밀며 1분쯤 크게 익혀요.'),
+  (11052, 5, '달걀 덜어 두기 · 겉은 굳고 속이 조금 촉촉할 때 접시에 덜어요. 나중에 소스에서 완전히 익어요. 여기서 다 익히면 마지막에 질겨져요. 갈색으로 타기 전에 꺼내요.'),
+  (11052, 6, '토마토 볶기 · 같은 팬을 중불에 올려 식용유 1큰술, 대파 흰 부분, 마늘을 30초 볶아요. 토마토, 설탕, 소금 ¼작은술을 넣고 4~5분 볶아요. 가장자리가 무너지고 즙이 나오면 돼요. 설탕은 신맛을 줄여요.'),
+  (11052, 7, '소스 만들기 · 즙이 거의 없으면 물 3큰술을 넣어요. 간장을 넣고 전분물을 다시 저어 부어요. 30초 끓이면 소스가 투명하고 걸쭉해져요. 토마토가 물러 형태가 없어도 맛있어요.'),
+  (11052, 8, '달걀 다시 넣기 · 달걀과 고인 달걀물을 모두 넣고 1분 살살 섞어 흐르는 부분이 없게 익혀요. 세게 저으면 잘게 부서져요. 어린이나 임신부가 먹으면 단단해질 때까지 익혀요.'),
+  (11052, 9, '간 맞추고 담기 · 맛보고 싱거우면 소금을 1꼬집씩, 시면 설탕을 ½작은술씩 넣어요. 접시에 담고 초록 대파를 올려 밥과 먹어요. 남으면 2시간 안에 냉장해 다음 날까지 먹어요.'),
+  (11053, 0, '전체 약 45분 · 재료 손질 15분, 반죽 5분, 굽기 25분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 4cm 타코야키 팬(16~20구), 꼬치나 타코야키 송곳 2개, 볼, 체, 주전자나 계량컵, 솔
+반죽 · 박력분 100g, 달걀 1개, 차가운 다시 국물 320ml, 간장 1작은술, 소금 1꼬집
+속 · 자숙 문어 120g, 대파 30g, 튀김 부스러기(텐카스) 20g, 다진 초생강 1큰술
+굽기 · 식용유 2큰술
+마무리 · 타코야키 소스 3큰술, 마요네즈 1큰술, 가쓰오부시 4g, 파래가루 1작은술'),
+  (11053, 1, '문어 썰기 · 자숙 문어는 이미 익힌 문어예요. 물기를 닦고 1.5cm 크기로 16~20조각 썰어요. 너무 크면 공 밖으로 나와요. 생문어는 먼저 완전히 삶아야 해요.'),
+  (11053, 2, '속재료 준비하기 · 대파는 3mm로 썰고 초생강은 물기를 짜요. 굽기 시작하면 바쁘니 문어, 대파, 튀김 부스러기, 초생강을 따로 담아 팬 옆에 둬요.'),
+  (11053, 3, '반죽 만들기 · 볼에 달걀, 다시 국물, 간장, 소금을 섞어요. 밀가루를 체 쳐 넣고 덩어리가 없을 때까지 저어요. 우유처럼 묽은 것이 맞아요. 다시 국물이 없으면 물 320ml에 다시 가루 ½작은술을 풀어요.'),
+  (11053, 4, '팬 달구기 · 팬을 중불로 3분 달궈요. 솔로 구멍과 구멍 사이 평평한 곳까지 기름을 넉넉히 발라요. 반죽 한 방울이 바로 지글거리면 준비됐어요. 덜 달구면 달라붙어요.'),
+  (11053, 5, '반죽과 속 넣기 · 반죽을 다시 저어 구멍마다 가득 붓고 넘쳐도 둬요. 구멍마다 문어를 1조각씩 넣고 대파, 튀김 부스러기, 초생강을 전체에 뿌려요. 넘친 반죽이 나중에 공의 반쪽이 돼요.'),
+  (11053, 6, '첫 번째로 뒤집기 · 중불에서 3분 구워요. 바닥이 굳으면 꼬치로 구멍 사이 반죽을 갈라요. 넘친 반죽을 안으로 밀어 넣으며 90도 돌려요. 바닥이 안 떨어지면 1분 더 기다려요.'),
+  (11053, 7, '둥글게 굽기 · 2분 뒤 다시 돌려 공 모양을 만들어요. 그다음 1분마다 굴리며 6~8분 구워요. 모양이 비면 반죽을 조금 더 부어요. 한쪽만 타면 가운데와 가장자리 공을 바꿔요.'),
+  (11053, 8, '익힘 확인하기 · 겉이 갈색으로 바삭하고 꼬치로 굴리면 가볍게 돌아야 해요. 하나를 갈라 가운데가 75°C 이상이고 생반죽이 흐르지 않는지 봐요. 부드러운 것은 괜찮지만 물처럼 흐르면 2분 더 구워요.'),
+  (11053, 9, '소스 뿌려 먹기 · 접시에 담아 소스, 마요네즈, 파래가루, 가쓰오부시 순으로 올려요. 속이 매우 뜨거우니 반으로 갈라 식혀 먹어요. 남은 반죽도 같은 방법으로 구워요. 밀, 달걀, 문어 알레르기를 확인해요.'),
+  (11054, 0, '전체 약 45분 · 새우 손질 20분, 기름 달구기와 반죽 10분, 튀기기 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 20cm 깊은 냄비, 기름 온도계, 음식 온도계, 튀김망, 기름 빼는 석쇠, 볼, 젓가락, 키친타월
+새우 · 껍질 있는 큰 새우 10마리(약 300g), 박력분 2큰술
+튀김옷 · 튀김가루 100g, 얼음물 140ml
+튀기기 · 식용유 700ml
+찍는 장 · 다시 국물 120ml, 간장 2큰술, 미림 2큰술, 간 무 60g'),
+  (11054, 1, '새우 껍질 벗기기 · 냉동 새우는 냉장 해동해요. 머리와 껍질을 벗기고 꼬리 한 마디는 남겨요. 등 두 번째 마디에 꼬치를 넣어 검은 내장을 당겨 빼요. 꼬리 끝을 조금 자르고 칼로 물을 긁어내야 기름이 안 튀어요.'),
+  (11054, 2, '새우 펴기 · 배 쪽에 3mm 깊이 칼집을 4~5번 넣어요. 등을 살짝 눌러 곧게 펴요. 칼집이 없으면 튀길 때 둥글게 말려요. 물기를 꼼꼼히 닦고 냉장고에 둬요. 손과 도구를 씻어요.'),
+  (11054, 3, '찍는 장 만들기 · 작은 냄비에 다시 국물, 간장, 미림을 넣고 중불에서 한 번 끓여 1분 뒤 불을 꺼요. 간 무는 물기를 살짝 짜요. 먹을 때 장에 넣으면 느끼함이 줄어요.'),
+  (11054, 4, '기름 달구기 · 냄비에 기름을 부어요. 높이의 절반을 넘지 않아야 해요. 중불에서 175°C까지 달궈요. 불을 켜고 자리를 비우지 말아요. 연기가 나면 바로 불을 꺼요. 불이 붙으면 물을 붓지 말고 뚜껑으로 덮어요.'),
+  (11054, 5, '튀김옷 만들기 · 기름이 뜨거워지면 얼음물에 튀김가루를 넣고 젓가락으로 10번쯤만 저어요. 덩어리가 남아도 돼요. 많이 저으면 끈기가 생겨 두껍고 질겨져요.'),
+  (11054, 6, '옷 입히기 · 새우에 박력분을 얇게 묻히고 털어요. 꼬리를 잡고 튀김옷에 담갔다 남는 것을 떨어뜨려요. 밀가루를 먼저 묻히면 옷이 벗겨지지 않아요.'),
+  (11054, 7, '튀기기 · 새우를 몸 쪽으로 떨어뜨리지 말고 냄비 가장자리에서 살며시 넣어요. 한 번에 3~4마리만 넣어 2분 30초~3분 튀기고 중간에 한 번 뒤집어요. 많이 넣으면 온도가 떨어져 눅눅해요. 매번 175°C를 확인해요.'),
+  (11054, 8, '익힘 확인하고 기름 빼기 · 거품이 작아지고 옷이 단단하면 건져요. 큰 새우 가운데가 75°C 이상으로 1분 유지되고 살이 불투명한 흰색이어야 해요. 석쇠에 세워 기름을 빼요. 종이에 겹쳐 두면 눅눅해져요.'),
+  (11054, 9, '바로 먹기 · 한 사람에 5마리씩 담고 장과 무를 곁들여요. 싱거우면 소금을 조금 찍어요. 기름은 완전히 식힌 뒤 종이에 흡수시켜 버리고 배수구에 붓지 말아요. 새우와 밀 알레르기를 확인해요.'),
+  (11055, 0, '전체 약 1시간 · 밥 짓기 50분(그동안 돈가스를 만들어요), 달걀 올리기 5분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 22cm 깊은 팬, 지름 20cm 뚜껑 있는 팬, 밥 지을 냄비나 밥솥, 납작한 그릇 3개, 석쇠, 기름 온도계, 음식 온도계
+밥 · 쌀 180g, 물 230ml(완성된 밥 약 400g)
+돈가스 · 돼지 등심 2장(각 120g, 두께 1.5cm), 소금 ¼작은술, 후추 1꼬집, 밀가루 3큰술, 달걀 1개, 빵가루 60g, 식용유 500ml
+덮밥 소스 · 다시 국물 200ml, 간장 2큰술, 미림 2큰술, 설탕 2작은술
+올릴 재료 · 달걀 3개, 양파 150g(¾개), 대파 20g'),
+  (11055, 1, '밥 짓기 · 쌀을 2~3번 헹궈 30분 불리고 물기를 빼요. 물 230ml와 냄비에 넣고 뚜껑을 덮어 중불에서 끓여요. 끓으면 약불 12분, 불을 끄고 10분 뜸 들여요.'),
+  (11055, 2, '재료 준비하기 · 양파는 5mm로, 대파는 3mm로 썰어요. 등심은 씻지 말고 닦아요. 고기와 비계 사이의 질긴 부분을 2cm 간격으로 칼끝으로 끊어요. 그러면 튀길 때 오그라들지 않아요. 소금과 후추를 뿌려요.'),
+  (11055, 3, '튀김옷 입히기 · 그릇 세 개에 밀가루, 푼 달걀 1개, 빵가루를 따로 담아요. 고기에 밀가루를 얇게 묻혀 털고, 달걀, 빵가루 순으로 묻혀 살짝 눌러요. 5분 두면 옷이 잘 붙어요. 손과 도구를 씻어요.'),
+  (11055, 4, '기름 달구기 · 깊은 팬에 기름을 부어요. 높이의 절반을 넘지 않게 해요. 중불로 170°C까지 달궈요. 자리를 비우지 말고, 불이 붙으면 물 대신 뚜껑으로 덮어요.'),
+  (11055, 5, '돈가스 튀기기 · 한 장씩 가장자리에서 살며시 넣어 앞면 3분, 뒷면 2~3분 튀겨요. 옷이 황금색이고 가운데가 75°C 이상으로 1분 유지되면 건져요. 속이 덜 익었는데 겉이 타면 불을 줄여요.'),
+  (11055, 6, '쉬게 하고 썰기 · 석쇠에 세워 3분 기름을 빼요. 2cm 폭으로 썰되 모양은 흐트러뜨리지 말아요. 가운데가 붉으면 팬 소스에서 더 익혀요. 달걀 3개는 10번만 저어 흰자가 조금 보이게 풀어요.'),
+  (11055, 7, '소스와 양파 끓이기 · 한 그릇씩 만들면 쉬워요. 작은 팬에 소스 재료와 양파의 절반씩을 넣고 중불에서 3~4분 끓여요. 양파가 투명하고 부드러우면 돼요.'),
+  (11055, 8, '돈가스와 달걀 올리기 · 돈가스 한 장을 올려 30초 끓여요. 풀어 둔 달걀을 그릇별로 절반씩 나눠요. 한 그릇분의 ⅔를 가운데서 바깥으로 돌려 붓고 뚜껑을 덮어 1분 익혀요. 그 그릇분의 남은 달걀을 부어 1분 더 익혀요. 일본식은 반숙이지만 안전하게는 흐르는 부분이 없을 때까지 익혀요.'),
+  (11055, 9, '밥에 올리기 · 그릇에 밥을 200g 담고 팬을 기울여 통째로 미끄러뜨려 올려요. 대파를 뿌려요. 두 번째 그릇도 똑같이 만들어요. 짜면 소스를 조금 남기고, 싱거우면 간장을 ½작은술 넣어요. 바로 먹어야 옷이 덜 눅눅해요.'),
+  (11056, 0, '전체 약 1시간 20분 · 재료 손질 15분, 볶기 15분, 끓이기 45분(그동안 밥을 지어요) · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 22cm 두꺼운 냄비와 뚜껑, 밥 지을 냄비나 밥솥, 나무 주걱, 칼, 도마, 음식 온도계
+고기 · 국거리용 소고기(목심이나 사태) 150g, 소금 1꼬집, 후추 1꼬집
+채소 · 양파 200g(1개), 감자 150g(1개), 당근 100g(½개)
+카레 · 고형 카레 루 50g, 물 500ml, 식용유 1큰술, 간장 1작은술
+밥 · 쌀 200g, 물 250ml(완성된 밥 약 440g)
+곁들임 · 후쿠진즈케나 피클 30g'),
+  (11056, 1, '쌀 불리기 · 쌀을 2~3번 헹궈 찬물에 30분 불리고 물기를 빼요. 그동안 다른 재료를 준비해요.'),
+  (11056, 2, '채소 썰기 · 양파는 5mm로 채 썰어요. 감자는 껍질과 싹을 완전히 없애고 3cm로, 당근은 2cm로 썰어요. 당근이 더 늦게 익어서 작게 썰어요. 감자는 물에 담갔다 건져요.'),
+  (11056, 3, '고기 준비하기 · 소고기는 씻지 말고 물기를 닦아 2.5cm로 썰어요. 소금과 후추를 뿌려요. 생고기를 만진 칼과 도마, 손을 세제로 씻어요.'),
+  (11056, 4, '고기 굽기 · 냄비를 중강불로 1분 달궈 식용유를 두르고 고기를 펴 넣어요. 2분 그대로 두고 뒤집으며 2분 더 구워 겉을 갈색으로 만들어 덜어요. 이 색이 카레 맛을 깊게 해요.'),
+  (11056, 5, '양파 볶기 · 같은 냄비에 양파를 넣고 중불에서 8~10분 볶아요. 숨이 죽고 연한 갈색이 되면 돼요. 바닥이 타려 하면 물을 1큰술씩 넣고 갈색을 긁어요. 오래 볶을수록 달아요.'),
+  (11056, 6, '끓이기 · 고기, 당근, 물 500ml를 넣고 센불에서 끓여요. 거품을 걷고 약불로 줄여 뚜껑을 덮고 20분 끓여요. 감자를 넣어 15분 더 끓여요. 감자를 늦게 넣어야 부서지지 않아요.'),
+  (11056, 7, '밥 짓기 · 카레가 끓는 동안 쌀과 물 250ml를 다른 냄비에 넣고 뚜껑을 덮어 중불에서 끓여요. 끓으면 약불 12분, 불을 끄고 10분 뜸 들여요.'),
+  (11056, 8, '카레 루 녹이기 · 당근과 감자에 젓가락이 쉽게 들어가고 고기 가운데가 75°C 이상으로 1분 유지되는지 봐요. 고기가 질기면 10분씩 더 끓여요. 불을 끄고 루를 잘라 넣어 완전히 녹여요. 끓을 때 넣으면 뭉쳐요.'),
+  (11056, 9, '걸쭉하게 해 담기 · 약불에서 5분 저으며 끓여요. 숟가락 뒷면에 두껍게 묻으면 간장을 넣어요. 되면 물을 50ml씩, 묽으면 3분씩 더 끓여요. 밥과 나란히 담고 피클을 곁들여요. 남으면 얕은 그릇에 나눠 2시간 안에 냉장하고 속까지 끓여 먹어요.'),
+  (11057, 0, '전체 약 1시간 · 다시마 불리기 30분(그동안 고명을 썰어요), 육수 15분, 면 삶기와 담기 10분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 20cm 냄비, 지름 24cm 큰 냄비, 고운 체, 키친타월, 계량컵, 우동 그릇 2개
+면 · 냉동 사누키 우동면 2개(각 200~250g)
+육수 · 물 800ml, 다시마 8g, 가쓰오부시 20g
+국물 간 · 국간장(일본식 옅은 간장도 좋아요) 1½큰술, 미림 1큰술, 소금 ½작은술
+고명 · 대파 20g, 어묵 60g, 튀김 부스러기 10g, 생강 5g'),
+  (11057, 1, '다시마 불리기 · 다시마의 흰 가루는 맛 성분이니 씻지 말고 젖은 천으로 먼지만 닦아요. 냄비에 물 800ml와 다시마를 넣고 30분 둬요. 시간이 있으면 냉장고에서 3시간 불려도 좋아요.'),
+  (11057, 2, '고명 준비하기 · 대파는 2mm로, 어묵은 5mm로 썰어요. 생강은 껍질을 긁어 곱게 갈아요. 고명은 면이 익기 전에 모두 준비해야 면이 불지 않아요.'),
+  (11057, 3, '다시마 우리기 · 냄비를 중약불에 올려 약 10분 천천히 데워요. 바닥에서 작은 거품이 올라오면 끓기 직전에 다시마를 건져요. 팔팔 끓이면 미끈하고 쓴맛이 나요.'),
+  (11057, 4, '가쓰오부시 우리기 · 국물이 끓으면 불을 끄고 가쓰오부시를 모두 넣어요. 젓지 말고 2분 둬요. 가라앉으면 키친타월을 깐 체에 걸러요. 꾹 짜면 비린내와 떫은맛이 나니 저절로 떨어지게 둬요.'),
+  (11057, 5, '국물 맞추기 · 거른 국물을 700ml로 맞추고 모자라면 물을 넣어요. 국간장, 미림, 소금 절반을 넣어 중불에서 1분 끓여요. 맛보고 남은 소금을 조금씩 넣어요. 면과 먹으니 조금 짭짤한 정도가 맞아요.'),
+  (11057, 6, '간편하게 만들기 · 시간이 없으면 뜨거운 물 700ml에 시판 다시 가루를 봉지에 적힌 양만큼 풀어요. 가루에 소금이 들어 있으니 국간장을 ½큰술부터 넣어 맛봐요.'),
+  (11057, 7, '면 삶기 · 큰 냄비에 물 2L를 끓여 언 면을 그대로 넣어요. 1분 동안 건드리지 말고, 풀리기 시작하면 젓가락으로 살살 풀어요. 봉지 시간대로 보통 1~2분 더 삶아요. 가운데까지 뜨겁고 쫄깃하면 돼요.'),
+  (11057, 8, '어묵 데우고 면 건지기 · 면을 삶는 동안 국물에 어묵을 넣어 1분 데워요. 면을 체에 건져 물기를 잘 털어요. 물이 남으면 국물이 싱거워져요. 그릇은 뜨거운 물로 데웠다 비워요.'),
+  (11057, 9, '담기 · 그릇에 면을 나누고 국물을 350ml씩 부어요. 어묵, 대파, 튀김 부스러기, 생강을 올려요. 짜면 뜨거운 물을 2큰술, 싱거우면 국간장을 ½작은술 넣어요. 면이 붇기 전에 바로 먹어요. 밀과 생선 알레르기를 확인해요.'),
+  (11058, 0, '전체 약 50분 · 꼬치 불리기와 재료 손질 30분, 소스 만들기 8분(재료 손질 중에 해요), 굽기 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 대나무 꼬치 8개(15cm), 지름 28cm 팬, 작은 냄비, 요리용 솔 2개, 집게, 음식 온도계
+주재료 · 뼈 없는 닭다리살 350g, 대파 100g(1대), 소금 ¼작은술, 식용유 1작은술
+소스 · 간장 3큰술, 미림 3큰술, 청주 2큰술, 설탕 1큰술
+곁들임 · 시치미 고춧가루 1꼬집, 레몬 ½개'),
+  (11058, 1, '꼬치 불리기 · 대나무 꼬치를 물에 30분 담가요. 마른 꼬치는 굽는 동안 타기 쉬워요. 쇠꼬치는 불리지 않지만 손잡이가 뜨거우니 집게로 잡아요.'),
+  (11058, 2, '닭 썰기 · 닭은 씻지 말고 물기를 닦아요. 두꺼운 곳은 칼집을 내어 펴고 2.5cm 크기로 24조각 썰어요. 크기가 같아야 함께 익어요. 껍질은 그대로 두면 고소해요. 손과 도구를 세제로 씻어요.'),
+  (11058, 3, '꼬치 끼우기 · 대파를 2.5cm로 16조각 썰어요. 꼬치 하나에 닭 3조각과 대파 2조각을 번갈아 끼워요. 손을 찌르지 않게 도마 위에서 끼워요. 재료를 딱 붙이면 안쪽이 안 익으니 살짝 여유를 둬요.'),
+  (11058, 4, '소스 만들기 · 작은 냄비에 소스 재료를 넣고 중불에서 끓여요. 끓으면 중약불로 5~6분 졸여요. 숟가락에 얇게 묻으면 꺼요. 식으면 더 걸쭉해져요. 굽는 용과 마지막 용 두 그릇으로 나눠요.'),
+  (11058, 5, '첫 면 굽기 · 꼬치에 소금을 뿌려요. 팬을 중불로 2분 달궈 식용유를 바르고 껍질 쪽부터 놓아요. 5분 그대로 구워 갈색을 내요. 자주 뒤집으면 색이 안 나요. 나온 기름은 키친타월로 닦아요.'),
+  (11058, 6, '뒤집어 익히기 · 뒤집고 뚜껑이나 포일을 느슨히 덮어 중약불에서 4분 구워요. 이때는 소스를 바르지 말아요. 설탕이 먼저 타면 속은 덜 익어요.'),
+  (11058, 7, '익힘 확인하기 · 가장 큰 닭 조각의 가운데가 75°C 이상으로 1분 유지되어야 해요. 갈랐을 때 분홍색이 없고 맑은 즙이 나와야 해요. 모자라면 뚜껑을 덮고 2분씩 더 구워요.'),
+  (11058, 8, '소스 바르기 · 약불로 줄이고 굽는 용 소스를 솔로 발라요. 1분씩 뒤집으며 두 번 발라 윤기를 내요. 타기 쉬우니 옆을 지켜요. 까맣게 붙은 양념은 팬에서 닦아요.'),
+  (11058, 9, '마무리하기 · 깨끗한 접시에 담고 새 솔로 마지막 용 소스를 얇게 발라요. 시치미와 레몬을 곁들여요. 짜면 소스를 덜 바르고 레몬을 뿌려요. 한 사람에 4꼬치씩이에요. 남으면 살을 빼서 2시간 안에 냉장해요.'),
+  (11059, 0, '전체 약 50분 · 굴 손질 15분, 타르타르 10분, 튀김옷 10분, 튀기기 12분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 20cm 깊은 냄비, 기름 온도계, 음식 온도계, 튀김망, 석쇠, 납작한 그릇 3개, 체, 키친타월
+굴 · 가열용 깐 굴 250g(큰 것 12개 안팎), 굵은소금 1큰술, 물 500ml
+튀김옷 · 밀가루 40g, 달걀 1개, 빵가루 80g, 후추 1꼬집
+튀기기 · 식용유 600ml
+타르타르 · 삶은 달걀 1개(완숙), 마요네즈 3큰술, 다진 피클 1큰술, 다진 양파 1큰술, 레몬즙 1작은술
+곁들임 · 양배추 150g, 레몬 ½개'),
+  (11059, 1, '굴 씻기 · 찬물 500ml에 소금 1큰술을 풀고 굴을 넣어 살살 흔들어 씻어요. 껍데기 조각을 손끝으로 골라내요. 깨끗한 물로 한 번 헹궈요. 세게 주무르면 터져요. 냄새가 강하게 나쁘면 버려요.'),
+  (11059, 2, '굴 물기 빼기 · 키친타월 위에 한 겹으로 놓고 위에서도 눌러 물기를 꼼꼼히 닦아요. 물기가 남으면 기름이 심하게 튀고 옷이 벗겨져요. 옷을 입힐 때까지 냉장고에 둬요. 손과 싱크대를 씻어요.'),
+  (11059, 3, '타르타르 만들기 · 양파는 물에 5분 담갔다 꼭 짜요. 완숙 달걀을 5mm로 다져 나머지 재료와 섞어요. 달걀이 없으면 찬물에서부터 끓기 시작한 뒤 10분 삶아요. 냉장고에 둬요. 양배추는 씻어 2mm로 채 썰어요.'),
+  (11059, 4, '튀김옷 입히기 · 그릇 세 개에 밀가루와 후추, 푼 달걀, 빵가루를 담아요. 굴에 밀가루를 묻혀 털고 달걀, 빵가루를 차례로 묻혀요. 꾹 누르지 말고 빵가루를 덮어 살짝 붙여요.'),
+  (11059, 5, '기름 달구기 · 냄비의 절반을 넘지 않게 기름을 부어 중불에서 170°C로 달궈요. 자리를 비우지 말아요. 불이 붙으면 물을 붓지 말고 불을 끄고 뚜껑을 덮어요.'),
+  (11059, 6, '튀기기 · 굴을 가장자리에서 살며시 넣고 얼굴을 가까이 대지 말아요. 한 번에 4개씩 3~4분 튀기며 중간에 뒤집어요. 많이 넣으면 온도가 떨어져 기름을 먹어요.'),
+  (11059, 7, '익힘 확인하기 · 가장 큰 굴을 꺼내 가운데 온도를 재요. 85~90°C가 90초 이상 이어져야 해요. 노로바이러스를 막으려면 겉색만 보고 꺼내면 안 돼요. 모자라면 30초씩 더 튀겨 다시 재요.'),
+  (11059, 8, '기름 빼기 · 황금색이 되면 석쇠에 세워 2분 기름을 빼요. 다음 굴을 넣기 전에 부스러기를 건지고 다시 170°C로 맞춰요. 생굴을 만진 집게로 익은 굴을 잡지 말아요.'),
+  (11059, 9, '바로 먹기 · 양배추와 굴을 담고 타르타르와 레몬을 곁들여요. 싱거우면 소금을 1꼬집 뿌려요. 속이 뜨거우니 조심해요. 기름은 식혀 종이에 흡수시켜 버려요. 굴 알레르기가 있거나 면역력이 약하면 먹기 전에 의사와 상의해요.'),
+  (11060, 0, '전체 약 1시간 · 밥 짓기 50분(그동안 소스를 만들고 장어를 데워요), 담기 5분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 밥 지을 냄비나 밥솥, 작은 냄비, 지름 28cm 뚜껑 있는 팬, 종이 포일, 요리용 솔, 넓은 뒤집개, 음식 온도계
+장어 · 시판 익힌 장어구이(가바야키) 250g, 청주 1큰술
+밥 · 쌀 200g, 물 250ml(완성된 밥 약 440g)
+소스 · 간장 2큰술, 미림 3큰술, 청주 2큰술, 설탕 1큰술
+고명 · 쪽파 10g, 산초가루 1꼬집, 구운 김 1장'),
+  (11060, 1, '밥 짓기 · 쌀을 2~3번 헹궈 30분 불리고 물기를 빼요. 물 250ml와 냄비에 넣고 뚜껑을 덮어 중불에서 끓여요. 끓으면 약불 12분, 불을 끄고 10분 뜸 들여요.'),
+  (11060, 2, '장어 고르기 · 포장에 익힌 제품인지, 데우기만 하면 되는지 확인해요. 생장어의 피와 점액에는 독성분이 있고 손질이 어려워요. 처음이면 꼭 익힌 가바야키를 써요. 냉동이면 냉장고에서 하룻밤 해동해요.'),
+  (11060, 3, '소스 만들기 · 작은 냄비에 미림과 청주를 넣고 중불에서 1분 끓여 알코올 냄새를 날려요. 간장과 설탕을 넣고 중약불로 5~6분 졸여요. 숟가락에 얇게 묻으면 돼요. 너무 되면 물을 1작은술 넣어요. 장어에 소스가 딸려 있으면 그것을 써도 돼요.'),
+  (11060, 4, '장어 준비하기 · 장어에 소스가 두껍게 묻어 있으면 키친타월로 살짝 닦아요. 그대로 데우면 설탕이 타요. 팬 길이에 맞게 두 조각으로 자르고, 쪽파는 3mm로 썰어요.'),
+  (11060, 5, '장어 데우기 · 팬에 종이 포일을 깔고 장어를 껍질 쪽이 아래로 가게 놓아요. 종이가 불에 닿지 않게 팬 안으로 접어요. 청주 1큰술을 뿌리고 뚜껑을 덮어 중약불에서 5분 데워요. 술의 김이 살을 부드럽게 해요.'),
+  (11060, 6, '온도 확인하기 · 가장 두꺼운 가운데가 75°C 이상인지 봐요. 모자라면 뚜껑을 덮고 1분씩 더 데워요. 살이 잘 부서지니 넓은 뒤집개로 옮겨요.'),
+  (11060, 7, '소스 바르기 · 약불에서 살 쪽에 소스를 솔로 발라 1분 둬요. 한 번 더 발라 1분 둬요. 윤기가 나면 꺼요. 오래 데우면 살이 말라요.'),
+  (11060, 8, '밥에 담기 · 밥을 주걱으로 살살 섞어 그릇 두 개에 220g씩 담아요. 밥에 소스를 1작은술씩 뿌리고 김을 찢어 올려요. 장어를 얹어요.'),
+  (11060, 9, '마무리하고 먹기 · 남은 소스를 1작은술씩 뿌리고 쪽파와 산초가루를 올려요. 짜면 소스를 줄이고, 싱거우면 조금 더해요. 잔가시가 있을 수 있으니 천천히 씹어요. 남으면 2시간 안에 냉장해요. 생선, 밀, 대두 알레르기를 확인해요.');
+
+INSERT INTO recipe_translation(recipe_id, locale, title, description, materials) VALUES
+  (11051, 'en', 'Chongqing Hot Pot · Spicy red broth and beef', 'Thin beef, vegetables and noodles cooked at the table in a fiery, numbing red broth.', 'About 50 min in all · 30 min cutting, 10 min boiling the broth, then cook and eat at the table · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · wide 24 cm pot, tabletop burner, ladle, strainer, tongs for raw food and separate chopsticks for eating, 2 large plates
+Red broth · 80 g store-bought spicy hot pot base, 1 L water, 40 g green onion (½ large), 4 garlic cloves, 10 g ginger (3 slices)
+Beef and tofu · 200 g thinly sliced hot pot beef, 150 g firm tofu
+Vegetables and noodles · 200 g napa cabbage, 100 g enoki mushrooms, 100 g lotus root, 100 g potato (½), 80 g wide glass noodles
+Dipping sauce · 2 tbsp sesame oil, 1 tbsp minced garlic, 1 tsp oyster sauce, 1 tbsp chopped cilantro'),
+  (11051, 'fr', 'Fondue de Chongqing · Bouillon rouge épicé et bœuf', 'Du bœuf fin, des légumes et des nouilles cuits à table dans un bouillon rouge brûlant et picotant.', 'Environ 50 min au total · 30 min pour couper, 10 min pour le bouillon, puis cuisson à table · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · large marmite de 24 cm, réchaud de table, louche, passoire, pince pour le cru et baguettes séparées pour manger, 2 grands plats
+Bouillon rouge · 80 g de base épicée pour fondue du commerce, 1 l d’eau, 40 g de cébette (½ grosse tige), 4 gousses d’ail, 10 g de gingembre (3 tranches)
+Bœuf et tofu · 200 g de bœuf à fondue en tranches fines, 150 g de tofu ferme
+Légumes et nouilles · 200 g de chou chinois, 100 g d’enokis, 100 g de racine de lotus, 100 g de pomme de terre (½), 80 g de vermicelles plats et larges
+Sauce · 2 c. à soupe d’huile de sésame, 1 c. à soupe d’ail haché, 1 c. à café de sauce d’huître, 1 c. à soupe de coriandre hachée'),
+  (11052, 'en', 'Tomato and Eggs · Soft eggs in tomato sauce', 'Soft, fluffy eggs in a sweet and tangy sauce of ripe tomatoes, a home favorite across China.', 'About 25 min in all · 10 min prep, 12 min frying · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 26 cm nonstick frying pan, bowl, knife, cutting board, silicone spatula, plate
+Main ingredients · 450 g ripe tomatoes (3 medium), 4 eggs, 30 g green onion
+For the eggs · ¼ tsp salt, 1 tbsp water
+For frying · 3 tbsp cooking oil, 1 tsp minced garlic, 1 tsp sugar, ¼ tsp salt, 1 tsp soy sauce
+Starch mix · 1 tsp potato starch, 1 tbsp water
+To serve · 2 bowls of warm cooked rice'),
+  (11052, 'fr', 'Tomates aux œufs · Œufs moelleux en sauce tomate', 'Des œufs moelleux dans une sauce aigre-douce de tomates mûres, un classique familial en Chine.', 'Environ 25 min au total · 10 min de préparation, 12 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle antiadhésive de 26 cm, saladier, couteau, planche, spatule en silicone, assiette
+Ingrédients principaux · 450 g de tomates mûres (3 moyennes), 4 œufs, 30 g de cébette
+Pour les œufs · ¼ de c. à café de sel, 1 c. à soupe d’eau
+Pour la cuisson · 3 c. à soupe d’huile, 1 c. à café d’ail haché, 1 c. à café de sucre, ¼ de c. à café de sel, 1 c. à café de sauce soja
+Fécule délayée · 1 c. à café de fécule de pomme de terre, 1 c. à soupe d’eau
+Accompagnement · 2 bols de riz chaud'),
+  (11053, 'en', 'Takoyaki · Round octopus dumplings', 'Osaka’s street snack of crisp round balls with a creamy inside and a piece of octopus.', 'About 45 min in all · 15 min cutting, 5 min batter, 25 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · takoyaki pan with 4 cm holes (16–20 holes), 2 skewers or takoyaki picks, bowl, sieve, jug or measuring cup, brush
+Batter · 100 g cake flour, 1 egg, 320 ml cold dashi stock, 1 tsp soy sauce, 1 pinch salt
+Filling · 120 g boiled octopus, 30 g green onion, 20 g crunchy tempura bits (tenkasu), 1 tbsp chopped red pickled ginger
+For cooking · 2 tbsp cooking oil
+To finish · 3 tbsp takoyaki sauce, 1 tbsp mayonnaise, 4 g bonito flakes, 1 tsp green seaweed powder'),
+  (11053, 'fr', 'Takoyaki · Boulettes rondes au poulpe', 'L’en-cas de rue d’Osaka : des boulettes croustillantes, crémeuses à l’intérieur, avec un morceau de poulpe.', 'Environ 45 min au total · 15 min pour couper, 5 min pour la pâte, 25 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · plaque à takoyaki à trous de 4 cm (16 à 20 trous), 2 piques, saladier, tamis, pichet ou verre doseur, pinceau
+Pâte · 100 g de farine à gâteau, 1 œuf, 320 ml de bouillon dashi froid, 1 c. à café de sauce soja, 1 pincée de sel
+Garniture · 120 g de poulpe cuit, 30 g de cébette, 20 g d’éclats de tempura (tenkasu), 1 c. à soupe de gingembre rouge mariné haché
+Cuisson · 2 c. à soupe d’huile
+Finition · 3 c. à soupe de sauce takoyaki, 1 c. à soupe de mayonnaise, 4 g de copeaux de bonite, 1 c. à café d’algue verte en poudre'),
+  (11054, 'en', 'Shrimp Tempura · Light, crisp batter', 'Plump shrimp in a light, crackling batter, dipped in warm dashi sauce with grated radish.', 'About 45 min in all · 20 min preparing shrimp, 10 min heating oil and mixing batter, 15 min frying · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · deep 20 cm pot, oil thermometer, food thermometer, frying skimmer, draining rack, bowl, chopsticks, paper towels
+Shrimp · 10 large shell-on shrimp (about 300 g), 2 tbsp cake flour
+Batter · 100 g tempura flour mix, 140 ml ice water
+For frying · 700 ml cooking oil
+Dipping sauce · 120 ml dashi stock, 2 tbsp soy sauce, 2 tbsp mirin, 60 g grated white radish'),
+  (11054, 'fr', 'Tempura de crevettes · Pâte légère et croustillante', 'Des crevettes charnues dans une pâte légère et craquante, à tremper dans une sauce dashi au radis râpé.', 'Environ 45 min au total · 20 min pour les crevettes, 10 min pour l’huile et la pâte, 15 min de friture · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · casserole profonde de 20 cm, thermomètre à huile, thermomètre de cuisine, écumoire, grille, saladier, baguettes, essuie-tout
+Crevettes · 10 grosses crevettes avec carapace (environ 300 g), 2 c. à soupe de farine à gâteau
+Pâte · 100 g de préparation pour tempura, 140 ml d’eau glacée
+Friture · 700 ml d’huile
+Sauce · 120 ml de bouillon dashi, 2 c. à soupe de sauce soja, 2 c. à soupe de mirin, 60 g de radis blanc râpé'),
+  (11055, 'en', 'Katsudon · Pork cutlet and egg over rice', 'Crisp pork cutlet simmered with onion and egg in a sweet dashi sauce and slid over hot rice.', 'About 1 hour in all · 50 min cooking rice (make the cutlets meanwhile), 5 min adding egg · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · deep 22 cm pan, lidded 20 cm pan, lidded pot or rice cooker, 3 shallow dishes, rack, oil thermometer, food thermometer
+Rice · 180 g short-grain rice, 230 ml water (makes about 400 g cooked rice)
+Cutlets · 2 pork loin slices (120 g each, 1.5 cm thick), ¼ tsp salt, 1 pinch pepper, 3 tbsp flour, 1 egg, 60 g panko breadcrumbs, 500 ml cooking oil
+Sauce · 200 ml dashi stock, 2 tbsp soy sauce, 2 tbsp mirin, 2 tsp sugar
+Topping · 3 eggs, 150 g onion (¾), 20 g green onion'),
+  (11055, 'fr', 'Katsudon · Porc pané et œuf sur riz', 'Une côtelette panée croustillante, mijotée avec oignon et œuf dans une sauce dashi sucrée, puis glissée sur du riz chaud.', 'Environ 1 h au total · 50 min pour le riz (préparez les côtelettes pendant ce temps), 5 min pour l’œuf · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle profonde de 22 cm, poêle de 20 cm avec couvercle, casserole avec couvercle ou cuiseur à riz, 3 assiettes creuses, grille, thermomètre à huile, thermomètre de cuisine
+Riz · 180 g de riz à grain court, 230 ml d’eau (soit environ 400 g de riz cuit)
+Porc pané · 2 tranches de longe de porc (120 g chacune, 1,5 cm d’épaisseur), ¼ de c. à café de sel, 1 pincée de poivre, 3 c. à soupe de farine, 1 œuf, 60 g de chapelure panko, 500 ml d’huile
+Sauce · 200 ml de bouillon dashi, 2 c. à soupe de sauce soja, 2 c. à soupe de mirin, 2 c. à café de sucre
+Garniture · 3 œufs, 150 g d’oignon (¾), 20 g de cébette'),
+  (11056, 'en', 'Japanese Curry Rice · Beef and chunky vegetables', 'Mild, thick Japanese curry with beef, potato and carrot, served beside short-grain rice.', 'About 1 hour 20 min in all · 15 min prep, 15 min frying, 45 min simmering (cook the rice meanwhile) · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · heavy lidded 22 cm pot, lidded pan or rice cooker, wooden spatula, knife, cutting board, food thermometer
+Beef · 150 g stewing beef (chuck or shank), 1 pinch salt, 1 pinch pepper
+Vegetables · 200 g onion (1), 150 g potato (1), 100 g carrot (½)
+Curry · 50 g Japanese curry roux block, 500 ml water, 1 tbsp cooking oil, 1 tsp soy sauce
+Rice · 200 g short-grain rice, 250 ml water (makes about 440 g cooked rice)
+To serve · 30 g fukujinzuke or other pickles'),
+  (11056, 'fr', 'Riz au curry japonais · Bœuf et gros légumes', 'Un curry japonais doux et épais au bœuf, pommes de terre et carottes, servi à côté du riz.', 'Environ 1 h 20 au total · 15 min de préparation, 15 min pour sauter, 45 min pour mijoter (cuisez le riz pendant ce temps) · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · cocotte épaisse de 22 cm avec couvercle, casserole avec couvercle ou cuiseur à riz, spatule en bois, couteau, planche, thermomètre de cuisine
+Bœuf · 150 g de bœuf à mijoter (paleron ou jarret), 1 pincée de sel, 1 pincée de poivre
+Légumes · 200 g d’oignon (1), 150 g de pomme de terre (1), 100 g de carotte (½)
+Curry · 50 g de roux de curry japonais en tablette, 500 ml d’eau, 1 c. à soupe d’huile, 1 c. à café de sauce soja
+Riz · 200 g de riz à grain court, 250 ml d’eau (soit environ 440 g de riz cuit)
+Accompagnement · 30 g de fukujinzuke ou de légumes au vinaigre'),
+  (11057, 'en', 'Sanuki Udon · Kelp and bonito broth', 'Thick, springy Kagawa wheat noodles in a clear, savory kelp and bonito broth.', 'About 1 hour in all · 30 min soaking kelp (cut the toppings meanwhile), 15 min broth, 10 min noodles and serving · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 20 cm pot, large 24 cm pot, fine strainer, paper towels, measuring cup, 2 noodle bowls
+Noodles · 2 portions frozen Sanuki udon (200–250 g each)
+Stock · 800 ml water, 8 g dried kelp, 20 g bonito flakes
+Broth seasoning · 1½ tbsp Korean soup soy sauce or Japanese light soy sauce, 1 tbsp mirin, ½ tsp salt
+Toppings · 20 g green onion, 60 g fish cake, 10 g crunchy tempura bits, 5 g ginger'),
+  (11057, 'fr', 'Udon de Sanuki · Bouillon d’algue et de bonite', 'D’épaisses nouilles de blé élastiques de Kagawa, dans un bouillon clair et savoureux d’algue et de bonite.', 'Environ 1 h au total · 30 min de trempage de l’algue (coupez les garnitures pendant ce temps), 15 min pour le bouillon, 10 min pour les nouilles et le service · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · casserole de 20 cm, grand faitout de 24 cm, passoire fine, essuie-tout, verre doseur, 2 grands bols
+Nouilles · 2 portions d’udon de Sanuki surgelés (200 à 250 g chacune)
+Bouillon · 800 ml d’eau, 8 g d’algue kombu, 20 g de copeaux de bonite
+Assaisonnement · 1½ c. à soupe de sauce soja coréenne pour soupe ou de sauce soja japonaise claire, 1 c. à soupe de mirin, ½ c. à café de sel
+Garnitures · 20 g de cébette, 60 g de pâte de poisson, 10 g d’éclats de tempura, 5 g de gingembre'),
+  (11058, 'en', 'Yakitori · Soy-glazed chicken skewers', 'Juicy chicken thigh and green onion skewers brushed with a glossy sweet soy glaze.', 'About 50 min in all · 30 min soaking skewers and cutting, 8 min sauce (made meanwhile), 15 min grilling · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 8 bamboo skewers (15 cm), 28 cm frying pan, small saucepan, 2 brushes, tongs, food thermometer
+Main ingredients · 350 g boneless chicken thigh, 100 g green onion (1 large), ¼ tsp salt, 1 tsp cooking oil
+Sauce · 3 tbsp soy sauce, 3 tbsp mirin, 2 tbsp sake, 1 tbsp sugar
+To serve · 1 pinch shichimi chili mix, ½ lemon'),
+  (11058, 'fr', 'Yakitori · Brochettes de poulet au soja', 'Des brochettes juteuses de cuisse de poulet et de cébette, laquées d’une sauce soja sucrée et brillante.', 'Environ 50 min au total · 30 min pour tremper les piques et couper, 8 min pour la sauce (en même temps), 15 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · 8 piques en bambou (15 cm), poêle de 28 cm, petite casserole, 2 pinceaux, pince, thermomètre de cuisine
+Ingrédients principaux · 350 g de haut de cuisse de poulet désossé, 100 g de cébette (1 grosse tige), ¼ de c. à café de sel, 1 c. à café d’huile
+Sauce · 3 c. à soupe de sauce soja, 3 c. à soupe de mirin, 2 c. à soupe de saké, 1 c. à soupe de sucre
+Pour servir · 1 pincée de mélange pimenté shichimi, ½ citron'),
+  (11059, 'en', 'Fried Oysters · Crisp panko and tartar sauce', 'Plump Hiroshima-style oysters in crunchy panko, served with tartar sauce and shredded cabbage.', 'About 50 min in all · 15 min cleaning oysters, 10 min tartar sauce, 10 min breading, 12 min frying · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · deep 20 cm pot, oil thermometer, food thermometer, frying skimmer, rack, 3 shallow dishes, strainer, paper towels
+Oysters · 250 g shucked oysters sold for cooking (around 12 large), 1 tbsp coarse salt, 500 ml water
+Breading · 40 g flour, 1 egg, 80 g panko breadcrumbs, 1 pinch pepper
+For frying · 600 ml cooking oil
+Tartar sauce · 1 hard-boiled egg, 3 tbsp mayonnaise, 1 tbsp chopped pickles, 1 tbsp chopped onion, 1 tsp lemon juice
+To serve · 150 g cabbage, ½ lemon'),
+  (11059, 'fr', 'Huîtres frites · Panure croustillante et sauce tartare', 'Des huîtres charnues façon Hiroshima, en panure croquante, avec sauce tartare et chou émincé.', 'Environ 50 min au total · 15 min pour nettoyer, 10 min pour la sauce, 10 min pour paner, 12 min de friture · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · casserole profonde de 20 cm, thermomètre à huile, thermomètre de cuisine, écumoire, grille, 3 assiettes creuses, passoire, essuie-tout
+Huîtres · 250 g d’huîtres décoquillées à cuire (environ 12 grosses), 1 c. à soupe de gros sel, 500 ml d’eau
+Panure · 40 g de farine, 1 œuf, 80 g de chapelure panko, 1 pincée de poivre
+Friture · 600 ml d’huile
+Sauce tartare · 1 œuf dur, 3 c. à soupe de mayonnaise, 1 c. à soupe de cornichons hachés, 1 c. à soupe d’oignon haché, 1 c. à café de jus de citron
+Accompagnement · 150 g de chou, ½ citron'),
+  (11060, 'en', 'Unadon · Sweet soy eel over rice', 'Tender glazed eel with a sweet and savory sauce over hot rice.', 'About 1 hour in all · 50 min cooking rice (make the sauce and warm the eel meanwhile), 5 min serving · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · lidded pot or rice cooker, small saucepan, lidded 28 cm frying pan, baking parchment, brush, wide spatula, food thermometer
+Eel · 250 g store-bought cooked grilled eel (kabayaki), 1 tbsp sake
+Rice · 200 g short-grain rice, 250 ml water (makes about 440 g cooked rice)
+Sauce · 2 tbsp soy sauce, 3 tbsp mirin, 2 tbsp sake, 1 tbsp sugar
+Topping · 10 g thin green onion, 1 pinch sansho pepper, 1 sheet roasted seaweed'),
+  (11060, 'fr', 'Unadon · Anguille laquée sur riz', 'De l’anguille tendre laquée d’une sauce soja sucrée-salée, sur du riz chaud.', 'Environ 1 h au total · 50 min pour le riz (préparez la sauce et l’anguille pendant ce temps), 5 min pour servir · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · casserole avec couvercle ou cuiseur à riz, petite casserole, poêle de 28 cm avec couvercle, papier cuisson, pinceau, large spatule, thermomètre de cuisine
+Anguille · 250 g d’anguille grillée déjà cuite du commerce (kabayaki), 1 c. à soupe de saké
+Riz · 200 g de riz à grain court, 250 ml d’eau (soit environ 440 g de riz cuit)
+Sauce · 2 c. à soupe de sauce soja, 3 c. à soupe de mirin, 2 c. à soupe de saké, 1 c. à soupe de sucre
+Garniture · 10 g de ciboule fine, 1 pincée de poivre sansho, 1 feuille d’algue grillée')
+ON CONFLICT(recipe_id, locale) DO UPDATE SET title = excluded.title, description = excluded.description, materials = excluded.materials;
+
+INSERT INTO recipe_step_translation(recipe_id, locale, step_no, instruction) VALUES
+  (11051, 'en', 1, 'Soak the noodles · Soak the wide noodles in lukewarm water 30 minutes, or longer if the packet says so. Unsoaked, they take ages and drink up the broth.'),
+  (11051, 'en', 2, 'Cut the vegetables · Cut the cabbage to 4 cm. Trim the enoki base and pull apart. Peel the lotus root and potato, slice 3 mm thin, soak in water 5 minutes and drain. Cut the tofu to 2 cm. Dry everything and arrange on a plate.'),
+  (11051, 'en', 3, 'Prepare the beef · Keep the beef in the fridge until you eat and put it on a separate plate from the vegetables. Always use tongs for raw meat and different chopsticks for eating. Mixing them can carry bacteria to your mouth.'),
+  (11051, 'en', 4, 'Make the sauce · Mix the dipping sauce and divide between two bowls. Sesame oil softens the heat. The broth is salty, so add no salt.'),
+  (11051, 'en', 5, 'Boil the red broth · Slice the garlic and ginger thinly and cut the green onion to 5 cm. Put 60 g of the base, 1 L water, green onion, garlic and ginger in the pot, melt over medium heat and boil 10 minutes. Taste, and if weak add the remaining 20 g. If too hot, add water 100 ml at a time.'),
+  (11051, 'en', 6, 'Set the table · Put the burner on a flat surface and open a window. Fill the pot only ⅔ so it does not overflow. A pot far larger than the burner can overheat the gas canister, which is dangerous. Keep it boiling over medium heat.'),
+  (11051, 'en', 7, 'Cook the slow ingredients · Cook lotus root and potato first, 5–7 minutes, and the tofu 3 minutes. The potato is ready when a chopstick goes in easily. Add a little at a time, because too much cools the broth.'),
+  (11051, 'en', 8, 'Cook the beef · Dip the beef slice by slice into boiling broth for 30 seconds to 1 minute. Lift out with clean chopsticks once no red remains. Thicker slices need longer. Cook enoki and cabbage 2–3 minutes.'),
+  (11051, 'en', 9, 'Finish · Add the soaked noodles and cook 3–5 minutes until clear and chewy. As the broth shrinks, add hot water 200 ml at a time to keep it from getting salty. It is oily and salty, so eat the ingredients and do not drink it. Turn off and let it cool before clearing.'),
+  (11051, 'fr', 1, 'Tremper les nouilles · Trempez-les 30 min dans l’eau tiède, ou plus si le paquet l’indique. Sinon, elles cuisent très lentement et absorbent le bouillon.'),
+  (11051, 'fr', 2, 'Couper les légumes · Coupez le chou sur 4 cm. Ôtez la base des enokis et séparez-les. Épluchez lotus et pomme de terre, tranchez à 3 mm, trempez 5 min dans l’eau et égouttez. Coupez le tofu en dés de 2 cm. Séchez et disposez sur un plat.'),
+  (11051, 'fr', 3, 'Préparer le bœuf · Gardez-le au réfrigérateur jusqu’au repas, sur un autre plat que les légumes. Prenez une pince pour le cru et d’autres baguettes pour manger. Les mélanger peut porter des bactéries à la bouche.'),
+  (11051, 'fr', 4, 'Faire la sauce · Mélangez et répartissez dans deux bols. L’huile de sésame adoucit le piquant. Le bouillon est salé : n’ajoutez pas de sel.'),
+  (11051, 'fr', 5, 'Bouillir le bouillon rouge · Émincez ail et gingembre et coupez la cébette sur 5 cm. Faites fondre 60 g de base dans 1 l d’eau avec cébette, ail et gingembre à feu moyen et laissez bouillir 10 min. Goûtez et, si c’est faible, ajoutez les 20 g restants. Trop fort, ajoutez de l’eau par 100 ml.'),
+  (11051, 'fr', 6, 'Installer la table · Posez le réchaud bien à plat et ouvrez une fenêtre. Remplissez la marmite aux ⅔ seulement. Une marmite bien plus large que le réchaud peut surchauffer la cartouche de gaz : c’est dangereux. Maintenez l’ébullition à feu moyen.'),
+  (11051, 'fr', 7, 'Cuire les ingrédients longs · Commencez par lotus et pomme de terre, 5 à 7 min, et le tofu 3 min. La pomme de terre est cuite quand une baguette y entre facilement. Mettez-en peu à la fois, sinon le bouillon refroidit.'),
+  (11051, 'fr', 8, 'Cuire le bœuf · Plongez les tranches une à une dans le bouillon bouillant, de 30 secondes à 1 min. Sortez-les avec des baguettes propres dès qu’il n’y a plus de rouge. Plus épaisses, cuisez davantage. Enokis et chou demandent 2 à 3 min.'),
+  (11051, 'fr', 9, 'Terminer · Cuisez les nouilles trempées 3 à 5 min, jusqu’à ce qu’elles soient translucides et élastiques. Quand le bouillon baisse, ajoutez de l’eau chaude par 200 ml. Gras et salé, il ne se boit pas : mangez seulement la garniture. Éteignez et laissez refroidir avant de débarrasser.'),
+  (11052, 'en', 1, 'Cut the tomatoes · Wash, cut out the stem and cut each into eight wedges. If you dislike the skin, cut a cross in the base, dip 20 seconds in boiling water and peel in cold water. This is optional.'),
+  (11052, 'en', 2, 'Prepare onion and starch · Slice the green onion 3 mm and keep white and green parts apart. Mix the starch with 1 tbsp water. It thickens the tomato juice so it clings to the eggs.'),
+  (11052, 'en', 3, 'Beat the eggs · Crack the eggs into a bowl with ¼ tsp salt and 1 tbsp water. Beat 30 seconds until no white shows. The water keeps them soft. Wash your hands after touching the shells.'),
+  (11052, 'en', 4, 'Cook the eggs · Heat the pan 1 minute over medium-high and add 2 tbsp oil. When a drop of egg puffs at once, pour it all in. As the edges set, push them to the middle in large folds for about 1 minute.'),
+  (11052, 'en', 5, 'Set the eggs aside · Move to a plate when the outside is set and the inside still slightly moist. They finish cooking in the sauce. Fully cooked now, they turn tough. Take them out before they brown.'),
+  (11052, 'en', 6, 'Fry the tomatoes · In the same pan over medium heat, fry the white onion and garlic in 1 tbsp oil for 30 seconds. Add the tomatoes, sugar and ¼ tsp salt and fry 4–5 minutes until the edges collapse and juice runs. Sugar softens the sourness.'),
+  (11052, 'en', 7, 'Make the sauce · If there is hardly any juice, add 3 tbsp water. Add the soy sauce, stir the starch mix again and pour it in. Boil 30 seconds until clear and thick. It is still good if the tomatoes lose their shape.'),
+  (11052, 'en', 8, 'Return the eggs · Add the eggs with any liquid and fold gently 1 minute until nothing is runny. Hard stirring breaks them up. For children or pregnant people, cook until firm.'),
+  (11052, 'en', 9, 'Season and serve · Taste. If bland add salt 1 pinch at a time, if sour add sugar ½ tsp at a time. Plate, top with the green onion and eat with rice. Refrigerate leftovers within 2 hours and eat by the next day.'),
+  (11052, 'fr', 1, 'Couper les tomates · Lavez, ôtez le pédoncule et coupez en huit quartiers. Si la peau vous gêne, incisez la base en croix, plongez 20 secondes dans l’eau bouillante et pelez dans l’eau froide. C’est facultatif.'),
+  (11052, 'fr', 2, 'Préparer cébette et fécule · Émincez la cébette sur 3 mm en séparant blanc et vert. Délayez la fécule dans 1 c. à soupe d’eau. Elle épaissit le jus pour qu’il enrobe les œufs.'),
+  (11052, 'fr', 3, 'Battre les œufs · Cassez-les dans un saladier avec ¼ de c. à café de sel et 1 c. à soupe d’eau. Battez 30 secondes jusqu’à ne plus voir de blanc. L’eau les garde moelleux. Lavez-vous les mains.'),
+  (11052, 'fr', 4, 'Cuire les œufs · Chauffez la poêle 1 min à feu moyen-vif avec 2 c. à soupe d’huile. Quand une goutte d’œuf gonfle aussitôt, versez tout. Dès que les bords prennent, ramenez-les au centre en grands plis, environ 1 min.'),
+  (11052, 'fr', 5, 'Réserver les œufs · Mettez-les sur une assiette quand l’extérieur est pris et l’intérieur encore un peu humide. Ils finiront dans la sauce. Trop cuits ici, ils durcissent. Sortez-les avant qu’ils ne brunissent.'),
+  (11052, 'fr', 6, 'Sauter les tomates · Dans la même poêle à feu moyen, faites revenir blanc de cébette et ail dans 1 c. à soupe d’huile 30 secondes. Ajoutez tomates, sucre et ¼ de c. à café de sel, 4 à 5 min, jusqu’à ce que les bords s’affaissent et rendent du jus. Le sucre adoucit l’acidité.'),
+  (11052, 'fr', 7, 'Faire la sauce · S’il n’y a presque pas de jus, ajoutez 3 c. à soupe d’eau. Ajoutez le soja, remuez la fécule et versez-la. Laissez bouillir 30 secondes : la sauce devient claire et épaisse. Des tomates défaites restent bonnes.'),
+  (11052, 'fr', 8, 'Remettre les œufs · Ajoutez les œufs et leur jus et mélangez doucement 1 min, jusqu’à ce que rien ne coule. Trop remués, ils s’émiettent. Pour les enfants et les personnes enceintes, cuisez jusqu’à fermeté.'),
+  (11052, 'fr', 9, 'Assaisonner et servir · Goûtez. Trop fade, salez par 1 pincée ; trop acide, ajoutez du sucre par ½ c. à café. Parsemez de vert de cébette et servez avec le riz. Réfrigérez les restes avant 2 h et mangez-les le lendemain au plus tard.'),
+  (11053, 'en', 1, 'Cut the octopus · Boiled octopus is already cooked. Dry it and cut into 16–20 pieces of 1.5 cm. Larger ones poke out of the balls. Raw octopus must be fully boiled first.'),
+  (11053, 'en', 2, 'Prepare the filling · Slice the green onion 3 mm and squeeze the ginger dry. Cooking goes fast, so put octopus, onion, tempura bits and ginger in separate dishes by the pan.'),
+  (11053, 'en', 3, 'Make the batter · Mix the egg, dashi, soy sauce and salt in a bowl. Sift in the flour and stir until no lumps remain. It should be as thin as milk. Without dashi, dissolve ½ tsp dashi powder in 320 ml water.'),
+  (11053, 'en', 4, 'Heat the pan · Heat the pan 3 minutes over medium. Brush oil generously in the holes and on the flat parts between. It is ready when a drop of batter sizzles at once. If too cool, it sticks.'),
+  (11053, 'en', 5, 'Add batter and filling · Stir the batter again and fill every hole, letting it overflow. Put 1 piece of octopus in each and scatter onion, tempura bits and ginger over everything. The overflow becomes the other half of the ball.'),
+  (11053, 'en', 6, 'Make the first turn · Cook 3 minutes over medium. When the bottom is set, cut the batter between holes with a skewer. Tuck the overflow in as you turn each by 90 degrees. If it sticks, wait 1 minute more.'),
+  (11053, 'en', 7, 'Shape into balls · After 2 minutes turn again to make a ball. Then roll every 1 minute for 6–8 minutes. Fill any gaps with a little batter. If some burn, swap those in the center with those at the edge.'),
+  (11053, 'en', 8, 'Check it is done · They should be brown and crisp and spin lightly. Open one: the center should be 75°C or above with no raw batter running. Creamy is fine, but if watery cook 2 minutes more.'),
+  (11053, 'en', 9, 'Top and eat · Plate and add sauce, mayonnaise, seaweed powder and bonito flakes in that order. The inside is very hot, so split and cool first. Cook remaining batter the same way. Check for wheat, egg and octopus allergies.'),
+  (11053, 'fr', 1, 'Couper le poulpe · Le poulpe cuit est prêt à l’emploi. Séchez-le et coupez 16 à 20 morceaux de 1,5 cm. Plus gros, ils dépassent. Un poulpe cru doit d’abord être entièrement cuit à l’eau.'),
+  (11053, 'fr', 2, 'Préparer la garniture · Émincez la cébette sur 3 mm et pressez le gingembre. La cuisson va vite : placez poulpe, cébette, éclats de tempura et gingembre séparément près de la plaque.'),
+  (11053, 'fr', 3, 'Faire la pâte · Mélangez œuf, dashi, soja et sel. Tamisez la farine dessus et remuez jusqu’à ne plus voir de grumeaux. La pâte doit être fluide comme du lait. Sans dashi, délayez ½ c. à café de dashi en poudre dans 320 ml d’eau.'),
+  (11053, 'fr', 4, 'Chauffer la plaque · Chauffez-la 3 min à feu moyen. Huilez généreusement les trous et les parties plates. C’est prêt quand une goutte de pâte grésille aussitôt. Trop froide, elle colle.'),
+  (11053, 'fr', 5, 'Verser pâte et garniture · Remuez la pâte et remplissez chaque trou en laissant déborder. Mettez 1 morceau de poulpe par trou et parsemez le tout de cébette, tempura et gingembre. Le débord formera l’autre moitié.'),
+  (11053, 'fr', 6, 'Retourner une première fois · Cuisez 3 min à feu moyen. Quand le fond a pris, séparez la pâte entre les trous avec une pique. Rentrez le débord en tournant de 90 degrés. Si ça colle, attendez encore 1 min.'),
+  (11053, 'fr', 7, 'Former des boules · Après 2 min, tournez encore pour former la boule. Puis roulez toutes les 1 min pendant 6 à 8 min. Comblez les creux avec un peu de pâte. Si certaines brûlent, échangez celles du centre et du bord.'),
+  (11053, 'fr', 8, 'Vérifier la cuisson · Elles doivent être brunes, croustillantes et tourner facilement. Ouvrez-en une : le centre est à 75 °C ou plus, sans pâte crue. Crémeux, c’est bien ; liquide, cuisez encore 2 min.'),
+  (11053, 'fr', 9, 'Garnir et manger · Ajoutez dans l’ordre sauce, mayonnaise, algue et bonite. L’intérieur est brûlant : ouvrez et laissez tiédir. Cuisez le reste de pâte de même. Vérifiez les allergies au blé, à l’œuf et au poulpe.'),
+  (11054, 'en', 1, 'Peel the shrimp · Thaw frozen shrimp in the fridge. Remove head and shell, leaving the tail. Slip a skewer in behind the second back segment and pull out the dark vein. Trim the tail tips and scrape out the water with a knife so the oil does not spit.'),
+  (11054, 'en', 2, 'Straighten the shrimp · Make 4–5 cuts 3 mm deep across the belly. Press the back gently to straighten. Without the cuts they curl. Dry carefully and refrigerate. Wash your hands and tools.'),
+  (11054, 'en', 3, 'Make the sauce · Bring the dashi, soy sauce and mirin to a boil in a small pan over medium heat and turn off after 1 minute. Squeeze the radish lightly. Stirred into the sauce at the table, it cuts the oiliness.'),
+  (11054, 'en', 4, 'Heat the oil · Pour in the oil, never above half the pot’s height. Heat to 175°C over medium. Never leave it. If it smokes, turn off at once. If it catches fire, cover with a lid and never use water.'),
+  (11054, 'en', 5, 'Mix the batter · When the oil is hot, add the tempura mix to the ice water and stir only about 10 times with chopsticks. Lumps are fine. Overmixing makes it thick and tough.'),
+  (11054, 'en', 6, 'Coat · Dust the shrimp thinly with cake flour and shake off. Hold the tail, dip in the batter and let the excess drip. The flour keeps the coating from slipping off.'),
+  (11054, 'en', 7, 'Fry · Lower each shrimp gently in at the edge of the pot, away from you. Fry only 3–4 at a time for 2 minutes 30 seconds to 3 minutes, turning once. Too many cool the oil and turn soggy. Check for 175°C each time.'),
+  (11054, 'en', 8, 'Check and drain · Lift out when the bubbles get small and the coating is firm. The center of a large one should hold 75°C or above for 1 minute, with opaque white flesh. Stand on a rack to drain. Piled on paper, they go soft.'),
+  (11054, 'en', 9, 'Eat right away · Serve 5 per person with sauce and radish. If bland, dip in a little salt. Let the oil cool completely, soak it up with paper and throw it away, never down the drain. Check for shrimp and wheat allergies.'),
+  (11054, 'fr', 1, 'Décortiquer · Décongelez au réfrigérateur. Ôtez tête et carapace en gardant la queue. Glissez une pique derrière le deuxième anneau du dos et tirez le boyau noir. Coupez le bout de la queue et raclez l’eau au couteau pour éviter les projections.'),
+  (11054, 'fr', 2, 'Redresser les crevettes · Faites 4 à 5 entailles de 3 mm sous le ventre. Appuyez doucement sur le dos pour redresser. Sans entailles, elles s’enroulent. Séchez avec soin et réfrigérez. Lavez mains et ustensiles.'),
+  (11054, 'fr', 3, 'Faire la sauce · Portez dashi, soja et mirin à ébullition à feu moyen et éteignez après 1 min. Pressez légèrement le radis. Mélangé à la sauce à table, il allège la friture.'),
+  (11054, 'fr', 4, 'Chauffer l’huile · Versez l’huile, jamais au-dessus de la moitié de la casserole. Chauffez à 175 °C à feu moyen. Ne vous éloignez pas. Si elle fume, éteignez aussitôt. Si elle s’enflamme, couvrez, jamais d’eau.'),
+  (11054, 'fr', 5, 'Mélanger la pâte · Quand l’huile est chaude, versez la préparation dans l’eau glacée et remuez environ 10 fois seulement. Les grumeaux sont bienvenus. Trop remuée, la pâte devient épaisse et dure.'),
+  (11054, 'fr', 6, 'Enrober · Farinez légèrement les crevettes et secouez. Tenez-les par la queue, trempez-les et laissez goutter. La farine empêche l’enrobage de glisser.'),
+  (11054, 'fr', 7, 'Frire · Déposez-les doucement au bord de la casserole, en les éloignant de vous. Pas plus de 3 à 4 à la fois, 2 min 30 à 3 min, en retournant une fois. Trop nombreuses, elles refroidissent l’huile et ramollissent. Vérifiez 175 °C à chaque fois.'),
+  (11054, 'fr', 8, 'Vérifier et égoutter · Sortez-les quand les bulles diminuent et que l’enrobage est ferme. Le centre d’une grosse doit rester à 75 °C ou plus pendant 1 min, chair blanche et opaque. Égouttez sur la grille. Empilées sur du papier, elles ramollissent.'),
+  (11054, 'fr', 9, 'Manger aussitôt · Servez-en 5 par personne avec sauce et radis. Trop fade, ajoutez un peu de sel. Laissez l’huile refroidir complètement, absorbez-la avec du papier et jetez-la, jamais dans l’évier. Vérifiez les allergies aux crevettes et au blé.'),
+  (11055, 'en', 1, 'Cook the rice · Rinse the rice 2–3 times, soak 30 minutes and drain. Put in a pot with 230 ml water, cover and bring to a boil over medium. Cook 12 minutes on low, turn off and rest 10 minutes.'),
+  (11055, 'en', 2, 'Prepare the ingredients · Slice the onion 5 mm and the green onion 3 mm. Do not wash the pork, just pat it dry. Snip the tough line between meat and fat every 2 cm with the knife tip so it does not curl. Sprinkle with salt and pepper.'),
+  (11055, 'en', 3, 'Bread the pork · Put flour, 1 beaten egg and panko in three dishes. Dust the pork thinly with flour, then dip in egg and panko, pressing lightly. Leave 5 minutes so the coating sticks. Wash your hands and tools.'),
+  (11055, 'en', 4, 'Heat the oil · Pour the oil into the deep pan, never above half its height. Heat to 170°C over medium. Do not walk away. If it catches fire, cover with a lid, never use water.'),
+  (11055, 'en', 5, 'Fry the cutlets · Slide in one at a time from the edge and fry 3 minutes, then 2–3 minutes on the other side. Lift out when golden and the center holds 75°C or above for 1 minute. If the outside browns too fast, lower the heat.'),
+  (11055, 'en', 6, 'Rest and slice · Stand on a rack 3 minutes. Slice 2 cm wide, keeping the shape. If the center is pink, cook it longer in the sauce. Beat the 3 eggs only 10 strokes, leaving some white visible.'),
+  (11055, 'en', 7, 'Simmer sauce and onion · Making one bowl at a time is easier. Put half the sauce ingredients and half the onion in the small pan and simmer 3–4 minutes over medium until the onion is clear and soft.'),
+  (11055, 'en', 8, 'Add cutlet and egg · Lay in one cutlet and simmer 30 seconds. Pour ⅔ of that bowl’s egg in a circle from the center out, cover and cook 1 minute. Add the rest and cook 1 minute more. In Japan it is left half-set, but for safety cook until nothing is runny.'),
+  (11055, 'en', 9, 'Slide over rice · Put 200 g rice in a bowl, tilt the pan and slide everything on. Sprinkle with green onion. Make the second bowl the same way. If salty leave some sauce behind, if bland add ½ tsp soy sauce. Eat at once, before the coating softens.'),
+  (11055, 'fr', 1, 'Cuire le riz · Rincez le riz 2 à 3 fois, trempez-le 30 min et égouttez. Couvrez avec 230 ml d’eau et portez à ébullition à feu moyen. Cuisez 12 min à feu doux, éteignez et laissez 10 min.'),
+  (11055, 'fr', 2, 'Préparer les ingrédients · Émincez l’oignon sur 5 mm et la cébette sur 3 mm. Ne lavez pas le porc, essuyez-le. Entaillez tous les 2 cm la partie dure entre viande et gras, pour qu’il ne se recroqueville pas. Salez et poivrez.'),
+  (11055, 'fr', 3, 'Paner le porc · Mettez farine, 1 œuf battu et panko dans trois assiettes. Farinez légèrement, puis passez dans l’œuf et le panko en pressant un peu. Attendez 5 min pour que ça adhère. Lavez mains et ustensiles.'),
+  (11055, 'fr', 4, 'Chauffer l’huile · Versez l’huile dans la poêle profonde, jamais au-dessus de la moitié. Chauffez à 170 °C à feu moyen. Ne vous éloignez pas. Si elle s’enflamme, couvrez, jamais d’eau.'),
+  (11055, 'fr', 5, 'Frire le porc · Glissez une tranche à la fois depuis le bord : 3 min, puis 2 à 3 min de l’autre côté. Sortez-la quand elle est dorée et que le centre reste à 75 °C ou plus pendant 1 min. Si elle brunit trop vite, baissez le feu.'),
+  (11055, 'fr', 6, 'Laisser reposer et trancher · Égouttez debout sur la grille 3 min. Tranchez sur 2 cm en gardant la forme. Si le centre est rose, cuisez plus longtemps dans la sauce. Battez les 3 œufs en 10 coups seulement, avec du blanc visible.'),
+  (11055, 'fr', 7, 'Mijoter sauce et oignon · Un bol à la fois, c’est plus simple. Mettez la moitié de la sauce et de l’oignon dans la petite poêle et mijotez 3 à 4 min à feu moyen, jusqu’à ce que l’oignon soit translucide et tendre.'),
+  (11055, 'fr', 8, 'Ajouter porc et œuf · Posez une tranche panée et laissez 30 secondes. Versez les ⅔ de l’œuf de ce bol en cercle, du centre vers le bord, couvrez 1 min. Ajoutez le reste et cuisez encore 1 min. Au Japon il reste baveux ; par sécurité, cuisez jusqu’à ce que rien ne coule.'),
+  (11055, 'fr', 9, 'Glisser sur le riz · Mettez 200 g de riz dans un bol, inclinez la poêle et faites tout glisser. Parsemez de cébette. Refaites de même pour le second. Trop salé, laissez un peu de sauce ; trop fade, ajoutez ½ c. à café de soja. Mangez aussitôt, avant que la panure ramollisse.'),
+  (11056, 'en', 1, 'Soak the rice · Rinse the rice 2–3 times, soak in cold water 30 minutes and drain. Prepare everything else meanwhile.'),
+  (11056, 'en', 2, 'Cut the vegetables · Slice the onion 5 mm. Remove all potato skin and sprouts and cut to 3 cm. Cut the carrot to 2 cm, smaller because it cooks more slowly. Dip the potato in water and drain.'),
+  (11056, 'en', 3, 'Prepare the beef · Do not wash the beef, just pat it dry and cut to 2.5 cm. Sprinkle with salt and pepper. Wash the knife, board and your hands with detergent.'),
+  (11056, 'en', 4, 'Brown the beef · Heat the pot 1 minute over medium-high, add the oil and spread in the beef. Leave 2 minutes, then turn and cook 2 minutes more until brown. Set aside. This color deepens the flavor.'),
+  (11056, 'en', 5, 'Fry the onion · In the same pot fry the onion 8–10 minutes over medium until soft and light brown. If the bottom starts to burn, add water 1 tbsp at a time and scrape up the brown bits. Longer frying makes it sweeter.'),
+  (11056, 'en', 6, 'Simmer · Add the beef, carrot and 500 ml water and bring to a boil over high heat. Skim, lower the heat, cover and simmer 20 minutes. Add the potato and simmer 15 minutes more. Added late, it does not fall apart.'),
+  (11056, 'en', 7, 'Cook the rice · Meanwhile put the rice and 250 ml water in another pan, cover and bring to a boil over medium. Cook 12 minutes on low, turn off and rest 10 minutes.'),
+  (11056, 'en', 8, 'Melt the roux · Check that a chopstick slides into carrot and potato and the beef center holds 75°C or above for 1 minute. If the beef is tough, simmer 10 minutes more at a time. Turn off the heat, add the roux in pieces and melt fully. In boiling liquid it clumps.'),
+  (11056, 'en', 9, 'Thicken and serve · Stir over low heat 5 minutes. When it coats the back of a spoon thickly, add the soy sauce. If too thick add water 50 ml at a time, if thin simmer 3 minutes more at a time. Serve beside the rice with pickles. Divide leftovers into shallow containers, refrigerate within 2 hours and boil through before eating.'),
+  (11056, 'fr', 1, 'Tremper le riz · Rincez le riz 2 à 3 fois, trempez-le 30 min à l’eau froide et égouttez. Préparez le reste pendant ce temps.'),
+  (11056, 'fr', 2, 'Couper les légumes · Émincez l’oignon sur 5 mm. Retirez toute la peau et les germes de la pomme de terre et coupez-la sur 3 cm. Coupez la carotte sur 2 cm, plus petite car elle cuit moins vite. Passez la pomme de terre à l’eau et égouttez.'),
+  (11056, 'fr', 3, 'Préparer le bœuf · Ne le lavez pas, essuyez-le et coupez-le sur 2,5 cm. Salez et poivrez. Lavez couteau, planche et mains au détergent.'),
+  (11056, 'fr', 4, 'Dorer le bœuf · Chauffez la cocotte 1 min à feu moyen-vif, ajoutez l’huile et étalez le bœuf. Laissez 2 min, puis retournez et cuisez encore 2 min pour le brunir. Réservez. Cette couleur donne du goût.'),
+  (11056, 'fr', 5, 'Sauter l’oignon · Dans la même cocotte, cuisez l’oignon 8 à 10 min à feu moyen, jusqu’à ce qu’il soit tendre et brun clair. Si le fond attache, ajoutez de l’eau par 1 c. à soupe et grattez. Plus c’est long, plus c’est doux.'),
+  (11056, 'fr', 6, 'Mijoter · Ajoutez bœuf, carotte et 500 ml d’eau et portez à ébullition à feu vif. Écumez, baissez, couvrez et mijotez 20 min. Ajoutez la pomme de terre et comptez encore 15 min. Mise plus tard, elle ne se défait pas.'),
+  (11056, 'fr', 7, 'Cuire le riz · Pendant ce temps, mettez le riz et 250 ml d’eau dans l’autre casserole, couvrez et portez à ébullition à feu moyen. Cuisez 12 min à feu doux, éteignez et laissez 10 min.'),
+  (11056, 'fr', 8, 'Fondre le roux · Vérifiez qu’une baguette entre facilement dans les légumes et que le centre du bœuf reste à 75 °C ou plus pendant 1 min. S’il est dur, prolongez par 10 min. Éteignez, ajoutez le roux en morceaux et faites-le fondre. En pleine ébullition, il fait des grumeaux.'),
+  (11056, 'fr', 9, 'Épaissir et servir · Remuez 5 min à feu doux. Quand le curry nappe bien le dos d’une cuillère, ajoutez le soja. Trop épais, ajoutez de l’eau par 50 ml ; trop liquide, prolongez par 3 min. Servez à côté du riz avec les légumes au vinaigre. Répartissez les restes dans des boîtes plates, réfrigérez avant 2 h et refaites bien bouillir.'),
+  (11057, 'en', 1, 'Soak the kelp · The white powder on kelp is flavor, so do not wash it, just wipe off dust with a damp cloth. Soak in 800 ml water in the pot 30 minutes. With more time, 3 hours in the fridge is good too.'),
+  (11057, 'en', 2, 'Prepare the toppings · Slice the green onion 2 mm and the fish cake 5 mm. Scrape and finely grate the ginger. Have everything ready before the noodles cook, so they do not go soft.'),
+  (11057, 'en', 3, 'Draw out the kelp · Warm the pot slowly over medium-low for about 10 minutes. When small bubbles rise from the bottom, lift out the kelp just before boiling. Boiled hard, it turns slimy and bitter.'),
+  (11057, 'en', 4, 'Add the bonito · When the liquid boils, turn off the heat and add all the bonito flakes. Leave 2 minutes without stirring. Strain through a paper-lined strainer. Let it drip on its own, because squeezing brings out fishy, harsh flavors.'),
+  (11057, 'en', 5, 'Season the broth · Measure 700 ml, adding water if short. Add the soy sauce, mirin and half the salt and boil 1 minute over medium. Taste and add the remaining salt little by little. Slightly salty is right, since you eat it with noodles.'),
+  (11057, 'en', 6, 'The quick way · Short of time? Dissolve instant dashi powder in 700 ml hot water, using the amount on the packet. It contains salt, so start with ½ tbsp soy sauce and taste.'),
+  (11057, 'en', 7, 'Cook the noodles · Boil 2 L water in the large pot and add the noodles still frozen. Leave them alone 1 minute, then loosen gently with chopsticks as they separate. Following the packet, cook usually 1–2 minutes more, until hot in the center and springy.'),
+  (11057, 'en', 8, 'Heat fish cake and drain · Meanwhile warm the fish cake in the broth 1 minute. Drain the noodles and shake well, because leftover water thins the broth. Warm the bowls with hot water and empty them.'),
+  (11057, 'en', 9, 'Serve · Divide the noodles between the bowls and pour 350 ml broth over each. Top with fish cake, green onion, tempura bits and ginger. If salty add 2 tbsp hot water, if bland ½ tsp soy sauce. Eat at once before they swell. Check for wheat and fish allergies.'),
+  (11057, 'fr', 1, 'Tremper l’algue · La poudre blanche du kombu donne du goût : ne le lavez pas, essuyez seulement la poussière. Laissez-le 30 min dans 800 ml d’eau. Avec plus de temps, 3 h au réfrigérateur conviennent aussi.'),
+  (11057, 'fr', 2, 'Préparer les garnitures · Émincez la cébette sur 2 mm et la pâte de poisson sur 5 mm. Grattez et râpez finement le gingembre. Tout doit être prêt avant de cuire les nouilles, sinon elles ramollissent.'),
+  (11057, 'fr', 3, 'Infuser l’algue · Chauffez lentement à feu moyen-doux, environ 10 min. Quand de petites bulles montent du fond, retirez l’algue juste avant l’ébullition. Bouillie fort, elle devient gluante et amère.'),
+  (11057, 'fr', 4, 'Infuser la bonite · Quand le liquide bout, éteignez et ajoutez toute la bonite. Laissez 2 min sans remuer. Filtrez à travers un essuie-tout. Laissez goutter : pressée, elle donne un goût âpre de poisson.'),
+  (11057, 'fr', 5, 'Assaisonner le bouillon · Mesurez 700 ml, en ajoutant de l’eau si besoin. Ajoutez soja, mirin et la moitié du sel et faites bouillir 1 min à feu moyen. Goûtez et complétez peu à peu. Un peu salé, c’est juste, puisqu’il accompagne des nouilles.'),
+  (11057, 'fr', 6, 'Faire plus vite · Sans temps, délayez du dashi en poudre dans 700 ml d’eau chaude selon la dose du paquet. Il contient du sel : commencez par ½ c. à soupe de soja et goûtez.'),
+  (11057, 'fr', 7, 'Cuire les nouilles · Faites bouillir 2 l d’eau dans le grand faitout et plongez les nouilles encore surgelées. N’y touchez pas 1 min, puis séparez-les doucement. Suivez le paquet, en général encore 1 à 2 min, jusqu’à ce qu’elles soient chaudes à cœur et élastiques.'),
+  (11057, 'fr', 8, 'Chauffer la garniture et égoutter · Pendant ce temps, réchauffez la pâte de poisson 1 min dans le bouillon. Égouttez et secouez bien les nouilles, l’eau restante diluerait le bouillon. Réchauffez les bols à l’eau chaude et videz-les.'),
+  (11057, 'fr', 9, 'Servir · Répartissez les nouilles et versez 350 ml de bouillon par bol. Ajoutez pâte de poisson, cébette, tempura et gingembre. Trop salé, ajoutez 2 c. à soupe d’eau chaude ; trop fade, ½ c. à café de soja. Mangez aussitôt. Vérifiez les allergies au blé et au poisson.'),
+  (11058, 'en', 1, 'Soak the skewers · Soak the bamboo skewers in water 30 minutes. Dry ones burn easily. Metal skewers need no soaking, but the handles get hot, so use tongs.'),
+  (11058, 'en', 2, 'Cut the chicken · Do not wash the chicken, just pat it dry. Slit thick parts to flatten and cut into 24 pieces of 2.5 cm. Even pieces cook together. Keep the skin on for flavor. Wash your hands and tools with detergent.'),
+  (11058, 'en', 3, 'Thread the skewers · Cut the green onion into 16 pieces of 2.5 cm. Alternate 3 pieces of chicken and 2 of onion on each skewer. Work on a board so you do not stab your hand. Leave a little space, because tightly packed meat stays raw inside.'),
+  (11058, 'en', 4, 'Make the sauce · Bring the sauce ingredients to a boil in the saucepan over medium. Simmer 5–6 minutes on medium-low until it thinly coats a spoon. It thickens as it cools. Divide into two bowls, one for cooking and one for the end.'),
+  (11058, 'en', 5, 'Cook the first side · Sprinkle the skewers with salt. Heat the pan 2 minutes over medium, brush with oil and lay them skin side down. Leave 5 minutes to brown. Turning often stops browning. Wipe up the fat with paper towel.'),
+  (11058, 'en', 6, 'Turn and cook through · Turn, cover loosely with a lid or foil and cook 4 minutes on medium-low. Do not brush on sauce yet. The sugar would burn before the inside is done.'),
+  (11058, 'en', 7, 'Check it is cooked · The center of the largest piece must hold 75°C or above for 1 minute. Cut open, it shows no pink and the juice is clear. If not, cover and cook 2 minutes more at a time.'),
+  (11058, 'en', 8, 'Glaze · Lower the heat and brush on the cooking sauce. Turn every 1 minute, brushing twice, until glossy. It burns easily, so stay close. Wipe blackened sauce from the pan.'),
+  (11058, 'en', 9, 'Finish · Move to a clean plate and brush thinly with the finishing sauce using the clean brush. Serve with shichimi and lemon. If salty, use less sauce and add lemon. That is 4 skewers per person. Take leftover meat off the skewers and refrigerate within 2 hours.'),
+  (11058, 'fr', 1, 'Tremper les piques · Laissez-les 30 min dans l’eau. Sèches, elles brûlent facilement. En métal, inutile de les tremper, mais prenez-les à la pince car elles chauffent.'),
+  (11058, 'fr', 2, 'Couper le poulet · Ne le lavez pas, essuyez-le. Entaillez les parties épaisses pour les aplatir et coupez 24 morceaux de 2,5 cm. Égaux, ils cuisent ensemble. Gardez la peau pour le goût. Lavez mains et ustensiles au détergent.'),
+  (11058, 'fr', 3, 'Monter les brochettes · Coupez la cébette en 16 tronçons de 2,5 cm. Alternez 3 morceaux de poulet et 2 de cébette par pique. Travaillez sur la planche pour ne pas vous blesser. Laissez un peu d’espace : trop serrée, la viande reste crue au milieu.'),
+  (11058, 'fr', 4, 'Faire la sauce · Portez les ingrédients à ébullition à feu moyen. Laissez réduire 5 à 6 min à feu moyen-doux, jusqu’à ce qu’elle nappe finement une cuillère. Elle épaissit en refroidissant. Répartissez dans deux bols : un pour la cuisson, un pour la fin.'),
+  (11058, 'fr', 5, 'Cuire la première face · Salez les brochettes. Chauffez la poêle 2 min à feu moyen, huilez-la et posez-les côté peau. Laissez 5 min pour colorer. Trop retournées, elles restent pâles. Essuyez le gras.'),
+  (11058, 'fr', 6, 'Retourner et cuire · Retournez, couvrez sans serrer d’un couvercle ou d’aluminium et cuisez 4 min à feu moyen-doux. Pas encore de sauce : le sucre brûlerait avant que l’intérieur soit cuit.'),
+  (11058, 'fr', 7, 'Vérifier la cuisson · Le centre du plus gros morceau doit rester à 75 °C ou plus pendant 1 min. Ouvert, il n’est plus rose et le jus est clair. Sinon, couvrez et prolongez par 2 min.'),
+  (11058, 'fr', 8, 'Laquer · Baissez à feu doux et badigeonnez de sauce de cuisson. Retournez toutes les 1 min, en badigeonnant deux fois, jusqu’à ce que ça brille. Ça brûle vite : restez à côté. Essuyez la sauce noircie.'),
+  (11058, 'fr', 9, 'Terminer · Mettez sur une assiette propre et badigeonnez finement de sauce de fin avec le pinceau propre. Servez avec shichimi et citron. Trop salé, mettez moins de sauce et plus de citron. Comptez 4 brochettes par personne. Retirez les piques des restes et réfrigérez avant 2 h.'),
+  (11059, 'en', 1, 'Wash the oysters · Dissolve 1 tbsp salt in 500 ml cold water, add the oysters and swirl gently. Pick out bits of shell with your fingertips. Rinse once in clean water. Rough handling bursts them. Throw out any with a strong bad smell.'),
+  (11059, 'en', 2, 'Dry the oysters · Lay them in one layer on paper towel and press more on top until thoroughly dry. Leftover water makes oil spit hard and the coating fall off. Refrigerate until breading. Wash your hands and the sink.'),
+  (11059, 'en', 3, 'Make the tartar sauce · Soak the onion in water 5 minutes and squeeze dry. Chop the hard-boiled egg to 5 mm and mix with the rest. To boil the egg, start in cold water and cook 10 minutes after it boils. Refrigerate. Wash the cabbage and shred 2 mm fine.'),
+  (11059, 'en', 4, 'Bread the oysters · Put flour with pepper, beaten egg and panko in three dishes. Flour the oysters, shake, then coat with egg and panko. Do not press hard, just cover with crumbs so they cling.'),
+  (11059, 'en', 5, 'Heat the oil · Fill the pot no more than half and heat to 170°C over medium. Do not walk away. If it catches fire, use no water; turn off the heat and cover with a lid.'),
+  (11059, 'en', 6, 'Fry · Slip the oysters in gently at the edge and keep your face back. Fry 4 at a time for 3–4 minutes, turning halfway. Too many cool the oil and turn greasy.'),
+  (11059, 'en', 7, 'Check they are cooked · Take out the largest and measure its center. It must stay at 85–90°C for at least 90 seconds. To prevent norovirus, never judge by color alone. If not there, fry 30 seconds more at a time and measure again.'),
+  (11059, 'en', 8, 'Drain · When golden, stand them on the rack 2 minutes. Before the next batch, scoop out crumbs and return to 170°C. Never touch cooked oysters with tongs used for raw ones.'),
+  (11059, 'en', 9, 'Eat right away · Serve with cabbage, tartar sauce and lemon. If bland, sprinkle with 1 pinch salt. The inside is hot. Cool the oil, soak it up with paper and throw it away. If you have an oyster allergy or weak immunity, ask a doctor first.'),
+  (11059, 'fr', 1, 'Laver les huîtres · Dissolvez 1 c. à soupe de sel dans 500 ml d’eau froide et remuez-y doucement les huîtres. Retirez les éclats de coquille du bout des doigts. Rincez une fois à l’eau propre. Trop manipulées, elles éclatent. Jetez celles qui sentent mauvais.'),
+  (11059, 'fr', 2, 'Sécher les huîtres · Étalez-les sur de l’essuie-tout et tamponnez le dessus jusqu’à ce qu’elles soient bien sèches. Humides, elles font gicler l’huile et perdent leur panure. Réfrigérez en attendant. Lavez mains et évier.'),
+  (11059, 'fr', 3, 'Faire la sauce tartare · Trempez l’oignon 5 min dans l’eau et pressez. Hachez l’œuf dur à 5 mm et mélangez avec le reste. Pour le cuire, partez d’eau froide et comptez 10 min après l’ébullition. Réfrigérez. Lavez le chou et émincez-le à 2 mm.'),
+  (11059, 'fr', 4, 'Paner · Mettez farine et poivre, œuf battu et panko dans trois assiettes. Farinez, secouez, puis passez dans l’œuf et le panko. N’appuyez pas fort, recouvrez simplement de chapelure.'),
+  (11059, 'fr', 5, 'Chauffer l’huile · Remplissez la casserole à moitié au plus et chauffez à 170 °C à feu moyen. Ne vous éloignez pas. Si elle s’enflamme, pas d’eau : éteignez et couvrez.'),
+  (11059, 'fr', 6, 'Frire · Glissez les huîtres doucement au bord, visage éloigné. Cuisez-en 4 à la fois pendant 3 à 4 min, en retournant à mi-temps. Trop nombreuses, elles refroidissent l’huile et deviennent grasses.'),
+  (11059, 'fr', 7, 'Vérifier la cuisson · Mesurez le centre de la plus grosse. Il doit rester entre 85 et 90 °C pendant au moins 90 secondes. Contre le norovirus, la couleur ne suffit jamais. Sinon, prolongez par 30 secondes et mesurez de nouveau.'),
+  (11059, 'fr', 8, 'Égoutter · Une fois dorées, posez-les debout sur la grille 2 min. Avant la suite, retirez les miettes et revenez à 170 °C. Ne prenez pas les huîtres cuites avec la pince des crues.'),
+  (11059, 'fr', 9, 'Manger aussitôt · Servez avec chou, sauce tartare et citron. Trop fade, ajoutez 1 pincée de sel. L’intérieur est brûlant. Laissez refroidir l’huile, absorbez-la avec du papier et jetez-la. En cas d’allergie aux huîtres ou d’immunité faible, demandez d’abord à un médecin.'),
+  (11060, 'en', 1, 'Cook the rice · Rinse the rice 2–3 times, soak 30 minutes and drain. Put in a pot with 250 ml water, cover and bring to a boil over medium. Cook 12 minutes on low, turn off and rest 10 minutes.'),
+  (11060, 'en', 2, 'Choose the eel · Check that the packet says cooked and only needs warming. Raw eel blood and slime contain toxins and it is hard to clean. As a beginner always use cooked kabayaki. Thaw frozen eel overnight in the fridge.'),
+  (11060, 'en', 3, 'Make the sauce · Boil the mirin and sake 1 minute over medium to drive off the alcohol smell. Add the soy sauce and sugar and simmer 5–6 minutes on medium-low until it thinly coats a spoon. If too thick add 1 tsp water. You can use the sauce packed with the eel instead.'),
+  (11060, 'en', 4, 'Prepare the eel · If the eel is thickly coated in sauce, wipe lightly with paper towel, because the sugar would burn. Cut into two pieces to fit the pan. Slice the green onion 3 mm.'),
+  (11060, 'en', 5, 'Warm the eel · Line the pan with parchment and lay the eel skin side down. Fold the paper inside so it never touches the flame. Sprinkle on 1 tbsp sake, cover and warm 5 minutes on medium-low. The steam softens the flesh.'),
+  (11060, 'en', 6, 'Check the temperature · The thickest center should be 75°C or above. If not, cover and warm 1 minute more at a time. It breaks easily, so move it with a wide spatula.'),
+  (11060, 'en', 7, 'Glaze · Over low heat brush sauce on the flesh side and leave 1 minute. Brush again and leave 1 minute. Turn off when glossy. Longer heating dries it out.'),
+  (11060, 'en', 8, 'Put over rice · Fluff the rice gently and put 220 g in each of two bowls. Drizzle each with 1 tsp sauce and tear the seaweed over it. Lay on the eel.'),
+  (11060, 'en', 9, 'Finish and eat · Drizzle on 1 tsp more sauce each and top with green onion and sansho. Use less sauce if salty, a little more if bland. There may be fine bones, so chew slowly. Refrigerate leftovers within 2 hours. Check for fish, wheat and soy allergies.'),
+  (11060, 'fr', 1, 'Cuire le riz · Rincez le riz 2 à 3 fois, trempez-le 30 min et égouttez. Couvrez avec 250 ml d’eau et portez à ébullition à feu moyen. Cuisez 12 min à feu doux, éteignez et laissez 10 min.'),
+  (11060, 'fr', 2, 'Choisir l’anguille · Vérifiez sur l’emballage qu’elle est cuite et seulement à réchauffer. Le sang et le mucus de l’anguille crue sont toxiques et elle est difficile à préparer. Débutant, prenez toujours du kabayaki cuit. Surgelée, décongelez-la une nuit au réfrigérateur.'),
+  (11060, 'fr', 3, 'Faire la sauce · Faites bouillir mirin et saké 1 min à feu moyen pour chasser l’alcool. Ajoutez soja et sucre et réduisez 5 à 6 min à feu moyen-doux, jusqu’à napper finement une cuillère. Trop épaisse, ajoutez 1 c. à café d’eau. La sauce fournie avec l’anguille convient aussi.'),
+  (11060, 'fr', 4, 'Préparer l’anguille · Si elle est couverte de sauce épaisse, essuyez-la un peu, car le sucre brûlerait. Coupez-la en deux morceaux pour la poêle. Émincez la ciboule sur 3 mm.'),
+  (11060, 'fr', 5, 'Réchauffer l’anguille · Tapissez la poêle de papier et posez l’anguille côté peau. Repliez le papier à l’intérieur, loin de la flamme. Arrosez de 1 c. à soupe de saké, couvrez et chauffez 5 min à feu moyen-doux. La vapeur attendrit la chair.'),
+  (11060, 'fr', 6, 'Vérifier la température · Le centre le plus épais doit atteindre 75 °C ou plus. Sinon, couvrez et prolongez par 1 min. Elle se casse facilement : déplacez-la avec une large spatule.'),
+  (11060, 'fr', 7, 'Laquer · À feu doux, badigeonnez la chair de sauce et laissez 1 min. Recommencez et laissez 1 min. Éteignez quand ça brille. Plus longtemps, la chair sèche.'),
+  (11060, 'fr', 8, 'Disposer sur le riz · Aérez le riz et mettez-en 220 g dans chacun des deux bols. Arrosez chacun de 1 c. à café de sauce et émiettez l’algue. Posez l’anguille.'),
+  (11060, 'fr', 9, 'Terminer et manger · Ajoutez encore 1 c. à café de sauce par bol, la ciboule et le sansho. Trop salé, mettez moins de sauce ; trop fade, un peu plus. Il peut rester de fines arêtes : mâchez lentement. Réfrigérez les restes avant 2 h. Vérifiez les allergies au poisson, au blé et au soja.');
+
+-- version 23
+-- Full beginner recipes in ko, en and fr for foods 61, 62, 63, 64, 65, 66, 67, 68, 69.
+
+DELETE FROM recipe_step_translation WHERE recipe_id IN (11061,11062,11063,11064,11065,11066,11067,11068,11069);
+
+DELETE FROM recipe_step WHERE recipe_id IN (11061,11062,11063,11064,11065,11066,11067,11068,11069);
+
+WITH titles(id, title) AS (VALUES
+  (11061, '푸틴 · 치즈 커드와 뜨거운 그레이비'),
+  (11062, '몬트리올 훈제고기 샌드위치 · 호밀빵과 머스터드'),
+  (11063, '버터 타르트 · 촉촉한 흑설탕 소'),
+  (11064, '나나이모 바 · 굽지 않는 세 겹 디저트'),
+  (11065, '프렌치 어니언 수프 · 천천히 볶은 양파와 치즈'),
+  (11066, '뵈프 부르기뇽 · 레드 와인 소고기 스튜'),
+  (11067, '라타투이 · 오븐에 구운 채소'),
+  (11068, '키슈 로렌 · 베이컨과 달걀 크림 파이'),
+  (11069, '레몬 설탕 크레프 · 브르타뉴식 얇은 부침')
+)
+UPDATE recipe SET title = (SELECT title FROM titles WHERE titles.id = recipe.id)
+WHERE id IN (SELECT id FROM titles);
+
+INSERT INTO recipe_step(recipe_id, step_no, instruction) VALUES
+  (11061, 0, '전체 약 45분 · 오븐 예열과 준비 15분, 감자 굽기 25분(그동안 그레이비를 만들어요), 담기 3분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 넓은 오븐팬, 종이 포일, 작은 냄비, 거품기, 숟가락, 넓은 그릇 2개
+감자와 치즈 · 냉동 감자튀김 400g(굵은 것), 치즈 커드 120g
+그레이비 · 무염버터 20g, 밀가루 20g, 저염 소고기 육수 300ml, 간장 1작은술, 식초 ½작은술, 후추 1꼬집
+간 · 소금 ¼작은술'),
+  (11061, 1, '치즈 꺼내 두기 · 치즈 커드를 냉장고에서 꺼내 큰 것은 2cm로 뜯어요. 요리하는 동안 20분만 실온에 둬요. 너무 차가우면 그레이비가 식어요. 커드가 없으면 덩어리 모차렐라를 2cm로 뜯어 써요. 가루 치즈는 다 녹아 버려요.'),
+  (11061, 2, '오븐 예열하기 · 오븐을 감자튀김 봉지에 적힌 온도로 예열해요. 보통 220°C예요. 팬에 종이 포일을 깔아요. 종이 포일의 최고 온도도 확인해요.'),
+  (11061, 3, '감자 굽기 · 언 감자를 녹이지 말고 한 겹으로 펴요. 겹치면 김이 차서 눅눅해져요. 봉지 시간대로 보통 20~25분 굽고 중간에 한 번 뒤집어요. 황금색이고 겉이 바삭하며 속이 뜨거우면 돼요.'),
+  (11061, 4, '버터와 밀가루 볶기 · 감자가 절반쯤 구워지면 작은 냄비에 버터를 중약불로 녹여요. 밀가루를 넣고 거품기로 3~4분 저어요. 땅콩버터 같은 갈색과 고소한 냄새가 나면 돼요. 까맣게 타면 버리고 다시 해요.'),
+  (11061, 5, '육수 넣기 · 불을 약하게 줄이고 육수를 3번에 나눠 부어요. 부을 때마다 덩어리가 없도록 저어요. 한 번에 넣으면 뭉치기 쉬워요. 뭉쳤으면 체에 걸러요.'),
+  (11061, 6, '그레이비 끓이기 · 중불로 올려 5분 저으며 끓여요. 숟가락 뒷면을 덮고 손가락으로 그은 선이 남으면 돼요. 되면 육수나 물을 1큰술씩, 묽으면 1분씩 더 끓여요.'),
+  (11061, 7, '간 맞추기 · 간장, 식초, 후추를 넣고 맛봐요. 싱거우면 소금을 조금씩 넣어요. 치즈가 짜니 조금 약하게 맞춰요. 뚜껑을 덮어 약불에서 뜨겁게 둬요.'),
+  (11061, 8, '담기 · 갓 구운 감자를 그릇 두 개에 절반만 담고 치즈 절반을 올려요. 남은 감자와 치즈를 다시 쌓아요. 층으로 담으면 끝까지 치즈를 먹을 수 있어요.'),
+  (11061, 9, '그레이비 붓고 먹기 · 팔팔 끓인 그레이비를 바로 부어요. 치즈가 완전히 녹지 않고 겉만 말랑해지는 것이 맞아요. 감자가 눅눅해지기 전에 바로 먹어요. 밀과 우유 알레르기를 확인해요.'),
+  (11062, 0, '전체 약 25분 · 재료 준비 10분, 고기 찌기 10분, 쌓기 5분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 뚜껑 있는 찜기, 종이 포일, 칼, 도마, 집게, 음식 온도계
+빵과 고기 · 호밀빵 4장(두께 1.5cm), 익힌 몬트리올식 훈제 소고기 280g
+소스와 채소 · 노란 머스터드 2큰술, 오이피클 2개
+코울슬로 · 양배추 100g, 당근 20g, 마요네즈 1큰술, 식초 1작은술, 설탕 ½작은술, 소금 1꼬집'),
+  (11062, 1, '고기 고르기 · 포장에 익힌 제품(완전 조리)인지 확인해요. 전통 방식은 양지머리를 향신료에 며칠 절여 오래 훈연하고 쪄요. 여기서는 완성된 고기로 만들어요. 구하기 어려우면 파스트라미를 써요. 생고기에는 이 시간을 쓰면 안 돼요.'),
+  (11062, 2, '코울슬로 만들기 · 양배추와 당근을 씻어 2mm로 가늘게 채 썰어요. 마요네즈, 식초, 설탕, 소금을 섞어 버무리고 냉장고에 둬요. 기름진 고기와 새콤한 채소가 잘 맞아요.'),
+  (11062, 3, '고기 썰기 · 덩어리라면 고기의 줄무늬를 찾아 그와 직각이 되게 3mm로 썰어요. 결을 끊어야 부드럽게 씹혀요. 이미 썬 제품이면 겹친 것을 떼어 놓아요.'),
+  (11062, 4, '찜기 준비하기 · 아래 냄비에 물을 3cm 넣고 중불에서 끓여요. 찜판에 구멍 낸 종이 포일을 깔아요. 물이 고기에 닿으면 맛이 빠지니 높이를 확인해요.'),
+  (11062, 5, '고기 찌기 · 김이 오르면 고기를 느슨히 펴 넣고 뚜껑을 덮어 5~7분 쪄요. 여러 장을 뭉치면 가운데가 차가워요. 찜기가 없으면 팬에 고기와 물 2큰술을 넣고 뚜껑을 덮어 약불에서 4분 데워요.'),
+  (11062, 6, '온도 확인하기 · 고기 가운데가 75°C 이상인지 봐요. 모자라면 2분씩 더 쪄요. 기름이 투명해지고 고기가 집게에서 부드럽게 휘면 좋아요. 뚜껑을 열 때 김에 데지 않게 조심해요.'),
+  (11062, 7, '빵 데우기 · 고기가 거의 되면 빵을 마른 팬에 넣어 약불에서 앞뒤로 30초씩 데워요. 바삭하게 굽지 말고 말랑하게 해요. 고기 즙을 받아야 하니 찌지는 말아요.'),
+  (11062, 8, '쌓기 · 빵 네 장의 한쪽 면에 머스터드를 ½큰술씩 발라요. 빵 두 장에 고기를 140g씩 가볍게 접어 높이 쌓아요. 누르지 말아야 푹신하고 촉촉해요. 나머지 빵으로 덮어요.'),
+  (11062, 9, '썰어 먹기 · 손으로 살짝 누르고 톱니칼로 반을 갈라요. 고기가 밀리면 이쑤시개로 고정하고 먹기 전에 빼요. 길게 썬 피클과 코울슬로를 곁들여요. 고기가 짜니 소금을 더하지 말아요. 밀과 겨자 알레르기를 확인해요.'),
+  (11063, 0, '전체 약 1시간 · 준비와 예열 20분, 굽기 15~20분, 식히기 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 지름 7cm 타르트 틀 4개나 머핀 틀, 오븐팬, 볼, 거품기, 작은 냄비, 식힘망, 음식 온도계
+껍질 · 시판 생 타르트 셸 4개(지름 7cm, 냉동)
+소 · 무염버터 30g, 흑설탕 55g, 달걀 1개, 메이플 시럽 1큰술, 바닐라 에센스 ½작은술, 식초 ½작은술, 소금 1꼬집
+선택 재료 · 건포도나 호두 20g'),
+  (11063, 1, '껍질 준비하기 · 냉동 셸은 봉지에 적힌 대로 해동하되 말랑해지기 전에 써요. 틀에 넣고 냉장고에 둬요. 반죽이 차가워야 굽는 동안 오그라들지 않아요. 구멍이나 금은 손가락으로 눌러 막아요. 새면 틀에 달라붙어요.'),
+  (11063, 2, '오븐 예열하기 · 오븐을 200°C로 15분 예열해요. 오븐팬을 가장 아래 칸에 함께 넣어 달궈요. 뜨거운 팬이 바닥을 바삭하게 해요.'),
+  (11063, 3, '버터 녹이기 · 작은 냄비에 버터를 약불로 녹이고 불을 꺼요. 5분 식혀요. 손으로 냄비를 만져 미지근하면 돼요. 뜨거우면 달걀이 익어 덩어리가 돼요.'),
+  (11063, 4, '소 만들기 · 볼에 버터, 흑설탕, 메이플 시럽을 넣고 설탕 덩어리가 풀릴 때까지 저어요. 달걀, 바닐라, 식초, 소금을 넣고 30초만 섞어요. 거품이 많으면 구울 때 넘쳐요. 식초는 단맛을 줄여요.'),
+  (11063, 5, '채우기 · 건포도나 호두를 쓴다면 바닥에 먼저 나눠 넣어요. 소를 껍질 높이의 ⅔까지만 부어요. 끓으면 부풀어 넘치니 남더라도 더 넣지 말아요. 남은 소는 날로 먹지 말아요.'),
+  (11063, 6, '굽기 · 뜨거운 팬에 타르트를 올려 200°C에서 10분 구워요. 180°C로 낮춰 5~10분 더 구워요. 오븐마다 달라 13분부터 지켜봐요. 가장자리가 먼저 타면 포일을 덮어요.'),
+  (11063, 7, '익힘 확인하기 · 껍질이 갈색이고 소가 부풀어 거품이 나며 가운데가 살짝 흔들려야 해요. 가운데 온도가 71°C 이상인지 꼭 재요. 물처럼 출렁이면 2분씩 더 구워요.'),
+  (11063, 8, '식히기 · 틀째 식힘망에 올려 10분 식혀요. 소가 끓는 설탕이라 아주 뜨거우니 만지거나 맛보지 말아요. 칼로 가장자리를 한 바퀴 돌려 조심히 꺼내고 10분 더 식혀요.'),
+  (11063, 9, '먹고 보관하기 · 식으면서 소가 끈적하고 촉촉해져요. 흐르는 소가 좋으면 다음엔 1~2분 덜 굽되 71°C는 지켜요. 한 사람에 2개씩이에요. 2시간 안에 냉장해 3일 안에 먹어요. 밀, 달걀, 우유, 견과류 알레르기를 확인해요.'),
+  (11064, 0, '전체 약 2시간 30분 · 만드는 시간 35분, 냉장고에서 굳히기 1시간 50분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 18×8cm 파운드 틀, 종이 포일, 볼 2개, 내열 볼, 작은 냄비, 거품기, 숟가락, 지퍼백, 밀대, 칼
+바닥층 · 통밀 비스킷 50g, 말린 코코넛 15g, 무가당 코코아 1큰술, 무염버터 30g
+크림층 · 무염버터 25g, 슈거파우더 40g, 가열 없이 먹는 즉석 커스터드 가루 2작은술, 우유 2작은술
+초콜릿층 · 다크 초콜릿 50g, 무염버터 5g'),
+  (11064, 1, '틀과 버터 준비하기 · 크림층 버터 25g을 실온에 30분 둬요. 손가락이 쉽게 들어가면 돼요. 틀에 종이 포일을 양쪽이 5cm 올라오게 깔아요. 나중에 이 종이를 잡고 들어 올려요.'),
+  (11064, 2, '비스킷 부수기 · 비스킷을 지퍼백에 넣고 밀대로 밀어 굵은 모래처럼 만들어요. 큰 덩어리가 있으면 바닥이 부서져요. 볼에 담아 코코넛, 코코아와 섞어요.'),
+  (11064, 3, '바닥층 만들기 · 버터 30g을 작은 냄비에 약불로 녹여 비스킷에 부어요. 젖은 모래처럼 손으로 쥐어 뭉치면 돼요. 안 뭉치면 녹인 버터를 1작은술 더해요. 틀에 넣고 숟가락 뒷면으로 꾹꾹 눌러요. 냉장고에서 20분 굳혀요.'),
+  (11064, 4, '크림 만들기 · 말랑한 버터를 거품기로 1분 저어 부드럽게 해요. 슈거파우더와 커스터드 가루를 체에 쳐 넣고 우유를 1작은술씩 넣으며 2분 저어요. 가루가 꼭 가열 없이 먹는 제품인지 봉지를 확인해요.'),
+  (11064, 5, '크림 농도 맞추기 · 숟가락으로 떠서 천천히 떨어지는 크림이면 돼요. 되면 우유를 ½작은술, 묽으면 슈거파우더를 1큰술 넣어요. 버터가 알갱이로 분리되면 볼을 따뜻한 물에 10초 대고 다시 저어요.'),
+  (11064, 6, '크림 펴기 · 굳은 바닥 위에 크림을 올려 숟가락으로 평평하게 펴요. 바닥을 긁지 않게 살살 해요. 냉장고에서 30분 굳혀요. 만졌을 때 묻어나지 않아야 초콜릿과 섞이지 않아요.'),
+  (11064, 7, '초콜릿 녹이기 · 냄비에 물을 3cm 넣고 약불로 데워요. 내열 볼에 초콜릿과 버터 5g을 담아 물에 닿지 않게 얹고 저어 녹여요. 물이 들어가면 뻣뻣하게 굳어요. 불에서 내려 5분 식혀요.'),
+  (11064, 8, '초콜릿 붓기 · 초콜릿이 미지근하지만 흐를 때 크림 위에 붓고 틀을 기울여 빨리 펴요. 뜨거우면 크림이 녹아요. 냉장고에서 1시간 굳혀요.'),
+  (11064, 9, '잘라 먹기 · 종이를 잡고 꺼내 실온에 5분 둬요. 칼을 뜨거운 물에 담갔다 닦고 천천히 6조각으로 잘라요. 차가운 채로 세게 누르면 초콜릿이 깨져요. 매우 달아 한 사람에 1~2조각이면 충분해요. 냉장으로 4일 두고 먹어요. 밀과 우유 알레르기를 확인해요.'),
+  (11065, 0, '전체 약 1시간 40분 · 양파 썰기 10분, 양파 볶기 50분, 끓이기 25분, 치즈 굽기 10분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 24cm 두꺼운 냄비, 나무 주걱, 오븐, 오븐팬, 오븐용 수프 그릇 2개(400ml 이상), 강판, 오븐 장갑
+양파 · 양파 600g(3개), 무염버터 25g, 식용유 1작은술, 소금 ¼작은술, 설탕 ½작은술
+국물 · 밀가루 2작은술, 화이트 와인 60ml, 저염 소고기 육수 650ml, 타임 2줄기(말린 것 ¼작은술), 월계수 잎 1장, 후추 1꼬집
+올릴 재료 · 바게트 4쪽(두께 2cm), 그뤼예르 치즈 80g'),
+  (11065, 1, '양파 썰기 · 양파는 껍질을 벗겨 반으로 가르고 3mm로 고르게 채 썰어요. 두께가 다르면 얇은 것부터 타요. 눈이 매우면 양파를 냉장고에 30분 뒀다 썰어요.'),
+  (11065, 2, '양파 숨 죽이기 · 냄비를 중불에 올려 버터와 식용유를 녹이고 양파와 소금을 넣어요. 뚜껑을 덮고 10분, 3분마다 저으며 익혀요. 양이 절반으로 줄고 투명해져요. 식용유는 버터가 타는 것을 늦춰요.'),
+  (11065, 3, '갈색으로 볶기 · 뚜껑을 열고 설탕을 넣어 중약불에서 35~40분 볶아요. 처음엔 5분마다, 끝에는 1분마다 저어요. 바닥이 갈색으로 붙으면 물을 1큰술씩 넣어 긁어요. 잼처럼 흐물하고 짙은 갈색이 되면 돼요.'),
+  (11065, 4, '서두르지 않기 · 이 단계가 맛을 정해요. 센불로 빨리 하면 겉만 타고 써요. 검은 조각이 생기면 골라내고 불을 줄여요. 전체가 쓰면 다시 만드는 편이 나아요.'),
+  (11065, 5, '밀가루와 와인 넣기 · 밀가루를 뿌려 1분 저어요. 와인을 붓고 바닥의 갈색을 긁으며 2~3분 끓여 거의 없어지게 해요. 와인을 쓰지 않으면 육수 60ml와 식초 1작은술로 바꿔요.'),
+  (11065, 6, '국물 끓이기 · 육수를 조금씩 부어 덩어리 없이 풀고 타임, 월계수, 후추를 넣어요. 끓으면 약불에서 20분 끓여요. 타임 줄기와 월계수 잎을 건져요. 치즈가 짜니 간은 조금 약하게, 소금은 1꼬집씩만 더해요.'),
+  (11065, 7, '빵 굽기 · 국물이 끓는 동안 오븐을 220°C로 예열해요. 바게트를 팬에 놓고 5분, 뒤집어 2분 구워 바싹 말려요. 덜 마르면 국물에서 풀어져요. 치즈는 굵게 갈아요.'),
+  (11065, 8, '치즈 올려 굽기 · 오븐에 쓸 수 있는 그릇인지 바닥 표시를 확인해요. 팬에 그릇을 놓고 뜨거운 수프를 가장자리 2cm 아래까지 담아요. 빵을 2쪽씩 띄우고 치즈를 덮어 220°C에서 6~8분 구워요. 녹아 거품이 나고 군데군데 갈색이면 꺼내요.'),
+  (11065, 9, '식혀 먹기 · 마른 오븐 장갑으로 팬째 꺼내 받침 위에 둬요. 그릇이 몹시 뜨거우니 5분 기다리고 가장자리를 만지지 말아요. 빵과 치즈를 숟가락으로 눌러 국물과 먹어요. 남은 수프는 빵 없이 2시간 안에 냉장해요.'),
+  (11066, 0, '전체 약 3시간 10분 · 손질 20분, 굽고 볶기 30분, 끓이기 2시간 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 24cm 두꺼운 냄비와 뚜껑, 지름 24cm 팬, 집게, 나무 주걱, 접시, 음식 온도계
+고기 · 소고기 사태나 목심 400g, 베이컨 60g, 소금 ½작은술, 후추 ¼작은술, 밀가루 1큰술
+채소 · 양파 200g(1개), 당근 150g(1개), 마늘 2쪽, 양송이버섯 150g
+국물 · 레드 와인 250ml(단맛 없는 것), 저염 소고기 육수 300ml, 토마토 페이스트 1큰술, 타임 2줄기(말린 것 ¼작은술), 월계수 잎 1장
+볶기 · 식용유 1큰술, 무염버터 10g
+곁들임 · 삶은 감자 300g이나 바게트 4쪽'),
+  (11066, 1, '재료 썰기 · 양파는 2cm로, 당근은 2cm 두께로 썰어요. 마늘은 다지고 베이컨은 1cm로 썰어요. 버섯은 젖은 천으로 닦아 반으로 갈라요. 채소를 크게 썰어야 오래 끓여도 남아요.'),
+  (11066, 2, '고기 준비하기 · 고기는 씻지 말고 물기를 완전히 닦아 4cm로 썰어요. 젖으면 갈색이 안 나요. 소금 절반과 후추, 밀가루를 뿌려 버무려요. 밀가루가 소스를 걸쭉하게 해요. 손과 도구를 씻어요.'),
+  (11066, 3, '베이컨 볶기 · 냄비를 중불에 올려 베이컨을 5분 볶아 기름을 내고 접시에 덜어요. 바닥에 기름을 1큰술만 남겨요. 이 기름에 고기를 구우면 맛이 깊어요.'),
+  (11066, 4, '고기 굽기 · 식용유를 넣고 중강불로 달궈 고기를 서로 닿지 않게 넣어요. 두 번에 나눠 한 면을 2분씩 돌려 구워 진한 갈색을 내요. 한꺼번에 넣으면 물이 나와 삶아져요. 베이컨 접시에 덜어요.'),
+  (11066, 5, '채소 볶기 · 중불로 줄여 양파와 당근을 5분 볶아요. 마늘과 토마토 페이스트를 넣어 1분 볶아요. 바닥이 타려 하면 와인을 조금 먼저 넣어요.'),
+  (11066, 6, '와인 끓이기 · 와인을 붓고 바닥의 갈색을 주걱으로 긁어요. 그 갈색이 소스의 맛이에요. 뚜껑을 열고 5분 끓여 술 냄새를 날려요. 알코올이 완전히 없어지는 것은 아니니 어린이나 임신부는 피하고 와인 대신 육수를 써요.'),
+  (11066, 7, '푹 끓이기 · 고기, 베이컨, 육수, 타임, 월계수를 넣어요. 끓으면 가장 약한 불로 줄이고 뚜껑을 덮어 1시간 45분 끓여요. 30분마다 저어요. 고기가 드러나면 뜨거운 물을 100ml씩 넣어요. 팔팔 끓이면 고기가 질겨져요.'),
+  (11066, 8, '버섯 넣고 확인하기 · 팬에 버터를 녹여 버섯을 중강불에서 5분 볶아 냄비에 넣고 15분 더 끓여요. 고기가 포크로 쉽게 갈라지면 돼요. 가운데 온도도 75°C 이상으로 1분인지 봐요. 질기면 20분씩 더 끓여요. 오래 끓일수록 부드러워져요.'),
+  (11066, 9, '소스 맞추고 담기 · 월계수와 타임을 건지고 기름을 걷어요. 묽으면 뚜껑을 열고 5분씩 졸이고, 되면 물을 2큰술씩 넣어요. 남은 소금으로 간해요. 감자나 바게트와 먹어요. 다음 날 더 맛있으니 얕은 그릇에 나눠 2시간 안에 냉장해요.'),
+  (11067, 0, '전체 약 1시간 30분 · 채소 손질 25분, 소스 만들기 15분, 굽기 45분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 지름 22cm 오븐 그릇, 지름 24cm 팬, 칼이나 채칼, 도마, 알루미늄 포일, 키친타월
+둥글게 놓을 채소 · 가지 200g(1개), 주키니 200g(1개), 토마토 250g(작은 것 2개), 소금 ½작은술
+소스 · 양파 100g(½개), 빨간 파프리카 80g(½개), 마늘 2쪽, 토마토 퓌레 200g, 올리브유 1큰술, 소금 ¼작은술, 설탕 ½작은술, 타임 ¼작은술
+마무리 · 올리브유 1큰술, 후추 1꼬집, 바질 4장
+곁들임 · 바게트 4쪽'),
+  (11067, 1, '요리 알아보기 · 니스의 전통 라타투이는 채소를 따로 볶아 함께 뭉근히 끓여요. 여기서는 둥글게 썰어 소스 위에 놓고 굽는 방식이에요. 맛이 비슷하고 불 앞에 오래 서 있지 않아도 돼요.'),
+  (11067, 2, '채소 썰기 · 채소를 씻어 가지, 주키니, 토마토를 4mm 두께로 둥글게 썰어요. 굵기가 비슷한 것을 골라야 가지런해요. 채칼을 쓰면 손 보호대를 꼭 써요. 두께가 고르지 않으면 두꺼운 것이 덜 익어요.'),
+  (11067, 3, '소금에 절이기 · 가지와 주키니에 소금 ½작은술을 뿌려 15분 두고 키친타월로 물기를 닦아요. 물이 빠져 구울 때 질척이지 않아요. 토마토는 절이지 말아요.'),
+  (11067, 4, '소스 채소 볶기 · 그동안 양파와 파프리카를 5mm로 다지고 마늘은 곱게 다져요. 팬에 올리브유 1큰술을 두르고 중약불에서 양파와 파프리카를 7분 볶아요. 부드러워지면 마늘을 넣어 1분 볶아요.'),
+  (11067, 5, '소스 끓이기 · 토마토 퓌레, 소금 ¼작은술, 설탕, 타임을 넣어 5분 끓여요. 주걱으로 그은 자리가 잠깐 남으면 돼요. 묽으면 2분 더 끓여요. 시면 설탕을 1꼬집 더해요. 오븐을 190°C로 예열해요.'),
+  (11067, 6, '그릇에 담기 · 오븐 그릇에 소스를 평평하게 깔아요. 가지, 주키니, 토마토를 번갈아 조금씩 겹쳐 바깥부터 안으로 둥글게 세워 놓아요. 모양이 흐트러져도 맛은 같아요.'),
+  (11067, 7, '덮어 굽기 · 올리브유 1큰술과 후추를 뿌리고 포일로 꼭 덮어요. 190°C에서 30분 구워요. 포일이 김을 가두어 채소가 속까지 익어요.'),
+  (11067, 8, '벗겨 굽기 · 김에 데지 않게 바깥쪽부터 포일을 벗기고 15~20분 더 구워요. 가지에 칼이 힘없이 들어가고 가장자리가 살짝 갈색이면 돼요. 가지가 스펀지 같으면 포일을 덮고 10분 더 구워요.'),
+  (11067, 9, '쉬게 하고 담기 · 10분 두면 즙이 소스에 배어요. 맛보고 싱거우면 소금을 1꼬집씩 뿌려요. 바질을 뜯어 올리고 바게트와 먹어요. 물이 많이 생겼으면 숟가락으로 덜어요. 남으면 2시간 안에 냉장하고 3일 안에 차갑거나 데워 먹어요.'),
+  (11068, 0, '전체 약 1시간 40분 · 껍질 준비와 냉장 30분, 껍질 굽기 25분, 속 채워 굽기 30분, 식히기 15분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 오븐, 지름 18cm 타르트 틀(깊이 3cm), 오븐팬, 종이 포일, 누름돌이나 마른 콩 300g, 팬, 볼, 거품기, 음식 온도계
+껍질 · 시판 파이 시트 1장(지름 23cm 이상, 약 200g)
+속 · 베이컨 80g, 달걀 2개, 생크림 150ml, 소금 1꼬집, 후추 1꼬집, 육두구 가루 1꼬집
+곁들임 · 샐러드 채소 60g, 올리브유 1큰술, 식초 1작은술'),
+  (11068, 1, '껍질 깔기 · 파이 시트를 봉지에 적힌 대로 해동해요. 차갑지만 휘어질 때 틀에 올리고 당기지 말고 모서리까지 눌러 붙여요. 당기면 구울 때 줄어들어요. 넘치는 부분은 잘라 두고 구멍은 조각으로 막아요. 냉장고에 20분 둬요.'),
+  (11068, 2, '오븐 예열하기 · 오븐을 190°C로 15분 예열하고 오븐팬을 아래 칸에 넣어 함께 달궈요. 바닥이 눅눅해지는 것을 막아요. 껍질 바닥은 포크로 고루 찔러요.'),
+  (11068, 3, '껍질 먼저 굽기 · 껍질에 종이 포일을 깔고 누름돌을 가장자리까지 채워요. 뜨거운 팬에 올려 15분 구워요. 종이째 누름돌을 조심히 들어내고 5~8분 더 구워 바닥이 마르고 연한 갈색이 되게 해요.'),
+  (11068, 4, '갈라짐 확인하기 · 껍질에 금이 있으면 남은 반죽을 얇게 눌러 막아요. 그대로 두면 달걀물이 새요. 누름돌은 매우 뜨거우니 식힌 뒤 치워요. 마른 콩을 썼으면 다시 먹지 말아요.'),
+  (11068, 5, '베이컨 볶기 · 베이컨을 1cm로 썰어 마른 팬에 중불로 6~8분 볶아요. 분홍색이 없고 가장자리가 갈색이면 돼요. 키친타월에 기름을 빼요. 기름이 많으면 속이 느끼하고 갈라져요.'),
+  (11068, 6, '달걀 크림 만들기 · 볼에 달걀을 풀고 생크림, 소금, 후추, 육두구를 넣어 30초 저어요. 거품이 많이 나지 않게 해요. 베이컨이 짜니 소금을 더 넣지 말아요. 로렌의 옛 방식에는 치즈를 넣지 않아요.'),
+  (11068, 7, '채워 굽기 · 껍질에 베이컨을 펴고 달걀 크림을 가장자리 5mm 아래까지 부어요. 남으면 버려요. 180°C로 낮춰 25~30분 구워요. 가장자리만 빨리 갈색이 되면 포일을 둘러요.'),
+  (11068, 8, '익힘 확인하기 · 틀을 살짝 흔들어 가장자리는 굳고 가운데만 젤리처럼 조금 흔들리면 돼요. 가운데 온도가 74°C 이상인지 재요. 물처럼 출렁이면 5분씩 더 구워요. 너무 구우면 달걀이 스펀지처럼 돼요.'),
+  (11068, 9, '식혀 썰기 · 식힘망에서 15분 식혀요. 바로 자르면 속이 흘러요. 틀에서 빼 톱니칼로 네 조각으로 썰어요. 샐러드 채소를 올리브유와 식초에 버무려 곁들여요. 2시간 안에 냉장하고 다음 날은 160°C 오븐에서 10분 데워요. 밀, 달걀, 우유 알레르기를 확인해요.'),
+  (11069, 0, '전체 약 1시간 · 반죽 10분, 쉬게 하기 30분, 부치기 20분 · 1큰술은 15ml, 1작은술은 5ml
+도구 · 지름 24cm 코팅 팬, 볼, 거품기, 체, 국자(60ml), 얇은 뒤집개, 키친타월, 접시
+반죽 · 박력분 100g, 달걀 2개, 우유 250ml, 설탕 2작은술, 소금 1꼬집, 무염버터 15g
+부치기 · 무염버터 10g
+마무리 · 레몬 ½개(즙 약 1½큰술), 설탕 2큰술'),
+  (11069, 1, '버터 녹이기 · 버터 15g을 작은 그릇에 담아 전자레인지에 20초 녹여요. 덜 녹으면 10초씩 더 돌려요. 미지근하게 식혀요. 우유는 냉장고에서 미리 꺼내요. 너무 차가우면 버터가 다시 굳어 알갱이가 돼요.'),
+  (11069, 2, '반죽하기 · 볼에 박력분, 설탕, 소금을 체 쳐 넣고 가운데를 우묵하게 해요. 달걀을 넣어 가운데부터 섞어요. 우유를 4번에 나눠 부으며 저어요. 처음에 되직하게 풀어야 덩어리가 안 생겨요.'),
+  (11069, 3, '농도 확인하기 · 녹인 버터를 섞어요. 묽은 생크림처럼 주르르 흐르면 돼요. 덩어리가 있으면 체에 걸러요. 되면 우유를 1큰술씩 넣어요. 밀가루 반죽은 날로 맛보지 말아요.'),
+  (11069, 4, '쉬게 하기 · 랩을 덮어 냉장고에서 30분 쉬게 해요. 밀가루가 물을 먹어 찢어지지 않고 부드러워져요. 쓰기 전에 바닥까지 다시 저어요.'),
+  (11069, 5, '팬 달구기 · 팬을 중불로 2분 달궈요. 버터를 키친타월에 조금 묻혀 얇게 발라요. 물 한 방울이 바로 튀며 사라지면 돼요. 버터가 까맣게 타면 닦고 불을 줄여요.'),
+  (11069, 6, '반죽 펴기 · 팬을 불에서 들고 반죽을 60ml 부어 곧바로 손목으로 돌려 얇게 펴요. 5초 안에 해야 고르게 퍼져요. 구멍은 반죽 몇 방울로 메워요. 첫 장은 원래 잘 안 되니 불 세기를 맞추는 연습으로 여겨요.'),
+  (11069, 7, '부치고 뒤집기 · 다시 불에 올려 약 1분 부쳐요. 윗면이 마르고 가장자리가 갈색으로 들리면 뒤집개를 넣어 뒤집어요. 뒷면은 30초 부쳐요. 흰 반죽이 남지 않고 연한 갈색 무늬가 있으면 익었어요.'),
+  (11069, 8, '나머지 부치기 · 접시에 겹쳐 쌓고 깨끗한 천으로 덮어 촉촉하게 둬요. 한 장마다 버터를 얇게 발라요. 약 8장이 나와요. 두꺼우면 반죽을 덜 붓고, 찢어지면 뒤집기 전에 15초 더 기다려요.'),
+  (11069, 9, '레몬과 설탕 뿌려 먹기 · 따뜻할 때 한 장에 설탕 ¾작은술과 레몬즙 ½작은술을 뿌려요. 반으로 두 번 접어 부채꼴로 만들어요. 한 사람에 4장씩이에요. 시면 설탕을, 달면 레몬을 더해요. 남은 크레프는 냉장하고 다음 날까지 팬에 데워요. 밀, 달걀, 우유 알레르기를 확인해요.');
+
+INSERT INTO recipe_translation(recipe_id, locale, title, description, materials) VALUES
+  (11061, 'en', 'Poutine · Cheese curds and hot gravy', 'Québec’s crisp fries topped with squeaky cheese curds and piping hot gravy.', 'About 45 min in all · 15 min preheating and prep, 25 min baking fries (make the gravy meanwhile), 3 min serving · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, wide baking tray, baking parchment, small saucepan, whisk, spoon, 2 wide bowls
+Fries and cheese · 400 g frozen thick-cut fries, 120 g cheese curds
+Gravy · 20 g unsalted butter, 20 g flour, 300 ml low-salt beef stock, 1 tsp soy sauce, ½ tsp vinegar, 1 pinch pepper
+To season · ¼ tsp salt'),
+  (11061, 'fr', 'Poutine · Fromage en grains et sauce brune chaude', 'Le classique québécois : des frites croustillantes, du fromage en grains et une sauce brune brûlante.', 'Environ 45 min au total · 15 min de préchauffage et de préparation, 25 min de cuisson des frites (faites la sauce pendant ce temps), 3 min pour servir · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, grande plaque, papier cuisson, petite casserole, fouet, cuillère, 2 grands bols
+Frites et fromage · 400 g de grosses frites surgelées, 120 g de fromage en grains
+Sauce brune · 20 g de beurre doux, 20 g de farine, 300 ml de bouillon de bœuf peu salé, 1 c. à café de sauce soja, ½ c. à café de vinaigre, 1 pincée de poivre
+Pour assaisonner · ¼ de c. à café de sel'),
+  (11062, 'en', 'Montreal smoked meat sandwich · Rye bread and mustard', 'Spiced smoked beef brisket, sliced and piled high on rye with yellow mustard.', 'About 25 min in all · 10 min prep, 10 min steaming meat, 5 min stacking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · lidded steamer, baking parchment, knife, cutting board, tongs, food thermometer
+Bread and meat · 4 slices rye bread (1.5 cm thick), 280 g cooked Montreal smoked meat
+Sauce and pickles · 2 tbsp yellow mustard, 2 dill pickles
+Coleslaw · 100 g cabbage, 20 g carrot, 1 tbsp mayonnaise, 1 tsp vinegar, ½ tsp sugar, 1 pinch salt'),
+  (11062, 'fr', 'Sandwich à la viande fumée de Montréal · Pain de seigle et moutarde', 'De la poitrine de bœuf épicée et fumée, tranchée et empilée dans du pain de seigle à la moutarde jaune.', 'Environ 25 min au total · 10 min de préparation, 10 min de vapeur, 5 min de montage · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · cuit-vapeur avec couvercle, papier cuisson, couteau, planche, pince, thermomètre de cuisine
+Pain et viande · 4 tranches de pain de seigle (1,5 cm d’épaisseur), 280 g de viande fumée de Montréal cuite
+Sauce et cornichons · 2 c. à soupe de moutarde jaune, 2 gros cornichons à l’aneth
+Salade de chou · 100 g de chou, 20 g de carotte, 1 c. à soupe de mayonnaise, 1 c. à café de vinaigre, ½ c. à café de sucre, 1 pincée de sel'),
+  (11063, 'en', 'Butter tart · Gooey brown sugar filling', 'Ontario’s little tarts with crisp pastry and a sticky butter and brown sugar filling.', 'About 1 hour in all · 20 min prep and preheating, 15–20 min baking, 20 min cooling · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, four 7 cm tart tins or a muffin tin, baking tray, bowl, whisk, small saucepan, cooling rack, food thermometer
+Shells · 4 store-bought unbaked tart shells (7 cm wide, frozen)
+Filling · 30 g unsalted butter, 55 g dark brown sugar, 1 egg, 1 tbsp maple syrup, ½ tsp vanilla extract, ½ tsp vinegar, 1 pinch salt
+Optional · 20 g raisins or walnuts'),
+  (11063, 'fr', 'Tartelette au beurre · Garniture fondante à la cassonade', 'De petites tartelettes de l’Ontario, à la pâte croustillante et à la garniture collante de beurre et de cassonade.', 'Environ 1 h au total · 20 min de préparation et de préchauffage, 15 à 20 min de cuisson, 20 min de refroidissement · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, 4 moules à tartelette de 7 cm ou moule à muffins, plaque, saladier, fouet, petite casserole, grille, thermomètre de cuisine
+Fonds · 4 fonds de tartelette crus du commerce (7 cm de diamètre, surgelés)
+Garniture · 30 g de beurre doux, 55 g de cassonade brune, 1 œuf, 1 c. à soupe de sirop d’érable, ½ c. à café d’extrait de vanille, ½ c. à café de vinaigre, 1 pincée de sel
+Facultatif · 20 g de raisins secs ou de noix'),
+  (11064, 'en', 'Nanaimo bar · No-bake three-layer treat', 'British Columbia’s layered bar of coconut crumb base, yellow custard cream and dark chocolate.', 'About 2 hours 30 min in all · 35 min hands-on, 1 hour 50 min chilling · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 18 × 8 cm loaf tin, baking parchment, 2 bowls, heatproof bowl, small saucepan, whisk, spoon, zip bag, rolling pin, knife
+Base layer · 50 g graham crackers or whole-wheat biscuits, 15 g dried coconut, 1 tbsp unsweetened cocoa, 30 g unsalted butter
+Cream layer · 25 g unsalted butter, 40 g powdered sugar, 2 tsp instant custard powder that needs no cooking, 2 tsp milk
+Chocolate layer · 50 g dark chocolate, 5 g unsalted butter'),
+  (11064, 'fr', 'Barre Nanaimo · Dessert à trois étages sans cuisson', 'La barre de Colombie-Britannique : fond biscuité à la noix de coco, crème jaune à la vanille et chocolat noir.', 'Environ 2 h 30 au total · 35 min de préparation, 1 h 50 au réfrigérateur · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · moule à cake de 18 × 8 cm, papier cuisson, 2 saladiers, bol résistant à la chaleur, petite casserole, fouet, cuillère, sachet zippé, rouleau, couteau
+Fond · 50 g de biscuits au blé complet, 15 g de noix de coco séchée, 1 c. à soupe de cacao non sucré, 30 g de beurre doux
+Crème · 25 g de beurre doux, 40 g de sucre glace, 2 c. à café de poudre à crème anglaise instantanée sans cuisson, 2 c. à café de lait
+Chocolat · 50 g de chocolat noir, 5 g de beurre doux'),
+  (11065, 'en', 'French onion soup · Slow-browned onions and cheese', 'Sweet, deeply browned onions in beef broth under toasted baguette and bubbling Gruyère.', 'About 1 hour 40 min in all · 10 min slicing, 50 min browning onions, 25 min simmering, 10 min baking cheese · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · heavy 24 cm pot, wooden spatula, oven, baking tray, 2 ovenproof soup bowls (400 ml or more), grater, oven gloves
+Onions · 600 g onions (3), 25 g unsalted butter, 1 tsp cooking oil, ¼ tsp salt, ½ tsp sugar
+Broth · 2 tsp flour, 60 ml white wine, 650 ml low-salt beef stock, 2 sprigs thyme (or ¼ tsp dried), 1 bay leaf, 1 pinch pepper
+Topping · 4 slices baguette (2 cm thick), 80 g Gruyère cheese'),
+  (11065, 'fr', 'Soupe à l’oignon gratinée · Oignons longuement dorés et fromage', 'Des oignons doux longuement brunis dans un bouillon de bœuf, sous de la baguette grillée et du gruyère gratiné.', 'Environ 1 h 40 au total · 10 min pour émincer, 50 min pour brunir les oignons, 25 min pour mijoter, 10 min pour gratiner · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · cocotte épaisse de 24 cm, spatule en bois, four, plaque, 2 bols à soupe allant au four (400 ml ou plus), râpe, gants de cuisine
+Oignons · 600 g d’oignons (3), 25 g de beurre doux, 1 c. à café d’huile, ¼ de c. à café de sel, ½ c. à café de sucre
+Bouillon · 2 c. à café de farine, 60 ml de vin blanc, 650 ml de bouillon de bœuf peu salé, 2 brins de thym (ou ¼ de c. à café séché), 1 feuille de laurier, 1 pincée de poivre
+Garniture · 4 tranches de baguette (2 cm d’épaisseur), 80 g de gruyère'),
+  (11066, 'en', 'Beef bourguignon · Beef stewed in red wine', 'Burgundy’s slow-cooked beef in a rich red wine sauce with bacon, carrots and mushrooms.', 'About 3 hours 10 min in all · 20 min prep, 30 min browning, 2 hours 15 min simmering · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · heavy lidded 24 cm pot, 24 cm frying pan, tongs, wooden spatula, plate, food thermometer
+Meat · 400 g beef shank or chuck, 60 g bacon, ½ tsp salt, ¼ tsp pepper, 1 tbsp flour
+Vegetables · 200 g onion (1), 150 g carrot (1), 2 garlic cloves, 150 g button mushrooms
+Liquid · 250 ml dry red wine, 300 ml low-salt beef stock, 1 tbsp tomato paste, 2 sprigs thyme (or ¼ tsp dried), 1 bay leaf
+For frying · 1 tbsp cooking oil, 10 g unsalted butter
+To serve · 300 g boiled potatoes or 4 slices baguette'),
+  (11066, 'fr', 'Bœuf bourguignon · Bœuf mijoté au vin rouge', 'Le bœuf de Bourgogne longuement mijoté dans une riche sauce au vin rouge, avec lard, carottes et champignons.', 'Environ 3 h 10 au total · 20 min de préparation, 30 min pour dorer, 2 h 15 de mijotage · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · cocotte épaisse de 24 cm avec couvercle, poêle de 24 cm, pince, spatule en bois, assiette, thermomètre de cuisine
+Viande · 400 g de jarret ou de paleron de bœuf, 60 g de lard, ½ c. à café de sel, ¼ de c. à café de poivre, 1 c. à soupe de farine
+Légumes · 200 g d’oignon (1), 150 g de carotte (1), 2 gousses d’ail, 150 g de champignons de Paris
+Liquide · 250 ml de vin rouge sec, 300 ml de bouillon de bœuf peu salé, 1 c. à soupe de concentré de tomate, 2 brins de thym (ou ¼ de c. à café séché), 1 feuille de laurier
+Pour sauter · 1 c. à soupe d’huile, 10 g de beurre doux
+Accompagnement · 300 g de pommes de terre à l’eau ou 4 tranches de baguette'),
+  (11067, 'en', 'Ratatouille · Oven-baked vegetables', 'Eggplant, zucchini and tomato baked over a garlicky tomato and pepper sauce until tender.', 'About 1 hour 30 min in all · 25 min cutting, 15 min sauce, 45 min baking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, 22 cm baking dish, 24 cm frying pan, knife or mandoline, cutting board, aluminum foil, paper towels
+Sliced vegetables · 200 g eggplant (1), 200 g zucchini (1), 250 g tomatoes (2 small), ½ tsp salt
+Sauce · 100 g onion (½), 80 g red bell pepper (½), 2 garlic cloves, 200 g tomato passata, 1 tbsp olive oil, ¼ tsp salt, ½ tsp sugar, ¼ tsp thyme
+To finish · 1 tbsp olive oil, 1 pinch pepper, 4 basil leaves
+To serve · 4 slices baguette'),
+  (11067, 'fr', 'Ratatouille · Légumes rôtis au four', 'Aubergine, courgette et tomate cuites au four sur une sauce tomate à l’ail et au poivron.', 'Environ 1 h 30 au total · 25 min pour couper, 15 min pour la sauce, 45 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, plat à four de 22 cm, poêle de 24 cm, couteau ou mandoline, planche, papier aluminium, essuie-tout
+Légumes en rondelles · 200 g d’aubergine (1), 200 g de courgette (1), 250 g de tomates (2 petites), ½ c. à café de sel
+Sauce · 100 g d’oignon (½), 80 g de poivron rouge (½), 2 gousses d’ail, 200 g de coulis de tomate, 1 c. à soupe d’huile d’olive, ¼ de c. à café de sel, ½ c. à café de sucre, ¼ de c. à café de thym
+Finition · 1 c. à soupe d’huile d’olive, 1 pincée de poivre, 4 feuilles de basilic
+Accompagnement · 4 tranches de baguette'),
+  (11068, 'en', 'Quiche Lorraine · Bacon and egg custard tart', 'A savory tart from Lorraine with smoky bacon in a silky egg and cream filling.', 'About 1 hour 40 min in all · 30 min lining and chilling, 25 min baking the shell, 30 min baking filled, 15 min cooling · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · oven, 18 cm tart tin (3 cm deep), baking tray, baking parchment, 300 g baking weights or dried beans, frying pan, bowl, whisk, food thermometer
+Shell · 1 sheet store-bought pie pastry (at least 23 cm wide, about 200 g)
+Filling · 80 g bacon, 2 eggs, 150 ml heavy cream, 1 pinch salt, 1 pinch pepper, 1 pinch ground nutmeg
+To serve · 60 g salad leaves, 1 tbsp olive oil, 1 tsp vinegar'),
+  (11068, 'fr', 'Quiche lorraine · Tarte aux lardons et à la crème', 'Une tarte salée de Lorraine aux lardons fumés, dans un appareil fondant aux œufs et à la crème.', 'Environ 1 h 40 au total · 30 min pour foncer et réfrigérer, 25 min pour précuire, 30 min de cuisson garnie, 15 min de repos · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · four, moule à tarte de 18 cm (3 cm de profondeur), plaque, papier cuisson, 300 g de billes de cuisson ou de haricots secs, poêle, saladier, fouet, thermomètre de cuisine
+Pâte · 1 pâte brisée du commerce (au moins 23 cm de diamètre, environ 200 g)
+Garniture · 80 g de lardons, 2 œufs, 150 ml de crème entière, 1 pincée de sel, 1 pincée de poivre, 1 pincée de muscade moulue
+Accompagnement · 60 g de salade, 1 c. à soupe d’huile d’olive, 1 c. à café de vinaigre'),
+  (11069, 'en', 'Lemon and sugar crêpes · Thin Breton pancakes', 'Paper-thin crêpes from Brittany, folded warm with fresh lemon juice and crunchy sugar.', 'About 1 hour in all · 10 min batter, 30 min resting, 20 min cooking · 1 tbsp = 15 ml and 1 tsp = 5 ml
+Tools · 24 cm nonstick frying pan, bowl, whisk, sieve, ladle (60 ml), thin spatula, paper towels, plate
+Batter · 100 g cake flour, 2 eggs, 250 ml milk, 2 tsp sugar, 1 pinch salt, 15 g unsalted butter
+For cooking · 10 g unsalted butter
+To finish · ½ lemon (about 1½ tbsp juice), 2 tbsp sugar'),
+  (11069, 'fr', 'Crêpes au citron et au sucre · Fines crêpes bretonnes', 'De fines crêpes de Bretagne, pliées encore chaudes avec du jus de citron frais et du sucre croquant.', 'Environ 1 h au total · 10 min pour la pâte, 30 min de repos, 20 min de cuisson · 1 c. à soupe = 15 ml et 1 c. à café = 5 ml
+Ustensiles · poêle antiadhésive de 24 cm, saladier, fouet, tamis, louche (60 ml), spatule fine, essuie-tout, assiette
+Pâte · 100 g de farine à gâteau, 2 œufs, 250 ml de lait, 2 c. à café de sucre, 1 pincée de sel, 15 g de beurre doux
+Cuisson · 10 g de beurre doux
+Finition · ½ citron (environ 1½ c. à soupe de jus), 2 c. à soupe de sucre')
+ON CONFLICT(recipe_id, locale) DO UPDATE SET title = excluded.title, description = excluded.description, materials = excluded.materials;
+
+INSERT INTO recipe_step_translation(recipe_id, locale, step_no, instruction) VALUES
+  (11061, 'en', 1, 'Take out the cheese · Take the curds out of the fridge and tear large ones to 2 cm. Leave out just 20 minutes while you cook. Very cold cheese cools the gravy. Without curds, tear block mozzarella to 2 cm. Grated cheese melts away.'),
+  (11061, 'en', 2, 'Preheat the oven · Heat the oven to the temperature on the fries packet, usually 220°C. Line the tray with parchment, checking its maximum temperature too.'),
+  (11061, 'en', 3, 'Bake the fries · Spread the fries still frozen in one layer. Piled up, they steam and go soggy. Bake as the packet says, usually 20–25 minutes, turning once. They should be golden, crisp outside and hot inside.'),
+  (11061, 'en', 4, 'Brown butter and flour · When the fries are about half done, melt the butter in the saucepan over medium-low. Add the flour and whisk 3–4 minutes until peanut-butter brown and nutty. If it turns black, throw it out and start again.'),
+  (11061, 'en', 5, 'Add the stock · Lower the heat and pour in the stock in 3 parts, whisking out lumps each time. All at once, it clumps easily. If it does, strain it.'),
+  (11061, 'en', 6, 'Boil the gravy · Raise to medium and stir 5 minutes. It is ready when it coats the back of a spoon and a line drawn with your finger stays. If thick add stock or water 1 tbsp at a time, if thin boil 1 minute more at a time.'),
+  (11061, 'en', 7, 'Season · Stir in the soy sauce, vinegar and pepper and taste. If bland, add salt little by little. Keep it slightly mild, since the cheese is salty. Cover and keep hot over low heat.'),
+  (11061, 'en', 8, 'Layer · Put half the fresh fries in the two bowls and top with half the cheese. Add the remaining fries and cheese. In layers, you get cheese to the last bite.'),
+  (11061, 'en', 9, 'Pour and eat · Pour over the gravy at a full boil. The cheese should only soften outside, not melt completely. Eat at once before the fries go soggy. Check for wheat and milk allergies.'),
+  (11061, 'fr', 1, 'Sortir le fromage · Sortez-le du réfrigérateur et déchirez les gros grains sur 2 cm. Laissez-le seulement 20 min dehors pendant la cuisson. Trop froid, il refroidit la sauce. À défaut, déchirez de la mozzarella en bloc sur 2 cm. Le fromage râpé fond entièrement.'),
+  (11061, 'fr', 2, 'Préchauffer le four · Réglez-le à la température indiquée sur le paquet de frites, en général 220 °C. Tapissez la plaque de papier cuisson et vérifiez sa température maximale.'),
+  (11061, 'fr', 3, 'Cuire les frites · Étalez-les encore surgelées en une couche. Empilées, elles ramollissent à la vapeur. Suivez le paquet, en général 20 à 25 min, en retournant une fois. Elles sont dorées, croustillantes et chaudes à cœur.'),
+  (11061, 'fr', 4, 'Roussir beurre et farine · Quand les frites sont à mi-cuisson, faites fondre le beurre à feu moyen-doux. Ajoutez la farine et fouettez 3 à 4 min, jusqu’à une couleur de beurre de cacahuète et une odeur de noisette. Noir, jetez et recommencez.'),
+  (11061, 'fr', 5, 'Ajouter le bouillon · Baissez le feu et versez le bouillon en 3 fois, en fouettant pour ôter les grumeaux. D’un seul coup, il en fait facilement. Dans ce cas, filtrez.'),
+  (11061, 'fr', 6, 'Cuire la sauce · Montez à feu moyen et remuez 5 min. Elle est prête quand elle nappe le dos d’une cuillère et qu’un trait au doigt reste visible. Trop épaisse, ajoutez du bouillon ou de l’eau par 1 c. à soupe ; trop liquide, prolongez par 1 min.'),
+  (11061, 'fr', 7, 'Assaisonner · Ajoutez soja, vinaigre et poivre et goûtez. Trop fade, salez peu à peu. Restez léger, car le fromage est salé. Couvrez et gardez bien chaud à feu doux.'),
+  (11061, 'fr', 8, 'Disposer en couches · Répartissez la moitié des frites dans les deux bols, puis la moitié du fromage. Ajoutez le reste des frites et du fromage. Ainsi, il y en a jusqu’à la dernière bouchée.'),
+  (11061, 'fr', 9, 'Verser et manger · Versez la sauce en pleine ébullition. Le fromage doit ramollir en surface sans fondre complètement. Mangez aussitôt, avant que les frites ramollissent. Vérifiez les allergies au blé et au lait.'),
+  (11062, 'en', 1, 'Choose the meat · Check that the packet says fully cooked. Traditionally brisket is cured in spices for days, then slowly smoked and steamed. Here you use the finished meat. If you cannot find it, use pastrami. These times are not for raw meat.'),
+  (11062, 'en', 2, 'Make the coleslaw · Wash the cabbage and carrot and shred 2 mm fine. Toss with the mayonnaise, vinegar, sugar and salt and refrigerate. Tangy vegetables go well with the rich meat.'),
+  (11062, 'en', 3, 'Slice the meat · If it is in one piece, find the lines in the meat and slice 3 mm thick at a right angle to them. Cutting across the grain makes it tender. If pre-sliced, separate the slices.'),
+  (11062, 'en', 4, 'Set up the steamer · Put 3 cm water in the pot below and boil over medium heat. Line the rack with pricked parchment. Check the level, because water touching the meat washes out flavor.'),
+  (11062, 'en', 5, 'Steam the meat · When steam rises, lay the meat in loosely, cover and steam 5–7 minutes. Clumped slices stay cold in the middle. Without a steamer, put the meat and 2 tbsp water in a pan, cover and warm 4 minutes over low heat.'),
+  (11062, 'en', 6, 'Check the temperature · The center of the meat should be 75°C or above. If not, steam 2 minutes more at a time. The fat should look clear and the slices bend softly in the tongs. Watch out for steam when you lift the lid.'),
+  (11062, 'en', 7, 'Warm the bread · When the meat is nearly ready, warm the bread in a dry pan over low heat, 30 seconds a side. Keep it soft, not crisp. Do not steam it, because it has to soak up meat juice.'),
+  (11062, 'en', 8, 'Stack · Spread ½ tbsp mustard on one side of all four slices. Fold 140 g meat loosely and pile it high on each of two slices. Do not press, so it stays fluffy and moist. Cover with the other slices.'),
+  (11062, 'en', 9, 'Cut and eat · Hold lightly and cut in half with a serrated knife. If the meat slides, pin with toothpicks and remove them before eating. Serve with pickles cut lengthwise and coleslaw. The meat is salty, so add no salt. Check for wheat and mustard allergies.'),
+  (11062, 'fr', 1, 'Choisir la viande · Vérifiez que l’emballage indique une viande entièrement cuite. La tradition sale la poitrine aux épices plusieurs jours, puis la fume et la cuit à la vapeur. Ici, on part de la viande finie. À défaut, prenez du pastrami. Ces temps ne conviennent pas à de la viande crue.'),
+  (11062, 'fr', 2, 'Faire la salade de chou · Lavez chou et carotte et taillez-les finement à 2 mm. Mélangez avec mayonnaise, vinaigre, sucre et sel, puis réfrigérez. L’acidité équilibre la viande grasse.'),
+  (11062, 'fr', 3, 'Trancher la viande · En morceau, repérez les fibres et tranchez à 3 mm, perpendiculairement. Couper les fibres rend la viande tendre. Déjà tranchée, séparez les tranches.'),
+  (11062, 'fr', 4, 'Préparer le cuit-vapeur · Versez 3 cm d’eau dans le bas et faites bouillir à feu moyen. Tapissez le panier de papier percé. L’eau ne doit pas toucher la viande, elle en perdrait son goût.'),
+  (11062, 'fr', 5, 'Cuire à la vapeur · Quand la vapeur monte, étalez la viande sans la tasser, couvrez et comptez 5 à 7 min. En paquet, le centre reste froid. Sans cuit-vapeur, réchauffez-la avec 2 c. à soupe d’eau dans une poêle couverte, 4 min à feu doux.'),
+  (11062, 'fr', 6, 'Vérifier la température · Le centre doit atteindre 75 °C ou plus. Sinon, prolongez par 2 min. Le gras devient translucide et les tranches plient mollement. Attention à la vapeur en soulevant le couvercle.'),
+  (11062, 'fr', 7, 'Réchauffer le pain · Quand la viande est presque prête, chauffez le pain dans une poêle sèche à feu doux, 30 secondes par face. Il doit rester moelleux. Pas de vapeur : il devra absorber le jus.'),
+  (11062, 'fr', 8, 'Monter · Tartinez une face des quatre tranches de ½ c. à soupe de moutarde. Sur deux tranches, empilez 140 g de viande pliée sans serrer. Ne pressez pas, elle reste aérée et juteuse. Couvrez avec les autres.'),
+  (11062, 'fr', 9, 'Couper et manger · Maintenez légèrement et coupez en deux au couteau à dents. Si la viande glisse, piquez des cure-dents et retirez-les avant de manger. Servez avec cornichons en longueur et salade de chou. La viande est salée, n’ajoutez pas de sel. Vérifiez les allergies au blé et à la moutarde.'),
+  (11063, 'en', 1, 'Prepare the shells · Thaw the shells as the packet says, but use them before they go soft. Set in the tins and refrigerate. Cold pastry shrinks less. Press any holes or cracks shut with a finger, because leaks glue the tarts to the tin.'),
+  (11063, 'en', 2, 'Preheat the oven · Heat the oven to 200°C for 15 minutes with the baking tray on the lowest shelf. The hot tray crisps the bottoms.'),
+  (11063, 'en', 3, 'Melt the butter · Melt the butter in the saucepan over low heat, turn off and cool 5 minutes. The pan should feel just lukewarm. Hot butter would cook the egg into lumps.'),
+  (11063, 'en', 4, 'Mix the filling · Stir the butter, brown sugar and maple syrup in the bowl until no sugar lumps remain. Add the egg, vanilla, vinegar and salt and mix only 30 seconds. Too much foam overflows in the oven. Vinegar balances the sweetness.'),
+  (11063, 'en', 5, 'Fill · If using raisins or walnuts, divide them over the bottoms first. Pour in filling only ⅔ of the way up. It bubbles up, so do not add more even if some is left. Do not eat leftover raw filling.'),
+  (11063, 'en', 6, 'Bake · Set the tarts on the hot tray and bake 10 minutes at 200°C. Lower to 180°C and bake 5–10 minutes more. Ovens differ, so watch from 13 minutes. If the edges brown first, cover with foil.'),
+  (11063, 'en', 7, 'Check they are done · The pastry should be brown and the filling puffed and bubbling, with a slight wobble in the center. Always check that the center is 71°C or above. If it sloshes like water, bake 2 minutes more at a time.'),
+  (11063, 'en', 8, 'Cool · Cool in the tins on a rack 10 minutes. The filling is boiling sugar, so do not touch or taste it. Run a knife around the edge, lift out carefully and cool 10 minutes more.'),
+  (11063, 'en', 9, 'Eat and store · The filling turns sticky as it cools. For a runnier one, bake 1–2 minutes less next time but still reach 71°C. That is 2 per person. Refrigerate within 2 hours and eat within 3 days. Check for wheat, egg, milk and nut allergies.'),
+  (11063, 'fr', 1, 'Préparer les fonds · Décongelez-les selon le paquet, mais utilisez-les avant qu’ils ramollissent. Placez-les dans les moules au réfrigérateur. Froide, la pâte rétrécit moins. Bouchez trous et fissures du doigt : une fuite colle la tartelette au moule.'),
+  (11063, 'fr', 2, 'Préchauffer le four · Chauffez à 200 °C pendant 15 min avec la plaque sur la grille du bas. La plaque chaude rend le fond croustillant.'),
+  (11063, 'fr', 3, 'Fondre le beurre · Faites-le fondre à feu doux, éteignez et laissez 5 min. La casserole doit être tiède au toucher. Trop chaud, il cuirait l’œuf en grumeaux.'),
+  (11063, 'fr', 4, 'Mélanger la garniture · Remuez beurre, cassonade et sirop jusqu’à ce qu’il n’y ait plus de grumeaux de sucre. Ajoutez œuf, vanille, vinaigre et sel et mélangez 30 secondes seulement. Trop de mousse déborde au four. Le vinaigre équilibre le sucré.'),
+  (11063, 'fr', 5, 'Garnir · Si vous mettez raisins ou noix, répartissez-les d’abord au fond. Versez la garniture aux ⅔ seulement. Elle gonfle : n’en rajoutez pas, même s’il en reste. Ne mangez pas le reste cru.'),
+  (11063, 'fr', 6, 'Cuire · Posez les tartelettes sur la plaque chaude et cuisez 10 min à 200 °C. Baissez à 180 °C et cuisez encore 5 à 10 min. Les fours varient : surveillez dès 13 min. Si les bords brunissent trop, couvrez d’aluminium.'),
+  (11063, 'fr', 7, 'Vérifier la cuisson · La pâte est brune, la garniture gonflée et bouillonnante, le centre légèrement tremblant. Vérifiez toujours que le centre atteint 71 °C ou plus. S’il est liquide comme de l’eau, prolongez par 2 min.'),
+  (11063, 'fr', 8, 'Refroidir · Laissez 10 min dans les moules sur une grille. La garniture est du sucre bouillant : ni toucher ni goûter. Passez un couteau autour, démoulez avec soin et laissez encore 10 min.'),
+  (11063, 'fr', 9, 'Manger et conserver · La garniture devient collante en refroidissant. Pour une garniture plus coulante, cuisez 1 à 2 min de moins la prochaine fois, mais toujours jusqu’à 71 °C. Comptez-en 2 par personne. Réfrigérez avant 2 h et mangez sous 3 jours. Vérifiez les allergies au blé, à l’œuf, au lait et aux noix.'),
+  (11064, 'en', 1, 'Prepare tin and butter · Leave the 25 g butter for the cream at room temperature 30 minutes until a finger sinks in easily. Line the tin with parchment standing 5 cm above both sides. You will lift the bars out by it.'),
+  (11064, 'en', 2, 'Crush the biscuits · Put the biscuits in the zip bag and roll until like coarse sand. Big lumps make the base crumble. Mix with the coconut and cocoa in a bowl.'),
+  (11064, 'en', 3, 'Make the base · Melt the 30 g butter in the saucepan over low heat and pour over the crumbs. It should clump like wet sand when squeezed. If not, add 1 tsp more melted butter. Press firmly into the tin with the back of a spoon. Chill 20 minutes.'),
+  (11064, 'en', 4, 'Make the cream · Whisk the soft butter 1 minute until smooth. Sift in the powdered sugar and custard powder and whisk 2 minutes, adding the milk 1 tsp at a time. Check the packet to be sure the powder can be eaten without cooking.'),
+  (11064, 'en', 5, 'Adjust the cream · It should drop slowly from a spoon. If stiff add ½ tsp milk, if runny 1 tbsp powdered sugar. If the butter separates into grains, hold the bowl in warm water 10 seconds and whisk again.'),
+  (11064, 'en', 6, 'Spread the cream · Spread the cream gently over the set base without scraping it. Chill 30 minutes. It must not stick to your finger, or it will mix with the chocolate.'),
+  (11064, 'en', 7, 'Melt the chocolate · Warm 3 cm water in the saucepan over low heat. Set the heatproof bowl with the chocolate and 5 g butter over it, not touching the water, and stir until melted. A drop of water makes it stiffen. Take off the heat and cool 5 minutes.'),
+  (11064, 'en', 8, 'Pour the chocolate · When lukewarm but still flowing, pour it over the cream and tilt the tin quickly to spread. If hot, it melts the cream. Chill 1 hour.'),
+  (11064, 'en', 9, 'Cut and eat · Lift out by the parchment and leave 5 minutes at room temperature. Dip the knife in hot water, wipe and slowly cut into 6 pieces. Pressing hard while cold cracks the chocolate. It is very sweet, so 1–2 pieces each is plenty. Keep refrigerated up to 4 days. Check for wheat and milk allergies.'),
+  (11064, 'fr', 1, 'Préparer moule et beurre · Laissez les 25 g de beurre de la crème 30 min à température ambiante, jusqu’à ce que le doigt s’y enfonce. Tapissez le moule de papier dépassant de 5 cm des deux côtés. Il servira à démouler.'),
+  (11064, 'fr', 2, 'Écraser les biscuits · Mettez-les dans le sachet et roulez jusqu’à obtenir un gros sable. De gros morceaux feraient casser le fond. Mélangez avec noix de coco et cacao.'),
+  (11064, 'fr', 3, 'Faire le fond · Faites fondre les 30 g de beurre à feu doux et versez sur les miettes. Pressé dans la main, le mélange doit tenir comme du sable mouillé. Sinon, ajoutez 1 c. à café de beurre fondu. Tassez fermement dans le moule au dos d’une cuillère. Réfrigérez 20 min.'),
+  (11064, 'fr', 4, 'Faire la crème · Fouettez le beurre mou 1 min. Tamisez dessus sucre glace et poudre à crème et fouettez 2 min en ajoutant le lait par 1 c. à café. Vérifiez sur le paquet que la poudre se mange sans cuisson.'),
+  (11064, 'fr', 5, 'Ajuster la crème · Elle doit tomber lentement de la cuillère. Trop ferme, ajoutez ½ c. à café de lait ; trop liquide, 1 c. à soupe de sucre glace. Si le beurre fait des grains, tenez le bol 10 secondes dans l’eau tiède et fouettez.'),
+  (11064, 'fr', 6, 'Étaler la crème · Étalez-la doucement sur le fond pris, sans le gratter. Réfrigérez 30 min. Elle ne doit plus coller au doigt, sinon elle se mêlera au chocolat.'),
+  (11064, 'fr', 7, 'Fondre le chocolat · Chauffez 3 cm d’eau à feu doux. Posez dessus le bol avec chocolat et 5 g de beurre, sans toucher l’eau, et remuez. Une goutte d’eau le ferait durcir. Retirez du feu et laissez 5 min.'),
+  (11064, 'fr', 8, 'Verser le chocolat · Tiède mais encore fluide, versez-le sur la crème et inclinez vite le moule pour l’étaler. Trop chaud, il fait fondre la crème. Réfrigérez 1 h.'),
+  (11064, 'fr', 9, 'Couper et manger · Démoulez avec le papier et laissez 5 min à température ambiante. Passez le couteau sous l’eau chaude, essuyez et coupez lentement en 6 morceaux. Trop froid et trop pressé, le chocolat casse. C’est très sucré : 1 à 2 morceaux par personne suffisent. Se garde 4 jours au réfrigérateur. Vérifiez les allergies au blé et au lait.'),
+  (11065, 'en', 1, 'Slice the onions · Peel, halve and slice the onions an even 3 mm. Uneven slices burn, thin ones first. If your eyes sting, chill the onions 30 minutes before cutting.'),
+  (11065, 'en', 2, 'Soften the onions · Melt the butter with the oil in the pot over medium heat and add the onions and salt. Cover and cook 10 minutes, stirring every 3 minutes, until halved in volume and clear. Oil slows the butter from burning.'),
+  (11065, 'en', 3, 'Brown the onions · Uncover, add the sugar and cook 35–40 minutes on medium-low. Stir every 5 minutes at first and every 1 minute near the end. When brown sticks to the bottom, add water 1 tbsp at a time and scrape. They are ready when jammy and deep brown.'),
+  (11065, 'en', 4, 'Take your time · This step decides the flavor. High heat burns the outside and makes it bitter. Pick out black bits and lower the heat. If it all tastes bitter, it is better to start again.'),
+  (11065, 'en', 5, 'Add flour and wine · Sprinkle in the flour and stir 1 minute. Add the wine and boil 2–3 minutes, scraping the bottom, until almost gone. Without wine, use 60 ml stock and 1 tsp vinegar.'),
+  (11065, 'en', 6, 'Simmer the broth · Stir in the stock gradually so no lumps form, then add thyme, bay and pepper. Once boiling, simmer 20 minutes over low heat. Remove the thyme stems and bay leaf. Keep it slightly mild since the cheese is salty, adding salt only 1 pinch at a time.'),
+  (11065, 'en', 7, 'Toast the bread · Meanwhile preheat the oven to 220°C. Toast the baguette on the tray 5 minutes, turn and toast 2 minutes more until dry. Undried bread falls apart in the soup. Grate the cheese coarsely.'),
+  (11065, 'en', 8, 'Bake with cheese · Check the mark under the bowls to be sure they are ovenproof. Set them on the tray and fill with hot soup to 2 cm below the rim. Float 2 slices of bread in each, cover with cheese and bake 6–8 minutes at 220°C until bubbling with brown spots.'),
+  (11065, 'en', 9, 'Cool and eat · Lift out the whole tray with dry oven gloves and set it on a trivet. The bowls are extremely hot, so wait 5 minutes and do not touch the rims. Push bread and cheese into the broth with your spoon. Refrigerate leftover soup without bread within 2 hours.'),
+  (11065, 'fr', 1, 'Émincer les oignons · Pelez-les, coupez-les en deux et émincez régulièrement à 3 mm. Irréguliers, les plus fins brûlent d’abord. Si vos yeux piquent, mettez-les 30 min au réfrigérateur avant.'),
+  (11065, 'fr', 2, 'Faire fondre les oignons · Chauffez beurre et huile à feu moyen, ajoutez oignons et sel. Couvrez 10 min en remuant toutes les 3 min, jusqu’à ce qu’ils réduisent de moitié et soient translucides. L’huile retarde le brunissement du beurre.'),
+  (11065, 'fr', 3, 'Brunir les oignons · Découvrez, ajoutez le sucre et cuisez 35 à 40 min à feu moyen-doux. Remuez toutes les 5 min, puis toutes les 1 min vers la fin. Quand le fond brunit, ajoutez de l’eau par 1 c. à soupe et grattez. Ils sont prêts, brun foncé et confits.'),
+  (11065, 'fr', 4, 'Prendre son temps · Cette étape fait tout le goût. À feu vif, ils brûlent et deviennent amers. Retirez les morceaux noirs et baissez le feu. Si tout est amer, mieux vaut recommencer.'),
+  (11065, 'fr', 5, 'Ajouter farine et vin · Saupoudrez de farine et remuez 1 min. Versez le vin et laissez bouillir 2 à 3 min en grattant, jusqu’à ce qu’il ait presque disparu. Sans vin, prenez 60 ml de bouillon et 1 c. à café de vinaigre.'),
+  (11065, 'fr', 6, 'Mijoter le bouillon · Versez le bouillon peu à peu sans grumeaux, puis thym, laurier et poivre. À l’ébullition, comptez 20 min à feu doux. Retirez thym et laurier. Le fromage est salé : restez léger, en salant par 1 pincée.'),
+  (11065, 'fr', 7, 'Griller le pain · Pendant ce temps, préchauffez le four à 220 °C. Grillez la baguette 5 min sur la plaque, retournez et comptez 2 min, jusqu’à ce qu’elle soit sèche. Sinon, elle se défait. Râpez grossièrement le fromage.'),
+  (11065, 'fr', 8, 'Gratiner · Vérifiez sous les bols qu’ils vont au four. Posez-les sur la plaque et versez la soupe chaude jusqu’à 2 cm du bord. Mettez 2 tranches de pain par bol, couvrez de fromage et cuisez 6 à 8 min à 220 °C, jusqu’à ce que ça bouillonne et brunisse par endroits.'),
+  (11065, 'fr', 9, 'Laisser tiédir et manger · Sortez la plaque entière avec des gants secs et posez-la sur un dessous-de-plat. Les bols sont brûlants : attendez 5 min et ne touchez pas les bords. Enfoncez pain et fromage dans le bouillon. Réfrigérez le reste sans pain avant 2 h.'),
+  (11066, 'en', 1, 'Cut the ingredients · Cut the onion to 2 cm and the carrot into 2 cm thick pieces. Mince the garlic and cut the bacon to 1 cm. Wipe the mushrooms with a damp cloth and halve. Large pieces survive the long cooking.'),
+  (11066, 'en', 2, 'Prepare the beef · Do not wash the beef. Dry it completely and cut to 4 cm. Wet meat does not brown. Toss with half the salt, the pepper and flour. The flour thickens the sauce. Wash your hands and tools.'),
+  (11066, 'en', 3, 'Fry the bacon · Fry the bacon in the pot 5 minutes over medium to release its fat, then move to a plate. Leave only 1 tbsp fat. Browning the beef in it deepens the flavor.'),
+  (11066, 'en', 4, 'Brown the beef · Add the oil, heat to medium-high and put in the beef without touching. Work in two batches, 2 minutes a side, until deep brown. All at once, it lets out water and boils. Add to the bacon plate.'),
+  (11066, 'en', 5, 'Fry the vegetables · Lower to medium and fry the onion and carrot 5 minutes. Add the garlic and tomato paste and fry 1 minute. If the bottom starts to burn, add a little of the wine early.'),
+  (11066, 'en', 6, 'Boil the wine · Pour in the wine and scrape up the brown from the bottom. That is the flavor of the sauce. Boil uncovered 5 minutes to drive off the alcohol smell. Some alcohol remains, so for children or pregnant people use stock instead.'),
+  (11066, 'en', 7, 'Simmer slowly · Add the beef, bacon, stock, thyme and bay. Once boiling, lower to the smallest heat, cover and simmer 1 hour 45 minutes, stirring every 30 minutes. If the meat sticks out, add hot water 100 ml at a time. Hard boiling toughens it.'),
+  (11066, 'en', 8, 'Add mushrooms and check · Fry the mushrooms in the butter 5 minutes over medium-high, add to the pot and simmer 15 minutes more. The beef is ready when a fork splits it easily and its center holds 75°C or above for 1 minute. If tough, simmer 20 minutes more at a time. Time makes it tender.'),
+  (11066, 'en', 9, 'Adjust and serve · Remove bay and thyme and skim the fat. If thin, boil uncovered 5 minutes at a time, if thick add water 2 tbsp at a time. Season with the remaining salt. Eat with potatoes or baguette. It is even better the next day, so divide into shallow containers and refrigerate within 2 hours.'),
+  (11066, 'fr', 1, 'Couper les ingrédients · Coupez l’oignon sur 2 cm et la carotte en tronçons de 2 cm. Hachez l’ail et coupez le lard sur 1 cm. Essuyez les champignons avec un linge humide et coupez-les en deux. De gros morceaux tiennent mieux à la cuisson.'),
+  (11066, 'fr', 2, 'Préparer le bœuf · Ne le lavez pas, séchez-le bien et coupez-le sur 4 cm. Humide, il ne dore pas. Enrobez-le de la moitié du sel, du poivre et de la farine, qui épaissira la sauce. Lavez mains et ustensiles.'),
+  (11066, 'fr', 3, 'Rissoler le lard · Faites-le rendre son gras 5 min à feu moyen dans la cocotte, puis réservez. Ne gardez que 1 c. à soupe de gras. Il donnera du goût au bœuf.'),
+  (11066, 'fr', 4, 'Dorer le bœuf · Ajoutez l’huile, chauffez à feu moyen-vif et posez les morceaux sans qu’ils se touchent. En deux fois, comptez 2 min par face, jusqu’à un brun soutenu. Tout ensemble, la viande rend de l’eau et bout. Réservez avec le lard.'),
+  (11066, 'fr', 5, 'Sauter les légumes · Baissez à feu moyen et cuisez oignon et carotte 5 min. Ajoutez ail et concentré de tomate, 1 min. Si le fond brûle, versez déjà un peu de vin.'),
+  (11066, 'fr', 6, 'Bouillir le vin · Versez le vin et grattez le fond brun : c’est le goût de la sauce. Laissez bouillir 5 min à découvert pour chasser l’odeur d’alcool. Il en reste un peu : pour les enfants et les personnes enceintes, remplacez-le par du bouillon.'),
+  (11066, 'fr', 7, 'Mijoter longuement · Ajoutez bœuf, lard, bouillon, thym et laurier. À l’ébullition, baissez au plus doux, couvrez et comptez 1 h 45, en remuant toutes les 30 min. Si la viande dépasse, ajoutez de l’eau chaude par 100 ml. Une forte ébullition la durcit.'),
+  (11066, 'fr', 8, 'Ajouter les champignons et vérifier · Sautez-les 5 min au beurre à feu moyen-vif, mettez-les dans la cocotte et laissez encore 15 min. Le bœuf est prêt quand la fourchette le sépare facilement et que le centre reste à 75 °C ou plus pendant 1 min. S’il est dur, prolongez par 20 min : le temps l’attendrit.'),
+  (11066, 'fr', 9, 'Ajuster et servir · Retirez laurier et thym et dégraissez. Trop liquide, réduisez à découvert par 5 min ; trop épais, ajoutez de l’eau par 2 c. à soupe. Salez avec le reste. Servez avec pommes de terre ou baguette. Encore meilleur le lendemain : répartissez dans des boîtes plates et réfrigérez avant 2 h.'),
+  (11067, 'en', 1, 'About the dish · In Nice the vegetables are fried separately and then stewed together. Here they are sliced and baked on the sauce. The taste is similar and you do not have to stand at the stove for long.'),
+  (11067, 'en', 2, 'Slice the vegetables · Wash and slice the eggplant, zucchini and tomatoes 4 mm thick. Pick ones of similar width so they line up. With a mandoline always use the hand guard. Uneven slices leave the thick ones undercooked.'),
+  (11067, 'en', 3, 'Salt the slices · Sprinkle eggplant and zucchini with ½ tsp salt, wait 15 minutes and pat dry. Drawing out water keeps the dish from getting soggy. Do not salt the tomatoes.'),
+  (11067, 'en', 4, 'Fry the sauce vegetables · Meanwhile chop the onion and bell pepper to 5 mm and mince the garlic. Fry the onion and pepper in 1 tbsp olive oil 7 minutes on medium-low. Once soft, add the garlic and fry 1 minute.'),
+  (11067, 'en', 5, 'Simmer the sauce · Add the passata, ¼ tsp salt, sugar and thyme and simmer 5 minutes. A line drawn with the spatula should stay for a moment. If thin, simmer 2 minutes more. If sour, add 1 pinch sugar. Preheat the oven to 190°C.'),
+  (11067, 'en', 6, 'Arrange in the dish · Spread the sauce flat in the baking dish. Alternate eggplant, zucchini and tomato, slightly overlapping, standing them in circles from the outside in. A messy pattern tastes the same.'),
+  (11067, 'en', 7, 'Bake covered · Drizzle with 1 tbsp olive oil, add the pepper and cover tightly with foil. Bake 30 minutes at 190°C. The foil traps steam so the vegetables cook through.'),
+  (11067, 'en', 8, 'Bake uncovered · Lift the foil from the far side first to avoid the steam and bake 15–20 minutes more. It is ready when a knife slides into the eggplant and the edges are lightly brown. If the eggplant is spongy, cover and bake 10 minutes more.'),
+  (11067, 'en', 9, 'Rest and serve · Rest 10 minutes so the juices soak into the sauce. If bland, add salt 1 pinch at a time. Tear the basil over and eat with baguette. Spoon off extra water if there is a lot. Refrigerate leftovers within 2 hours and eat cold or reheated within 3 days.'),
+  (11067, 'fr', 1, 'Comprendre le plat · À Nice, on fait sauter chaque légume à part avant de tout mijoter. Ici, les rondelles cuisent au four sur la sauce, façon tian. Le goût est proche et l’on reste moins longtemps devant le feu.'),
+  (11067, 'fr', 2, 'Couper les légumes · Lavez et tranchez aubergine, courgette et tomates à 4 mm. Choisissez-les de même diamètre pour bien les aligner. Avec une mandoline, mettez toujours le protège-doigts. Irrégulières, les plus épaisses restent dures.'),
+  (11067, 'fr', 3, 'Saler les rondelles · Salez aubergine et courgette avec ½ c. à café de sel, attendez 15 min et essuyez. L’eau rendue ne détrempera pas le plat. Ne salez pas les tomates.'),
+  (11067, 'fr', 4, 'Sauter les légumes de la sauce · Pendant ce temps, coupez oignon et poivron à 5 mm et hachez finement l’ail. Cuisez oignon et poivron dans 1 c. à soupe d’huile 7 min à feu moyen-doux. Une fois tendres, ajoutez l’ail 1 min.'),
+  (11067, 'fr', 5, 'Mijoter la sauce · Ajoutez coulis, ¼ de c. à café de sel, sucre et thym et cuisez 5 min. Un trait à la spatule doit rester un instant. Trop liquide, comptez 2 min de plus. Trop acide, ajoutez 1 pincée de sucre. Préchauffez le four à 190 °C.'),
+  (11067, 'fr', 6, 'Disposer dans le plat · Étalez la sauce dans le plat. Alternez aubergine, courgette et tomate en les chevauchant, debout, en cercles de l’extérieur vers le centre. Même irrégulier, c’est aussi bon.'),
+  (11067, 'fr', 7, 'Cuire à couvert · Arrosez de 1 c. à soupe d’huile, poivrez et couvrez bien d’aluminium. Cuisez 30 min à 190 °C. La vapeur retenue cuit les légumes à cœur.'),
+  (11067, 'fr', 8, 'Cuire à découvert · Soulevez l’aluminium du côté opposé à vous pour éviter la vapeur et cuisez encore 15 à 20 min. C’est prêt quand un couteau entre sans effort dans l’aubergine et que les bords brunissent. Si elle est spongieuse, couvrez et comptez 10 min de plus.'),
+  (11067, 'fr', 9, 'Laisser reposer et servir · Attendez 10 min pour que le jus imprègne la sauce. Trop fade, salez par 1 pincée. Ajoutez le basilic déchiré et servez avec la baguette. S’il y a trop d’eau, retirez-la à la cuillère. Réfrigérez les restes avant 2 h et mangez-les sous 3 jours, froids ou réchauffés.'),
+  (11068, 'en', 1, 'Line the tin · Thaw the pastry as the packet says. While cold but bendable, lay it in the tin and press into the corners without stretching. Stretched pastry shrinks. Trim the excess, keep it, and patch any holes. Refrigerate 20 minutes.'),
+  (11068, 'en', 2, 'Preheat the oven · Heat the oven to 190°C for 15 minutes with the baking tray on the lower shelf. This helps prevent a soggy base. Prick the pastry base all over with a fork.'),
+  (11068, 'en', 3, 'Bake the shell first · Line the pastry with parchment and fill to the edges with weights. Bake 15 minutes on the hot tray. Lift out paper and weights carefully and bake 5–8 minutes more until the base is dry and light brown.'),
+  (11068, 'en', 4, 'Check for cracks · Press thin leftover pastry over any cracks, or the egg will leak. The weights are very hot, so cool them before putting away. Do not eat dried beans used as weights.'),
+  (11068, 'en', 5, 'Fry the bacon · Cut the bacon to 1 cm and fry in a dry pan 6–8 minutes over medium, until no pink remains and the edges are brown. Drain on paper towel. Too much fat makes the filling greasy and split.'),
+  (11068, 'en', 6, 'Mix the custard · Beat the eggs in a bowl, add the cream, salt, pepper and nutmeg and stir 30 seconds without making much foam. The bacon is salty, so add no more salt. The old Lorraine style has no cheese.'),
+  (11068, 'en', 7, 'Fill and bake · Scatter the bacon in the shell and pour in custard to 5 mm below the edge. Throw away any extra. Lower to 180°C and bake 25–30 minutes. If the rim browns too fast, wrap it in foil.'),
+  (11068, 'en', 8, 'Check it is set · Shake the tin gently: the edge should be firm and only the center wobble a little like jelly. The center should be 74°C or above. If it sloshes, bake 5 minutes more at a time. Overbaking makes it spongy.'),
+  (11068, 'en', 9, 'Cool and slice · Cool 15 minutes on a rack. Cut at once, the filling runs. Take out of the tin and cut into four with a serrated knife. Toss the salad with the oil and vinegar. Refrigerate within 2 hours and reheat the next day 10 minutes in a 160°C oven. Check for wheat, egg and milk allergies.'),
+  (11068, 'fr', 1, 'Foncer le moule · Décongelez la pâte selon le paquet. Froide mais souple, posez-la dans le moule et pressez jusque dans les angles sans l’étirer. Étirée, elle rétrécit. Coupez le surplus, gardez-le et bouchez les trous. Réfrigérez 20 min.'),
+  (11068, 'fr', 2, 'Préchauffer le four · Chauffez à 190 °C pendant 15 min avec la plaque en bas, pour éviter un fond détrempé. Piquez toute la pâte à la fourchette.'),
+  (11068, 'fr', 3, 'Précuire la pâte · Tapissez-la de papier et remplissez de billes jusqu’au bord. Cuisez 15 min sur la plaque chaude. Retirez avec soin papier et billes et comptez encore 5 à 8 min, jusqu’à ce que le fond soit sec et blond.'),
+  (11068, 'fr', 4, 'Vérifier les fissures · Bouchez-les avec un peu de pâte fine, sinon l’appareil fuit. Les billes sont brûlantes : laissez-les refroidir. Ne mangez pas les haricots utilisés comme poids.'),
+  (11068, 'fr', 5, 'Rissoler les lardons · Coupez-les sur 1 cm et cuisez-les 6 à 8 min à sec à feu moyen, jusqu’à ce qu’ils ne soient plus roses et que les bords brunissent. Égouttez sur de l’essuie-tout. Trop de gras rend la garniture lourde.'),
+  (11068, 'fr', 6, 'Préparer l’appareil · Battez les œufs, ajoutez crème, sel, poivre et muscade et remuez 30 secondes sans trop faire mousser. Les lardons sont salés : pas plus de sel. L’ancienne recette lorraine ne contient pas de fromage.'),
+  (11068, 'fr', 7, 'Garnir et cuire · Répartissez les lardons et versez l’appareil jusqu’à 5 mm du bord. Jetez l’excédent. Baissez à 180 °C et cuisez 25 à 30 min. Si le bord brunit trop vite, entourez-le d’aluminium.'),
+  (11068, 'fr', 8, 'Vérifier la cuisson · Secouez doucement : le bord est pris et seul le centre tremble un peu, comme une gelée. Le centre doit atteindre 74 °C ou plus. S’il est liquide, prolongez par 5 min. Trop cuite, la garniture devient spongieuse.'),
+  (11068, 'fr', 9, 'Laisser tiédir et couper · Attendez 15 min sur une grille, sinon la garniture coule. Démoulez et coupez en quatre au couteau à dents. Assaisonnez la salade d’huile et de vinaigre. Réfrigérez avant 2 h et réchauffez le lendemain 10 min au four à 160 °C. Vérifiez les allergies au blé, à l’œuf et au lait.'),
+  (11069, 'en', 1, 'Melt the butter · Microwave the 15 g butter in a small dish 20 seconds, then 10 seconds more at a time if needed. Let it cool to lukewarm. Take the milk out of the fridge early. If too cold, the butter hardens into grains.'),
+  (11069, 'en', 2, 'Mix the batter · Sift the flour, sugar and salt into the bowl and make a hollow. Add the eggs and mix from the center. Whisk in the milk in 4 parts. Starting thick keeps lumps away.'),
+  (11069, 'en', 3, 'Check the consistency · Stir in the melted butter. It should flow like thin cream. Strain out any lumps. If thick, add milk 1 tbsp at a time. Never taste raw flour batter.'),
+  (11069, 'en', 4, 'Rest · Cover and refrigerate 30 minutes. The flour soaks up liquid, so the crêpes turn soft and do not tear. Stir again to the bottom before using.'),
+  (11069, 'en', 5, 'Heat the pan · Heat the pan 2 minutes over medium. Dab a little butter on paper towel and wipe a thin film on. It is ready when a drop of water dances and vanishes. If the butter blackens, wipe it off and lower the heat.'),
+  (11069, 'en', 6, 'Spread the batter · Lift the pan off the heat, pour in 60 ml batter and swirl at once to spread it thinly. Do it within 5 seconds. Fill holes with a few drops of batter. The first one often fails, so treat it as practice for setting the heat.'),
+  (11069, 'en', 7, 'Cook and flip · Return to the heat for about 1 minute. When the top is dry and the edges brown and lift, slide in the spatula and flip. Cook 30 seconds more. It is done when no white batter is left and it has light brown patterns.'),
+  (11069, 'en', 8, 'Cook the rest · Stack on a plate under a clean cloth to keep them moist. Wipe on a little butter each time. You get about 8. If too thick use less batter, if they tear wait 15 seconds longer before flipping.'),
+  (11069, 'en', 9, 'Add lemon and sugar · While warm, sprinkle each with ¾ tsp sugar and ½ tsp lemon juice. Fold in half and in half again into a fan. That is 4 per person. Add sugar if sour, lemon if too sweet. Refrigerate leftovers and rewarm in a pan by the next day. Check for wheat, egg and milk allergies.'),
+  (11069, 'fr', 1, 'Fondre le beurre · Passez les 15 g de beurre 20 secondes au micro-ondes, puis par 10 secondes si besoin. Laissez tiédir. Sortez le lait du réfrigérateur à l’avance. Trop froid, il fait figer le beurre en grains.'),
+  (11069, 'fr', 2, 'Préparer la pâte · Tamisez farine, sucre et sel dans le saladier et creusez un puits. Ajoutez les œufs et mélangez depuis le centre. Versez le lait en 4 fois en fouettant. Une pâte d’abord épaisse évite les grumeaux.'),
+  (11069, 'fr', 3, 'Vérifier la consistance · Ajoutez le beurre fondu. La pâte doit couler comme une crème liquide. Filtrez les grumeaux. Trop épaisse, ajoutez du lait par 1 c. à soupe. Ne goûtez jamais la pâte crue.'),
+  (11069, 'fr', 4, 'Laisser reposer · Couvrez et réfrigérez 30 min. La farine absorbe le liquide : les crêpes sont souples et ne se déchirent pas. Remuez de nouveau jusqu’au fond.'),
+  (11069, 'fr', 5, 'Chauffer la poêle · Chauffez-la 2 min à feu moyen. Passez un voile de beurre avec de l’essuie-tout. C’est prêt quand une goutte d’eau danse et disparaît. Si le beurre noircit, essuyez et baissez le feu.'),
+  (11069, 'fr', 6, 'Étaler la pâte · Hors du feu, versez 60 ml de pâte et tournez aussitôt la poêle pour l’étaler finement. Faites-le en 5 secondes. Bouchez les trous de quelques gouttes. La première est souvent ratée : elle sert à régler le feu.'),
+  (11069, 'fr', 7, 'Cuire et retourner · Remettez sur le feu environ 1 min. Quand le dessus est sec et que les bords brunissent et se soulèvent, glissez la spatule et retournez. Comptez 30 secondes. C’est cuit quand il n’y a plus de pâte blanche et que des taches brun clair apparaissent.'),
+  (11069, 'fr', 8, 'Cuire le reste · Empilez sur une assiette sous un linge propre pour garder le moelleux. Beurrez finement à chaque fois. Vous en obtenez environ 8. Trop épaisses, versez moins ; si elles se déchirent, attendez 15 secondes de plus avant de retourner.'),
+  (11069, 'fr', 9, 'Ajouter citron et sucre · Encore chaudes, parsemez chacune de ¾ de c. à café de sucre et de ½ c. à café de jus de citron. Pliez deux fois en deux, en éventail. Comptez-en 4 par personne. Trop acide, ajoutez du sucre ; trop sucré, du citron. Réfrigérez les restes et réchauffez-les à la poêle le lendemain au plus tard. Vérifiez les allergies au blé, à l’œuf et au lait.');
