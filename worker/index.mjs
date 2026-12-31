@@ -7,6 +7,7 @@ import ranking from '../api/queries/ranking.sql';
 import foods from '../api/queries/foods.sql';
 import translation from '../api/queries/translation.sql';
 import recipe from '../api/queries/recipe.sql';
+import stepImages from '../api/queries/step_images.sql';
 import ingredients from '../api/queries/ingredients.sql';
 import related from '../api/queries/related.sql';
 import category from '../api/queries/category.sql';
@@ -118,9 +119,12 @@ async function checkCatalog(env, hostname) {
   }
 }
 
-async function lookup(db, id, term, translated) {
+// Tables added by later catalog versions are only read once that version is applied.
+async function lookup(db, id, term, version) {
+  const translated = version >= 14;
+  const illustrated = version >= 24;
   if (id === null) return (await db.prepare(foods).bind(term).all()).results;
-  const [row, items, relations, categories, common, steps, en, fr] = await db.batch([
+  const [row, items, relations, categories, common, steps, ...extra] = await db.batch([
     db.prepare('SELECT * FROM food WHERE id=?').bind(id),
     db.prepare(ingredients).bind(id),
     db.prepare(related).bind(id, id, id),
@@ -128,10 +132,13 @@ async function lookup(db, id, term, translated) {
     db.prepare(shared).bind(id, term),
     db.prepare(recipe).bind(id),
     ...(translated ? [db.prepare(translation).bind('en', id), db.prepare(translation).bind('fr', id)] : []),
+    ...(illustrated ? [db.prepare(stepImages).bind(id)] : []),
   ]);
   if (!row.results.length) return null;
+  const images = illustrated ? extra.pop() : undefined;
+  const [en, fr] = extra;
   return {
-    ...row.results[0], recipe: steps.results, english: en?.results ?? [], french: fr?.results ?? [], ingredients: items.results, related: relations.results,
+    ...row.results[0], recipe: steps.results, english: en?.results ?? [], french: fr?.results ?? [], step_images: images?.results ?? [], ingredients: items.results, related: relations.results,
     same_category: categories.results,
     shared: common.results.map(item => ({ ...item, ingredients: item.ingredients.split(',') })),
   };
@@ -158,7 +165,7 @@ export default {
       result = settings ? await old.rankingSettings() : await old.lookup(id, term);
       return result === null ? missing() : Response.json(result, { headers: { 'X-Plat-Storage': 'legacy' } });
     }
-    result = settings ? await env.DB.prepare(ranking).first() : await lookup(env.DB, id, term, Number(version) >= 14);
+    result = settings ? await env.DB.prepare(ranking).first() : await lookup(env.DB, id, term, Number(version));
     return result === null ? missing() : Response.json(result, {
       headers: { 'X-Plat-Storage': 'd1', 'X-Plat-Catalog-Version': version, 'Cache-Control': 'no-store' },
     });

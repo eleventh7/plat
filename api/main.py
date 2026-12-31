@@ -88,6 +88,7 @@ def food_detail(food_id: int, ingredient: str = ""):
         recipe = connection.execute(QUERIES["recipe"], (food_id,)).fetchall()
         english = connection.execute(QUERIES["translation"], ("en", food_id)).fetchall()
         french = connection.execute(QUERIES["translation"], ("fr", food_id)).fetchall()
+        step_images = connection.execute(QUERIES["step_images"], (food_id,)).fetchall()
         ingredients = connection.execute(
             QUERIES["ingredients"],
             (food_id,),
@@ -109,6 +110,7 @@ def food_detail(food_id: int, ingredient: str = ""):
         "recipe": [dict(step) for step in recipe],
         "english": [dict(step) for step in english],
         "french": [dict(step) for step in french],
+        "step_images": [dict(image) for image in step_images],
         "ingredients": [dict(i) for i in ingredients],
         "related": [dict(r) for r in related],
         "same_category": [dict(row) for row in same_category],

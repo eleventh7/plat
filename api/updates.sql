@@ -5056,3 +5056,33 @@ INSERT INTO recipe_step_translation(recipe_id, locale, step_no, instruction) VAL
   (11069, 'fr', 7, 'Cuire et retourner · Remettez sur le feu environ 1 min. Quand le dessus est sec et que les bords brunissent et se soulèvent, glissez la spatule et retournez. Comptez 30 secondes. C’est cuit quand il n’y a plus de pâte blanche et que des taches brun clair apparaissent.'),
   (11069, 'fr', 8, 'Cuire le reste · Empilez sur une assiette sous un linge propre pour garder le moelleux. Beurrez finement à chaque fois. Vous en obtenez environ 8. Trop épaisses, versez moins ; si elles se déchirent, attendez 15 secondes de plus avant de retourner.'),
   (11069, 'fr', 9, 'Ajouter citron et sucre · Encore chaudes, parsemez chacune de ¾ de c. à café de sucre et de ½ c. à café de jus de citron. Pliez deux fois en deux, en éventail. Comptez-en 4 par personne. Trop acide, ajoutez du sucre ; trop sucré, du citron. Réfrigérez les restes et réchauffez-les à la poêle le lendemain au plus tard. Vérifiez les allergies au blé, à l’œuf et au lait.');
+
+-- version 24
+-- Photos for single cooking steps. One file may illustrate the same action in several recipes.
+CREATE TABLE recipe_step_image (
+  recipe_id INTEGER NOT NULL,
+  step_no INTEGER NOT NULL CHECK(step_no > 0),
+  image_url TEXT NOT NULL,
+  source_name TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  PRIMARY KEY (recipe_id, step_no),
+  FOREIGN KEY (recipe_id, step_no) REFERENCES recipe_step(recipe_id, step_no) ON DELETE CASCADE
+);
+
+INSERT INTO recipe_step_image (recipe_id, step_no, image_url, source_name, source_url) VALUES
+  (11001, 1, '/images/steps/mix-flour-water.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11001, 2, '/images/steps/rest-dough.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11001, 4, '/images/steps/strain-stock.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11002, 2, '/images/steps/strain-stock.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11004, 2, '/images/steps/strain-stock.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11004, 4, '/images/steps/cube-tofu.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11009, 3, '/images/steps/gnocchi-dough.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11010, 1, '/images/steps/mix-flour-yeast.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11010, 3, '/images/steps/risen-dough.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11017, 1, '/images/steps/cube-tofu.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11028, 2, '/images/steps/risen-dough.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11029, 1, '/images/steps/rest-dough.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11029, 5, '/images/steps/roll-dough.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11031, 2, '/images/steps/risen-dough.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11065, 3, '/images/steps/brown-onions.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do'),
+  (11067, 5, '/images/steps/tomato-sauce.webp', '식품의약품안전처 조리식품의 레시피 DB', 'https://www.data.go.kr/data/15060073/openapi.do');
