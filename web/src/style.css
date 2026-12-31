@@ -205,6 +205,7 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
 .quick-group { display: flex; gap: 6px; }
 .quick-group:empty { display: none; }
 .quick-group + .quick-group { padding-left: 14px; border-left: 2px solid #ffffff80; }
+.quick-group:empty + .quick-group { padding-left: 0; border-left: 0; }
 .quick button {
   flex: none; display: flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 14px; scroll-snap-align: start;
   border: 0; border-radius: 999px; background: #fff; color: #163d56; font-size: 14px; font-weight: 700; white-space: nowrap;
