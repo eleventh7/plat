@@ -13,8 +13,9 @@ type Food = MapFood & { classification?: string; map_icon?: string; description:
 type CategoryMatch = { id: number; name: string; categories: string; lat: number; lng: number };
 type Shared = { id: number; name: string; lat: number; lng: number; ingredients: string[] };
 type RecipeStep = { title: string; materials: string; instruction: string };
+type StepImage = { step_no: number; image_url: string; source_name: string; source_url: string };
 type Translation = (RecipeStep & { description: string })[];
-type Detail = { recipe: RecipeStep[]; english?: Translation; french?: Translation; id: number; name: string; description: string; ingredients: { name: string; role: string }[]; same_category: CategoryMatch[]; shared: Shared[] };
+type Detail = { recipe: RecipeStep[]; english?: Translation; french?: Translation; step_images?: StepImage[]; id: number; name: string; description: string; ingredients: { name: string; role: string }[]; same_category: CategoryMatch[]; shared: Shared[] };
 type Collection = { type: 'FeatureCollection'; features: GeoPermissibleObjects[] };
 
 const root = document.querySelector<HTMLElement>('main')!;
@@ -932,6 +933,28 @@ function translatedRecipe(detail: Detail) {
   if (steps?.length && steps.length === detail.recipe.length) return steps;
 }
 
+function stepPhoto(photo: StepImage, alt: string) {
+  const figure = html('figure');
+  const image = html('img');
+  image.width = 720;
+  image.height = 480;
+  image.loading = 'lazy';
+  image.alt = alt;
+  image.src = photo.image_url;
+  image.addEventListener('error', () => figure.remove());
+  const caption = html('figcaption', '', '참고 사진');
+  const source = html('a');
+  source.lang = locale;
+  source.href = photo.source_url;
+  source.target = '_blank';
+  source.rel = 'noopener';
+  source.textContent = t(photo.source_name);
+  caption.lang = locale;
+  caption.append(' · ', source);
+  figure.append(image, caption);
+  return figure;
+}
+
 function recipeButton(detail: Detail, food?: Food) {
   const translation = translatedRecipe(detail);
   const button = html('button', 'recipe-button', '레시피 보기');
@@ -965,7 +988,14 @@ function recipeButton(detail: Detail, food?: Food) {
     for (const row of steps[0].materials.split('\n')) materials.append(recipeLine('p', row));
     prep.append(materials);
     const list = html('ol');
-    for (const step of steps) list.append(recipeLine('li', step.instruction));
+    // Older cached details have no step photos.
+    const photos = new Map((detail.step_images ?? []).map(photo => [photo.step_no, photo]));
+    steps.forEach((step, index) => {
+      const line = recipeLine('li', step.instruction);
+      const photo = photos.get(index + 1);
+      if (photo) line.append(stepPhoto(photo, line.querySelector('strong')?.textContent ?? ''));
+      list.append(line);
+    });
     article.replaceChildren(prep, html('h3', '', '조리 순서'), list);
     recipeDialog.showModal();
     article.scrollTop = 0;

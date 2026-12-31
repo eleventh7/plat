@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { migrate, parseUpdates } from './migrations.mjs';
 
@@ -64,6 +64,16 @@ for (const { id } of db.prepare('SELECT id FROM food').all()) {
     assert.equal(step.step_no, index + 1);
     assert.ok(step.materials.trim() && step.instruction.trim());
   });
+}
+const stepImages = db.prepare(file('queries/step_images'));
+const photos = db.prepare('SELECT id FROM food').all().flatMap(({ id }) => stepImages.all(id));
+assert.ok(photos.length);
+assert.equal(photos.length, db.prepare('SELECT count(*) AS n FROM recipe_step_image').get().n);
+for (const photo of photos) {
+  assert.ok(photo.source_name.trim() && photo.source_url.startsWith('https://'));
+  for (const folder of ['public', 'dist']) {
+    assert.ok(existsSync(new URL('../web/' + folder + photo.image_url, import.meta.url)), folder + photo.image_url);
+  }
 }
 const search = db.prepare(file('queries/foods'));
 const found = term => search.all(term).map(food => food.name);

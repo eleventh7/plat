@@ -358,3 +358,7 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
 #recipe li::before { position: absolute; top: 18px; left: 0; }
 #recipe strong { display: block; color: #085d53; }
 #recipe p + p { margin-top: 14px; }
+#recipe figure { margin: 12px 0 0; max-width: 440px; }
+#recipe figure img { display: block; float: none; width: 100%; height: auto; aspect-ratio: 3 / 2; margin: 0; }
+#recipe figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: #4d6670; }
+#recipe figcaption a { color: inherit; }

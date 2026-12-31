@@ -450,5 +450,7 @@
   "렌": ["Rennes", "レンヌ", "雷恩", "Rennes"],
   "콩나물": ["Soybean sprouts", "大豆もやし", "黄豆芽", "Pousses de soja"],
   "표고버섯": ["Shiitake", "しいたけ", "香菇", "Shiitaké"],
-  "고사리": ["Bracken fern", "わらび", "蕨菜", "Fougère aigle"]
+  "고사리": ["Bracken fern", "わらび", "蕨菜", "Fougère aigle"],
+  "참고 사진": ["Reference photo", "参考写真", "参考照片", "Photo de référence"],
+  "식품의약품안전처 조리식품의 레시피 DB": ["Korean Ministry of Food and Drug Safety, Recipe DB", "韓国食品医薬品安全処 レシピDB", "韩国食品医药品安全处 食谱数据库", "Ministère coréen de la Sécurité alimentaire et pharmaceutique, base de recettes"]
 }
