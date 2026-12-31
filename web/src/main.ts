@@ -36,6 +36,7 @@ const brand = document.querySelector<HTMLElement>('.brand')!;
 const controls = document.querySelector<HTMLElement>('#map-controls')!;
 const zoomInButton = document.querySelector<HTMLButtonElement>('#zoom-in')!;
 const zoomOutButton = document.querySelector<HTMLButtonElement>('#zoom-out')!;
+const locateButton = document.querySelector<HTMLButtonElement>('#locate')!;
 const container = document.querySelector<HTMLElement>('#map')!;
 const placeHint = document.querySelector<HTMLElement>('#place-hint')!;
 const ns = 'http://www.w3.org/2000/svg';
@@ -93,6 +94,9 @@ let land: SVGGElement;
 let placeLabels: SVGGElement;
 let lines: SVGGElement;
 let markers: SVGGElement;
+let hereMark: SVGGElement;
+/** Where the user is, once they asked for it. It stays in this page and is never sent anywhere. */
+let here: { lng: number; lat: number } | undefined;
 let behavior: ZoomBehavior<SVGSVGElement, unknown>;
 let transform: ZoomTransform = zoomIdentity;
 let cameraTarget: ZoomTransform | undefined;
@@ -293,6 +297,40 @@ function zoomBy(factor: number) {
   const [px, py] = base.invert([cx, cy]);
   const k = clamp(base.k * factor, minZoom, MAX_ZOOM);
   moveTo(zoomIdentity.translate(cx, cy).scale(k).translate(-px, -py), true, undefined, true);
+}
+// Close enough to name the city in the middle, far enough out to show the dishes around it.
+const HERE_ZOOM = 20;
+let locateId = 0;
+function locate() {
+  if (!svg) return;
+  const attempt = ++locateId;
+  const ticket = requestId;
+  const fail = (text: string) => {
+    locateButton.removeAttribute('aria-busy');
+    const message = errorMessage = t(text);
+    updateStatus();
+    window.setTimeout(() => { if (errorMessage === message) { errorMessage = ''; updateStatus(); } }, 7000);
+  };
+  if (!navigator.geolocation || !window.isSecureContext) { fail('이 브라우저에서는 현재 위치를 쓸 수 없어요'); return; }
+  locateButton.setAttribute('aria-busy', 'true');
+  navigator.geolocation.getCurrentPosition(({ coords }) => {
+    if (attempt !== locateId) return;
+    locateButton.removeAttribute('aria-busy');
+    here = { lng: coords.longitude, lat: coords.latitude };
+    errorMessage = '';
+    // A dish or search chosen while waiting keeps the map; the dot is drawn all the same.
+    if (ticket === requestId) {
+      const [cx, cy] = centerOf(visibleRect());
+      const [x, y] = project(here.lng, here.lat);
+      moveTo(zoomIdentity.translate(cx, cy).scale(Math.max(transform.k, HERE_ZOOM)).translate(-x, -y));
+    }
+    drawOverlay();
+    announce(`${t('현재 위치')} · ${describePlace(places, here.lng, here.lat, locale, t)}`);
+  }, error => {
+    if (attempt !== locateId) return;
+    fail(error.code === error.PERMISSION_DENIED ? '위치 권한이 꺼져 있어요. 브라우저 설정에서 허용해 주세요'
+      : '현재 위치를 찾지 못했어요. 잠시 후 다시 눌러 주세요');
+  }, { timeout: 10000, maximumAge: 60000 });
 }
 function openCluster(cluster: Cluster<Food>) {
   if (cluster.country) { applyFilter(kind, cluster.foods[0].country); return; }
@@ -626,6 +664,7 @@ function paint(): boolean {
     const text = node.group.lastElementChild!;
     text.setAttribute('x', node.dx.toFixed(1)); text.setAttribute('y', node.dy.toFixed(1));
   }
+  if (here) hereMark.setAttribute('transform', `translate(${transform.apply(project(here.lng, here.lat)).map(v => v.toFixed(2)).join()})`);
   drawLines();
   return moving;
 }
@@ -1285,7 +1324,10 @@ async function initializeMap() {
   const outlined = outlineGroup('korea-outline');
   for (const feature of korea.features) addOutline(outlined, feature);
   centreLand();
-  svg.append(land, placeLabels, lines, markers); container.append(svg);
+  // Above the photos: a dish of the user's own city would otherwise hide the dot.
+  hereMark = element('g'); hereMark.classList.add('here'); hereMark.setAttribute('aria-hidden', 'true');
+  for (const r of ['15', '7']) { const dot = element('circle'); dot.setAttribute('r', r); hereMark.append(dot); }
+  svg.append(land, placeLabels, lines, markers, hereMark); container.append(svg);
   behavior = zoom<SVGSVGElement, unknown>().scaleExtent([minZoom, MAX_ZOOM])
     .interpolate(cameraPath)
     .filter(event => {
@@ -1367,6 +1409,7 @@ document.addEventListener('keydown', event => {
 container.addEventListener('click', event => {
   if (event.target instanceof Element && !event.target.closest('g[data-food-ids], button')) closePanel();
 });
+locateButton.addEventListener('click', locate);
 zoomInButton.addEventListener('click', () => zoomBy(1.6));
 zoomOutButton.addEventListener('click', () => zoomBy(1 / 1.6));
 document.querySelector<HTMLButtonElement>('#zoom-home')!.addEventListener('click', () => showFoods());

@@ -37,6 +37,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid #f6a954; outline-
 .food-marker.leaving, .food-cluster.leaving { opacity: 0; transition: opacity .16s; pointer-events: none; }
 @keyframes appear { from { opacity: 0; } }
 .food-marker:not(.leaving), .food-cluster:not(.leaving) { pointer-events: auto; }
+.here { pointer-events: none; }
+.here:not([transform]) { display: none; }
+.here circle { fill: #1a73e8; stroke: #fff; stroke-width: 2.5; }
+.here circle:first-child { fill: #1a73e833; stroke: none; }
 .food-marker foreignObject, .food-cluster foreignObject { overflow: visible; }
 
 /* Food markers */
@@ -139,7 +143,9 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
 
 /* Zoom controls and hint */
 .map-controls {
-  position: absolute; right: 26px; bottom: 72px; display: flex; flex-direction: column; gap: 6px;
+  /* One column from the right edge; where it would reach the search bar or the filters, another starts beside it. */
+  position: absolute; right: 26px; bottom: 72px; max-height: calc(100% - 224px); display: grid; gap: 6px; direction: rtl;
+  grid-auto-flow: column; grid-template-rows: repeat(auto-fit, 44px); justify-items: start;
 }
 .map-controls button {
   width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 11px;
@@ -147,6 +153,8 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
   box-shadow: 0 6px 18px #09203855;
 }
 .map-controls button:hover { background: #fdf1e0; }
+#locate { color: #1a5fc4; }
+#locate[aria-busy=true] svg { animation: appear .7s ease-in-out infinite alternate; }
 .map-controls button[aria-disabled="true"] { opacity: .45; cursor: default; }
 .status {
   position: absolute; right: 26px; bottom: 22px; max-width: 420px; background: #112b41e8; border-radius: 10px;
@@ -155,6 +163,8 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
 .status:empty { display: none; }
 
 @media (max-width: 650px) {
+  /* Zoomed displays leave little height; the bottom sheet must still end on the screen. */
+  main { min-height: 0; }
   .topbar { top: 10px; left: 12px; right: 12px; display: block; }
   .brand { display: inline-block; font-size: 18px; margin: 0 0 8px; padding: 6px 11px 7px; border-radius: 12px; }
   .brand small { font-size: 12px; }
@@ -190,7 +200,9 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
     font-size: 12px; line-height: 1.3;
   }
   .panel[hidden] ~ .status { left: 12px; right: auto; bottom: 12px; height: auto; padding: 10px 14px; border-radius: 12px; background: #fff; }
-  .map-controls { right: 12px; bottom: calc(var(--sheet-h) + 12px); }
+  .panel[hidden] ~ .status.error { right: 68px; }
+  .map-controls { right: 12px; bottom: calc(var(--sheet-h) + 12px); max-height: calc(100% - var(--sheet-h) - 194px); }
+  .detail .map-controls { max-height: calc(100% - var(--sheet-h) - 146px); }
 }
 @media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
   .panel.settling { transition: max-height .22s ease-out; }
@@ -262,6 +274,7 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
   .detail-head > div { flex: 1; min-width: 0; }
   .detail-photo { flex: none; width: 64px; height: 64px; margin: 0; }
   .detail-head + p { margin: 6px 0; }
+  .detail-head .eyebrow { letter-spacing: 0; }
   .panel .recipe-button { margin: 4px 0 0; }
   .related { margin: 12px 0; }
   .related-list {
@@ -284,12 +297,16 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
   .panel-tabs button { padding: 10px 0; }
 }
 
-.map-controls { align-items: flex-end; }
 #all-foods, .recipe-button {
   background: #08695e; color: white; width: auto; padding: 0 14px; min-height: 42px;
   border: 0; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
 }
 .recipe-button { width: 100%; margin: 10px 0 14px; }
+/* On a short panel the button waits at its lower edge until the text above it has been read. */
+.panel .recipe-button { position: sticky; bottom: -12px; z-index: 1; min-height: 48px; font-size: 15px; box-shadow: 0 8px 0 6px #fff, 0 -4px 8px 5px #fff; }
+@media (max-width: 650px) {
+  .panel .recipe-button { bottom: -6px; }
+}
 #all-foods:hover, .recipe-button:hover { background: #055047; }
 #recipe {
   width: min(720px, 92vw); max-width: none; max-height: 88dvh; padding: 0;
@@ -329,9 +346,15 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
 .map-controls button { pointer-events: auto; }
 @media (max-height: 559px) and (min-width: 651px) {
   main { min-height: 0; }
-  .map-controls { bottom: 12px; }
+  .map-controls { bottom: 12px; max-height: calc(100% - 164px); }
   .panel { bottom: 12px; max-height: calc(100dvh - 112px); }
   .context { bottom: 12px; }
+  /* The panel reaches up to the logo here, and a wide photo would leave no room for the dish's name. */
+  .panel:not([hidden]) ~ .place-hint { display: none; }
+  .detail-head { display: flex; align-items: center; gap: 12px; }
+  .detail-head > div { flex: 1; min-width: 0; }
+  .detail-photo { flex: none; width: 64px; height: 64px; margin: 0; }
+  .panel-body { padding-top: 6px; }
   .status:not(.error, .busy) { display: none; }
 }
 
