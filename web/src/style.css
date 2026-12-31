@@ -234,6 +234,8 @@ p { line-height: 1.6; font-size: 14px; color: #536575; margin: 8px 0; }
   /* Beside a selected dish the map above the sheet belongs to the linked foods. */
   .detail .quick { display: none; }
   .context { left: 12px; bottom: 12px; max-width: calc(100vw - 80px); }
+  /* An error sits above the chip, not on top of it. */
+  .panel[hidden] ~ .context:not([hidden]) ~ .status { bottom: 74px; right: 68px; }
 }
 .install-button { width: 100%; margin: 0 0 12px; padding: 10px; border: 0; border-radius: 12px; background: #163f58; color: #fff; font-weight: 700; cursor: pointer; }
 .install-button:hover { background: #20536f; }
