@@ -1025,47 +1025,33 @@ function applyFilter(nextKind: string, nextCountry: string) {
   drawOverlay();
   announce(searchLabel() ? `${searchLabel()} · ${foods.length}` : t('초기화'));
 }
+/** Kinds only. A country is chosen by its name on the map or by searching for it. */
 function renderQuick() {
-  const source = base.length ? base : allFoods;
-  const count = (names: (food: Food) => Iterable<string>, foods: Food[]) => {
+  const count = (foods: Food[]) => {
     const totals = new Map<string, number>();
-    for (const food of foods) for (const name of names(food)) totals.set(name, (totals.get(name) ?? 0) + 1);
+    for (const food of foods) for (const name of kindsOf(food)) totals.set(name, (totals.get(name) ?? 0) + 1);
     return totals;
   };
-  // The most common kinds and countries of the catalogue keep their place; each group counts within the other.
-  const order = (totals: Map<string, number>) => [...totals].sort((a, b) => b[1] - a[1]);
-  const kinds = order(count(kindsOf, allFoods)).filter(([, total]) => total >= MIN_KIND).map(([name]) => name);
-  const countries = order(count(food => [food.country], allFoods)).map(([name]) => name);
-  const kindTotals = count(kindsOf, source.filter(food => matchesFilter(food, '', country)));
-  const countryTotals = count(food => [food.country], source.filter(food => matchesFilter(food, kind, '')));
-  const focused = quick.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.filter : undefined;
+  // The most common kinds of the catalogue keep their place, whatever is counted.
+  const kinds = [...count(allFoods)].filter(([, total]) => total >= MIN_KIND).sort((a, b) => b[1] - a[1]);
+  const totals = count((base.length ? base : allFoods).filter(food => matchesFilter(food, '', country)));
+  const focused = quick.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.kind : undefined;
   const { scrollLeft } = quick;
-  const group = (label: string, names: string[], totals: Map<string, number>, chosen: string,
-    nameOf: (name: string) => string, choose: (name: string) => void) => {
-    const box = html('div', 'quick-group');
-    box.setAttribute('role', 'group');
-    box.setAttribute('aria-label', t(label));
-    for (const name of names) {
-      const on = name === chosen;
-      if (!on && !totals.get(name)) continue;
-      const button = html('button');
-      button.type = 'button';
-      button.dataset.filter = `${label} ${name}`;
-      button.setAttribute('aria-pressed', String(on));
-      const total = html('small'); total.textContent = String(totals.get(name) ?? 0);
-      button.append(nameOf(name), total);
-      button.addEventListener('click', () => choose(on ? '' : name));
-      box.append(button);
-    }
-    return box;
-  };
-  quick.replaceChildren(
-    group('종류', kinds, kindTotals, kind, kindName, name => applyFilter(name, country)),
-    group('나라', countries, countryTotals, country, t, name => applyFilter(kind, name)),
-  );
-  quick.hidden = !allFoods.length;
+  const buttons = kinds.filter(([name]) => name === kind || totals.has(name)).map(([name]) => {
+    const on = name === kind;
+    const button = html('button');
+    button.type = 'button';
+    button.dataset.kind = name;
+    button.setAttribute('aria-pressed', String(on));
+    const total = html('small'); total.textContent = String(totals.get(name) ?? 0);
+    button.append(kindName(name), total);
+    button.addEventListener('click', () => applyFilter(on ? '' : name, country));
+    return button;
+  });
+  quick.replaceChildren(...buttons);
+  quick.hidden = !buttons.length;
   quick.scrollLeft = scrollLeft;
-  if (focused) Array.from(quick.querySelectorAll('button')).find(button => button.dataset.filter === focused)?.focus({ preventScroll: true });
+  if (focused) buttons.find(button => button.dataset.kind === focused)?.focus({ preventScroll: true });
   uiRects.clear();
 }
 quick.addEventListener('wheel', event => {
@@ -1083,7 +1069,7 @@ function renderList(foods: Food[], heading?: () => string, note?: string) {
   } else {
     nodes.push(html('span', 'eyebrow', 'WORLD FOOD ATLAS'), html('h1', '', '오늘은 무엇을 먹을까.'),
       html('p', 'atlas-intro', '그 작은 고민이 설레는 여행이 되도록.'),
-      html('p', '', '지도 위의 음식 사진을 누르면 관련 음식이 연결됩니다. 나라를 선택해 지도를 확대해 보세요.'));
+      html('p', '', '지도 위의 음식 사진을 누르면 관련 음식이 연결됩니다. 나라 이름을 누르면 그 나라 음식만 볼 수 있어요.'));
   }
   if (!heading && canInstall()) nodes.push(installButton());
   const items = html('div', 'food-list'); items.id = 'food-list';
