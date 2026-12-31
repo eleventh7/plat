@@ -1,7 +1,7 @@
-import { t, locale, label as translate, searchKey, matchesName, setupLanguage } from './language';
+import { t, locale, label as translate, searchKey, searchName, matchesName, setupLanguage } from './language';
 import { Interest, type RankingSettings } from './interest';
 import './style.css';
-import { layoutFoodMarkers, SPREAD_ZOOM, type Cluster, type MapFood, type MapLayout, type Rect, type Slot } from './map-layout';
+import { layoutFoodMarkers, CAPTION_GAP, CAPTION_HEIGHT, SPREAD_ZOOM, type Caption, type Cluster, type MapFood, type MapLayout, type Rect, type Slot } from './map-layout';
 import { describePlace, referencePlaces, type Place } from './places';
 import { canInstall, install, startPwa } from './pwa';
 import { geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo';
@@ -22,6 +22,12 @@ const panel = document.querySelector<HTMLElement>('#panel')!;
 const panelBody = document.querySelector<HTMLElement>('#panel-body')!;
 const openPanel = document.querySelector<HTMLButtonElement>('#open-panel')!;
 const sheetToggle = document.querySelector<HTMLButtonElement>('#sheet-toggle')!;
+const sheetGrab = document.querySelector<HTMLButtonElement>('#sheet-grab')!;
+const quick = document.querySelector<HTMLElement>('#quick')!;
+const context = document.querySelector<HTMLElement>('#context')!;
+const contextOpen = document.querySelector<HTMLButtonElement>('#context-open')!;
+const resetButton = document.querySelector<HTMLButtonElement>('#all-foods')!;
+const announcer = document.querySelector<HTMLElement>('#announce')!;
 const status = document.querySelector<HTMLElement>('#status')!;
 const input = document.querySelector<HTMLInputElement>('#ingredient')!;
 const form = document.querySelector<HTMLFormElement>('#search-form')!;
@@ -32,10 +38,15 @@ const zoomOutButton = document.querySelector<HTMLButtonElement>('#zoom-out')!;
 const container = document.querySelector<HTMLElement>('#map')!;
 const placeHint = document.querySelector<HTMLElement>('#place-hint')!;
 const ns = 'http://www.w3.org/2000/svg';
-const MIN_ZOOM = 5;
 const MAX_ZOOM = 300;
+// The whole world is about 974 units wide. Small screens may zoom out further to fit it.
+const WORLD = 974;
+let minZoom = 1;
+// Below this the countries are so close together that their photos drift onto other continents.
+const HOME_ZOOM = 0.8;
 // The finer outlines are fetched on the first zoom in, and take over from the simple ones here.
 const DETAIL_ZOOM = 10;
+const DETAIL_FETCH_ZOOM = 5.25;
 const KOREA: [[number, number], [number, number]] = [[125.9, 33.2], [129.6, 38.6]];
 const narrow = window.matchMedia('(max-width:650px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -65,12 +76,17 @@ function setMatches(foods: Food[], selectedId?: number) {
 }
 
 function overviewMode(k = transform.k) {
-  return k < COUNTRY_DETAIL_ZOOM &&
+  // A selected food always shows every food it is linked to.
+  return !active && k < COUNTRY_DETAIL_ZOOM &&
     visibleFoods.some(f => f.country !== visibleFoods[0].country);
 }
 
 let active: Detail | undefined;
 let query = '';
+/** What the search found, before the quick filters narrow it down. */
+let base: Food[] = [];
+let kind = '';
+let country = '';
 let svg: SVGSVGElement;
 let land: SVGGElement;
 let placeLabels: SVGGElement;
@@ -133,12 +149,15 @@ function uiRect(node: Element): Rect {
 }
 /** UI drawn on top of the map. Markers are laid out around these. */
 function obstacles(): Rect[] {
-  return [brand, form, panel, ...Array.from(controls.children), status, placeHint].map(uiRect).filter(r => r.right > r.left && r.bottom > r.top);
+  const rects = [brand, form, quick, panel, context, ...Array.from(controls.children), status, placeHint].map(uiRect).filter(r => r.right > r.left && r.bottom > r.top);
+  // On phones a photo beside the logo would be cut off from the map by the search bar.
+  if (narrow.matches) rects.push({ left: 0, top: 0, right: width, bottom: uiRect(form).bottom });
+  return rects;
 }
 /** The part of the map the panel and the search bar leave uncovered. */
 function visibleRect(): Rect {
   const full = { left: 0, top: 0, right: width, bottom: height };
-  const top = uiRect(form).bottom + 8;
+  const top = Math.max(uiRect(form).bottom, uiRect(quick).bottom) + 8;
   if (panel.hidden) return { ...full, top };
   const sheet = uiRect(panel);
   const rect = narrow.matches
@@ -165,7 +184,7 @@ function cameraPath(a: View, b: View): (t: number) => View {
       return [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p, w];
     };
   }
-  const widest = Math.max(width, height) / MIN_ZOOM;
+  const widest = Math.max(width, height) / minZoom;
   const peak = Math.min(widest, Math.max(a[2], b[2], Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.9));
   const rise = Math.max(0, Math.log(peak) - (from + to) / 2);
   const widthAt = (t: number) =>
@@ -205,7 +224,7 @@ function onWheel(event: WheelEvent) {
   event.preventDefault();
   const unit = event.deltaMode === 1 ? 0.05 : event.deltaMode ? 1 : 0.002;
   const delta = -event.deltaY * unit * (event.ctrlKey ? 10 : 1);
-  const k = clamp((wheel?.k ?? transform.k) * 2 ** delta, MIN_ZOOM, MAX_ZOOM);
+  const k = clamp((wheel?.k ?? transform.k) * 2 ** delta, minZoom, MAX_ZOOM);
   const base = container.getBoundingClientRect();
   const [x, y] = [event.clientX - base.left, event.clientY - base.top];
   select(svg).interrupt();
@@ -247,35 +266,46 @@ function fitInside(rect: Rect, points: [number, number][], minK: number, maxK: n
 function showFoods(animate = true) {
   expanded = new Set();
   expandedArmed = false;
+  if (active && visibleFoods.length === 1) { focusFood(visibleFoods[0], animate); return; }
   const points = visibleFoods.length ? visibleFoods.map(f => project(f.lng, f.lat))
     : KOREA.map(([lng, lat]) => project(lng, lat));
-  const fitted = fitTransform(points, MIN_ZOOM, 30, 58, 60);
-  // A midpoint between distant countries can leave every photo off screen.
-  if (fitted.k === MIN_ZOOM && representatives.length) {
+  const lowest = active || searchLabel() ? minZoom : Math.max(minZoom, HOME_ZOOM);
+  const fit = () => fitTransform(points, lowest, active ? 45 : 30, narrow.matches ? 44 : 70, 60);
+  const area = visibleRect();
+  const missing = (view: ZoomTransform) => points.map(p => view.apply(p))
+    .some(([x, y]) => x < area.left || x > area.right || y < area.top || y > area.bottom);
+  let fitted = fit();
+  // Where not everything fits, a midpoint between distant countries could show nothing at all.
+  // Stay with the main food and leave out the places farthest from it.
+  if (representatives.length) {
     const anchor = representatives.find(f => f.id === active?.id) ??
       representatives.reduce((best, f) => f.map_priority > best.map_priority ? f : best);
-    moveTo(fitTransform([project(anchor.lng, anchor.lat)], MIN_ZOOM, MIN_ZOOM, 0, 0), animate);
-  } else moveTo(fitted, animate);
+    const [x, y] = project(anchor.lng, anchor.lat);
+    points.sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y));
+    while (points.length > 1 && missing(fitted)) { points.pop(); fitted = fit(); }
+  }
+  moveTo(fitted, animate);
 }
 function zoomBy(factor: number) {
   const base = cameraTarget ?? transform;
   const [cx, cy] = centerOf(visibleRect());
   const [px, py] = base.invert([cx, cy]);
-  const k = clamp(base.k * factor, MIN_ZOOM, MAX_ZOOM);
+  const k = clamp(base.k * factor, minZoom, MAX_ZOOM);
   moveTo(zoomIdentity.translate(cx, cy).scale(k).translate(-px, -py), true, undefined, true);
 }
 function openCluster(cluster: Cluster<Food>) {
+  if (cluster.country) { applyFilter(kind, cluster.foods[0].country); return; }
   const foods = cluster.foods;
   const points = foods.map(food => project(food.lng, food.lat));
-  const needed = clamp(Math.max(SPREAD_ZOOM, ...foods.map(food => food.map_min_zoom ?? 18)), MIN_ZOOM, MAX_ZOOM);
-  const fitted = fitTransform(points, MIN_ZOOM, MAX_ZOOM, 90, 80);
+  const needed = clamp(Math.max(SPREAD_ZOOM, ...foods.map(food => food.map_min_zoom ?? 18)), minZoom, MAX_ZOOM);
+  const fitted = fitTransform(points, minZoom, MAX_ZOOM, 90, 80);
   const samePlace = fitted.k >= MAX_ZOOM || Math.hypot(
     Math.max(...points.map(p => p[0])) - Math.min(...points.map(p => p[0])),
     Math.max(...points.map(p => p[1])) - Math.min(...points.map(p => p[1])),
   ) * needed < 60;
   if (!samePlace) {
     // Several places: zoom until they separate; the next badges can be opened in turn.
-    const k = clamp(Math.max(Math.min(fitted.k, needed), transform.k * 1.5), MIN_ZOOM, MAX_ZOOM);
+    const k = clamp(Math.max(Math.min(fitted.k, needed), transform.k * 1.5), minZoom, MAX_ZOOM);
     moveTo(fitTransform(points, k, k, 90, 80));
     return;
   }
@@ -287,7 +317,8 @@ function openCluster(cluster: Cluster<Food>) {
   } else {
     // Too many for one spot on the map: list them in the panel instead.
     moveTo(fitTransform(points, k, k, 0, 0));
-    renderList(foods, `${cluster.label.replace(/\s*\d+$/, '')} 음식 ${foods.length}개`, '한 곳에 모여 있는 음식이에요. 목록에서 골라 보세요.');
+    renderList(foods, () => locale === 'ko' ? `${cluster.label.replace(/\s*\d+$/, '')} 음식 ${foods.length}개`
+      : t('음식 목록') + ' · ' + foods.length, '한 곳에 모여 있는 음식이에요. 목록에서 골라 보세요.');
     setSheet(true);
   }
 }
@@ -297,7 +328,7 @@ function position(food: Food): [number, number] {
   return transform.apply(project(food.lng, food.lat));
 }
 function applyHighlight() {
-  document.querySelectorAll<HTMLElement>('.food-row[data-food-id]').forEach(row =>
+  document.querySelectorAll<HTMLElement>('.food-row[data-food-id], .related-card').forEach(row =>
     row.classList.toggle('linked', highlighted.has(Number(row.dataset.foodId))));
   markers.querySelectorAll<SVGGElement>('g[data-food-ids]').forEach(group =>
     group.classList.toggle('linked', (group.dataset.foodIds ?? '').split(' ').some(id => highlighted.has(Number(id)))));
@@ -318,14 +349,13 @@ function updateStatus() {
   const total = visibleFoods.length;
   let message: string;
   if (errorMessage) message = errorMessage;
-  else if (!svg) message = '지도를 불러오는 중이에요';
+  else if (!svg) message = t('지도를 불러오는 중이에요');
   else if (active && cameraTarget && !layout.placements.some(p => p.food.id === active?.id)) message = `${active.name} · 지도를 옮기는 중이에요`;
   else if (active && !layout.placements.some(p => p.food.id === active?.id)) {
     message = `${active.name} · 화면 밖에 있어요. 드래그하거나 지도 맞추기를 눌러 보세요`;
   }
   else if (overviewMode() && representatives.length < total) {
-    const label = active ? active.name + ' · ' : '';
-    message = `${label}나라별 대표 1개 · 확대하면 더 보여요`;
+    message = '나라별 대표 음식이에요 · 나라 이름을 누르면 모두 보여요';
   }
   else if (active && layout.offscreen) message = `${active.name} · 이어지는 음식 중 ${layout.offscreen}개는 화면 밖에 있어요`;
   else if (active) {
@@ -336,12 +366,18 @@ function updateStatus() {
   else if (layout.offscreen) message = `지도를 옮기면 음식 ${layout.offscreen}개가 더 있어요`;
   else message = `음식 ${total}개 · 사진을 누르면 이어지는 음식이 보여요`;
   status.classList.toggle("error", Boolean(errorMessage));
-  if (locale !== 'ko' && !errorMessage) {
+  status.classList.toggle('busy', !svg && !errorMessage);
+  if (errorMessage) announce(errorMessage);
+  if (locale !== 'ko' && !errorMessage && svg) {
     message = active ? [t(active.name), t('같은 재료') + ' ' + active.shared.length,
       t('음식 목록') + ' ' + total].join(' · ') : t('음식 목록') + ' · ' + total;
   }
   if (!navigator.onLine) message = `${t('오프라인')} · ${message}`;
   if (status.textContent !== message) status.textContent = message;
+}
+/** Read out by screen readers. The hint above changes too often while the map moves. */
+function announce(message: string) {
+  if (announcer.textContent !== message) announcer.textContent = message;
 }
 // Markers live as long as their food stays on the map. Removing one ends the touch that started on
 // it, so a rebuilt marker would break a pinch, and its photo would blink.
@@ -401,18 +437,32 @@ function createNode(key: string, food: Food, isCluster: boolean): MapNode {
   nodes.set(key, node);
   return node;
 }
+/** What to write under the round photos: countries in the overview, names while there is room for them. */
+function captions(overview: boolean, mapped: Food[], fanned: boolean): ((food: Food) => Caption<Food> | undefined) | undefined {
+  if (overview) {
+    return food => {
+      const foods = visibleFoods.filter(other => other.country === food.country);
+      return { width: textWidth(`${t(food.country)} ${foods.length}`) + 20, label: `${food.country} ${foods.length}`, foods };
+    };
+  }
+  const { left, right, top, bottom } = visibleRect();
+  if (!fanned || mapped.length * 20000 > (right - left) * (bottom - top)) return undefined;
+  return food => ({ width: nameWidth(food) });
+}
 function arrange(view: ZoomTransform, previous: ReadonlyMap<number, Slot>): MapLayout<Food> {
   const overview = overviewMode(view.k);
   const mapped = overview ? representatives : visibleFoods;
+  const fanned = Boolean(active || overview || ((query || kind || country) && mapped.length <= FAN_OUT_LIMIT));
   return layoutFoodMarkers(mapped, view.k, width, height, food => view.apply(project(food.lng, food.lat)), {
     activeId: active?.id,
     // Fanning out a long result list only piles photos up; beyond this, badges read better.
-    forcedIds: active || overview || (query && mapped.length <= FAN_OUT_LIMIT) ? new Set(mapped.map(food => food.id)) : expanded,
+    forcedIds: fanned ? new Set(mapped.map(food => food.id)) : expanded,
     obstacles: obstacles(),
     textWidth,
     previous,
     place: food => food.city,
     region: food => food.country,
+    caption: captions(overview, mapped, fanned),
   });
 }
 /** Decide what is on the map and where it should sit; paint() moves it there. */
@@ -441,24 +491,24 @@ function layoutOverlay() {
     const node = keep(`f${p.food.id}`, p.food, false, [p.food.id]);
     [node.toX, node.toY, node.toW, node.toH] = [p.x - p.anchorX, p.y - p.anchorY, p.width, p.height];
     node.group.classList.toggle('selected', p.food.id === active?.id);
-    const look = `food-card ${p.mode}`;
+    const look = `food-card ${p.mode}${p.named ? ' named' : ''}`;
     if (node.button.className !== look) node.button.className = look;
     node.button.style.setProperty('--marker-size', `${p.size.toFixed(1)}px`);
   }
   for (const cluster of layout.clusters) {
     const pinned = cluster.attachedTo !== undefined;
     const ids = cluster.foods.map(food => food.id);
-    const node = keep(pinned ? `h${cluster.attachedTo}` : `c${ids[0]}`, cluster.foods[0], true, ids);
+    const node = keep(pinned ? `${cluster.country ? 'n' : 'h'}${cluster.attachedTo}` : `c${ids[0]}`, cluster.foods[0], true, ids);
     node.cluster = cluster;
     node.host = pinned ? `f${cluster.attachedTo}` : undefined;
     [node.toX, node.toY, node.toW, node.toH] = [cluster.x - cluster.anchorX, cluster.y - cluster.anchorY, cluster.width, cluster.height];
     const badge = cluster.label.replace(/^(.+?)(?= \d+$)/, name => t(name));
     if (node.button.textContent !== badge) {
       node.button.textContent = badge;
-      node.button.className = pinned ? 'cluster-badge chip' : 'cluster-badge';
+      node.button.className = `cluster-badge${cluster.country ? ' country' : pinned ? ' chip' : ''}`;
     }
     const names = cluster.foods.slice(0, 5).map(food => t(food.name)).join(', ') + (ids.length > 5 ? '…' : '');
-    const title = locale !== 'ko' ? t('음식 목록') + ' · ' + names : `음식 ${ids.length}개 펼쳐 보기 · ${names}`;
+    const title = cluster.country ? `${badge} · ${names}` : locale !== 'ko' ? t('음식 목록') + ' · ' + names : `음식 ${ids.length}개 펼쳐 보기 · ${names}`;
     if (node.button.title !== title) { node.button.title = title; node.button.setAttribute('aria-label', title); }
   }
   for (const [key, node] of nodes) {
@@ -476,6 +526,16 @@ function layoutOverlay() {
 }
 /** Markers follow the map on every frame; where layout is slow, new positions are worked out less often. */
 const layoutReady = () => layoutCost < 5 || performance.now() - layoutAt > layoutCost * 5;
+const nameWidth = (food: Food) => Math.min(110, textWidth(t(food.name)) + 12);
+/** Where the photos, their names and the badges are heading. */
+function markerBoxes(): Rect[] {
+  return [...layout.placements, ...layout.clusters].map(p => {
+    const named = 'named' in p && p.named;
+    const w = named ? Math.max(p.width, nameWidth(p.food)) : p.width;
+    return { left: p.x - w / 2, right: p.x + w / 2, top: p.y - p.height / 2,
+      bottom: p.y + p.height / 2 + (named ? CAPTION_GAP + CAPTION_HEIGHT : 0) };
+  });
+}
 function layoutPlaces() {
   const centre = projection.invert?.(transform.invert(viewCenter));
   const hint = transform.k >= COUNTRY_DETAIL_ZOOM && centre ? describePlace(places, centre[0], centre[1], locale, t) : '';
@@ -483,8 +543,7 @@ function layoutPlaces() {
     if (!placeHint.textContent !== !hint) uiRects.delete(placeHint);
     placeHint.textContent = hint;
   }
-  const boxes: Rect[] = [...layout.placements, ...layout.clusters]
-    .map(p => ({ left: p.x - p.width / 2, right: p.x + p.width / 2, top: p.y - p.height / 2, bottom: p.y + p.height / 2 }));
+  const boxes = markerBoxes();
   const taken = [...boxes, ...obstacles()];
   const badges = layout.clusters.map(cluster => cluster.label);
   for (const place of places) {
@@ -587,6 +646,7 @@ function drawLines() {
       return food && position(food);
     };
     const origin = spot(active.id);
+    const boxes = markerBoxes();
     if (origin) {
       for (const related of active.same_category) {
         const target = spot(related.id);
@@ -598,7 +658,9 @@ function drawLines() {
         links.push({ className: 'ingredient-link', from: origin, to: target });
         const [x, y] = [(origin[0] + target[0]) / 2, (origin[1] + target[1]) / 2];
         const visible = x > 0 && x < width && y > 0 && y < height;
-        const roomy = Math.hypot(target[0] - origin[0], target[1] - origin[1]) > 150;
+        const half = textWidth(translate(food.ingredients.join(' · '))) / 2 + 4;
+        const roomy = Math.hypot(target[0] - origin[0], target[1] - origin[1]) > 150
+          && !boxes.some(r => x + half > r.left && x - half < r.right && y + 9 > r.top && y - 9 < r.bottom);
         if (visible && roomy && !labels.some(p => Math.hypot(p.x - x, p.y - y) < 40)) labels.push({ x, y, text: food.ingredients.join(' · ') });
       }
     }
@@ -636,6 +698,7 @@ function requestFrame() {
 /** Redraw after the content or the UI around the map changed. */
 function drawOverlay() {
   if (!svg) return;
+  updateContext();
   layoutOverlay();
   updateStatus();
   if (paint()) requestFrame();
@@ -660,10 +723,90 @@ function syncSheet() {
   root.style.setProperty('--sheet-h', `${Math.round(panel.getBoundingClientRect().height)}px`);
 }
 function setSheet(open: boolean) {
+  panel.classList.remove('settling');
+  setFull(false);
   panel.hidden = !open;
   openPanel.hidden = open;
   openPanel.setAttribute('aria-expanded', String(open));
+  updateContext();
   syncSheet();
+}
+/** On phones the sheet is either half open, with the map above it, or covers the map. */
+function setFull(full: boolean) {
+  root.classList.toggle('sheet-full', full);
+  sheetGrab.setAttribute('aria-expanded', String(full));
+  sheetGrab.setAttribute('aria-label', t(full ? '패널 줄이기' : '패널 펼치기'));
+}
+const isFull = () => root.classList.contains('sheet-full');
+function settleSheet(full: boolean) {
+  panel.classList.add('settling');
+  setFull(full);
+}
+panel.addEventListener('transitionend', event => {
+  if (event.target === panel) panel.classList.remove('settling');
+});
+let drag: { y: number; height: number; moved: boolean; lastY: number; lastTime: number; speed: number } | undefined;
+let dragged = false;
+sheetGrab.addEventListener('pointerdown', event => {
+  dragged = false;
+  if (!narrow.matches || event.button) return;
+  sheetGrab.setPointerCapture(event.pointerId);
+  drag = { y: event.clientY, height: panel.getBoundingClientRect().height, moved: false,
+    lastY: event.clientY, lastTime: event.timeStamp, speed: 0 };
+});
+sheetGrab.addEventListener('pointermove', event => {
+  if (!drag) return;
+  const up = drag.y - event.clientY;
+  if (!drag.moved && Math.abs(up) < 6) return;
+  drag.moved = dragged = true;
+  const passed = event.timeStamp - drag.lastTime;
+  if (passed > 0) drag.speed = drag.speed * 0.4 + (drag.lastY - event.clientY) / passed * 0.6;
+  drag.lastY = event.clientY; drag.lastTime = event.timeStamp;
+  panel.classList.remove('settling');
+  panel.style.maxHeight = `${Math.round(clamp(drag.height + up, 0, root.clientHeight - uiRect(form).bottom - 8))}px`;
+});
+function endDrag(event: PointerEvent) {
+  if (!drag) return;
+  const { moved, height: from, lastTime } = drag;
+  // A finger that rested before letting go does not throw the sheet.
+  const speed = event.timeStamp - lastTime > 100 ? 0 : drag.speed;
+  drag = undefined;
+  if (!moved) return;
+  const now = panel.getBoundingClientRect().height;
+  const half = root.clientHeight * 0.45;
+  const wasFull = isFull();
+  panel.classList.add('settling');
+  void panel.offsetHeight;
+  panel.style.maxHeight = '';
+  if (event.type === 'pointercancel') setFull(wasFull);
+  else if (now < Math.min(half, from) * 0.6 || (speed < -0.5 && !wasFull)) closePanel();
+  else if (speed > 0.5) setFull(true);
+  else if (speed < -0.5) setFull(false);
+  else setFull(now > (half + root.clientHeight) / 2 - 60);
+  syncSheet();
+  drawOverlay();
+}
+sheetGrab.addEventListener('pointerup', endDrag);
+sheetGrab.addEventListener('pointercancel', endDrag);
+// Tapping the handle, or pressing Enter on it, does the same as dragging it.
+sheetGrab.addEventListener('click', () => {
+  if (dragged) { dragged = false; return; }
+  settleSheet(!isFull());
+});
+/** Say what the map shows and how to leave it, also while the panel is closed. */
+const searchLabel = () => [query && searchName(query), country && t(country), kind && kindName(kind)].filter(Boolean).join(' · ');
+function updateContext() {
+  const label = active ? t(active.name) : searchLabel();
+  context.hidden = !label || !panel.hidden;
+  resetButton.hidden = !label || panel.hidden;
+  // Phones need the room above the sheet for the linked foods.
+  root.classList.toggle('detail', Boolean(active) && !panel.hidden);
+  const count = locale === 'ko' ? `${visibleFoods.length}개` : visibleFoods.length;
+  const [name, action] = [contextOpen.children[0], contextOpen.children[1]];
+  const text = active ? label : `${label} · ${count}`;
+  if (name.textContent !== text) name.textContent = text;
+  action.textContent = t(active ? '음식 설명' : '목록 보기');
+  uiRects.clear();
 }
 function listButton(food: Food | CategoryMatch | Shared, label = ''): HTMLButtonElement {
   const button = html('button', 'food-row'); button.type = 'button';
@@ -681,6 +824,16 @@ function listButton(food: Food | CategoryMatch | Shared, label = ''): HTMLButton
   button.addEventListener('click', () => void selectFood(food.id));
   linkHover(button, [food.id]);
   return button;
+}
+/** A linked dish: its photo, its name and the ingredients or categories both share. */
+function relatedCard(food: CategoryMatch | Shared, ingredients: string[], categories: string[]) {
+  const card = listButton(food);
+  card.className = 'related-card';
+  const reasons = html('span', 'reasons');
+  if (ingredients.length) reasons.append(html('small', 'by-ingredient', ingredients.join(', ')));
+  if (categories.length) reasons.append(html('small', 'by-category', categories.join(', ')));
+  card.append(reasons);
+  return card;
 }
 const foodTab = document.querySelector<HTMLButtonElement>('#food-tab')!;
 const savedTab = document.querySelector<HTMLButtonElement>('#saved-tab')!;
@@ -821,43 +974,118 @@ function recipeButton(detail: Detail, food?: Food) {
 }
 
 let requestId = 0;
-document.querySelector('#all-foods')!.addEventListener('click', () => {
+function reset() {
   requestId++;
   stopWheel();
   if (svg) select(svg).interrupt();
   active = undefined;
-  query = input.value = errorMessage = '';
+  query = kind = country = input.value = errorMessage = '';
+  base = allFoods;
   expanded.clear();
   expandedArmed = false;
   highlighted.clear();
   setMatches(allFoods);
   renderList(allFoods);
+  renderQuick();
   setSheet(false);
   drawOverlay();
+}
+resetButton.addEventListener('click', () => { reset(); openPanel.focus({ preventScroll: true }); });
+document.querySelector('#context-clear')!.addEventListener('click', () => {
+  // From a dish back to the results it was picked from, then back to every food.
+  if (active && (query || kind || country)) applyFilter(kind, country); else reset();
+  (context.hidden ? openPanel : contextOpen).focus({ preventScroll: true });
 });
 
-function renderList(foods: Food[], heading?: string, note?: string) {
+// --- Quick filters ----------------------------------------------------------
+const MIN_KIND = 3;
+/** 구이 and 구이류 › 케밥 are both 구이 here. */
+const kindsOf = (food: Food) => new Set((food.classification ?? '').split(', ').filter(Boolean)
+  .map(name => name.split(' › ')[0].replace(/(.)류$/, '$1')));
+function kindName(name: string) {
+  if (locale === 'ko') return name;
+  const family = t(name + '류');
+  return family === name + '류' ? t(name) : family;
+}
+const matchesFilter = (food: Food, wantedKind: string, wantedCountry: string) =>
+  (!wantedKind || kindsOf(food).has(wantedKind)) && (!wantedCountry || food.country === wantedCountry);
+function applyFilter(nextKind: string, nextCountry: string) {
+  requestId++;
+  errorMessage = '';
+  // After a search without results the filters start again from every food.
+  if (!base.length) { base = allFoods; query = input.value = ''; }
+  active = undefined;
+  [kind, country] = [nextKind, nextCountry];
+  highlighted = new Set();
+  const foods = base.filter(food => matchesFilter(food, kind, country));
+  setMatches(foods);
+  renderList(foods, searchLabel() ? () => `${searchLabel()} · ${foods.length}` : undefined);
+  renderQuick();
+  if (svg) showFoods();
+  drawOverlay();
+  announce(searchLabel() ? `${searchLabel()} · ${foods.length}` : t('초기화'));
+}
+function renderQuick() {
+  const source = base.length ? base : allFoods;
+  const count = (names: (food: Food) => Iterable<string>, foods: Food[]) => {
+    const totals = new Map<string, number>();
+    for (const food of foods) for (const name of names(food)) totals.set(name, (totals.get(name) ?? 0) + 1);
+    return totals;
+  };
+  // The most common kinds and countries of the catalogue keep their place; each group counts within the other.
+  const order = (totals: Map<string, number>) => [...totals].sort((a, b) => b[1] - a[1]);
+  const kinds = order(count(kindsOf, allFoods)).filter(([, total]) => total >= MIN_KIND).map(([name]) => name);
+  const countries = order(count(food => [food.country], allFoods)).map(([name]) => name);
+  const kindTotals = count(kindsOf, source.filter(food => matchesFilter(food, '', country)));
+  const countryTotals = count(food => [food.country], source.filter(food => matchesFilter(food, kind, '')));
+  const focused = quick.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.filter : undefined;
+  const { scrollLeft } = quick;
+  const group = (label: string, names: string[], totals: Map<string, number>, chosen: string,
+    nameOf: (name: string) => string, choose: (name: string) => void) => {
+    const box = html('div', 'quick-group');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', t(label));
+    for (const name of names) {
+      const on = name === chosen;
+      if (!on && !totals.get(name)) continue;
+      const button = html('button');
+      button.type = 'button';
+      button.dataset.filter = `${label} ${name}`;
+      button.setAttribute('aria-pressed', String(on));
+      const total = html('small'); total.textContent = String(totals.get(name) ?? 0);
+      button.append(nameOf(name), total);
+      button.addEventListener('click', () => choose(on ? '' : name));
+      box.append(button);
+    }
+    return box;
+  };
+  quick.replaceChildren(
+    group('종류', kinds, kindTotals, kind, kindName, name => applyFilter(name, country)),
+    group('나라', countries, countryTotals, country, t, name => applyFilter(kind, name)),
+  );
+  quick.hidden = !allFoods.length;
+  quick.scrollLeft = scrollLeft;
+  if (focused) Array.from(quick.querySelectorAll('button')).find(button => button.dataset.filter === focused)?.focus({ preventScroll: true });
+  uiRects.clear();
+}
+quick.addEventListener('wheel', event => {
+  if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  event.preventDefault();
+  quick.scrollLeft += event.deltaY * (event.deltaMode === 1 ? 16 : 1);
+}, { passive: false });
+
+function renderList(foods: Food[], heading?: () => string, note?: string) {
   refreshContent = () => renderList(foods, heading, note);
   const nodes: HTMLElement[] = [];
   if (heading) {
-    nodes.push(html('span', 'eyebrow', 'PLAT · FOOD LIST'), html('h1', '', locale === 'ko' ? heading : note ? t('음식 목록') + ' · ' + foods.length :
-      foods.length ? t('검색 결과') + ' · ' + foods.length : t('검색 결과가 없어요')));
+    nodes.push(html('span', 'eyebrow', 'PLAT · FOOD LIST'), html('h1', '', heading()));
     if (note) nodes.push(html('p', '', note));
   } else {
     nodes.push(html('span', 'eyebrow', 'WORLD FOOD ATLAS'), html('h1', '', '오늘은 무엇을 먹을까.'),
       html('p', 'atlas-intro', '그 작은 고민이 설레는 여행이 되도록.'),
       html('p', '', '지도 위의 음식 사진을 누르면 관련 음식이 연결됩니다. 나라를 선택해 지도를 확대해 보세요.'));
   }
-  if (!heading) {
-    const countries = html('div', 'countries');
-    for (const country of new Set(foods.map(f => f.country))) {
-      const button = html('button', '', country);
-      button.addEventListener('click', () => { input.value = t(country); void search(country, true); });
-      countries.append(button);
-    }
-    nodes.push(countries);
-    if (canInstall()) nodes.push(installButton());
-  }
+  if (!heading && canInstall()) nodes.push(installButton());
   const items = html('div', 'food-list'); items.id = 'food-list';
   for (const food of foods) {
     const row = html('div', 'save-row');
@@ -876,11 +1104,11 @@ function renderList(foods: Food[], heading?: string, note?: string) {
   panelBody.scrollTop = 0;
   syncSheet();
 }
-function focusFood(food: Food) {
+function focusFood(food: Food, animate = true) {
   const [cx, cy] = centerOf(visibleRect());
   const [x, y] = project(food.lng, food.lat);
   const k = Math.max(transform.k, 45); // 96px photo card, or keep a closer view.
-  moveTo(zoomIdentity.translate(cx, cy).scale(k).translate(-x, -y));
+  moveTo(zoomIdentity.translate(cx, cy).scale(k).translate(-x, -y), animate);
 }
 
 let refreshContent = () => {};
@@ -890,10 +1118,23 @@ function renderDetail(detail: Detail, found: Food | undefined, count: number) {
     const names = detail.ingredients.filter(i => i.role === role).map(i => i.name);
     return names.length ? [html('p', 'ingredients', `${role} · ${names.join(', ')}`)] : [];
   });
-  const items = html('div', 'related-list');
-  detail.same_category.forEach(food => items.append(listButton(food, food.categories)));
-  const sharedItems = html('div', 'related-list');
-  detail.shared.forEach(food => sharedItems.append(listButton(food, `같은 재료 · ${food.ingredients.join(', ')}`)));
+  // A dish can be linked both ways. Show it once, with both reasons.
+  const links = new Map<number, { food: CategoryMatch | Shared; ingredients: string[]; categories: string[] }>();
+  for (const food of detail.shared) links.set(food.id, { food, ingredients: food.ingredients, categories: [] });
+  for (const food of detail.same_category) {
+    const categories = food.categories.split(',');
+    const link = links.get(food.id);
+    if (link) link.categories = categories; else links.set(food.id, { food, ingredients: [], categories });
+  }
+  const related = html('section', 'related');
+  const relatedTitle = html('h2', '', '이어지는 음식');
+  relatedTitle.append(` · ${links.size}`);
+  const legend = html('p', 'legend');
+  if (detail.shared.length) legend.append(html('span', 'by-ingredient', '같은 재료'));
+  if (detail.same_category.length) legend.append(html('span', 'by-category', '같은 카테고리'));
+  const cards = html('div', 'related-list');
+  for (const { food, ingredients, categories } of links.values()) cards.append(relatedCard(food, ingredients, categories));
+  related.append(relatedTitle, legend, cards);
   const photo = html("img", "detail-photo");
   if (found?.image_url) { photo.src = found.image_url; photo.alt = t(detail.name); }
   const title = html('div', 'save-row');
@@ -907,14 +1148,16 @@ function renderDetail(detail: Detail, found: Food | undefined, count: number) {
   description.textContent = translation?.[0].description ?? (unavailable
     ? (locale === 'fr' ? 'Traduction française indisponible.' : 'English translation unavailable.')
     : detail.description);
+  const head = html('div', 'detail-head');
+  const intro = html('div');
+  intro.append(html('span', 'eyebrow', found ? [found.country, found.city, found.classification].filter(Boolean).join(' · ') : 'PLAT'), title);
+  if (found?.image_url) head.append(photo);
+  head.append(intro);
   panelBody.replaceChildren(
-    html('span', 'eyebrow', found ? [found.country, found.city, found.classification].filter(Boolean).join(' · ') : 'PLAT'), title,
+    head, description,
     ...(detail.recipe?.length && !unavailable ? [recipeButton(detail, found)] : []),
-    ...(found?.image_url ? [photo] : []), description,
+    count === 1 ? html('p', 'empty', '아직 이어진 음식이 없어요.') : related,
     ...ingredients,
-    ...(detail.shared.length ? [html('h2', '', '주황 실선 · 같은 재료'), sharedItems] : []),
-    ...(detail.same_category.length ? [html('h2', '', '초록 점선 · 같은 카테고리'), items] : []),
-    ...(count === 1 ? [html('p', 'empty', '아직 이어진 음식이 없어요.')] : []),
   );
   showTab(false);
   panelBody.scrollTop = 0;
@@ -934,11 +1177,12 @@ async function selectFood(id: number) {
     setMatches(allFoods.filter(food => linked.has(food.id)), id);
     renderDetail(detail, found, linked.size);
     setSheet(true);
-    if (found && svg) focusFood(found);
+    if (found && svg) showFoods();
     drawOverlay();
+    announce(`${t(detail.name)} · ${t('이어지는 음식')} ${linked.size - 1}`);
   } catch (error) { if (ticket !== requestId) return; errorMessage = String(error); updateStatus(); }
 }
-async function search(value: string, fitCountry = false) {
+async function search(value: string) {
   const ticket = ++requestId;
   try {
     const term = searchKey(value.trim());
@@ -951,13 +1195,18 @@ async function search(value: string, fitCountry = false) {
         if (!ids.has(food.id) && [food.name, food.country, food.city].some(n => matchesName(n, value.trim()))) foods.push(food);
       }
     }
-    active = undefined; setMatches(foods); query = term; highlighted = new Set();
-    renderList(foods, !term ? undefined : foods.length ? `‘${term}’ 검색 결과 ${foods.length}개` : `‘${term}’ 검색 결과가 없어요`);
+    active = undefined; base = foods; kind = country = '';
+    setMatches(foods); query = term; highlighted = new Set();
+    const heading = () => locale !== 'ko' ? (foods.length ? `${t('검색 결과')} · ${foods.length}` : t('검색 결과가 없어요'))
+      : foods.length ? `‘${term}’ 검색 결과 ${foods.length}개` : `‘${term}’ 검색 결과가 없어요`;
+    renderList(foods, term ? heading : undefined);
+    renderQuick();
     if (!foods.length) setSheet(true);
     expanded.clear();
     expandedArmed = false;
+    if (foods.length && svg) showFoods();
     drawOverlay();
-    if (fitCountry) showFoods();
+    if (term) announce(heading());
   } catch (error) { if (ticket !== requestId) return; errorMessage = String(error); updateStatus(); }
 }
 
@@ -977,7 +1226,7 @@ function centreLand() {
 }
 let detail: 'none' | 'loading' | 'ready' = 'none';
 function updateDetail() {
-  if (detail === 'none' && transform.k > MIN_ZOOM * 1.05) { detail = 'loading'; void loadDetail(); }
+  if (detail === 'none' && transform.k > DETAIL_FETCH_ZOOM) { detail = 'loading'; void loadDetail(); }
   land.classList.toggle('detailed', detail === 'ready' && transform.k >= DETAIL_ZOOM);
 }
 async function loadDetail() {
@@ -996,11 +1245,18 @@ async function loadDetail() {
     updateDetail();
   } catch { /* The simple outlines stay in use. */ }
 }
+/** Far enough out to fit every country with food beside the open panel. */
+function zoomFloor() {
+  const room = narrow.matches ? width : width - 420;
+  minZoom = clamp(room / WORLD * 0.9, 0.25, 1.2);
+  behavior?.scaleExtent([minZoom, MAX_ZOOM]);
+}
 async function initializeMap() {
   const [world, korea] = await Promise.all([
     getJson<Collection>('/data/world.geojson'), getJson<Collection>('/data/korea.geojson'),
   ]);
   width = container.clientWidth; height = container.clientHeight;
+  zoomFloor();
   projection.translate([width / 2, height / 2]);
   svg = element('svg'); svg.classList.add('atlas');
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
@@ -1014,7 +1270,7 @@ async function initializeMap() {
   for (const feature of korea.features) addOutline(outlined, feature);
   centreLand();
   svg.append(land, placeLabels, lines, markers); container.append(svg);
-  behavior = zoom<SVGSVGElement, unknown>().scaleExtent([MIN_ZOOM, MAX_ZOOM])
+  behavior = zoom<SVGSVGElement, unknown>().scaleExtent([minZoom, MAX_ZOOM])
     .interpolate(cameraPath)
     .filter(event => {
       // The wheel has its own handler, and a double click on a photo opens it.
@@ -1030,8 +1286,8 @@ async function initializeMap() {
     land.setAttribute('transform', transform.toString());
     updateDetail();
     zoomInButton.setAttribute('aria-disabled', String(transform.k >= MAX_ZOOM));
-    zoomOutButton.disabled = transform.k <= MIN_ZOOM;
-    zoomOutButton.setAttribute('aria-disabled', String(transform.k <= MIN_ZOOM));
+    zoomOutButton.disabled = transform.k <= minZoom;
+    zoomOutButton.setAttribute('aria-disabled', String(transform.k <= minZoom));
     // Touch and mouse moves can arrive several times per frame; animations already run once per frame.
     followCamera(!event.sourceEvent);
   });
@@ -1047,26 +1303,31 @@ async function initializeMap() {
     const base = cameraTarget ?? transform;
     const centre = projection.invert?.(base.invert(viewCenter));
     width = container.clientWidth; height = container.clientHeight;
+    zoomFloor();
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     projection.translate([width / 2, height / 2]);
     centreLand();
     if (!centre) { drawOverlay(); return; }
     const [cx, cy] = centerOf(visibleRect());
     const [px, py] = project(centre[0], centre[1]);
-    moveTo(zoomIdentity.translate(cx, cy).scale(base.k).translate(-px, -py), false);
+    moveTo(zoomIdentity.translate(cx, cy).scale(Math.max(base.k, minZoom)).translate(-px, -py), false);
   });
   // The sheet height drives where the mobile controls and status line sit.
   const watcher = new ResizeObserver(() => {
     syncSheet();
-    drawOverlay();
+    // While the sheet is dragged or slides, the markers follow without a full layout on every step.
+    if (drag?.moved || panel.classList.contains('settling')) followCamera(false); else drawOverlay();
   });
-  [panel, status, brand, form].forEach(node => watcher.observe(node));
+  [panel, status, brand, form, quick, context].forEach(node => watcher.observe(node));
   svg.addEventListener('pointermove', event => {
     if (highlighted.size && event.target instanceof Element && !event.target.closest('g[data-food-ids]')) setHighlight([]);
   });
 }
 form.addEventListener('submit', event => {
-  event.preventDefault(); void search(input.value);
+  event.preventDefault();
+  // On touch screens the keyboard would keep covering the results.
+  if (window.matchMedia('(pointer: coarse)').matches) input.blur();
+  void search(input.value);
 });
 function closePanel() {
   if (panel.hidden) return;
@@ -1075,11 +1336,14 @@ function closePanel() {
   if (restoreFocus) openPanel.focus({ preventScroll: true });
   drawOverlay();
 }
-openPanel.addEventListener('click', () => {
-  setSheet(true);
-  sheetToggle.focus({ preventScroll: true });
-  drawOverlay();
-});
+for (const opener of [openPanel, contextOpen]) {
+  opener.addEventListener('click', () => {
+    if (opener === contextOpen) showTab(false);
+    setSheet(true);
+    sheetToggle.focus({ preventScroll: true });
+    drawOverlay();
+  });
+}
 sheetToggle.addEventListener('click', closePanel);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !recipeDialog.open) closePanel();
@@ -1100,13 +1364,16 @@ function installButton(): HTMLButtonElement {
 }
 startPwa(() => {
   document.querySelector('.install-button')?.remove();
-  if (canInstall()) document.querySelector('.countries')?.after(installButton());
+  if (canInstall()) document.querySelector('.atlas-intro')?.nextElementSibling?.after(installButton());
 });
 setupLanguage(() => {
   const saved = !savedBody.hidden;
-  if (query && searchKey(input.value) === query) input.value = t(query);
+  if (query && searchKey(input.value) === query) input.value = searchName(query);
   saveNotice.textContent = '';
   refreshContent();
+  renderQuick();
+  setFull(isFull());
+  updateContext();
   showTab(saved);
   if (svg) {
     nodes.clear();
@@ -1127,14 +1394,16 @@ async function start() {
       }),
     ]);
     if (settings) interest = new Interest(settings);
-    allFoods = foods;
+    allFoods = base = foods;
     // Every city with food gets a label, also in countries added later.
     const known = new Set(foods.map(food => food.city));
     places = [...new Map(foods.map(food => [food.city, { name: food.city, country: food.country, lng: food.lng, lat: food.lat, minZoom: COUNTRY_DETAIL_ZOOM }])).values(),
       ...referencePlaces.filter(place => !known.has(place.name))];
     setMatches(allFoods);
     renderList(allFoods);
+    renderQuick();
     await initializeMap();
+    drawOverlay();
   } catch (error) { errorMessage = String(error); updateStatus(); }
 }
 window.addEventListener('pageshow', event => {

@@ -15,13 +15,19 @@ export type Placement<T> = {
   size: number; width: number; height: number; mode: MarkerMode;
   /** Slot around the anchor, in marker sizes. Handed back next frame so the marker stays put. */
   slot: Slot;
+  /** The name is written under the photo. */
+  named: boolean;
 };
+/** Text under a round photo: the dish name, or a badge that opens every food behind it. */
+export type Caption<T> = { width: number; label?: string; foods?: T[] };
 export type Slot = readonly [number, number];
 export type Cluster<T> = {
   foods: T[]; label: string; x: number; y: number; anchorX: number; anchorY: number;
   width: number; height: number;
   /** Set when the badge is a "+N" chip pinned to the corner of that food's marker. */
   attachedTo?: number;
+  /** The badge names a country under its representative photo. */
+  country?: boolean;
 };
 export type MapLayout<T> = { placements: Placement<T>[]; clusters: Cluster<T>[]; offscreen: number };
 export type LayoutOptions<T> = {
@@ -38,6 +44,8 @@ export type LayoutOptions<T> = {
   place?: (food: T) => string;
   /** Wider name used when the badge spans several places, e.g. the country. */
   region?: (food: T) => string;
+  /** Reserves room under a round photo, so captions never cover another marker. */
+  caption?: (food: T) => Caption<T> | undefined;
 };
 
 export const SPREAD_ZOOM = 32;
@@ -46,9 +54,13 @@ const LINK_GAP = 22;
 const CLUSTER_RADIUS = 48;
 const BADGE_HEIGHT = 26;
 const CHIP_HEIGHT = 22;
+export const CAPTION_HEIGHT = 24;
+export const CAPTION_GAP = 3;
+/** The selected food stands out from the photos it is linked to. */
+const ACTIVE_SIZE = 60;
 
 // [zoom, marker size]; sizes in between are interpolated so photos grow with the map.
-const SIZES = [[5, 36], [12, 40], [22, 56], [32, 72], [45, 96], [60, 128]] as const;
+const SIZES = [[1, 36], [5, 40], [12, 42], [22, 56], [32, 72], [45, 96], [60, 128]] as const;
 export function markerStyle(k: number): { size: number; mode: MarkerMode } {
   const mode = k < 22 ? 'compact' : 'card';
   const next = SIZES.findIndex(([zoom]) => k < zoom);
@@ -100,6 +112,7 @@ export function layoutFoodMarkers<T extends MapFood>(
   let area = 0;
   let offscreen = 0;
   const inView = (r: Rect) => r.left >= 0 && r.right <= width && r.top >= 0 && r.bottom <= height;
+  const captions: Cluster<T>[] = [];
   const isFree = (r: Rect, gap = GAP) =>
     inView(r) && !obstacles.some(o => overlaps(r, o)) && !taken.some(t => overlaps(r, t, gap));
 
@@ -109,37 +122,43 @@ export function layoutFoodMarkers<T extends MapFood>(
         || anchorX < 0 || anchorX > width || anchorY < 0 || anchorY > height
         || obstacles.some(o => contains(o, anchorX, anchorY))) { offscreen++; continue; }
     const forced = isForced(food);
-    const { size, mode } = markerStyle(k);
+    const { size: photo, mode } = markerStyle(k);
+    const size = food.id === activeId ? Math.max(photo, ACTIVE_SIZE) : photo;
     // Cards grow sideways so the whole name fits on one line.
     const w = mode === 'card' ? Math.max(size, Math.ceil(textWidth(food.name)) + 14) : size;
     const h = size;
-    const cost = (w + GAP) * (h + GAP);
+    const caption = mode === 'compact' ? options.caption?.(food) : undefined;
+    // Room for the photo and its caption together; x and y stay the centre of the photo.
+    const boxW = Math.max(w, caption?.width ?? 0);
+    const extra = caption ? CAPTION_GAP + CAPTION_HEIGHT : 0;
+    const box = (x: number, y: number) => rectOf(x, y + extra / 2, boxW, h + extra);
+    const cost = (boxW + GAP) * (h + extra + GAP);
     if (!forced && (k < (food.map_min_zoom ?? 18) || placements.length >= limit || area + cost > areaLimit)) {
       leftovers.push({ food, anchorX, anchorY }); continue;
     }
     // Keep a marker whose anchor is near the edge fully on screen.
-    const baseX = Math.min(Math.max(anchorX, w / 2 + 2), Math.max(w / 2 + 2, width - w / 2 - 2));
-    const baseY = Math.min(Math.max(anchorY, h / 2 + 2), Math.max(h / 2 + 2, height - h / 2 - 2));
+    const baseX = Math.min(Math.max(anchorX, boxW / 2 + 2), Math.max(boxW / 2 + 2, width - boxW / 2 - 2));
+    const baseY = Math.min(Math.max(anchorY, h / 2 + 2), Math.max(h / 2 + 2, height - h / 2 - extra - 2));
     const candidates: [number, number][] = [[baseX, baseY]];
     const kept = options.previous?.get(food.id);
     const moved = !!kept && Math.hypot(kept[0], kept[1]) > 0.01;
     if (kept && moved && (forced || k >= SPREAD_ZOOM)) {
       // Go home only once there is clear room; otherwise a marker flickers between two slots.
-      if (!isFree(rectOf(baseX, baseY, w, h), GAP * 2)) candidates.pop();
+      if (!isFree(box(baseX, baseY), GAP * 2)) candidates.pop();
       candidates.push([baseX + kept[0] * w, baseY + kept[1] * h]);
     }
-    let point = candidates.find(([x, y]) => isFree(rectOf(x, y, w, h)));
+    let point = candidates.find(([x, y]) => isFree(box(x, y)));
     // Forced foods always fan out; the rest only once the user has zoomed into a city.
     if (!point && (forced || k >= SPREAD_ZOOM)) {
       // Forced foods sit a little further apart so the relation line between neighbours stays visible.
-      const space = forced ? LINK_GAP : GAP;
-      const slots: [number, number][] = [[0, 0], ...ringOffsets(w + space, h + space, forced ? 8 : 3)];
-      const free = slots.find(([dx, dy]) => isFree(rectOf(baseX + dx, baseY + dy, w, h)));
+      const space = forced && !caption?.foods ? LINK_GAP : GAP;
+      const slots: [number, number][] = [[0, 0], ...ringOffsets(boxW + space, h + extra + space, forced ? 8 : 3)];
+      const free = slots.find(([dx, dy]) => isFree(box(baseX + dx, baseY + dy)));
       if (free) point = [baseX + free[0], baseY + free[1]];
     }
     // A forced food never overlaps another while any free spot is left on screen, even a tight one.
     if (!point && forced) {
-      const at = (gap: number) => fineOffsets().find(([dx, dy]) => isFree(rectOf(baseX + dx, baseY + dy, w, h), gap));
+      const at = (gap: number) => fineOffsets().find(([dx, dy]) => isFree(box(baseX + dx, baseY + dy), gap));
       const fine = at(GAP) ?? at(2);
       if (fine) point = [baseX + fine[0], baseY + fine[1]];
       // With a food selected every link needs its photo; otherwise a "+1" chip is clearer than a pile.
@@ -147,8 +166,13 @@ export function layoutFoodMarkers<T extends MapFood>(
     }
     if (!point) { leftovers.push({ food, anchorX, anchorY }); continue; }
     placements.push({ food, x: point[0], y: point[1], anchorX, anchorY, size, width: w, height: h, mode,
-      slot: [(point[0] - baseX) / w, (point[1] - baseY) / h] });
-    taken.push(rectOf(point[0], point[1], w, h));
+      slot: [(point[0] - baseX) / w, (point[1] - baseY) / h], named: !!caption && !caption.foods });
+    if (caption?.foods) {
+      captions.push({ foods: caption.foods, label: caption.label ?? '', x: point[0],
+        y: point[1] + h / 2 + CAPTION_GAP + CAPTION_HEIGHT / 2, anchorX: point[0], anchorY: point[1],
+        width: caption.width, height: CAPTION_HEIGHT, attachedTo: food.id, country: true });
+    }
+    taken.push(box(point[0], point[1]));
     area += cost;
   }
 
@@ -162,7 +186,7 @@ export function layoutFoodMarkers<T extends MapFood>(
     if (group) group.foods.push(food);
     else groups.push({ foods: [food], anchorX, anchorY, host });
   }
-  const clusters: Cluster<T>[] = [];
+  const clusters = captions;
   for (const group of groups) {
     const count = group.foods.length;
     if (group.host) {

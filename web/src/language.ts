@@ -24,7 +24,10 @@ const aliases = new Map<string, string>();
 for (const [ko, translations] of dictionary) {
   for (const word of translations) if (!aliases.has(normalize(word))) aliases.set(normalize(word), ko);
 }
-export const searchKey = (term: string) => aliases.get(normalize(term)) ?? term;
+export const searchKey = (term: string) => aliases.get(normalize(term))
+  ?? term.split(/\s+/).map(word => aliases.get(normalize(word)) ?? word).join(' ');
+/** A search key in the chosen language, word by word when the whole phrase has no translation. */
+export const searchName = (term: string) => dictionary.has(term) ? t(term) : term.split(' ').map(t).join(' ');
 export const matchesName = (name: string, term: string) =>
   Boolean(term && normalize(t(name)).includes(normalize(term)));
 
