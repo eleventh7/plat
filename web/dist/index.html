@@ -10,8 +10,8 @@
     <link rel="icon" href="/icons/icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <title>플라 | 세계 음식 지도</title>
-    <script type="module" crossorigin src="/assets/index-B_7ijLbr.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CBiBEEcc.css">
+    <script type="module" crossorigin src="/assets/index-BV5OfBN6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CGUQ0OUY.css">
   </head>
   <body>
     <main>
@@ -31,8 +31,10 @@
           </select>
         </form>
       </header>
-      <aside id="panel" class="panel" hidden aria-live="polite">
-        <button id="sheet-toggle" class="sheet-handle" type="button" aria-label="음식 패널 닫기"><span class="grabber" aria-hidden="true"></span><span class="close-icon" aria-hidden="true">×</span></button>
+      <div id="quick" class="quick" role="group" aria-label="빠른 찾기" hidden></div>
+      <aside id="panel" class="panel" hidden>
+        <button id="sheet-grab" class="sheet-grab" type="button" aria-controls="panel" aria-expanded="false" aria-label="패널 펼치기"><span class="grabber" aria-hidden="true"></span></button>
+        <button id="sheet-toggle" class="sheet-close" type="button" aria-label="음식 패널 닫기"><span aria-hidden="true">×</span></button>
         <div class="panel-tabs" role="tablist" aria-label="음식 탐색">
           <button type="button" role="tab" id="food-tab" aria-controls="panel-body" aria-selected="true">음식 목록</button>
           <button type="button" role="tab" id="saved-tab" aria-controls="saved-body" aria-selected="false" tabindex="-1">즐겨찾기</button>
@@ -55,9 +57,14 @@
         <button id="zoom-home" type="button" aria-label="현재 음식에 지도 맞추기" title="현재 음식에 지도 맞추기">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button id="all-foods" type="button">전체 음식 보기</button>
+        <button id="all-foods" type="button" hidden>초기화</button>
       </div>
-      <div id="status" class="status" role="status"></div>
+      <div id="context" class="context" hidden>
+        <button id="context-open" type="button" aria-controls="panel"><strong></strong><span></span></button>
+        <button id="context-clear" type="button" aria-label="검색과 선택 지우기" title="검색과 선택 지우기"><span aria-hidden="true">×</span></button>
+      </div>
+      <div id="status" class="status"></div>
+      <div id="announce" class="sr-only" role="status"></div>
     </main>
     <dialog id="recipe" aria-labelledby="recipe-title">
       <header><h2 id="recipe-title"></h2><button type="button" autofocus aria-label="레시피 닫기">닫기 ×</button></header>

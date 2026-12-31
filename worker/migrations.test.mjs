@@ -65,6 +65,20 @@ for (const { id } of db.prepare('SELECT id FROM food').all()) {
     assert.ok(step.materials.trim() && step.instruction.trim());
   });
 }
+const search = db.prepare(file('queries/foods'));
+const found = term => search.all(term).map(food => food.name);
+assert.equal(found('').length, db.prepare('SELECT count(*) AS n FROM food').get().n);
+assert.deepEqual(found('김치 찌개'), found('김치찌개'));
+assert.deepEqual(found('김치찌개'), ['김치찌개']);
+assert.equal(found('감자된장찌개')[0], '감자 된장찌개');
+assert.equal(found('감자 된장찌개')[0], '감자 된장찌개');
+assert.deepEqual(found('  소고기   감자 '), found('감자 소고기'));
+const beef = new Set(found('소고기'));
+assert.ok(found('소고기 감자').length);
+assert.deepEqual([...found('소고기 감자')].sort(), found('감자').filter(name => beef.has(name)).sort());
+assert.deepEqual(found('터키'), found('튀르키예'));
+for (const none of ['없는재료', '감자 없는재료', "';--", '%']) assert.deepEqual(found(none), []);
+assert.ok(!('search_text' in search.all('')[0]));
 const n = current + 1;
 const example = updates + `
 -- version ${n}
