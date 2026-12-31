@@ -6,6 +6,9 @@ import { migrate, parseUpdates } from './migrations.mjs';
 const file = name => readFileSync(new URL('../api/' + name + '.sql', import.meta.url), 'utf8');
 const updates = file('updates');
 const versions = parseUpdates(updates);
+for (const { version, statements } of versions) {
+  for (const sql of statements) assert.ok(Buffer.byteLength(sql) < 90000, 'D1 allows 100 KB per statement: version ' + version);
+}
 const db = new DatabaseSync(':memory:');
 db.exec(file('schema'));
 db.exec(file('seed'));
@@ -36,10 +39,10 @@ const adapter = {
 const current = await migrate(adapter, updates);
 assert.equal(current, versions.at(-1).version);
 assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
-await migrate(adapter, updates);
+assert.equal(await migrate(adapter, updates), current);
 const recipe = db.prepare(file('queries/recipe'));
 const bibimbap = recipe.all(6);
-assert.equal(bibimbap.length, 12);
+assert.equal(bibimbap.length, 13);
 for (const name of ["소고기", "시금치", "콩나물", "고사리", "표고버섯", "비빔장"]) {
   assert.ok(bibimbap[0].materials.includes(name));
   assert.ok(bibimbap.some(step => step.instruction.includes(name)));

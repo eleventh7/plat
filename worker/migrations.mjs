@@ -36,9 +36,14 @@ export function parseUpdates(source) {
 }
 
 export async function migrate(db, source) {
-  const migrations = parseUpdates(source);
+  // Recipes make this file large. Skip reading all of it when the last version is already in place.
+  const last = Number([...source.matchAll(/^-- version ([1-9]\d*)[ \t]*\r?$/gm)].at(-1)?.[1]);
   const { results } = await db.prepare('SELECT version FROM catalog_version').all();
   const applied = new Set(results.map(row => row.version));
+  let complete = last > 0;
+  for (let version = 1; version <= last; version++) complete &&= applied.has(version);
+  if (complete) return last;
+  const migrations = parseUpdates(source);
   for (const { version, statements } of migrations) {
     if (applied.has(version)) continue;
     try {
